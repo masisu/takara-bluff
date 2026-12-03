@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>掘り掘りバトル（ホリバト）</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1d2330">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ホリバト">
 <style>
 :root{--bg:#1d2330;--panel:#273043;--ink:#eef1f7;--muted:#9aa6bd;--sand:#e8d3a3;--sand2:#d9bd83;--dug:#a8834f;--p1:#3b82f6;--p2:#ef4444;--p3:#f59e0b;--p4:#10b981;--gold:#f6c343}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 30% 0,#2c3550,#161b26);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;min-height:100vh}
@@ -6532,5 +6539,17 @@ function bgmInit() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bgmInit);
 else bgmInit();
 
+</script>
+<script>
+(function () {
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    // gist / single-file HTML (takara-bluff.html) has no sw.js beside it
+    var path = location.pathname || '';
+    if (/\.html?$/i.test(path) && !/\/index\.html?$/i.test(path)) return;
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+  } catch (e) {}
+})();
 </script>
 </body></html>
