@@ -400,6 +400,8 @@ a:hover,a:focus-visible{color:#fff8d6}
 .confirmtap{position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);z-index:12;pointer-events:none;white-space:nowrap;font-size:10px;font-weight:800;line-height:1.2;color:#1a1400;background:#f6c343;border-radius:8px;padding:3px 6px;box-shadow:0 2px 8px #0008}
 .confirmtap.below{bottom:auto;top:calc(100% + 3px)}
 .pickmark.dogtm{background:#16a34a;font-size:.55em}
+.pickmark.dogtm.confmark{width:auto;min-width:1.3em;padding:0 2px;border-radius:8px;gap:1px}
+.pickmark svg.molesvg{width:11px;height:8px;display:block;overflow:visible;flex:0 0 auto}
 .cell.dogpath{outline:3px solid #f59e0bcc;outline-offset:-3px;background:#ffe4b5}
 .cell.dug.dogpath{background:#d4a574}
 .cell.dogend{outline:4px solid #ea580c;outline-offset:-4px;background:#fdba74;animation:pulse 1s infinite}
@@ -4355,6 +4357,9 @@ async function playFx() {
     try { await runFx(e); } catch (err) { console.error(err); }
   }
   if (G) { dispPos = G.players.map(p => p.pos); syncChars(); }
+  // 勝利用に moleDone/dogDone が省略されても、ルート予告とスプライトを残さない
+  if (typeof clearRoutePreview === 'function') clearRoutePreview(true);
+  else if (ui) ui.dogTrail = null;
 }
 async function runFx(e) {
   const P = i => G.players[i];
@@ -4790,7 +4795,7 @@ async function runFx(e) {
     case 'dogRun': {
       const path = (e.path && e.path.length) ? e.path : [dispPos[e.who], e.k];
       // 罠マスは到着するまで dogstop で色を付けない（ルート全体は予定どおり見せる）
-      ui.dogTrail = { path, stop: null, hiddenStop: e.stop, target: e.k };
+      ui.dogTrail = { path, stop: null, hiddenStop: e.stop, target: e.k, kind: 'dog' };
       renderBoard(V()); if (typeof renderTreasureHud === 'function') renderTreasureHud();
       makeDog(path[0]); dogEl.dataset.k = path[0];
       const c = charCenter(e.who); pop(c.x, c.y - 10, '🐶 ワンッ！行け！', 'gold');
@@ -4848,7 +4853,7 @@ async function runFx(e) {
 
     case 'moleRun': {
       const path = (e.path && e.path.length) ? e.path : [dispPos[e.who], e.k];
-      ui.dogTrail = { path, stop: null, hiddenStop: e.stop, target: e.k };
+      ui.dogTrail = { path, stop: null, hiddenStop: e.stop, target: e.k, kind: 'mole' };
       renderBoard(V()); if (typeof renderTreasureHud === 'function') renderTreasureHud();
       makeMole(path[0]); dogEl.dataset.k = path[0];
       const c = charCenter(e.who); pop(c.x, c.y - 10, '⛏️ モグモグ…行け！', 'brown');
@@ -5191,6 +5196,8 @@ function hideTreasureSummary() {
 }
 function showGameOver() {
   if (!G || G.phase !== 'over') return;
+  if (typeof clearPendingSelect === 'function') clearPendingSelect();
+  if (typeof clearRoutePreview === 'function') clearRoutePreview(true);
   const ov = $('overlay'), box = $('ovbox');
   if (G.hideMode && (G.winner < 0 || (G.winners && G.winners.length !== 1))) {
     const ws = (G.winners || []).map(i => esc(G.players[i].name));
@@ -5336,6 +5343,11 @@ function ensureMovePickerValid() {
 function render() {
   if (!G) return;
   if (typeof setBoardN === 'function') setBoardN(G.boardN);
+  // ゲーム終了・手番が変わったあとにルート予告／決定パルスが残らないようにする
+  if (!busy && typeof clearPendingSelect === 'function') {
+    if (G.phase === 'over') { clearPendingSelect(); if (typeof clearRoutePreview === 'function') clearRoutePreview(true); }
+    else if (G.phase !== 'discard' && typeof myTurn === 'function' && !myTurn() && ui && (ui.mode || ui.sel || (ui.picks && ui.picks.length))) clearPendingSelect();
+  }
   if (typeof ensureMovePickerValid === 'function') ensureMovePickerValid();
   if (G.phase === 'discard') {
     if (ui.mode !== 'discard') { ui.mode = 'discard'; ui.sel = null; ui.picks = []; }
@@ -5892,20 +5904,34 @@ function dogView(v) {
   } else if (drafting && ui.mode === 'move' && !ui.dogDrag && ui.moveTarget != null) {
     corner = moveOtherCorner(G.players[G.cur].pos, ui.moveTarget);
   }
-  return { path, end, stop, preview, corner, drafting, target, move: ui.mode === 'move' };
+  const kind = ui.mode === 'move' ? 'move'
+    : (ui.mode === 'mole' || (ui.dogTrail && ui.dogTrail.kind === 'mole')) ? 'mole'
+    : 'dog';
+  return { path, end, stop, preview, corner, drafting, target, move: ui.mode === 'move', kind };
+}
+// ルート予告の終点バッジ。モグラはモグラアイコン、ワンワンは🐶。決定ラベルは下書き中だけ出す（再生中・終了後は出さない）
+function routeMarkIcons(dv) {
+  if (dv.move || dv.kind === 'move') return { end: '着', mid: '着', tgt: '行' };
+  const mole = dv.kind === 'mole';
+  const ico = mole ? ((typeof cardIcon === 'function' && cardIcon('mole')) || '⛏️') : '🐶';
+  return { end: ico + '掘', mid: ico, tgt: '掘' };
 }
 function dogMark(dv, k) {
   if (dv.corner === k) return `<span class="pickmark dogpm dogbend">角</span>`;
   const reached = dv.target != null && k === dv.target && k === dv.end && dv.path.length > 0;
+  const marks = routeMarkIcons(dv);
   if (reached) {
-    const endMark = dv.move ? '着' : '🐶掘';
-    const lab = dv.move ? 'もう一度タップで移動' : 'もう一度タップで決定';
-    const below = typeof R === 'function' && R(k) <= 0;
-    return `<span class="pickmark dogpm dogtm confmark">${endMark}</span><span class="confirmtap${below ? ' below' : ''}">${lab}</span>`;
+    // 決定パルスは「今ルートを描いているとき」だけ。再生トレイルや勝敗後の公開盤には残さない
+    if (dv.drafting) {
+      const lab = dv.move ? 'もう一度タップで移動' : 'もう一度タップで決定';
+      const below = typeof R === 'function' && R(k) <= 0;
+      return `<span class="pickmark dogpm dogtm confmark">${marks.end}</span><span class="confirmtap${below ? ' below' : ''}">${lab}</span>`;
+    }
+    return `<span class="pickmark dogpm dogtm">${marks.end}</span>`;
   }
-  const endMark = dv.move ? '着' : '🐶掘';
-  const midEnd = dv.move ? '着' : '🐶';
-  const tgtMark = dv.move ? '行' : '掘';
+  const endMark = marks.end;
+  const midEnd = marks.mid;
+  const tgtMark = marks.tgt;
   if (dv.target != null && k === dv.target && (!dv.path.length || k !== dv.end))
     return `<span class="pickmark dogpm dogtm">${tgtMark}</span>`;
   if (!dv.path.length || !dv.path.includes(k)) return '';
@@ -6026,9 +6052,21 @@ function confirmDiscard() {
   });
 }
 function clearDogUi() { ui.dogStep = null; ui.dogTarget = null; ui.moveTarget = null; ui.dogSegs = []; ui.dogHover = null; ui.dogDrag = null; }
-// 選択中のカードの途中操作（×2の途中マス、ワンワンのルートなど）を、コストなしで取り消す。カード使用・捨て札・通信は発生しない
-function clearPendingSelect() { ui.mode = null; ui.sel = null; ui.picks = []; ui.blowDir = null; ui.blowTarget = null; ui.typhoon = false; ui.typhoonQueue = null; ui.typhoonDirs = null; clearDogUi(); }
-function cancelMode() { clearPendingSelect(); render(); }
+// 盤上に残ったルート予告（再生トレイルと決定パルス）を消す。演出中（busy）は sprite を触らない
+function clearRoutePreview(removeSprite) {
+  if (ui) ui.dogTrail = null;
+  if (removeSprite && typeof dogEl !== 'undefined' && dogEl) {
+    const d = dogEl; dogEl = null;
+    try { d.remove(); } catch (err) {}
+  }
+}
+// 選択中のカードの途中操作（×2の途中マス、ワンワン／モグラのルートなど）を、コストなしで取り消す。カード使用・捨て札・通信は発生しない
+function clearPendingSelect() {
+  ui.mode = null; ui.sel = null; ui.picks = []; ui.blowDir = null; ui.blowTarget = null; ui.typhoon = false; ui.typhoonQueue = null; ui.typhoonDirs = null;
+  clearDogUi();
+  clearRoutePreview(false);
+}
+function cancelMode() { clearPendingSelect(); clearRoutePreview(true); render(); }
 function beginSelect(c) {
   ui.sel = c.id; ui.mode = null; ui.picks = []; clearDogUi();
   if (c && myTurn()) {
@@ -6098,7 +6136,7 @@ async function confirmDog() {
   if (!petMode() || ui.dogStep !== 2 || !ui.picks.length || busy) return;
   if (!dogReached()) { toast('ルートの終点を、選んだマスにしてください', 'bad'); return; }
   const id = ui.sel, route = ui.picks.slice();
-  ui.sel = null; ui.mode = null; ui.picks = []; clearDogUi();
+  ui.sel = null; ui.mode = null; ui.picks = []; clearDogUi(); clearRoutePreview(false);
   const r = await act(() => call('playCard', id, route));
   if (r && !r.ok) toast(r.msg, 'bad');
 }
@@ -6135,7 +6173,7 @@ async function confirmMove() {
   if (ui.mode !== 'move' || !ui.picks.length || busy) return;
   if (!moveReached()) { toast('ルートの終点を、選んだマスにしてください', 'bad'); return; }
   const route = ui.picks.slice();
-  ui.mode = null; ui.picks = []; ui.moveTarget = null; clearDogUi();
+  ui.mode = null; ui.picks = []; ui.moveTarget = null; clearDogUi(); clearRoutePreview(false);
   await confirmWalk(route);
 }
 
@@ -6151,14 +6189,14 @@ function placeNeed() {
 async function confirmPlace() {
   if (ui.picks.length !== placeNeed() || busy) return;
   const id = ui.sel, cells = ui.picks.slice();
-  ui.sel = null; ui.mode = null; ui.picks = [];
+  ui.sel = null; ui.mode = null; ui.picks = []; clearPendingSelect();
   const r = await act(() => call('placeTrap', id, cells));
   if (r && !r.ok) { toast(r.msg, 'bad'); render(); }
 }
 async function confirmSetupPlace() {
   if (ui.picks.length !== placeNeed() || busy) return;
   const id = ui.sel, cells = ui.picks.slice();
-  ui.sel = null; ui.mode = null; ui.picks = [];
+  ui.sel = null; ui.mode = null; ui.picks = []; clearPendingSelect();
   const r = await act(() => call('setupPlace', viewer(), id, cells));
   if (r && !r.ok) toast(r.msg, 'bad');
 }
@@ -6167,13 +6205,13 @@ async function confirmWing(k) {
   const wr = typeof parseWingDest === 'function' ? parseWingDest(G, k) : { ok: false, msg: '飛ぶ行き先のマスを選んでください' };
   if (!wr.ok) { toast(wr.msg, 'bad'); return; }
   const id = ui.sel;
-  ui.sel = null; ui.mode = null; ui.picks = [];
+  ui.sel = null; ui.mode = null; ui.picks = []; clearPendingSelect();
   const r = await act(() => call('playCard', id, k));
   if (r && !r.ok) toast(r.msg, 'bad');
 }
 async function useCard(id, arg) {
   hideTip();
-  ui.sel = null; ui.mode = null;
+  ui.sel = null; ui.mode = null; if (typeof clearPendingSelect === 'function') clearPendingSelect();
   const r = await act(() => call('playCard', id, arg));
   if (r && !r.ok) toast(r.msg, 'bad');
 }
@@ -6242,7 +6280,7 @@ async function confirmBlow() {
   const cells = flyCells(G.players[ui.blowTarget].pos, ui.blowDir, blowRange());
   if (!cells.length) { toast('その方向は盤の端なので飛ばせません', 'bad'); return; }
   const id = ui.sel, arg = { target: ui.blowTarget, dir: ui.blowDir };
-  ui.sel = null; ui.mode = null; ui.blowDir = null; ui.blowTarget = null;
+  ui.sel = null; ui.mode = null; ui.blowDir = null; ui.blowTarget = null; clearPendingSelect();
   const r = await act(() => call('playCard', id, arg));
   if (r && !r.ok) toast(r.msg, 'bad');
 }
@@ -6270,7 +6308,7 @@ async function confirmTackle() {
   const cells = flyCells(G.players[ui.blowTarget].pos, ui.blowDir, blowRange());
   if (!cells.length) { toast('その方向は盤の端なので飛ばせません', 'bad'); return; }
   const dir = ui.blowDir;
-  ui.blowDir = null;
+  ui.blowDir = null; if (typeof clearPendingSelect === 'function') clearPendingSelect();
   const r = await act(() => call('tackleDir', dir));
   if (r && !r.ok) toast(r.msg, 'bad');
 }
@@ -6358,6 +6396,7 @@ async function onCell(k) {
 }
 async function afterAction() {
   if (!G || busy || G.phase === 'over') {
+    if (G && G.phase === 'over' && typeof clearPendingSelect === 'function') { clearPendingSelect(); clearRoutePreview(true); }
     if (G && G.mode === 'online' && typeof netPump === 'function') netPump();
     return;
   }
@@ -7177,6 +7216,7 @@ function resetBoardUI() {
   BGM.menu = false;
   if (G && typeof setBoardN === 'function') setBoardN(G.boardN);
   shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [] }; revealBoard = false;
+  if (typeof clearRoutePreview === 'function') clearRoutePreview(true);
   dispPos = G.players.map(p => p.pos); $('toasts').innerHTML = '';
   hideOverlay(); render(); buildChars(); syncChars();
 }
