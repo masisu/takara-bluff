@@ -101,6 +101,60 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .flycard svg.molesvg{width:32px;height:24px;display:block;overflow:visible}
 #cardList svg.molesvg,#discards svg.molesvg,.detail b svg.molesvg,#tip b svg.molesvg,.js-mole-icon svg.molesvg{width:1.45em;height:1.05em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #guide svg.molesvg,#confirmBtn svg.molesvg,button svg.molesvg,#prompt svg.molesvg{width:1.4em;height:1.05em;display:inline-block;vertical-align:-0.2em;overflow:visible}
+.card .ci svg.greavesvg,.card .ci svg.digshsvg{width:30px;height:36px;display:block;overflow:visible}
+.bc-icon svg.greavesvg,.bc-icon svg.digshsvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
+.flycard svg.greavesvg,.flycard svg.digshsvg{width:26px;height:32px;display:block;overflow:visible}
+#cardList svg.greavesvg,#cardList svg.digshsvg,#discards svg.greavesvg,#discards svg.digshsvg,.detail b svg.greavesvg,.detail b svg.digshsvg,#tip b svg.greavesvg,#tip b svg.digshsvg,.js-greave-icon svg.greavesvg,.js-digsh-icon svg.digshsvg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
+#guide svg.greavesvg,#guide svg.digshsvg,#confirmBtn svg.greavesvg,#confirmBtn svg.digshsvg,button svg.greavesvg,button svg.digshsvg,#prompt svg.greavesvg,#prompt svg.digshsvg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.25em;overflow:visible}
+.badge svg.greavesvg,.badge svg.digshsvg,#log svg.greavesvg,#log svg.digshsvg,.pop svg.greavesvg,.pop svg.digshsvg{width:1.1em;height:1.3em;display:inline-block;vertical-align:-0.28em;margin-right:1px;overflow:visible}
+.char .ch-stepsh,.char .ch-digsh{display:none;position:absolute;z-index:4;pointer-events:none;filter:drop-shadow(0 1px 2px #0009)}
+.char.step-shielded .ch-stepsh,.char.shielded.step-shielded .ch-stepsh{display:block}
+.char.dig-shielded .ch-digsh{display:block}
+.char .ch-stepsh{right:-7px;top:6px;width:20px;height:24px}
+.char .ch-digsh{left:-7px;top:6px;width:20px;height:24px}
+.char .ch-stepsh svg.greavesvg,.char .ch-digsh svg.digshsvg{width:20px;height:24px;display:block}
+
+.card .ci{position:relative}
+.card .ci svg.stepkitsvg,.card .ci svg.digkitsvg,.card .ci svg.tornadosvg,.card .ci svg.springsvg,.card .ci svg.beigomasvg{width:30px;height:36px;display:block;overflow:visible}
+.card .ci svg.stonesvg{width:40px;height:22px;display:block;overflow:visible}
+.card .ci svg.wingsvg{width:40px;height:28px;display:block;overflow:visible}
+.card .ci svg.typhoonsvg{width:40px;height:32px;display:block;overflow:visible}
+.card .ci svg.tacklesvg{width:38px;height:32px;display:block;overflow:visible}
+.card .ci .x2ico{position:absolute;right:1px;bottom:1px;font-size:11px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 1px #000;line-height:1;pointer-events:none}
+.bc-icon{position:relative}
+.bc-icon svg.stepkitsvg,.bc-icon svg.digkitsvg,.bc-icon svg.tornadosvg,.bc-icon svg.springsvg,.bc-icon svg.beigomasvg,
+.bc-icon svg.stonesvg,.bc-icon svg.wingsvg,.bc-icon svg.typhoonsvg,.bc-icon svg.tacklesvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
+.flycard svg.stepkitsvg,.flycard svg.digkitsvg,.flycard svg.tornadosvg,.flycard svg.springsvg,.flycard svg.beigomasvg,
+.flycard svg.stonesvg,.flycard svg.wingsvg,.flycard svg.typhoonsvg,.flycard svg.tacklesvg{width:28px;height:auto;display:block;overflow:visible}
+#cardList svg.stepkitsvg,#cardList svg.digkitsvg,#cardList svg.tornadosvg,#cardList svg.springsvg,#cardList svg.beigomasvg,#cardList svg.tacklesvg,
+#discards svg.stepkitsvg,#discards svg.digkitsvg,#discards svg.tornadosvg,#discards svg.springsvg,#discards svg.beigomasvg,#discards svg.tacklesvg,
+.detail b svg.stepkitsvg,.detail b svg.digkitsvg,.detail b svg.tornadosvg,.detail b svg.springsvg,.detail b svg.beigomasvg,.detail b svg.tacklesvg,
+#tip b svg.stepkitsvg,#tip b svg.digkitsvg,#tip b svg.tornadosvg,#tip b svg.springsvg,#tip b svg.beigomasvg,#tip b svg.tacklesvg,
+.js-stepkit-icon svg,.js-digkit-icon svg,.js-tornado-icon svg,.js-spring-icon svg,.js-beigoma-icon svg,.js-tackle-icon svg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
+#cardList svg.stonesvg,#discards svg.stonesvg,.detail b svg.stonesvg,#tip b svg.stonesvg,.js-stone-icon svg{width:1.45em;height:.8em;display:inline-block;vertical-align:-0.12em;overflow:visible}
+#cardList svg.wingsvg,#discards svg.wingsvg,.detail b svg.wingsvg,#tip b svg.wingsvg,.js-wing-icon svg{width:1.5em;height:1.05em;display:inline-block;vertical-align:-0.2em;overflow:visible}
+#cardList svg.typhoonsvg,#discards svg.typhoonsvg,.detail b svg.typhoonsvg,#tip b svg.typhoonsvg,.js-typhoon-icon svg{width:1.5em;height:1.2em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#guide svg.stepkitsvg,#guide svg.digkitsvg,#guide svg.tornadosvg,#guide svg.springsvg,#guide svg.beigomasvg,#guide svg.tacklesvg,#guide svg.stonesvg,#guide svg.wingsvg,#guide svg.typhoonsvg,
+#confirmBtn svg,#prompt svg,button svg.tacklesvg,button svg.tornadosvg,button svg.typhoonsvg{width:1.15em;height:1.3em;display:inline-block;vertical-align:-0.25em;overflow:visible}
+.badge svg,.le svg,#log svg,.pop svg,.toast svg{width:1.1em;height:1.25em;display:inline-block;vertical-align:-0.28em;margin-right:1px;overflow:visible}
+.badge svg.stonesvg,#log svg.stonesvg,.pop svg.stonesvg{width:1.35em;height:.75em;vertical-align:-0.1em}
+.badge svg.wingsvg,#log svg.wingsvg,.pop svg.wingsvg,.badge svg.typhoonsvg,#log svg.typhoonsvg,.pop svg.typhoonsvg,.badge svg.tacklesvg{width:1.3em;height:1em}
+.trp svg,.trpd svg{width:13px;height:15px;display:inline-block;vertical-align:-3px;overflow:visible}
+.cl-ico{position:relative;display:inline-flex;align-items:center}
+.cl-ico .x2ico{font-size:.75em;font-weight:900;margin-left:1px}
+.pt svg{width:1em;height:1em;display:block;overflow:visible}
+.pop.coilfx{background:none;padding:0;box-shadow:none;filter:drop-shadow(0 2px 2px #0008)}
+.pop.coilfx svg.springsvg{width:100%;height:100%;display:block}
+.char .ch-stone,.char .ch-wing,.char .ch-beigoma{display:none;position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;z-index:5;filter:drop-shadow(0 2px 2px #0009)}
+.char .ch-stone{bottom:62%;width:28px;height:16px}
+.char.stoned .ch-stone{display:block}
+.char .ch-wing{bottom:70%;width:32px;height:22px}
+.char.winging .ch-wing{display:block;animation:wingflap .28s ease-in-out infinite alternate}
+.char .ch-beigoma{bottom:66%;width:18px;height:22px}
+.char.beigoma .ch-beigoma{display:block}
+.char .ch-stone svg,.char .ch-wing svg,.char .ch-beigoma svg{width:100%;height:100%;display:block;overflow:visible}
+
+
 .card.sel{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 6px 14px #0008}
 .card.dsel{border-color:#fecaca;transform:translateY(-4px);box-shadow:0 0 0 3px #ef4444,0 6px 14px #0008}
 #discardBanner{display:none;margin:0 0 8px;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#7f1d1d,#991b1b);color:#fff;border:2px solid #fca5a5;box-shadow:0 0 16px #ef444466;text-align:center;line-height:1.45}
@@ -300,7 +354,7 @@ a:hover,a:focus-visible{color:#fff8d6}
 .char.tumbling .ch-body{animation:beigo-tumble .22s linear infinite}
 @keyframes beigo-spin{to{transform:rotate(360deg)}}
 @keyframes beigo-tumble{to{transform:rotate(-360deg) scale(.92)}}
-.char.winging::before{content:'🪽';position:absolute;left:50%;bottom:70%;transform:translateX(-50%);font-size:clamp(16px,4vw,26px);line-height:1;filter:drop-shadow(0 2px 2px #0008);pointer-events:none;z-index:5;animation:wingflap .28s ease-in-out infinite alternate}
+/* 翼アイコンは .ch-wing（インラインSVG） */
 @keyframes wingsoar{from{transform:translateY(0)}to{transform:translateY(-22%)}}
 @keyframes wingflap{from{transform:translateX(-50%) rotate(-18deg) scale(1)}to{transform:translateX(-50%) rotate(18deg) scale(1.15)}}
 .cell.wingdest{outline:3px solid #38bdf8cc;outline-offset:-3px;background:#e0f2fe88}
@@ -311,7 +365,7 @@ a:hover,a:focus-visible{color:#fff8d6}
 .char.shielded .ch-body::after,.char.step-shielded .ch-body::after{content:'';position:absolute;left:-14%;top:-6%;width:128%;height:100%;border-radius:50%;background:radial-gradient(circle,#7dd3fc10 50%,#38bdf8aa 68%,transparent 71%);box-shadow:0 0 16px #38bdf8aa;animation:shpulse 1.2s infinite}
 .char.dig-shielded:not(.step-shielded):not(.shielded) .ch-body::after{content:'';position:absolute;left:-14%;top:-6%;width:128%;height:100%;border-radius:50%;background:radial-gradient(circle,#fde68a10 50%,#f59e0baa 68%,transparent 71%);box-shadow:0 0 16px #f59e0baa;animation:shpulse 1.2s infinite}
 .char.step-shielded.dig-shielded .ch-body::before,.char.shielded.dig-shielded .ch-body::before{content:'';position:absolute;left:-8%;top:2%;width:116%;height:92%;border-radius:50%;background:radial-gradient(circle,#fde68a00 52%,#f59e0baa 70%,transparent 73%);box-shadow:0 0 12px #f59e0b88;animation:shpulse 1.2s infinite;pointer-events:none}
-.char.stoned::after{content:'🪨';position:absolute;left:50%;bottom:62%;transform:translateX(-50%);font-size:clamp(14px,3.4vw,22px);line-height:1;filter:drop-shadow(0 2px 2px #0009);pointer-events:none;z-index:4}
+/* 漬物石アイコンは .ch-stone（インラインSVG） */
 .badge.stn{background:#57534d;color:#f5f5f4}.badge.bgm{background:#a16207;color:#fefce8}
 .ty-row.stoned{border-color:#a8a29e;background:#1c1917}
 .ty-row.stoned .ty-land.stone{color:#f5d0b0}
@@ -444,7 +498,7 @@ table.trapsheet td{background:#1a2230;color:#e2e8f0}
 
 #oldtoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#111827;border:2px solid var(--gold);padding:10px 16px;border-radius:12px;z-index:70;transition:transform .3s;max-width:92vw;text-align:center}
 #toast.show{transform:translateX(-50%) translateY(0)}#toast.bad{border-color:#ef4444}
-@media (max-width:700px){main{padding:0 6px 20px}#board{gap:2px;padding:4px;grid-template-columns:14px repeat(var(--bn, 10),1fr)}.card{width:66px;height:84px}.card .ci{font-size:22px;height:32px}.card .ci svg.molesvg{width:38px;height:28px}}
+@media (max-width:700px){main{padding:0 6px 20px}#board{gap:2px;padding:4px;grid-template-columns:14px repeat(var(--bn, 10),1fr)}.card{width:66px;height:84px}.card .ci{font-size:22px;height:32px}.card .ci svg.molesvg{width:38px;height:28px}.card .ci svg.greavesvg,.card .ci svg.digshsvg{width:26px;height:32px}}
 .card.lim{opacity:.38;filter:grayscale(.85);cursor:not-allowed}
 .badge.use{background:#1e3a5f;color:#bfe1ff;border:1px solid #3b82f6}
 .badge.use.full{background:#5f1e1e;color:#ffd0d0;border-color:#ef4444}
@@ -634,7 +688,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
   .tbinfo{font-size:13px;padding:2px 8px}
   .tbinfo b{font-size:15px}
   .card{width:64px;height:84px}
-  .card .ci{font-size:22px;height:32px}.card .ci svg.molesvg{width:38px;height:28px}.card .cn{font-size:12px}
+  .card .ci{font-size:22px;height:32px}.card .ci svg.molesvg{width:38px;height:28px}.card .ci svg.greavesvg,.card .ci svg.digshsvg{width:26px;height:32px}.card .cn{font-size:12px}
   #side{width:min(96vw,600px);max-width:100%}
   #boardWrap{width:min(96vw,600px);margin:0 auto}
   .ch-name{font-size:clamp(6px,2.4vw,9px)}
@@ -706,12 +760,12 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 
 <h3 id="help-traps">罠</h3>
 <ul>
-<li><b>👣踏む罠</b>（🧨地雷・🌀スプリング）：マスに入ったときだけ発動します。</li>
+<li><b>👣踏む罠</b>（🧨地雷・<span class="js-spring-icon"></span>スプリング）：マスに入ったときだけ発動します。</li>
 <li><b>⛏️掘る罠</b>（💣爆弾・🎁びっくり箱）：掘ったときだけ発動し、その掘りは無効です。</li>
 <li>同じマスにいくつでも重ねられ、発動する罠はまとめて発動します。</li>
 <li>本編では、👣踏む罠は今いるマスには置けず周囲8マスだけ。<br>⛏️掘る罠は自分のマスにも、宝のマスにも置けます。<br>相手が立っているマスには仕掛けられません。<br>準備ではスタート地点に👣は置けませんが、⛏️は置けます。</li>
-<li>👣🛡️踏みシールドは踏む罠だけ、⛏️🛡️掘りシールドは掘る罠だけ無効化します。<br>飛ばしとワンワンは防げません。<br>使ったことは相手に見えません。<br>1ターンは次の自分の番の前まで、2ターンは次の次の自分のターンが来るまでです。</li>
-<li id="stonenote">🪨<b>漬物石</b>は使ったことが相手に見えません。<br>飛ばしでは動きませんが、罠の効果自体は残ります。</li>
+<li><b><span class="js-greave-icon"></span>踏みシールド</b>は踏む罠だけ、<b><span class="js-digsh-icon"></span>掘りシールド</b>は掘る罠だけ無効化します。<br>飛ばしとワンワンは防げません。<br>使ったことは相手に見えません。<br>1ターンは次の自分の番の前まで、2ターンは次の次の自分のターンが来るまでです。</li>
+<li id="stonenote"><span class="js-stone-icon"></span><b>漬物石</b>は使ったことが相手に見えません。<br>飛ばしでは動きませんが、罠の効果自体は残ります。</li>
 </ul>
 <h4>罠早見表</h4>
 <div class="trapwrap">
@@ -721,7 +775,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 </thead>
 <tbody>
 <tr><th>🧨地雷</th><td>👣踏む</td><td>―</td><td>○自番</td><td>○</td><td>―</td></tr>
-<tr><th>🌀スプリング</th><td>👣踏む</td><td>―</td><td>―※</td><td>―</td><td>○乱5</td></tr>
+<tr><th><span class="js-spring-icon"></span>スプリング</th><td>👣踏む</td><td>―</td><td>―※</td><td>―</td><td>○乱5</td></tr>
 <tr><th>💣爆弾</th><td>⛏️掘る</td><td>○</td><td>○</td><td>○</td><td>―</td></tr>
 <tr><th>🎁びっくり箱</th><td>⛏️掘る</td><td>○</td><td>○</td><td>―</td><td>○乱5</td></tr>
 </tbody>
@@ -730,16 +784,16 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <p class="trapnote">※スプリングはターンを強制終了しません。<br>移動と掘りはできませんが、未使用のカードは使えます。<br>×2は違うマス2か所に仕掛けます。<br>👣踏む罠は自分のマスには置けません。<br>⛏️掘る罠は置けます。<br>スプリングとびっくり箱はランダムに5マス飛ばします。<br>吹き飛ばしなどで飛ばされているときは、道中の👣踏む罠にはかからず、着地したマスの👣踏む罠だけが発動します。</p>
 
 <h3 id="help-cards">カード一覧</h3>
-<p>山札は全<span id="deckTotal">56</span>枚。<br>効果は下の1行と、早見表を見てください。</p>
+<p>山札は全<span id="deckTotal">60</span>枚。<br>効果は下の1行と、早見表を見てください。</p>
 <ul>
 <li><b>🐶 ここ掘れワンワン</b>：①まずワンちゃんに掘らせるマスを選び、ルートをなぞるか曲がり角をクリックします。<br>同じ行・列にないときはまず横です。<br>行き先をもう一度タップで決定します。<br>キャンセルできます。<br>道中の👣踏む罠か終点の罠で失敗すると、カードは捨て札へ入り、ターンは終わらず続きます。<br>成功したらターン終了です。<br>描いている途中の道は見えず、歩き始めてから見えます。</li>
 <li><b><span class="js-mole-icon"></span> モグラ</b>：選んだマスまで掘り進みます。<br>行き先をもう一度タップで決定します。<br>道中（出発マスと終点を除く）の⛏️掘る罠で失敗します。</li>
-<li><b>吹き飛ばし</b>は、どこにいる相手でも上下左右へ5マスまたは10マス飛ばします。<br>飛ばされるのは選んだ相手だけが飛ぶ。<br>自分は動かない。</li>
-<li><b>体当たり</b>は、移動で入ったマスの相手を上下左右のランダムな方向へ5マス飛ばします。<br>方向は選べません。<br>飛んだ方向は公開されます。</li>
-<li><b>台風</b>は、自分以外の全員を同時に、ランダムな方向（上下左右）へ10マス飛ばします。<br>自分は動きません。<br>各自の方向と着地は公開されます。</li>
+<li><b><span class="js-tornado-icon"></span>吹き飛ばし</b>は、どこにいる相手でも上下左右へ5マスまたは10マス飛ばします。<br>飛ばされるのは選んだ相手だけが飛ぶ。<br>自分は動かない。</li>
+<li><b><span class="js-tackle-icon"></span>体当たり</b>は、移動で入ったマスの相手を上下左右のランダムな方向へ5マス飛ばします。<br>方向は選べません。<br>飛んだ方向は公開されます。</li>
+<li><b><span class="js-typhoon-icon"></span>台風</b>は、自分以外の全員を同時に、ランダムな方向（上下左右）へ10マス飛ばします。<br>自分は動きません。<br>各自の方向と着地は公開されます。</li>
 <li><b>9マス掘り</b>は、自分と周囲8マスを掘ってターン終了します。<br>盤の外は掘れません。<br>⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れます。</li>
-<li><b>踏み解除キット</b>は周囲8マスの踏む罠だけ、<b>掘り解除キット</b>は掘る罠だけ外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
-<li><b>金属探知機</b>は周囲8マスの罠のマスがわかります。<br>種類はわかりません。<br>分かったマスには🔍⚠が付きます。</li>
+<li><b><span class="js-stepkit-icon"></span>踏み解除キット</b>は周囲8マスの踏む罠だけ、<b><span class="js-digkit-icon"></span>掘り解除キット</b>は掘る罠だけ外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
+<li><b>罠探知機</b>は周囲8マスの罠のマスがわかります。<br>種類はわかりません。<br>分かったマスには🔍⚠が付きます。</li>
 <li><b>二分探知</b>は山札に2枚。<br>使うと捨て札にも山札にも戻らず、その場でなくなります。</li>
 </ul>
 <ul id="cardList"></ul>
@@ -804,7 +858,7 @@ function boardNOf(g) { return clampBoardN(g && g.boardN); }
 function useGame(G) { if (G && G.boardN) setBoardN(G.boardN); return N; }
 const CARD_DEFS = {
   bomb:    { name: '地雷', cat: 'trap', trig: 'step', icon: '🧨', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。踏んだ人は次のターンが1回休み。自分のターン中ならその場で終了。' },
-  spring:  { name: 'スプリング', cat: 'trap', trig: 'step', icon: '🌀', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。踏んだ人は斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。そのターンはもう移動も掘れない。' },
+  spring:  { name: 'スプリング', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。踏んだ人は斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。そのターンはもう移動も掘れない。' },
   pit:     { name: '落とし穴', cat: 'trap', trig: 'dig', icon: '🕳️', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも仕掛けられる。掘った人の掘りは無効になり、そのターンはもう掘れない。踏んでも発動しない。' },
   mine:    { name: '爆弾', cat: 'trap', trig: 'dig', icon: '💣', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。掘った人は掘りが無効になり、そのターンは終了＋次のターンが1回休み。踏んでも発動しない。' },
   jack:    { name: 'びっくり箱', cat: 'trap', trig: 'dig', icon: '🎁', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。掘りは無効になり、斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。踏んでも発動しない。' },
@@ -813,36 +867,36 @@ const CARD_DEFS = {
   bisect:  { name: '二分探知', cat: 'search', icon: '🧭', desc: '盤を上下か左右に分け、宝がどちら側か自分だけにわかる。山札に2枚。使うと捨て札にも山札にも戻らず、その場でなくなる。' },
   double:  { name: '連続掘り', cat: 'action', icon: '⛏️', desc: '今いるマスを2回掘ってターン終了。ふつうの掘りとは組み合わせられない。1回目が⛏️掘る罠で無効なら2回目もなくなる。' },
   dash:    { name: 'ダッシュ', cat: 'action', icon: '👟', desc: 'このターンの移動が+5され、合計8マスになる。すでに歩いたあとに使っても、残りに+5される。' },
-  wing:    { name: '翼', cat: 'action', icon: '🪽', desc: '縦横で、残りの移動＋5マス以内へ、途中のマスを踏まずに飛ぶ。着地したマスの👣踏む罠だけが発動する。使ったことと着地したマスは公開される。' },
-  metal:   { name: '金属探知機', cat: 'defense', icon: '🔍', desc: '自分と周囲8マスの罠のマスがわかる。種類はわからない。該当マスに🔍⚠の印が付く。結果は自分だけ。' },
-  stepKit: { name: '踏み解除キット', cat: 'defense', icon: '👣🧰', desc: '自分と周囲8マスの👣踏む罠だけを取り除き、捨て札に置く。手札には入らない。⛏️掘る罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
-  digKit:  { name: '掘り解除キット', cat: 'defense', icon: '⛏️🧰', desc: '自分と周囲8マスの⛏️掘る罠だけを取り除き、捨て札に置く。手札には入らない。👣踏む罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
-  stepShield1: { name: '踏みシールド(1ターン)', cat: 'defense', icon: '👣🛡️', desc: '次の自分の番の前まで、👣踏む罠だけを無効化する。⛏️掘る罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
-  digShield1:  { name: '掘りシールド(1ターン)', cat: 'defense', icon: '⛏️🛡️', desc: '次の自分の番の前まで、⛏️掘る罠だけを無効化する。👣踏む罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
-  stepShield2: { name: '踏みシールド(2ターン)', cat: 'defense', icon: '👣🛡️', desc: '次の次の自分のターンが来るまで、👣踏む罠だけを無効化する。⛏️掘る罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
-  digShield2:  { name: '掘りシールド(2ターン)', cat: 'defense', icon: '⛏️🛡️', desc: '次の次の自分のターンが来るまで、⛏️掘る罠だけを無効化する。👣踏む罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
-  stone1:  { name: '漬物石(1ターン)', cat: 'defense', icon: '🪨', desc: '次の自分の番の前まで、吹き飛ばしなどで飛ばされなくなる。使ったことは相手に見えず、飛ばなかったとき初めて公開される。' },
-  stone2:  { name: '漬物石(2ターン)', cat: 'defense', icon: '🪨', desc: '次の次の自分のターンが来るまで、吹き飛ばしなどで飛ばされなくなる。使ったことは相手に見えず、飛ばなかったとき初めて公開される。' },
+  wing:    { name: '翼', cat: 'action', icon: '', desc: '縦横で、残りの移動＋5マス以内へ、途中のマスを踏まずに飛ぶ。着地したマスの👣踏む罠だけが発動する。使ったことと着地したマスは公開される。' },
+  metal:   { name: '罠探知機', cat: 'defense', icon: '🔍', desc: '自分と周囲8マスの罠のマスがわかる。種類はわからない。該当マスに🔍⚠の印が付く。結果は自分だけ。' },
+  stepKit: { name: '踏み解除キット', cat: 'defense', icon: '', desc: '自分と周囲8マスの👣踏む罠だけを取り除き、捨て札に置く。手札には入らない。⛏️掘る罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
+  digKit:  { name: '掘り解除キット', cat: 'defense', icon: '', desc: '自分と周囲8マスの⛏️掘る罠だけを取り除き、捨て札に置く。手札には入らない。👣踏む罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
+  stepShield1: { name: '踏みシールド(1ターン)', cat: 'defense', icon: '', desc: '次の自分の番の前まで、👣踏む罠だけを無効化する。⛏️掘る罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  digShield1:  { name: '掘りシールド(1ターン)', cat: 'defense', icon: '', desc: '次の自分の番の前まで、⛏️掘る罠だけを無効化する。👣踏む罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  stepShield2: { name: '踏みシールド(2ターン)', cat: 'defense', icon: '', desc: '次の次の自分のターンが来るまで、👣踏む罠だけを無効化する。⛏️掘る罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  digShield2:  { name: '掘りシールド(2ターン)', cat: 'defense', icon: '', desc: '次の次の自分のターンが来るまで、⛏️掘る罠だけを無効化する。👣踏む罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  stone1:  { name: '漬物石(1ターン)', cat: 'defense', icon: '', desc: '次の自分の番の前まで、吹き飛ばしなどで飛ばされなくなる。使ったことは相手に見えず、飛ばなかったとき初めて公開される。' },
+  stone2:  { name: '漬物石(2ターン)', cat: 'defense', icon: '', desc: '次の次の自分のターンが来るまで、吹き飛ばしなどで飛ばされなくなる。使ったことは相手に見えず、飛ばなかったとき初めて公開される。' },
 
-  spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '🌀×2', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
+  spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
   bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '🧨×2', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、地雷を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
   mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
   pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、落とし穴を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
   jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '🎁×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
-  blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
+  blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', icon: '', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', icon: '💨', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
-  tackle:  { name: '体当たり', cat: 'attack', icon: '🤜', desc: '移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと飛んだ方向は公開される。' },
+  tackle:  { name: '体当たり', cat: 'attack', icon: '', desc: '移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと飛んだ方向は公開される。' },
   dog:     { name: 'ここ掘れワンワン', cat: 'special', icon: '🐶', desc: '選んだマスまで道をなぞるか、曲がり角をクリックして歩かせ、1回掘らせる。道中の👣踏む罠に足を取られると失敗し、カードは捨て札へ行く。成功するとターン終了。失敗してもターンは終わらず、残りの移動と掘りができる。ルートは歩き始めてから公開される。' },
   mole:    { name: 'モグラ', cat: 'special', icon: '', desc: '選んだマスまで道をなぞって掘り進み、1回掘る。道中（出発マスと終点を除く）の⛏️掘る罠に引っかかると失敗する。道中の👣踏む罠には引っかからず、罠はそのまま残る。成功するとターン終了。ルートは動き始めてから公開される。' },
   sneak:  { name: 'こっそり掘り', cat: 'special', icon: '🤫', desc: 'このあとのふつうの掘りを隠す。まだ未発見の宝を掘って1/3になったときだけ、発見は自分にだけ見える。すでに1/3や2/3のマス、宝がないマスは隠さない。使ったことは相手に見えない。' },
-  beigoma:{ name: 'ベーゴマ', cat: 'special', icon: '🌀', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。1回弾き返すと消える。使ったことは非公開で、弾き返したとき初めて公開される。' },
+  beigoma:{ name: 'ベーゴマ', cat: 'special', icon: '', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。1回弾き返すと消える。使ったことは非公開で、弾き返したとき初めて公開される。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。' },
-  typhoon: { name: '台風', cat: 'attack', icon: '🌪️', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
+  typhoon: { name: '台風', cat: 'attack', icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
 
   swap:    { name: 'カード全取っ替え', cat: 'action', icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
 };
-const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, expose: 2, radar: 4, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 1, digKit: 1, stepShield1: 1, digShield1: 1, stepShield2: 1, stone1: 2, stone2: 1, dog: 2, mole: 2, sneak: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2 };
+const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, expose: 2, radar: 4, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield1: 2, digShield1: 2, stepShield2: 1, stone1: 2, stone2: 1, dog: 2, mole: 2, sneak: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2 };
 const HAND_LIMIT = 5; // 手札上限（超えた分は選んで捨て札へ）
 const START_HAND = 3; // 最初に配る枚数（以前は5枚）
 const SWAP_DRAW = 5; // カード全取っ替えで引き直す枚数
@@ -1250,7 +1304,7 @@ function metalMaps(G) {
   return G.metalKnow;
 }
 function trapPresent(G, k) { return !!(G.traps[k] && G.traps[k].length); }
-// 金属探知の記憶は、罠が消えるか、そのマスの「罠がある／ない」が変わったら捨てる
+// 罠探知の記憶は、罠が消えるか、そのマスの「罠がある／ない」が変わったら捨てる
 function refreshMetalKnow(G, cells) {
   const maps = metalMaps(G);
   for (const k of cells) {
@@ -2515,7 +2569,7 @@ function playMetal(G, ctx) {
         map[k] = has;
         if (has) cells.push(k); else clear.push(k);
       }
-      log(G, `🔍 ${p.name}が金属探知機を使った（${cellName(p.pos)}の周り）`, me); fx(G, 'metal', { who: me, k: p.pos }, me);
+      log(G, `🔍 ${p.name}が罠探知機を使った（${cellName(p.pos)}の周り）`, me); fx(G, 'metal', { who: me, k: p.pos }, me);
       const msg = cells.length
         ? `🔍 ${cellName(p.pos)}と周囲8マスに罠は【ある】！（${cells.map(cellName).join('・')}）`
         : `🔍 ${cellName(p.pos)}と周囲8マスに罠は【ない】`;
@@ -3395,7 +3449,7 @@ async function cpuTurnV46(G, i, wait) {
     await wait(); return r;
   };
   if (G.revealed && left() >= 1 && around(me.pos).includes(G.treasure) && danger(G.treasure) + ddanger(G.treasure) > 0.3) { const typ = kitTypeFor(danger(G.treasure), ddanger(G.treasure)); if (typ) { await kitHere(typ); if (!alive()) return; } }
-  // 金属探知機：周りが怪しいなら調べる
+  // 罠探知機：周りが怪しいなら調べる
   if (has('metal') && left() >= 1 && ai.metalAt !== me.pos && around(me.pos).some(k => (ai.risk[k] > 0.15 && ai.risk[k] < 0.6) || (ai.drisk[k] > 0.15 && ai.drisk[k] < 0.5))) {
     ai.metalAt = me.pos;
     const r = use('metal');
@@ -3681,7 +3735,7 @@ async function cpuTurn(G, i, wait) {
     await wait(); return r;
   };
   if (revealed && left() >= 1 && around(me.pos).includes(G.treasure) && danger(G.treasure) + ddanger(G.treasure) > 0.3) { const typ = kitTypeFor(danger(G.treasure), ddanger(G.treasure)); if (typ) { await kitHere(typ); if (!alive()) return; } }
-  // 金属探知機：周りが怪しいなら調べる
+  // 罠探知機：周りが怪しいなら調べる
   if (has('metal') && left() >= 1 && ai.metalAt !== me.pos && around(me.pos).some(k => (ai.risk[k] > 0.15 && ai.risk[k] < 0.6) || (ai.drisk[k] > 0.15 && ai.drisk[k] < 0.5))) {
     ai.metalAt = me.pos;
     const r = use('metal');
@@ -4104,7 +4158,7 @@ function toast(text, cls = '') {
     toastAlive.delete(text);
   }
   const d = document.createElement('div');
-  d.className = 'toast ' + cls; d.textContent = text; box.appendChild(d);
+  d.className = 'toast ' + cls; d.innerHTML = typeof decorateIcons === 'function' ? decorateIcons(esc(text)) : esc(text); box.appendChild(d);
   while (box.children.length > 4) {
     const first = box.firstChild;
     for (const [k, v] of [...toastAlive]) if (v.el === first) { clearTimeout(v.tid); clearTimeout(v.tid2); toastAlive.delete(k); }
@@ -4279,16 +4333,199 @@ function moleSVG() {
   </g>
 </svg>`;
 }
+
+function greaveSVG() {
+  // 金属のすね当て＋甲靴（グレイブ／サバトン）。絵文字ではなくインラインSVG。
+  return `<svg viewBox="0 0 28 36" class="greavesvg" aria-hidden="true">
+  <ellipse cx="14" cy="34.4" rx="9.2" ry="1.5" fill="#0003"/>
+  <path d="M9.4 5.2C10.1 2.4 12.3 1.1 14.6 1.2c2.6.2 4.6 1.8 4.8 4.4l.9 13.2c.2 2.2-.9 3.6-2.8 4.1l-6.2.4c-2-.3-3-1.8-2.8-4L9.3 7.1c0-1 .1-1.6.1-1.9z" fill="#7f8fa3"/>
+  <path d="M11.1 5.4c.9-1.5 2.7-2.1 4.3-1.7.9.2 1.7 1 1.9 2.3l.7 11.6c-.3 1.7-1.6 2.3-3.1 2.2l-2.7.2c-1-.3-1.4-1.4-1.2-2.9l.5-10.1c0-.8-.1-1.3-.4-1.6z" fill="#d7e2ee"/>
+  <ellipse cx="14.4" cy="4.3" rx="6.1" ry="3.5" fill="#c5d3e2"/>
+  <ellipse cx="13.8" cy="3.5" rx="4.1" ry="2.1" fill="#eef4fa"/>
+  <ellipse cx="14.4" cy="4.3" rx="6.1" ry="3.5" fill="none" stroke="#4a5a6a" stroke-width=".7"/>
+  <rect x="8.3" y="12.1" width="12.1" height="2.15" rx=".55" fill="#6b5440"/>
+  <rect x="8.5" y="12.25" width="11.7" height=".7" fill="#8a7054"/>
+  <circle cx="14.4" cy="13.15" r=".8" fill="#e6d08a" stroke="#6a5420" stroke-width=".35"/>
+  <path d="M8.7 20.5l11.1-.4.7 3-12.1.4z" fill="#6e7e8e"/>
+  <path d="M9.3 20.9l9.8-.3.4 1.4-10.3.2z" fill="#b7c4d1"/>
+  <path d="M8.1 23.1s-.4 4.6.2 7.2c.6 2.4 2.9 3.8 6.9 3.8l7.5-.6c2.5-.4 3.5-1.9 2.7-3.6-.7-1.5-3.1-2.3-4.9-3.1l-.4-3.5H8.1z" fill="#7d8c9c"/>
+  <path d="M10.1 24.1c.3 3.3 1.3 6.2 5.1 7.3l6.6-.6c1.6-.4 2.2-1.1 1.6-1.9-.9-1-3.1-1.6-4.6-2.2l-.4-2.6z" fill="#cfd9e4"/>
+  <ellipse cx="23.4" cy="30.7" rx="2.55" ry="2.05" fill="#dce5ef"/>
+  <ellipse cx="23.4" cy="30.7" rx="2.55" ry="2.05" fill="none" stroke="#4a5a6a" stroke-width=".55"/>
+  <circle cx="11.3" cy="8.3" r=".55" fill="#eef4fa" stroke="#4a5a6a" stroke-width=".3"/>
+  <circle cx="16.8" cy="8.15" r=".55" fill="#eef4fa" stroke="#4a5a6a" stroke-width=".3"/>
+  <circle cx="11.5" cy="16.5" r=".55" fill="#eef4fa" stroke="#4a5a6a" stroke-width=".3"/>
+  <circle cx="16.9" cy="16.35" r=".55" fill="#eef4fa" stroke="#4a5a6a" stroke-width=".3"/>
+</svg>`;
+}
+function digShieldSVG() {
+  // 盾に十字に重なるつるはし。掘りシールド専用の1枚絵。
+  return `<svg viewBox="0 0 32 36" class="digshsvg" aria-hidden="true">
+  <ellipse cx="16" cy="34.3" rx="9" ry="1.4" fill="#0003"/>
+  <path d="M16 2.2c5.4 1.4 10.4 2.2 12.2 2.6v11.4c0 7.4-4.8 12.4-12.2 16.2C8.6 28.6 3.8 23.6 3.8 16.2V4.8C5.7 4.4 10.6 3.6 16 2.2z" fill="#c2410c"/>
+  <path d="M16 4.1c4.6 1.2 8.7 1.9 10.2 2.2v10c0 6.2-3.9 10.4-10.2 13.6V4.1z" fill="#ea8c14"/>
+  <path d="M16 4.1c-1.8.5-4.2 1-6.4 1.4 1.8 1 4.2 1.6 6.4 1.6V4.1z" fill="#f5d36a"/>
+  <path d="M16 2.2c5.4 1.4 10.4 2.2 12.2 2.6v11.4c0 7.4-4.8 12.4-12.2 16.2C8.6 28.6 3.8 23.6 3.8 16.2V4.8C5.7 4.4 10.6 3.6 16 2.2z" fill="none" stroke="#7c2d12" stroke-width="1.05" stroke-linejoin="round"/>
+  <path d="M8.2 25.6 L21.4 8.4" stroke="#4a2e14" stroke-width="3.1" stroke-linecap="round"/>
+  <path d="M8.2 25.6 L21.4 8.4" stroke="#8b5a2b" stroke-width="2.05" stroke-linecap="round"/>
+  <path d="M8.8 25 L15.6 16.2" stroke="#c4a07a" stroke-width=".7" stroke-linecap="round"/>
+  <path d="M18.2 5.2 L26.6 13.8 L24.4 16.2 L22.2 14.2 L20.2 16.4 L17.4 13.8 L19.6 11.6 Z" fill="#9aa8b6"/>
+  <path d="M19.2 6.6 L25.2 12.8 L24.1 14 L22.2 12.1 L20.4 14 L18.6 12.2 L20.5 10.2 Z" fill="#e8eef4"/>
+  <path d="M18.2 5.2 L26.6 13.8 L24.4 16.2 L22.2 14.2 L20.2 16.4 L17.4 13.8 L19.6 11.6 Z" fill="none" stroke="#3d4a58" stroke-width=".7" stroke-linejoin="round"/>
+  <circle cx="21.2" cy="10.6" r="1.15" fill="#dfe7ef" stroke="#3d4a58" stroke-width=".45"/>
+  <path d="M26.2 13.2 L30.2 9.8 L29.1 8.5 L24.8 12.2 Z" fill="#c5d0dc" stroke="#3d4a58" stroke-width=".55" stroke-linejoin="round"/>
+  <path d="M24.6 15.8 L28.4 20.2 L26.9 21.4 L23.3 16.8 Z" fill="#c5d0dc" stroke="#3d4a58" stroke-width=".55" stroke-linejoin="round"/>
+</svg>`;
+}
+function kitCaseInner(body, lid, shade, foot) {
+  const mark = foot
+    ? `<path d="M11.2 18.6c1.1-2.6 3.2-3.8 5-3.2 1.7.6 2.4 2.8 1.4 5.1-.6 1.4-2 2.6-3.4 2.7-1.7.1-3.3-1.4-3-4.6z" fill="#1a3040"/><ellipse cx="16.6" cy="24.6" rx="2.6" ry="1.7" fill="#1a3040"/><circle cx="11.6" cy="16.2" r=".55" fill="#1a3040"/><circle cx="13.3" cy="15.2" r=".55" fill="#1a3040"/><circle cx="15.4" cy="15" r=".55" fill="#1a3040"/>`
+    : `<path d="M10.4 23.6 L19.2 14.2" stroke="#2a1a0c" stroke-width="1.8" stroke-linecap="round"/><path d="M16.8 11.6 L22.6 17.6 L21.2 19 L18.8 16.4 L17.4 17.8 L15.6 16 Z" fill="#c5d0dc" stroke="#2a1a0c" stroke-width=".55" stroke-linejoin="round"/><path d="M22.2 17.2 L25.2 14.8 L24.3 13.8 L21.4 16.3 Z" fill="#dfe7ef" stroke="#2a1a0c" stroke-width=".45"/><path d="M21 18.8 L23.8 22.2 L22.7 23.1 L20 19.6 Z" fill="#dfe7ef" stroke="#2a1a0c" stroke-width=".45"/>`;
+  return `<ellipse cx="16" cy="33.6" rx="11" ry="1.5" fill="#0003"/>
+  <rect x="4.5" y="12.2" width="23" height="18.4" rx="2.2" fill="${body}"/>
+  <rect x="4.5" y="12.2" width="23" height="6.2" rx="2.2" fill="${lid}"/>
+  <rect x="4.5" y="16.6" width="23" height="2" fill="${shade}"/>
+  <path d="M11.2 12.2 V8.4 c0-1.4 1.2-2.4 2.6-2.4h4.4c1.4 0 2.6 1 2.6 2.4v3.8" fill="none" stroke="#3d4a58" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="14.2" y="16.4" width="3.6" height="3.2" rx=".5" fill="#e6d08a" stroke="#6a5420" stroke-width=".45"/>
+  <rect x="4.5" y="12.2" width="23" height="18.4" rx="2.2" fill="none" stroke="#3d4a58" stroke-width=".85"/>
+  ${mark}`;
+}
+function stepKitSVG() {
+  return `<svg viewBox="0 0 32 36" class="stepkitsvg" aria-hidden="true">${kitCaseInner('#2f6f8e', '#5aa8c8', '#245a74', true)}</svg>`;
+}
+function digKitSVG() {
+  return `<svg viewBox="0 0 32 36" class="digkitsvg" aria-hidden="true">${kitCaseInner('#7a4e1c', '#c48a38', '#5c3a14', false)}</svg>`;
+}
+function stoneSVG() {
+  // 横に広いこんにゃくのような丸い石。灰色、斑点とハイライト。
+  return `<svg viewBox="0 0 40 22" class="stonesvg" aria-hidden="true">
+  <ellipse cx="20" cy="20.2" rx="14" ry="1.4" fill="#0003"/>
+  <path d="M4.2 11.2c.4-5.2 6-8.8 15.8-8.8 9.8 0 15.6 3.5 16 8.6.3 4.6-5.4 8.2-16 8.2S3.8 15.6 4.2 11.2z" fill="#6e7276"/>
+  <path d="M6.4 10.4c.5-3.8 5.2-6.4 13.6-6.4 6.2 0 10.8 1.4 12.6 3.6-1.6-1.2-6.2-2.6-12.8-2.6-7.4 0-11.8 2-13.4 5.4z" fill="#b0b4b8"/>
+  <path d="M7.2 14.8c1.6 2.4 6.2 4.2 12.8 4.2 7.2 0 12-2 13.4-4.4-.8 3.2-6.2 5.6-13.6 5.6-6.8 0-11.4-2-12.6-5.4z" fill="#55585c"/>
+  <path d="M4.2 11.2c.4-5.2 6-8.8 15.8-8.8 9.8 0 15.6 3.5 16 8.6.3 4.6-5.4 8.2-16 8.2S3.8 15.6 4.2 11.2z" fill="none" stroke="#4a4d50" stroke-width=".7"/>
+  <circle cx="12.2" cy="10.2" r=".7" fill="#8a8e92"/><circle cx="17.6" cy="13.4" r=".55" fill="#8a8e92"/>
+  <circle cx="24.4" cy="9.6" r=".65" fill="#8a8e92"/><circle cx="28.2" cy="13" r=".5" fill="#9aa0a4"/>
+  <circle cx="14.8" cy="15.2" r=".45" fill="#5c6064"/><circle cx="21.2" cy="11.2" r=".5" fill="#c4c8cc"/>
+  <circle cx="9.4" cy="12.6" r=".4" fill="#c4c8cc"/>
+</svg>`;
+}
+function tornadoInner() {
+  // 吹き飛ばしと同じ竜巻。再利用して台風は3つ並べる。
+  return `<g>
+  <path d="M12 2.2c4.2 0 7.2 1.4 7.6 3.2.4 1.8-2 3-5.4 3.4 4.2.2 6.6 1.6 6.2 3.3-.5 1.8-3.8 2.6-7.4 2.4 3.6.6 5.6 2 5.1 3.6-.6 1.7-3.8 2.2-7.2 1.7 3 .8 4.6 2.2 4 3.6-.7 1.5-3.4 1.8-6.2 1.2 2.2.8 3.4 2 2.8 3.2-.7 1.3-3 1.4-5.2.6 1.6.7 2.4 1.7 1.8 2.7-.7 1.1-2.6 1.1-4.2.2" fill="none" stroke="#3d5a68" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M12 2.2c4.2 0 7.2 1.4 7.6 3.2.4 1.8-2 3-5.4 3.4 4.2.2 6.6 1.6 6.2 3.3-.5 1.8-3.8 2.6-7.4 2.4 3.6.6 5.6 2 5.1 3.6-.6 1.7-3.8 2.2-7.2 1.7 3 .8 4.6 2.2 4 3.6-.7 1.5-3.4 1.8-6.2 1.2 2.2.8 3.4 2 2.8 3.2-.7 1.3-3 1.4-5.2.6 1.6.7 2.4 1.7 1.8 2.7-.7 1.1-2.6 1.1-4.2.2" fill="none" stroke="#7eb8c9" stroke-width=".85" stroke-linecap="round"/>
+  <ellipse cx="13.2" cy="4.4" rx="7.2" ry="2.4" fill="#9fd0de" stroke="#3d5a68" stroke-width=".7"/>
+  <ellipse cx="13.2" cy="4.1" rx="4.2" ry="1.2" fill="#e7f6fa"/>
+  </g>`;
+}
+function tornadoSVG() {
+  return `<svg viewBox="0 0 24 34" class="tornadosvg" aria-hidden="true">${tornadoInner()}</svg>`;
+}
+function typhoonSVG() {
+  return `<svg viewBox="0 0 42 34" class="typhoonsvg" aria-hidden="true">
+  <g transform="translate(0,7) scale(0.58)">${tornadoInner()}</g>
+  <g transform="translate(22,6) scale(0.58)">${tornadoInner()}</g>
+  <g transform="translate(9,0) scale(0.82)">${tornadoInner()}</g>
+</svg>`;
+}
+function wingSVG() {
+  // 左右対称の白い天使の翼。
+  return `<svg viewBox="0 0 40 28" class="wingsvg" aria-hidden="true">
+  <path d="M19.4 14.2 C16 6.2 9.2 3.2 3.2 4.8 C7.6 7.4 9.6 11 10.2 15.4 C6.4 13.2 3.2 13.8 1.6 16 C5.8 16.4 8.6 18 10.6 20.8 C8.2 20.4 5.8 21.2 4.2 23.2 C8.8 22.6 12.2 23.8 14.8 26.2 C16.4 21.2 18.2 17.4 19.4 14.2Z" fill="#f4f7fb" stroke="#6b7380" stroke-width=".7" stroke-linejoin="round"/>
+  <path d="M16.6 14.8 C14.2 9.2 9.4 6.8 5.4 7.4 C8.4 9.4 9.8 12 10.2 15" fill="none" stroke="#c5ced8" stroke-width=".55"/>
+  <path d="M20.6 14.2 C24 6.2 30.8 3.2 36.8 4.8 C32.4 7.4 30.4 11 29.8 15.4 C33.6 13.2 36.8 13.8 38.4 16 C34.2 16.4 31.4 18 29.4 20.8 C31.8 20.4 34.2 21.2 35.8 23.2 C31.2 22.6 27.8 23.8 25.2 26.2 C23.6 21.2 21.8 17.4 20.6 14.2Z" fill="#f4f7fb" stroke="#6b7380" stroke-width=".7" stroke-linejoin="round"/>
+  <path d="M23.4 14.8 C25.8 9.2 30.6 6.8 34.6 7.4 C31.6 9.4 30.2 12 29.8 15" fill="none" stroke="#c5ced8" stroke-width=".55"/>
+  <ellipse cx="20" cy="14.6" rx="1.3" ry="2.2" fill="#e8eef4" stroke="#6b7380" stroke-width=".45"/>
+</svg>`;
+}
+function springSVG() {
+  // 横から見たコイルばね。端のプレート付き。
+  return `<svg viewBox="0 0 24 36" class="springsvg" aria-hidden="true">
+  <ellipse cx="12" cy="34.4" rx="7" ry="1.2" fill="#0003"/>
+  <rect x="4.2" y="2.2" width="15.6" height="3.2" rx="1" fill="#c5cdd6" stroke="#4a5562" stroke-width=".7"/>
+  <rect x="5" y="2.5" width="14" height="1.1" rx=".4" fill="#e8eef4"/>
+  <path d="M6 5.6 C18 7.2 18 10.2 6 11.6 C18 13.2 18 16.2 6 17.6 C18 19.2 18 22.2 6 23.6 C18 25.2 18 28.2 6 29.6" fill="none" stroke="#5d6670" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M6 5.6 C18 7.2 18 10.2 6 11.6 C18 13.2 18 16.2 6 17.6 C18 19.2 18 22.2 6 23.6 C18 25.2 18 28.2 6 29.6" fill="none" stroke="#d5dce3" stroke-width="1.05" stroke-linecap="round"/>
+  <rect x="4.2" y="29.8" width="15.6" height="3.2" rx="1" fill="#c5cdd6" stroke="#4a5562" stroke-width=".7"/>
+  <rect x="5" y="30.1" width="14" height="1.1" rx=".4" fill="#e8eef4"/>
+</svg>`;
+}
+function tackleSVG() {
+  // 肩を入れて前に突っ込む体当たり。
+  return `<svg viewBox="0 0 36 32" class="tacklesvg" aria-hidden="true">
+  <ellipse cx="18" cy="30.4" rx="10" ry="1.3" fill="#0003"/>
+  <path d="M4 10 L9 8" stroke="#94a3b8" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M3.2 14.2 L8.6 13" stroke="#94a3b8" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M4.4 18.4 L9.2 16.6" stroke="#94a3b8" stroke-width="1.1" stroke-linecap="round"/>
+  <circle cx="22.6" cy="7.2" r="3.1" fill="#f0c7a0" stroke="#5c4a3a" stroke-width=".6"/>
+  <path d="M21.2 6.2 Q22.6 5 24.4 6" fill="none" stroke="#3d3228" stroke-width=".7" stroke-linecap="round"/>
+  <path d="M14 12.2 C16 9.4 19.2 8.6 22 10.2 C25.4 12.2 27.6 15.6 26.4 18.6 C24.6 16.4 21.4 15.2 18.2 16.2 C16 13.8 14.6 13 14 12.2Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width=".7" stroke-linejoin="round"/>
+  <path d="M25.6 15.4 C28.8 16.6 31.2 17 33 16.2 C31.4 18.4 28.6 19.6 25.2 19.2 C25.6 17.8 25.6 16.6 25.6 15.4Z" fill="#f0c7a0" stroke="#5c4a3a" stroke-width=".55"/>
+  <path d="M18.4 17.2 C17.2 21 16.8 24.6 18.2 28.4" fill="none" stroke="#1e3a8a" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M20.4 17.6 C22.2 21.4 24.6 24.2 27.6 27.2" fill="none" stroke="#1e3a8a" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M30.2 13.2 L35 11.4 M31.2 16.6 L35.2 16 M30 19.6 L34.4 20.6" stroke="#f59e0b" stroke-width="1.15" stroke-linecap="round"/>
+  <circle cx="32.2" cy="15.2" r="1.1" fill="#fbbf24"/>
+</svg>`;
+}
+function beigomaSVG() {
+  // 横から見たベーゴマ（独楽）。下に尖り、まわりに回転の線。
+  return `<svg viewBox="0 0 28 34" class="beigomasvg" aria-hidden="true">
+  <ellipse cx="14" cy="32.4" rx="6" ry="1.2" fill="#0003"/>
+  <path d="M6 11 L8 9" stroke="#94a3b8" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M22 11 L20 9" stroke="#94a3b8" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M4.6 16 L7.2 15.2" stroke="#94a3b8" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M23.4 16 L20.8 15.2" stroke="#94a3b8" stroke-width=".9" stroke-linecap="round"/>
+  <ellipse cx="14" cy="8.2" rx="3.4" ry="2.1" fill="#f59e0b" stroke="#7c2d12" stroke-width=".7"/>
+  <ellipse cx="14" cy="7.6" rx="1.8" ry="1" fill="#fde68a"/>
+  <path d="M6.4 10.4 C6.2 13.6 8.2 16.4 14 16.8 C19.8 16.4 21.8 13.6 21.6 10.4 C19 11.6 16.2 12.2 14 12.2 C11.8 12.2 9 11.6 6.4 10.4Z" fill="#dc2626" stroke="#7c2d12" stroke-width=".7"/>
+  <path d="M7.2 10.8 C9.4 12 11.6 12.6 14 12.6 C16.4 12.6 18.6 12 20.8 10.8" fill="none" stroke="#fca5a5" stroke-width=".6"/>
+  <path d="M8.2 16.4 C8.6 20.2 10.4 24.2 14 29.6 C17.6 24.2 19.4 20.2 19.8 16.4 C16.6 17.2 11.4 17.2 8.2 16.4Z" fill="#b45309" stroke="#7c2d12" stroke-width=".7" stroke-linejoin="round"/>
+  <path d="M11.6 17.2 C12 21 12.8 24.6 14 28.2 C15.2 24.6 16 21 16.4 17.2" fill="none" stroke="#fbbf24" stroke-width=".55"/>
+  <ellipse cx="14" cy="16.7" rx="6.4" ry="1.5" fill="#f59e0b" stroke="#7c2d12" stroke-width=".55"/>
+</svg>`;
+}
 function cardIcon(type) {
   if (type === 'mole') return typeof moleSVG === 'function' ? moleSVG() : '';
+  if (type === 'stepShield1' || type === 'stepShield2') return typeof greaveSVG === 'function' ? greaveSVG() : '';
+  if (type === 'digShield1' || type === 'digShield2') return typeof digShieldSVG === 'function' ? digShieldSVG() : '';
+  if (type === 'stepKit') return typeof stepKitSVG === 'function' ? stepKitSVG() : '';
+  if (type === 'digKit') return typeof digKitSVG === 'function' ? digKitSVG() : '';
+  if (type === 'stone1' || type === 'stone2') return typeof stoneSVG === 'function' ? stoneSVG() : '';
+  if (type === 'blow5') return typeof tornadoSVG === 'function' ? tornadoSVG() : '';
+  if (type === 'typhoon') return typeof typhoonSVG === 'function' ? typhoonSVG() : '';
+  if (type === 'wing') return typeof wingSVG === 'function' ? wingSVG() : '';
+  if (type === 'spring' || type === 'spring2') {
+    const ico = typeof springSVG === 'function' ? springSVG() : '';
+    return type === 'spring2' ? ico + '<span class="x2ico">×2</span>' : ico;
+  }
+  if (type === 'tackle') return typeof tackleSVG === 'function' ? tackleSVG() : '';
+  if (type === 'beigoma') return typeof beigomaSVG === 'function' ? beigomaSVG() : '';
   const d = CARD_DEFS[type];
   return (d && d.icon) ? d.icon : '';
+}
+
+function decorateIcons(s) {
+  const wrap = (fn) => (typeof fn === 'function' ? fn() : '');
+  let out = String(s == null ? '' : s)
+    .replace(/👣🛡️/g, () => wrap(greaveSVG))
+    .replace(/⛏️🛡️/g, () => wrap(digShieldSVG))
+    .replace(/👣🧰/g, () => wrap(stepKitSVG))
+    .replace(/⛏️🧰/g, () => wrap(digKitSVG))
+    .replace(/🌀 ビヨーン/g, () => wrap(springSVG) + ' ビヨーン');
+  if (/ベーゴマ|ブーン|弾き飛ばし/.test(out)) out = out.replace(/🌀 ?/g, () => wrap(beigomaSVG) + ' ');
+  return out
+    .replace(/🌪️ 台風/g, () => wrap(typhoonSVG) + ' 台風')
+    .replace(/🌪️/g, () => wrap(tornadoSVG))
+    .replace(/🪨/g, () => wrap(stoneSVG))
+    .replace(/🪽/g, () => wrap(wingSVG))
+    .replace(/🤜/g, () => wrap(tackleSVG));
 }
 
 /* ---- src/ui/02-board-chars.js ---- */
 /* ui: character tokens on the board */
 function buildChars() {
-  $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div></div>`).join('');
+  $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div><div class="ch-stepsh">${typeof greaveSVG==='function'?greaveSVG():''}</div><div class="ch-digsh">${typeof digShieldSVG==='function'?digShieldSVG():''}</div><div class="ch-stone">${typeof stoneSVG==='function'?stoneSVG():''}</div><div class="ch-wing">${typeof wingSVG==='function'?wingSVG():''}</div><div class="ch-beigoma">${typeof beigomaSVG==='function'?beigomaSVG():''}</div></div>`).join('');
   dogEl = null;
   if (typeof fitCharNames === 'function') fitCharNames();
 }
@@ -4397,8 +4634,8 @@ function burst(x, y, n, colors, o = {}) {
     anim(d, [{ transform: 'translate(-50%,-50%) translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(-50%,-50%) translate(${dx * .6}px,${dy}px) rotate(${rnd(-200, 200)}deg)`, opacity: 1, offset: .45 }, { transform: `translate(-50%,-50%) translate(${dx}px,${dy * .1 + (o.fall ?? 28)}px) rotate(${rnd(-400, 400)}deg)`, opacity: 0 }], dur * rnd(.8, 1.2)).then(() => d.remove());
   }
 }
-function pop(x, y, text, cls = '', layer) {
-  const d = spawn(layer || fxLayer(), 'pop ' + cls, esc(text), x, y);
+function pop(x, y, text, cls = '', layer, asHtml) {
+  const d = spawn(layer || fxLayer(), 'pop ' + cls, asHtml ? text : decorateIcons(esc(text)), x, y);
   anim(d, [{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.35)', opacity: 1, offset: .2 }, { transform: 'translate(-50%,-80%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-160%) scale(1)', opacity: 0 }], 1300, { easing: 'ease-out' }).then(() => d.remove());
 }
 function charCenter(i) { const r = cellRect(dispPos[i]); return { x: r.cx, y: r.y + r.h * .1, r }; }
@@ -4417,9 +4654,9 @@ function formatBigText(text) {
     if (m && m[1].trim().length < 8) m = null;
   }
   if (m && m[1].trim() && m[2].trim()) {
-    return `<span class="bt-line">${esc(m[1].trim())}</span><span class="bt-line">${esc(m[2].trim())}</span>`;
+    return `<span class="bt-line">${decorateIcons(esc(m[1].trim()))}</span><span class="bt-line">${decorateIcons(esc(m[2].trim()))}</span>`;
   }
-  return `<span class="bt-line">${esc(s)}</span>`;
+  return `<span class="bt-line">${decorateIcons(esc(s))}</span>`;
 }
 function fitBigText(el, peakScale = 1.25) {
   if (!el) return;
@@ -4472,7 +4709,7 @@ function bigText(text, cls = '', dur = 1300, opt = {}) {
 }
 async function bigCard(type, who) {
   const d = CARD_DEFS[type];
-  const el = spawn($('bigfx'), 'bigcard ' + d.cat, `<div class="bc-who">${esc(G.players[who].name)}が使用！</div><div class="bc-icon">${cardIcon(e.type)}</div><div class="bc-name">${esc(d.name)}</div><div class="bc-desc">${formatCardDesc(d.desc)}</div>`, null, null);
+  const el = spawn($('bigfx'), 'bigcard ' + d.cat, `<div class="bc-who">${esc(G.players[who].name)}が使用！</div><div class="bc-icon">${cardIcon(type)}</div><div class="bc-name">${esc(d.name)}</div><div class="bc-desc">${formatCardDesc(d.desc)}</div>`, null, null);
   const a = anim(el, [
     { transform: 'translate(-50%,-50%) perspective(800px) rotateY(180deg) scale(.15)', opacity: 0 },
     { transform: 'translate(-50%,-50%) perspective(800px) rotateY(0) scale(1.25)', opacity: 1, offset: .28 },
@@ -4608,7 +4845,7 @@ async function runFx(e) {
       await Promise.all(cells.map(async (k, i) => {
         await sleep(T(i * 150));
         const r = cellRect(k);
-        const card = spawn($('bigfx'), 'flycard', cardIcon(e.type), hb.left + hb.width / 2, hb.top + 20);
+        const card = spawn($('bigfx'), 'flycard', cardIcon(type), hb.left + hb.width / 2, hb.top + 20);
         await anim(card, [{ transform: 'translate(-50%,-50%) scale(1.6) rotateY(0)', opacity: 1 }, { transform: `translate(${r.vx - hb.left - hb.width / 2}px,${r.vy - hb.top - 20}px) translate(-50%,-50%) scale(.5) rotateY(180deg)`, opacity: 1 }], 650, { easing: 'cubic-bezier(.5,-0.3,.6,1)' });
         card.remove(); ring(r.cx, r.cy, r.w * 1.6, '#a855f7', 500); beep(660 + i * 120, .07, 'triangle', .08);
       }));
@@ -4741,13 +4978,13 @@ async function runFx(e) {
       const c = charCenter(e.who), r = c.r;
       flash('#78716c88', 500);
       ring(r.cx, r.y + r.h * .2, r.w * 3.2, '#a8a29e', 700);
-      burst(r.cx, r.cy, 14, [], { emoji: ['🪨', '🪨', '💥'], spread: r.w * 1.4, up: r.h * 1.2, esize: 20 });
+      burst(r.cx, r.cy, 14, [], { emoji: [typeof stoneSVG === 'function' ? stoneSVG() : '🪨', typeof stoneSVG === 'function' ? stoneSVG() : '🪨', '💥'], spread: r.w * 1.4, up: r.h * 1.2, esize: 20 });
       syncChars(); pop(c.x, c.y - 10, '🪨 漬物石！', 'stone'); await sleep(T(400)); break;
     }
     case 'stoneBlock': {
       const c = charCenter(e.who), r = c.r; flash('#57534d99', 400); shake(true);
       ring(r.cx, r.y + r.h * .25, r.w * 3.2, '#d6d3d1', 600);
-      burst(r.cx, r.cy, 16, [], { emoji: ['🪨', '💥', '🪨'], spread: r.w * 1.5, up: r.h * 1.2, esize: 18 });
+      burst(r.cx, r.cy, 16, [], { emoji: [typeof stoneSVG === 'function' ? stoneSVG() : '🪨', '💥', typeof stoneSVG === 'function' ? stoneSVG() : '🪨'], spread: r.w * 1.5, up: r.h * 1.2, esize: 18 });
       pop(c.x, c.y - 10, '🪨 動かない！', 'stone'); await sleep(T(700)); break;
     }
     case 'expose': {
@@ -4919,7 +5156,7 @@ async function runFx(e) {
     }
     case 'spring': {
       const el = $('char' + e.who), a = cellRect(e.from), dist = Math.max(1, man(e.from, e.to));
-      const coil = spawn(fxLayer(), 'pop', '🌀', a.cx, a.cy, { fontSize: a.w + 'px' });
+      const coil = spawn(fxLayer(), 'pop coilfx', typeof springSVG === 'function' ? springSVG() : '🌀', a.cx, a.cy, { width: a.w + 'px', height: a.h + 'px' });
       anim(coil, [{ transform: 'translate(-50%,-50%) scale(1,.3)' }, { transform: 'translate(-50%,-50%) scale(1.2,2.2)', offset: .3 }, { transform: 'translate(-50%,-50%) scale(1,1)', opacity: 0 }], 900).then(() => coil.remove());
       pop(a.cx, a.y - 10, 'ビヨョ〜ン！！', 'pink');
       const body = el.querySelector('.ch-body'); const dur = T(1000);
@@ -4938,10 +5175,10 @@ async function runFx(e) {
         const l = spawn($('bigfx'), 'speedline', '', br.left - 20, y, { width: (80 + Math.random() * 160) + 'px' });
         anim(l, [{ transform: 'translateX(-80px)', opacity: 0 }, { transform: 'translateX(40px)', opacity: 1, offset: .25 }, { transform: 'translateX(' + (br.width + 80) + 'px)', opacity: 0 }], 700, { delay: T(i * 28) }).then(() => l.remove());
       }
-      burst((br.left + br.width / 2), (br.top + br.height / 2), 22, [], { emoji: ['💨', '🌪️', '🍃', '💦'], spread: br.width * .7, up: br.height * .5, esize: 24, dur: 1100 });
+      burst((br.left + br.width / 2), (br.top + br.height / 2), 22, [], { emoji: ['💨', typeof typhoonSVG === 'function' ? typhoonSVG() : '🌪️', '🍃', '💦'], spread: br.width * .7, up: br.height * .5, esize: 24, dur: 1100 });
       const flights = (e.flights || []).filter(f => f && f.to != null && f.to !== f.from && !f.blocked);
       const dirs = (e.dirs || []).map(d => (G.players[d.target] ? G.players[d.target].name : '相手') + 'を' + ((typeof DIR_LABEL !== 'undefined' && DIR_LABEL[d.dir]) || d.dir)).join('、');
-      pop(innerWidth / 2, innerHeight * .38, dirs ? ('🌪️ ' + dirs) : '🌪️ 台風！', 'cyan');
+      pop(innerWidth / 2, innerHeight * .38, dirs ? ('🌪️ 台風！ ' + dirs) : '🌪️ 台風！', 'cyan');
       await bigText('🌪️ 台風！', 'trap', 900);
       await Promise.all(flights.map(async f => {
         const el = $('char' + f.target);
@@ -4966,7 +5203,7 @@ async function runFx(e) {
       const a = charCenter(e.who), b = charCenter(e.target);
       flash('#e0f2fecc', 400); shake(true); beep(180, .5, 'sawtooth', .15, 900);
       for (let i = 0; i < 14; i++) { const l = spawn(fxLayer(), 'speedline', '', b.r.cx + rnd(-b.r.w * 2, b.r.w * 2), b.r.y + rnd(-b.r.h, b.r.h * 1.5), { width: rnd(b.r.w, b.r.w * 3) + 'px' }); anim(l, [{ transform: 'translateX(-80px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1, offset: .3 }, { transform: 'translateX(120px)', opacity: 0 }], 600, { delay: T(i * 30) }).then(() => l.remove()); }
-      burst(b.x, b.y, 18, [], { emoji: ['💨', '🌪️', '💥'], spread: b.r.w * 2.5, up: b.r.h * 2, esize: 22, dur: 900 });
+      burst(b.x, b.y, 18, [], { emoji: ['💨', typeof tornadoSVG === 'function' ? tornadoSVG() : '🌪️', '💥'], spread: b.r.w * 2.5, up: b.r.h * 2, esize: 22, dur: 900 });
       const v = fxViewer();
       const isT = !!e.tackle;
       const blowLabel = isT
@@ -4980,7 +5217,7 @@ async function runFx(e) {
     case 'tackle': {
       const c = charCenter(e.who);
       pop(c.x, c.y - 10, '🤜 体当たり！！', 'orange');
-      burst(c.x, c.y, 12, [], { emoji: ['🤜', '💥', '💨'], spread: 80, up: 60, esize: 20, dur: 800 });
+      burst(c.x, c.y, 12, [], { emoji: [typeof tackleSVG === 'function' ? tackleSVG() : '🤜', '💥', '💨'], spread: 80, up: 60, esize: 20, dur: 800 });
       await sleep(T(500)); break;
     }
     case 'tackleHit': {
@@ -4991,7 +5228,7 @@ async function runFx(e) {
     case 'wing': {
       const c = charCenter(e.who);
       pop(c.x, c.y - 10, '🪽 翼！', 'gold');
-      burst(c.x, c.y, 12, [], { emoji: ['🪽', '✨', '🪶'], spread: 50, up: 55, esize: 20, dur: 800 });
+      burst(c.x, c.y, 12, [], { emoji: [typeof wingSVG === 'function' ? wingSVG() : '🪽', '✨', '🪶'], spread: 50, up: 55, esize: 20, dur: 800 });
       await sleep(T(220)); break;
     }
     case 'fly': {
@@ -5008,7 +5245,7 @@ async function runFx(e) {
         const trail = setInterval(() => {
           const r = cellRect(dispPos[e.who]); const el2 = $('char' + e.who); if (!el2) return;
           const x = parseFloat(el2.style.left) + r.w / 2, y = parseFloat(el2.style.top) + r.h / 2;
-          burst(x, y, 2, [], { emoji: ['🪽', '✨', '🪶'], spread: 16, up: 18, esize: 16, dur: 550 });
+          burst(x, y, 2, [], { emoji: [typeof wingSVG === 'function' ? wingSVG() : '🪽', '✨', '🪶'], spread: 16, up: 18, esize: 16, dur: 550 });
         }, T(80));
         await moveChar(e.who, e.to, dur, 'winging');
         clearInterval(trail);
@@ -5022,7 +5259,7 @@ async function runFx(e) {
         dirt(e.to, 8); pop(b.cx, b.y, '🌀 弾き飛ばし', 'gold'); await sleep(T(200)); break;
       }
       if (e.first) {
-        if (e.style === 'spring') { const coil = spawn(fxLayer(), 'pop', '🌀', a.cx, a.cy, { fontSize: a.w + 'px' }); anim(coil, [{ transform: 'translate(-50%,-50%) scale(1,.3)' }, { transform: 'translate(-50%,-50%) scale(1.2,2.2)', offset: .3 }, { transform: 'translate(-50%,-50%) scale(1,1)', opacity: 0 }], 900).then(() => coil.remove()); pop(a.cx, a.y - 10, 'ビヨョ〜ン！！', 'pink'); beep(300, .5, 'sine', .15, 1200); }
+        if (e.style === 'spring') { const coil = spawn(fxLayer(), 'pop coilfx', typeof springSVG === 'function' ? springSVG() : '🌀', a.cx, a.cy, { width: a.w + 'px', height: a.h + 'px' }); anim(coil, [{ transform: 'translate(-50%,-50%) scale(1,.3)' }, { transform: 'translate(-50%,-50%) scale(1.2,2.2)', offset: .3 }, { transform: 'translate(-50%,-50%) scale(1,1)', opacity: 0 }], 900).then(() => coil.remove()); pop(a.cx, a.y - 10, 'ビヨョ〜ン！！', 'pink'); beep(300, .5, 'sine', .15, 1200); }
         else { pop(a.cx, a.y - 10, 'うわぁ〜！！', 'cyan'); beep(900, .6, 'sine', .1, 200); }
       }
       const dur = T(Math.min(1400, 450 + dist * 170));
@@ -5531,7 +5768,7 @@ function renderGuide(v) {
     const land = cells.length ? cellName(cells[cells.length - 1]) : '';
     const isT = ui.mode === 'tackledir';
     el.className = 'show';
-    const ico = isT ? '🤜' : '💨';
+    const ico = isT ? (typeof tackleSVG === 'function' ? tackleSVG() : '🤜') : '💨';
     el.innerHTML = ui.blowDir
       ? `${ico} <b>${esc(t ? t.name : '相手')}を${dlab}へ ${cells.length}マス</b>（着地 ${land}）。よければ「この方向へ飛ばす」${isT ? '' : '。キャンセル可'}`
       : `${ico} <b>飛ばす方向を選んでください</b>（上下左右。${esc(t ? t.name : '相手')}が端にいる方向は選べません）${isT ? '。体当たりは方向を選ぶ必要があります' : '。決定前ならキャンセルできます'}`;
@@ -5751,7 +5988,7 @@ function renderBoard(v) {
       }
       const trs = (G.traps[k] || []).filter(t => showAll || t.owner === v);
       const st = trs.filter(t => trigOf(t.card.type) === 'step'), dt = trs.filter(t => trigOf(t.card.type) === 'dig');
-      const tIcon = t => CARD_DEFS[effectType(t.card.type)].icon;
+      const tIcon = t => cardIcon(effectType(t.card.type));
       const x2badge = list => {
         const n = list.filter(t => (typeof isX2Type === 'function' ? isX2Type(t.card.type) : false)).length;
         return n >= 2 ? `<span class="x2badge" title="×2の罠が2つ">②</span>` : '';
@@ -5759,7 +5996,7 @@ function renderBoard(v) {
       if (st.length) inner += `<span class="trp ${showAll ? seatKind(st[0].owner) : ''}" title="👣踏む罠">${x2badge(st)}<i>👣</i>${st.map(tIcon).join('')}</span>`;
       if (dt.length) inner += `<span class="trpd ${showAll ? seatKind(dt[0].owner) : ''}" title="⛏️掘る罠">${x2badge(dt)}<i>⛏️</i>${dt.map(tIcon).join('')}</span>`;
       const mk = !showAll && G.metalKnow && G.metalKnow[v] ? G.metalKnow[v][k] : null;
-      if (mk === true) inner += `<span class="mmark" title="金属探知機：このマスに罠がある（自分だけに見える。種類はわからない）">🔍⚠</span>`;
+      if (mk === true) inner += `<span class="mmark" title="罠探知機：このマスに罠がある（自分だけに見える。種類はわからない）">🔍⚠</span>`;
       h += `<button class="${cls.join(' ')}" data-k="${k}" title="${cellName(k)}">${inner}</button>`;
     }
   }
@@ -5783,10 +6020,10 @@ function renderInfo(v) {
     const stepLab = typeof buffLabel === 'function' ? buffLabel(G, p.stepShieldUntil) : ((p.stepShieldUntil === G.turn) ? '次の自分の番の前まで' : '次の次の自分のターンの前まで');
     const digLab = typeof buffLabel === 'function' ? buffLabel(G, p.digShieldUntil) : stepLab;
     const stLab = typeof buffLabel === 'function' ? buffLabel(G, p.stoneUntil) : stepLab;
-    const sh = (stepOn ? `<span class="badge sh sh-step">👣🛡️踏みシールド中（${stepLab}）</span>` : '') + (digOn ? `<span class="badge sh sh-dig">⛏️🛡️掘りシールド中（${digLab}）</span>` : '');
-    const stn = stOn ? `<span class="badge stn">🪨漬物石中（${stLab}）</span>` : '';
+    const sh = (stepOn ? `<span class="badge sh sh-step">${decorateIcons('👣🛡️')}踏みシールド中（${stepLab}）</span>` : '') + (digOn ? `<span class="badge sh sh-dig">${decorateIcons('⛏️🛡️')}掘りシールド中（${digLab}）</span>` : '');
+    const stn = stOn ? `<span class="badge stn">${decorateIcons('🪨')}漬物石中（${stLab}）</span>` : '';
     const bgl = typeof buffLabel === 'function' ? buffLabel(G, p.beigomaUntil) : '次の自分の番の前まで';
-    const bgm = bgOn ? `<span class="badge bgm">🌀ベーゴマ中（${bgl}）</span>` : '';
+    const bgm = bgOn ? `<span class="badge bgm">${decorateIcons('🌀ベーゴマ')}中（${bgl}）</span>` : '';
     const sk = p.skip > 0 ? `<span class="badge sk">💥次ターン休み${p.skip > 1 ? '×' + p.skip : ''}</span>` : '';
     const turn = G.phase !== 'setup' && G.phase !== 'hide' && G.phase !== 'over' && G.cur === i && !p.out ? ' turnnow' : '';
     const qn = qCount(i); const qb = qn ? `<span class="badge qb">❓×${qn} このターンのアイテム</span>` : '';
@@ -5821,7 +6058,7 @@ function renderInfo(v) {
     if (v === G.cur) st += G.phase === 'afterDig' ? `　あと${G.digsLeft}回掘れます` : `　移動残り <b>${G.stunned ? 0 : G.moves}</b>マス／掘り <b>${G.digsLeft}</b>回`;
     if (v === G.cur && G.phase === 'main') st += '　' + useBadge();
     if (v === G.cur && G.sneakOn && (G.phase === 'main' || G.phase === 'afterDig')) st += '　<span class="badge">🤫 こっそり掘り中</span>';
-    if (v === G.cur && G.tackleOn && G.phase === 'main') st += '　<span class="badge">🤜 体当たり発動中</span>';
+    if (v === G.cur && G.tackleOn && G.phase === 'main') st += '　<span class="badge">' + decorateIcons('🤜') + ' 体当たり発動中</span>';
     if (v === G.cur && G.stunned) st += '　<span class="badge sk">🌀 このターンは移動・掘り不可</span>';
     if (busy && G.players[G.cur].cpu) st += '　<span class="thinking">🤖 行動中…</span>';
   }
@@ -6003,7 +6240,7 @@ function renderActions(v) {
   if (ui.mode === 'setup' && placeNeed() === 2) { const stacked = ui.picks.length === 2 && ui.picks[0] === ui.picks[1]; h += `<button class="primary" ${ui.picks.length === 2 ? '' : 'disabled'} onclick="confirmSetupPlace()">🤫 ${stacked ? '同じマスに2つセット' : '2マスにセット'}（${ui.picks.length}/2）</button>`; }
   if (ui.mode === 'tackledir') {
     h += blowPadHtml();
-    h += `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmTackle()">🤜 この方向へ飛ばす</button>`;
+    h += `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmTackle()">${decorateIcons('🤜')} この方向へ飛ばす</button>`;
     h += `<div class="hint">👉 体当たり：上下左右の矢印で方向を選び、「この方向へ飛ばす」。端にいる方向は選べません。すでにマスに入っているのでキャンセルはできません。同じマスに複数いれば一人ずつ選びます。</div>`;
     a.innerHTML = h; return;
   }
@@ -6071,7 +6308,7 @@ function renderDetail() {
     else if (G.phase === 'setup') btn = '<span class="small">準備フェーズでは罠カードだけセットできます</span>';
     else if (G.phase !== 'main') btn = '<span class="small">掘った後はカードを使えません</span>';
     else if (ui.mode === 'tackledir') {
-      btn = blowPadHtml() + `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmTackle()">🤜 この方向へ飛ばす</button>`;
+      btn = blowPadHtml() + `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmTackle()">${decorateIcons('🤜')} この方向へ飛ばす</button>`;
     }
     else if (ui.mode === 'blowdir') {
       btn = blowPadHtml() + `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmBlow()">💨 この方向へ飛ばす</button>`
@@ -6136,7 +6373,7 @@ function renderLog(v) {
   $('log').innerHTML = items.map(l => {
     if (isTurnSepLog(l.text)) return formatTurnSepLog(l);
     const pv = l.vis !== 'all' && !l.text.startsWith('❓');
-    return `<div class="le${pv ? ' priv' : ''}">${pv ? '🔒 ' : ''}${esc(l.text)}</div>`;
+    return `<div class="le${pv ? ' priv' : ''}">${pv ? '🔒 ' : ''}${decorateIcons(esc(l.text))}</div>`;
   }).join('');
 }
 
@@ -6946,7 +7183,19 @@ document.addEventListener('DOMContentLoaded', () => {
     return [head, ...items];
   }).join('');
   $('cardList').innerHTML = cards; $('deckTotal').textContent = Object.values(DECK_COUNTS).reduce((a, b) => a + b, 0);
-  document.querySelectorAll('.js-mole-icon').forEach(el => { el.innerHTML = moleSVG(); });
+  const fillIco = (sel, fn) => { if (typeof fn === 'function') document.querySelectorAll(sel).forEach(el => { el.innerHTML = fn(); }); };
+  fillIco('.js-mole-icon', moleSVG);
+  fillIco('.js-greave-icon', greaveSVG);
+  fillIco('.js-digsh-icon', digShieldSVG);
+  fillIco('.js-stepkit-icon', stepKitSVG);
+  fillIco('.js-digkit-icon', digKitSVG);
+  fillIco('.js-stone-icon', stoneSVG);
+  fillIco('.js-tornado-icon', tornadoSVG);
+  fillIco('.js-typhoon-icon', typhoonSVG);
+  fillIco('.js-wing-icon', wingSVG);
+  fillIco('.js-spring-icon', springSVG);
+  fillIco('.js-tackle-icon', tackleSVG);
+  fillIco('.js-beigoma-icon', beigomaSVG);
   $('spdBtn').textContent = SPD === 1 ? '🎬 演出：ふつう' : '⏩ 演出：はやい';
   $('muteBtn').textContent = MUTE ? '🔇 効果音：オフ' : '🔊 効果音：オン';
   window.addEventListener('resize', () => { document.querySelectorAll('.char').forEach(el => el.style.setProperty('--mv', '0s')); syncChars(); if (typeof renderTreasureHud === 'function') renderTreasureHud(); });
