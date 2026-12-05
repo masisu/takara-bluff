@@ -1,6 +1,6 @@
 /* ホリバト service worker.
    CACHE_VERSION is stamped by build.sh from a hash of the published app shell. */
-const CACHE_VERSION = 'c8be34a78b1c';
+const CACHE_VERSION = 'd8e3eab6dc56';
 const CACHE = 'horibato-' + CACHE_VERSION;
 const SHELL = [
   './',
@@ -17,9 +17,6 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })));
-    try {
-      await cache.add(new Request(PEER_CDNS[0], { mode: 'cors', cache: 'reload' }));
-    } catch (e) {}
     await self.skipWaiting();
   })());
 });
@@ -85,20 +82,4 @@ async function cacheFirst(req) {
   const fresh = await fetch(req);
   if (fresh && fresh.ok) cache.put(req, fresh.clone());
   return fresh;
-}
-
-async function staleWhileRevalidate(req) {
-  const cache = await caches.open(CACHE);
-  const cached = await cache.match(req);
-  const fetching = fetch(req).then(res => {
-    if (res && res.ok) cache.put(req, res.clone());
-    return res;
-  }).catch(() => null);
-  if (cached) {
-    fetching.catch(() => {});
-    return cached;
-  }
-  const fresh = await fetching;
-  if (fresh) return fresh;
-  return new Response('', { status: 504, statusText: 'offline' });
 }
