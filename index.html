@@ -73,6 +73,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12
 .trp{position:absolute;bottom:0;left:1px;font-size:.85em;filter:drop-shadow(0 0 2px #fff)}.trp.p2{filter:drop-shadow(0 0 3px #f00)}.trp.p3{filter:drop-shadow(0 0 3px #f59e0b)}.trp.p4{filter:drop-shadow(0 0 3px #10b981)}
 .trp i,.trpd i{font-style:normal;font-size:.62em;vertical-align:top}
 .trpd{position:absolute;bottom:0;right:1px;font-size:.85em;padding:0 2px;border-radius:5px;background:rgba(120,53,15,.85);border:1px dashed #fbbf24;line-height:1.15}.trpd.p2{border-color:#f87171}.trpd.p3{border-color:#f59e0b}.trpd.p4{border-color:#10b981}
+.x2badge{display:inline-block;margin-left:1px;min-width:1.05em;padding:0 3px;border-radius:999px;background:#7c2d12;color:#fde68a;font-size:.72em;font-weight:800;line-height:1.25;vertical-align:top;box-shadow:0 0 0 1px #fbbf2488}
 .card.digtrap{background:linear-gradient(160deg,#7c2d12,#451a03)!important;border-color:#f59e0b!important}
 .card .trig{position:absolute;top:2px;right:3px;font-size:10px;padding:0 3px;border-radius:4px;background:rgba(0,0,0,.45);color:#fff;line-height:1.3}
 .card{position:relative}
@@ -84,7 +85,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12
 .panel{background:var(--panel);border-radius:12px;padding:10px 12px;margin-bottom:10px;box-shadow:0 4px 16px #0005}
 .plist{display:flex;flex-direction:column;gap:4px}.pinfo{padding:5px 8px;border-radius:8px;margin-bottom:4px;border-left:5px solid}.pinfo.p1{border-color:var(--p1)}.pinfo.p2{border-color:var(--p2)}.pinfo.p3{border-color:var(--p3)}.pinfo.p4{border-color:var(--p4)}.pinfo.cpu{border-color:#7c3aed}.pinfo.pickable{outline:2px dashed var(--gold);cursor:pointer;animation:pulse 1s infinite}
 .pinfo.turnnow{background:#ffffff14}
-.badge{display:inline-block;font-size:12px;padding:1px 6px;border-radius:10px;margin-left:4px}.badge.sh{background:#0e7490}.badge.sk{background:#7f1d1d}.badge.dg{background:#b45309}
+.badge{display:inline-block;font-size:12px;padding:1px 6px;border-radius:10px;margin-left:4px}.badge.sh{background:#0e7490}.badge.sh-step{background:#0e7490}.badge.sh-dig{background:#b45309}.badge.sk{background:#7f1d1d}.badge.dg{background:#b45309}
 .status{margin:6px 0 2px}.meta{font-size:13px;color:var(--muted)}.thinking{color:var(--gold);animation:pulse 1s infinite}
 
 #side.hassel #actionPanel{margin-top:16px}
@@ -307,7 +308,9 @@ a:hover,a:focus-visible{color:#fff8d6}
 .char.digging .ch-body{animation:lean .34s ease-in-out infinite}
 @keyframes swing{0%{transform:rotate(0)}40%{transform:rotate(-120deg)}70%{transform:rotate(40deg)}100%{transform:rotate(0)}}
 @keyframes lean{0%,100%{transform:rotate(0)}40%{transform:rotate(-6deg) translateY(-4%)}70%{transform:rotate(8deg) translateY(4%)}}
-.char.shielded .ch-body::after{content:'';position:absolute;left:-14%;top:-6%;width:128%;height:100%;border-radius:50%;background:radial-gradient(circle,#7dd3fc10 50%,#38bdf8aa 68%,transparent 71%);box-shadow:0 0 16px #38bdf8aa;animation:shpulse 1.2s infinite}
+.char.shielded .ch-body::after,.char.step-shielded .ch-body::after{content:'';position:absolute;left:-14%;top:-6%;width:128%;height:100%;border-radius:50%;background:radial-gradient(circle,#7dd3fc10 50%,#38bdf8aa 68%,transparent 71%);box-shadow:0 0 16px #38bdf8aa;animation:shpulse 1.2s infinite}
+.char.dig-shielded:not(.step-shielded):not(.shielded) .ch-body::after{content:'';position:absolute;left:-14%;top:-6%;width:128%;height:100%;border-radius:50%;background:radial-gradient(circle,#fde68a10 50%,#f59e0baa 68%,transparent 71%);box-shadow:0 0 16px #f59e0baa;animation:shpulse 1.2s infinite}
+.char.step-shielded.dig-shielded .ch-body::before,.char.shielded.dig-shielded .ch-body::before{content:'';position:absolute;left:-8%;top:2%;width:116%;height:92%;border-radius:50%;background:radial-gradient(circle,#fde68a00 52%,#f59e0baa 70%,transparent 73%);box-shadow:0 0 12px #f59e0b88;animation:shpulse 1.2s infinite;pointer-events:none}
 .char.stoned::after{content:'🪨';position:absolute;left:50%;bottom:62%;transform:translateX(-50%);font-size:clamp(14px,3.4vw,22px);line-height:1;filter:drop-shadow(0 2px 2px #0009);pointer-events:none;z-index:4}
 .badge.stn{background:#57534d;color:#f5f5f4}.badge.bgm{background:#a16207;color:#fefce8}
 .ty-row.stoned{border-color:#a8a29e;background:#1c1917}
@@ -707,7 +710,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>⛏️掘る罠</b>（💣爆弾・🎁びっくり箱）：掘ったときだけ発動し、その掘りは無効です。</li>
 <li>同じマスにいくつでも重ねられ、発動する罠はまとめて発動します。</li>
 <li>本編では、👣踏む罠は今いるマスには置けず周囲8マスだけ。<br>⛏️掘る罠は自分のマスにも、宝のマスにも置けます。<br>相手が立っているマスには仕掛けられません。<br>準備ではスタート地点に👣は置けませんが、⛏️は置けます。</li>
-<li>🛡️シールド中は罠を無効化します。<br>飛ばしとワンワンは防げません。<br>使ったことは相手に見えません。<br>1ターンは次の自分の番の前まで、2ターンは次の次の自分のターンが来るまでです。</li>
+<li>👣🛡️踏みシールドは踏む罠だけ、⛏️🛡️掘りシールドは掘る罠だけ無効化します。<br>飛ばしとワンワンは防げません。<br>使ったことは相手に見えません。<br>1ターンは次の自分の番の前まで、2ターンは次の次の自分のターンが来るまでです。</li>
 <li id="stonenote">🪨<b>漬物石</b>は使ったことが相手に見えません。<br>飛ばしでは動きませんが、罠の効果自体は残ります。</li>
 </ul>
 <h4>罠早見表</h4>
@@ -735,7 +738,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>体当たり</b>は、移動で入ったマスの相手を上下左右のランダムな方向へ5マス飛ばします。<br>方向は選べません。<br>飛んだ方向は公開されます。</li>
 <li><b>台風</b>は、自分以外の全員を同時に、ランダムな方向（上下左右）へ10マス飛ばします。<br>自分は動きません。<br>各自の方向と着地は公開されます。</li>
 <li><b>9マス掘り</b>は、自分と周囲8マスを掘ってターン終了します。<br>盤の外は掘れません。<br>⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れます。</li>
-<li><b>解除キット</b>は周囲8マスの罠を外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
+<li><b>踏み解除キット</b>は周囲8マスの踏む罠だけ、<b>掘り解除キット</b>は掘る罠だけ外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
 <li><b>金属探知機</b>は周囲8マスの罠のマスがわかります。<br>種類はわかりません。<br>分かったマスには🔍⚠が付きます。</li>
 <li><b>二分探知</b>は山札に2枚。<br>使うと捨て札にも山札にも戻らず、その場でなくなります。</li>
 </ul>
@@ -812,17 +815,20 @@ const CARD_DEFS = {
   dash:    { name: 'ダッシュ', cat: 'action', icon: '👟', desc: 'このターンの移動が+5され、合計8マスになる。すでに歩いたあとに使っても、残りに+5される。' },
   wing:    { name: '翼', cat: 'action', icon: '🪽', desc: '縦横で、残りの移動＋5マス以内へ、途中のマスを踏まずに飛ぶ。着地したマスの👣踏む罠だけが発動する。使ったことと着地したマスは公開される。' },
   metal:   { name: '金属探知機', cat: 'defense', icon: '🔍', desc: '自分と周囲8マスの罠のマスがわかる。種類はわからない。該当マスに🔍⚠の印が付く。結果は自分だけ。' },
-  kit:     { name: '解除キット', cat: 'defense', icon: '🧰', desc: '自分と周囲8マスの罠をすべて取り除き、捨て札に置く。手札には入らない。片方だけの×2は、残った罠はそのまま。' },
-  shield1: { name: 'シールド(1ターン)', cat: 'defense', icon: '🛡️', desc: '次の自分の番の前まで、食らう罠をすべて無効化する。使ったことは相手に見えない。防いだとき初めて公開される。' },
-  shield2: { name: 'シールド(2ターン)', cat: 'defense', icon: '🛡️', desc: '次の次の自分のターンが来るまで、食らう罠をすべて無効化する。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  stepKit: { name: '踏み解除キット', cat: 'defense', icon: '👣🧰', desc: '自分と周囲8マスの👣踏む罠だけを取り除き、捨て札に置く。手札には入らない。⛏️掘る罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
+  digKit:  { name: '掘り解除キット', cat: 'defense', icon: '⛏️🧰', desc: '自分と周囲8マスの⛏️掘る罠だけを取り除き、捨て札に置く。手札には入らない。👣踏む罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
+  stepShield1: { name: '踏みシールド(1ターン)', cat: 'defense', icon: '👣🛡️', desc: '次の自分の番の前まで、👣踏む罠だけを無効化する。⛏️掘る罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  digShield1:  { name: '掘りシールド(1ターン)', cat: 'defense', icon: '⛏️🛡️', desc: '次の自分の番の前まで、⛏️掘る罠だけを無効化する。👣踏む罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  stepShield2: { name: '踏みシールド(2ターン)', cat: 'defense', icon: '👣🛡️', desc: '次の次の自分のターンが来るまで、👣踏む罠だけを無効化する。⛏️掘る罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  digShield2:  { name: '掘りシールド(2ターン)', cat: 'defense', icon: '⛏️🛡️', desc: '次の次の自分のターンが来るまで、⛏️掘る罠だけを無効化する。👣踏む罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
   stone1:  { name: '漬物石(1ターン)', cat: 'defense', icon: '🪨', desc: '次の自分の番の前まで、吹き飛ばしなどで飛ばされなくなる。使ったことは相手に見えず、飛ばなかったとき初めて公開される。' },
   stone2:  { name: '漬物石(2ターン)', cat: 'defense', icon: '🪨', desc: '次の次の自分のターンが来るまで、吹き飛ばしなどで飛ばされなくなる。使ったことは相手に見えず、飛ばなかったとき初めて公開される。' },
 
-  spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '🌀×2', desc: '👣踏む罠。違うマス2か所にスプリングを仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。' },
-  bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '🧨×2', desc: '👣踏む罠。違うマス2か所に地雷を仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。' },
-  mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。違うマス2か所に爆弾を仕掛ける。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。両方なくなると、発動でも解除キットでも捨て札へ。' },
-  pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。違うマス2か所に落とし穴を仕掛ける。両方なくなると、発動でも解除キットでも捨て札へ。' },
-  jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '🎁×2', desc: '⛏️掘る罠。違うマス2か所にびっくり箱を仕掛ける。両方なくなると、発動でも解除キットでも捨て札へ。' },
+  spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '🌀×2', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
+  bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '🧨×2', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、地雷を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
+  mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
+  pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、落とし穴を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
+  jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '🎁×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
   blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', icon: '💨', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   tackle:  { name: '体当たり', cat: 'attack', icon: '🤜', desc: '移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと飛んだ方向は公開される。' },
@@ -836,7 +842,7 @@ const CARD_DEFS = {
   swap:    { name: 'カード全取っ替え', cat: 'action', icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
 };
-const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, expose: 2, radar: 4, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, kit: 2, shield1: 2, shield2: 1, stone1: 2, stone2: 1, dog: 2, mole: 2, sneak: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2 };
+const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, expose: 2, radar: 4, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 1, digKit: 1, stepShield1: 1, digShield1: 1, stepShield2: 1, stone1: 2, stone2: 1, dog: 2, mole: 2, sneak: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2 };
 const HAND_LIMIT = 5; // 手札上限（超えた分は選んで捨て札へ）
 const START_HAND = 3; // 最初に配る枚数（以前は5枚）
 const SWAP_DRAW = 5; // カード全取っ替えで引き直す枚数
@@ -861,7 +867,34 @@ function mulberry32(a) {
   rng.state = () => (a | 0);
   return rng;
 }
-const GAME_SAVE_VER = 1;
+const GAME_SAVE_VER = 2;
+function migrateV1Game(G) {
+  if (!G) return G;
+  let nKit = 0, nSh1 = 0;
+  const conv = (c) => {
+    if (!c || !c.type) return;
+    if (c.type === 'kit') c.type = (nKit++ % 2 === 0) ? 'stepKit' : 'digKit';
+    else if (c.type === 'shield1') c.type = (nSh1++ % 2 === 0) ? 'stepShield1' : 'digShield1';
+    else if (c.type === 'shield2') c.type = 'stepShield2';
+  };
+  const walk = (arr) => { if (Array.isArray(arr)) arr.forEach(conv); };
+  walk(G.deck); walk(G.discard);
+  for (const p of G.players || []) {
+    walk(p.hand);
+    const until = p.shieldUntil == null ? -1 : p.shieldUntil;
+    const rev = p.shieldRevealedUntil == null ? -1 : p.shieldRevealedUntil;
+    p.stepShieldUntil = Math.max(p.stepShieldUntil == null ? -1 : p.stepShieldUntil, until);
+    p.digShieldUntil = Math.max(p.digShieldUntil == null ? -1 : p.digShieldUntil, until);
+    p.stepShieldRevealedUntil = Math.max(p.stepShieldRevealedUntil == null ? -1 : p.stepShieldRevealedUntil, rev);
+    p.digShieldRevealedUntil = Math.max(p.digShieldRevealedUntil == null ? -1 : p.digShieldRevealedUntil, rev);
+  }
+  for (const h of G.heldHidden || []) if (h && h.card) conv(h.card);
+  walk(G.discardHist);
+  for (const k of Object.keys(G.traps || {})) walk((G.traps[k] || []).map(tr => tr && tr.card));
+  for (const g of Object.values(G.groups || {})) if (g && g.card) conv(g.card);
+  if (Array.isArray(G.lastHiddenBy)) for (const arr of G.lastHiddenBy) walk(arr);
+  return G;
+}
 function serializeGame(G) {
   if (!G) return null;
   const rngState = (G.rng && typeof G.rng.state === 'function') ? G.rng.state() : (typeof G.rngState === 'number' ? G.rngState : null);
@@ -875,8 +908,10 @@ function serializeGame(G) {
   catch (e) { return null; }
 }
 function restoreGame(data) {
-  if (!data || data.v !== GAME_SAVE_VER || !data.game || typeof data.rngState !== 'number') return null;
+  if (!data || !data.game || typeof data.rngState !== 'number') return null;
+  if (data.v !== 1 && data.v !== GAME_SAVE_VER) return null;
   const G = data.game;
+  if (data.v < 2) migrateV1Game(G);
   G.rng = mulberry32(data.rngState | 0);
   G.fx = [];
   if (!Array.isArray(G.log)) G.log = [];
@@ -890,6 +925,24 @@ const isTrap = c => CARD_DEFS[c.type].cat === 'trap';
 const X2_EFFECT = { spring2: 'spring', bomb2: 'bomb', mine2: 'mine', pit2: 'pit', jack2: 'jack' };
 function effectType(t) { return X2_EFFECT[t] || t; }
 function trapCopies(t) { return X2_EFFECT[t] ? 2 : 1; }
+function isX2Type(t) { return !!X2_EFFECT[t]; }
+function x2TrapCount(G, k) { useGame(G); return (G.traps[k] || []).filter(tr => tr && tr.card && isX2Type(tr.card.type)).length; }
+function x2Room(G, k) { return Math.max(0, 2 - x2TrapCount(G, k)); }
+function placeCellList(type, cells) {
+  if (!Array.isArray(cells)) cells = [cells];
+  cells = cells.filter(k => Number.isInteger(k));
+  if (trapCopies(type) === 2) return cells;
+  return [...new Set(cells)];
+}
+function canAddX2Copies(G, type, cells) {
+  if (!isX2Type(type)) return true;
+  const add = {};
+  for (const k of cells) add[k] = (add[k] || 0) + 1;
+  for (const key of Object.keys(add)) {
+    if (x2TrapCount(G, +key) + add[key] > 2) return false;
+  }
+  return true;
+}
 const trigOf = t => CARD_DEFS[effectType(t)].trig || 'step'; // 'step'=踏む罠 / 'dig'=掘る罠
 const isDigTrap = c => isTrap(c) && trigOf(c.type) === 'dig';
 const trapsOf = (G, k, mode) => (G.traps[k] || []).filter(t => trigOf(t.card.type) === mode);
@@ -912,6 +965,7 @@ function canPlaceAt(G, i, type, k) { useGame(G);
 }
 function placeDenyMsg(G, type, k) {
   if (typeof G === 'string') { k = type; type = G; G = null; }
+  if (G && k != null && isX2Type(type) && x2Room(G, k) <= 0) return '×2の罠は同じマスに2つまでです';
   if (G && k != null && G.phase !== 'setup' && occupiedByOther(G, G.cur, k)) return '相手がいるマスには罠を仕掛けられません';
   return trigOf(type) === 'step' ? '👣踏む罠は周囲8マスにだけ仕掛けられます（今いるマスと、相手がいるマスには置けません）' : '自分のマスと周囲8マスにしか置けません（相手がいるマスには置けません）';
 }
@@ -1131,7 +1185,7 @@ function newGame(opts = {}) {
   const names = opts.names || defaultNames(mode, n, cpuFlags);
   const G = {
     rng, mode, n, boardN: bn,
-    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), hand: [], pos: 0, skip: 0, shieldUntil: -1, shieldRevealedUntil: -1, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false })),
+    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), hand: [], pos: 0, skip: 0, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false })),
     traps: {}, digs: {}, treasure: -1, treasureDigs: 0, revealed: false, secretFinder: -1, sneakOn: false,
     deck: [], discard: [], discardHist: [], heldHidden: [], cur: 0, turn: 0, phase: 'setup', setupPlayer: 0, setupCount: Array(n).fill(0),
     moves: 0, path: [], digsLeft: 0, doubleDig: false, placedTrap: false, turnPlaced: 0, turnHidden: 0,
@@ -1275,9 +1329,9 @@ function cardKeepScore(G, i, type) { useGame(G);
     }
     case 'double': return revealed && digs >= 1 ? 95 : 52;
     case 'nine': return revealed && around(me.pos).includes(G.treasure) ? 96 : (revealed ? 40 : 58);
-    case 'shield1': case 'shield2': return 76;
+    case 'stepShield1': case 'stepShield2': case 'digShield1': case 'digShield2': return 76;
     case 'stone1': case 'stone2': return nearT ? 82 : 74;
-    case 'kit': return 70;
+    case 'stepKit': case 'digKit': return 70;
     case 'dash': return revealed ? 66 : 46;
     case 'wing': return revealed ? 78 : 58;
     case 'blow10': return nearT ? 78 : 48;
@@ -1367,19 +1421,20 @@ function discardCards(G, i, ids) { useGame(G);
 // ---- 準備フェーズ ----
 function setupPlace(G, i, cardId, cells) { useGame(G);
   if (G.phase !== 'setup' || G.setupPlayer !== i) return { ok: false, msg: '今は置けません' };
-  if (!Array.isArray(cells)) cells = [cells];
-  cells = [...new Set(cells)];
   const p = G.players[i]; const idx = p.hand.findIndex(c => c.id === cardId);
   if (idx < 0 || !isTrap(p.hand[idx])) return { ok: false, msg: '罠カードを選んでください' };
   const card = p.hand[idx];
+  cells = placeCellList(card.type, cells);
   const need = trapCopies(card.type);
-  if (cells.length !== need) return { ok: false, msg: need === 2 ? '違うマスを2つ選んでください' : '1マスを選んでください' };
+  if (cells.length !== need) return { ok: false, msg: need === 2 ? 'マスを2つ選んでください（同じマスに2つでも可）' : '1マスを選んでください' };
   if (!cells.every(k => canPlaceAt(G, i, card.type, k))) return { ok: false, msg: trigOf(card.type) === 'step' ? '👣踏む罠はスタート地点のマスには仕掛けられません' : 'マスが不正です' };
+  if (!canAddX2Copies(G, card.type, cells)) return { ok: false, msg: '×2の罠は同じマスに2つまでです' };
   p.hand.splice(idx, 1); addTrapGroup(G, cells, card, i); G.setupCount[i]++;
   fx(G, 'place', { who: i, cells, k: cells[0], type: card.type }, i);
-  const names = cells.map(cellName).join('・');
-  log(G, `準備：${CARD_DEFS[card.type].name}を${names}に設置`, i);
-  return { ok: true, msg: `${CARD_DEFS[card.type].name}を${names}に仕掛けました` };
+  const stacked = need === 2 && cells[0] === cells[1];
+  const names = stacked ? (cellName(cells[0]) + 'に2つ') : cells.map(cellName).join('・');
+  log(G, `準備：${CARD_DEFS[card.type].name}を${stacked ? cellName(cells[0]) + "に2つ" : names}に設置`, i);
+  return { ok: true, msg: `${CARD_DEFS[card.type].name}を${stacked ? cellName(cells[0]) + 'に2つ' : names}に仕掛けました` };
 }
 function setupDone(G, i) { useGame(G);
   if (G.phase !== 'setup' || G.setupPlayer !== i) return;
@@ -1664,8 +1719,8 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
   if (!stoned(G, i) && left() >= 1 && (has('stone1') || has('stone2')) && (ownThreatened || approached)) {
     use(has('stone2') && (ownThreatened || ownPublic) ? 'stone2' : (has('stone1') ? 'stone1' : 'stone2'));
     await wait(); if (!alive()) return;
-  } else if (!shielded(G, i) && left() >= 1 && (has('shield1') || has('shield2')) && (ownThreatened || approached) && (ownPublic || G.rng() < 0.55)) {
-    use(has('shield1') ? 'shield1' : 'shield2'); await wait(); if (!alive()) return;
+  } else if (!stepShielded(G, i) && left() >= 1 && (has('stepShield1') || has('stepShield2')) && (ownThreatened || approached) && (ownPublic || G.rng() < 0.55)) {
+    use(has('stepShield1') ? 'stepShield1' : 'stepShield2'); await wait(); if (!alive()) return;
   }
   const onSame = living.some(j => G.players[j].pos === me.pos);
   if (has('beigoma') && left() >= 1 && !beigomaActive(G, i) && (ownThreatened || approached || onSame || (own >= 0 && me.pos === own))) {
@@ -1746,6 +1801,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
       else {
         const extra = digArea.filter(k => k !== own);
         if (extra.length) { placeTrap(G, card.id, [own, extra[0]]); placed = true; }
+        else if (x2Room(G, own) >= 2) { placeTrap(G, card.id, [own, own]); placed = true; }
       }
     }
     if (!placed && stepT.length && (ownThreatened || ownPublic)) {
@@ -1754,6 +1810,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
         const card = stepT[0], need = trapCopies(card.type);
         if (need === 1) { placeTrap(G, card.id, [near[0]]); placed = true; }
         else if (near.length >= 2) { placeTrap(G, card.id, near.slice(0, 2)); placed = true; }
+        else if (near.length === 1 && x2Room(G, near[0]) >= 2) { placeTrap(G, card.id, [near[0], near[0]]); placed = true; }
       }
     }
     if (placed) { await wait(); if (!alive()) return; }
@@ -2070,21 +2127,22 @@ function placeTrap(G, cardId, cells) { useGame(G);
   if (G.tackleWait) return { ok: false, msg: '先に体当たりの方向を選んでください' };
   if (G.phase !== 'main') return { ok: false, msg: '今は罠を置けません' };
   const p = cp(G);
-  if (!Array.isArray(cells)) cells = [cells];
-  cells = [...new Set(cells)];
   const idx = p.hand.findIndex(c => c.id === cardId);
   if (idx < 0 || !isTrap(p.hand[idx])) return { ok: false, msg: '罠カードではありません' };
   const card = p.hand[idx];
+  cells = placeCellList(card.type, cells);
   const need = trapCopies(card.type);
-  if (cells.length !== need) return { ok: false, msg: need === 2 ? '違うマスを2つ選んでください' : '罠1枚で置けるのは1マスです' };
+  if (cells.length !== need) return { ok: false, msg: need === 2 ? 'マスを2つ選んでください（同じマスに2つでも可）' : '罠1枚で置けるのは1マスです' };
   const bad = cells.find(k => !canPlaceAt(G, G.cur, card.type, k));
   if (bad != null) return { ok: false, msg: placeDenyMsg(G, card.type, bad) };
+  if (!canAddX2Copies(G, card.type, cells)) return { ok: false, msg: '×2の罠は同じマスに2つまでです' };
   if (G.used >= MAX_USE) return { ok: false, msg: LIMIT_MSG };
   p.hand.splice(idx, 1); G.used++;
   addTrapGroup(G, cells, card, G.cur); G.placedTrap = true; G.turnPlaced++;
   fx(G, 'place', { who: G.cur, cells, k: cells[0], type: card.type }, G.cur);
   hiddenUse(G, G.cur);
-  const names = cells.map(cellName).join('・');
+  const stacked = need === 2 && cells[0] === cells[1];
+  const names = stacked ? (cellName(cells[0]) + 'に2つ') : cells.map(cellName).join('・');
   log(G, `🤫 ${CARD_DEFS[card.type].name}を${names}に仕掛けた`, G.cur);
   return { ok: true, msg: `${CARD_DEFS[card.type].name}を${names}に仕掛けました（相手には見えません）` };
 }
@@ -2175,8 +2233,15 @@ function buffLabel(G, until) {
   const n = G.players.length;
   return (until - G.turn) < n ? '次の自分の番の前まで' : '次の次の自分のターンの前まで';
 }
-function shielded(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].shieldUntil)); }
-function knownShielded(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].shieldRevealedUntil)); }
+function stepShielded(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].stepShieldUntil)); }
+function digShielded(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].digShieldUntil)); }
+function shielded(G, i) { return stepShielded(G, i) || digShielded(G, i); }
+function knownStepShielded(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].stepShieldRevealedUntil)); }
+function knownDigShielded(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].digShieldRevealedUntil)); }
+function knownShielded(G, i) { return knownStepShielded(G, i) || knownDigShielded(G, i); }
+const STEP_SHIELD_TYPES = ['stepShield1', 'stepShield2'];
+const DIG_SHIELD_TYPES = ['digShield1', 'digShield2'];
+const ALL_SHIELD_TYPES = STEP_SHIELD_TYPES.concat(DIG_SHIELD_TYPES);
 function stoned(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].stoneUntil)); }
 function knownStoned(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].stoneRevealedUntil)); }
 // 漬物石・シールドの使用は罠の設置と同じく、見える捨て札には出さず heldHidden に置く（公開枚数だけ+1）
@@ -2195,7 +2260,7 @@ function revealHeldTypes(G, who, types) { useGame(G);
   return h.card;
 }
 function revealHeldStone(G, who) { useGame(G); return revealHeldTypes(G, who, ['stone1', 'stone2']); }
-function revealHeldShield(G, who) { useGame(G); return revealHeldTypes(G, who, ['shield1', 'shield2']); }
+function revealHeldShield(G, who, mode) { useGame(G); return revealHeldTypes(G, who, mode === 'dig' ? DIG_SHIELD_TYPES : mode === 'step' ? STEP_SHIELD_TYPES : ALL_SHIELD_TYPES); }
 
 function beigomaActive(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].beigomaUntil)); }
 function knownBeigoma(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].beigomaRevealedUntil)); }
@@ -2268,14 +2333,23 @@ function settleBeigomaSameCell(G, me, depth) { useGame(G);
   }
   return true;
 }
-function blockShield(G, who) {
+function blockShield(G, who, mode) {
   useGame(G);
-  if (!shielded(G, who)) return false;
   const p = G.players[who];
-  p.shieldRevealedUntil = Math.max(p.shieldRevealedUntil || -1, p.shieldUntil || -1);
-  revealHeldShield(G, who);
-  fx(G, 'shieldBlock', { who });
-  log(G, `🛡️ ${p.name}のシールドで無効化`);
+  if (!p) return false;
+  const on = mode === 'dig' ? digShielded(G, who) : stepShielded(G, who);
+  if (!on) return false;
+  if (mode === 'dig') {
+    p.digShieldRevealedUntil = Math.max(p.digShieldRevealedUntil || -1, p.digShieldUntil || -1);
+    revealHeldShield(G, who, 'dig');
+    fx(G, 'shieldBlock', { who, mode: 'dig' });
+    log(G, `⛏️🛡️ ${p.name}の掘りシールドで無効化`);
+  } else {
+    p.stepShieldRevealedUntil = Math.max(p.stepShieldRevealedUntil || -1, p.stepShieldUntil || -1);
+    revealHeldShield(G, who, 'step');
+    fx(G, 'shieldBlock', { who, mode: 'step' });
+    log(G, `👣🛡️ ${p.name}の踏みシールドで無効化`);
+  }
   return true;
 }
 function blockFlight(G, who) {
@@ -2294,7 +2368,7 @@ function typhoonFlyTargets(G, me) { useGame(G); return livingOthers(G, me).filte
 // 9マス掘り：シールドなら全マス成功。⛏️掘る罠があるマスだけ掘り無効（ほかのマスは先に掘ってから罠を解決）
 function planNineCancelled(G, who, cells) { useGame(G);
   const cancelled = new Set();
-  if (shielded(G, who)) return cancelled;
+  if (digShielded(G, who)) return cancelled;
   for (const k of cells) {
     if (trapsOf(G, k, 'dig').length) cancelled.add(k);
   }
@@ -2449,26 +2523,37 @@ function playMetal(G, ctx) {
       return { ok: true, result: cells.length > 0, cells: cells.slice(), clear: clear.slice(), msg };
 }
 
-function playKit(G, ctx) {
-  const { card, me, p, arg, t } = ctx;
+function playKitMode(G, ctx, mode) {
+  const { card, me, p } = ctx;
       discardPush(G, card, { who: me, reason: 'play' });
       const area = around(p.pos); const gone = [], cells = [];
+      const kindName = mode === 'dig' ? '掘り解除キット' : '踏み解除キット';
+      const kindTrap = mode === 'dig' ? '掘る罠' : '踏む罠';
+      const icon = mode === 'dig' ? '⛏️🧰' : '👣🧰';
       for (const k of area) {
-        const list = (G.traps[k] || []).slice(); if (list.length) cells.push(k);
+        const list = (G.traps[k] || []).slice();
+        let hit = false;
         for (const x of list) {
           if (!(G.traps[k] || []).includes(x)) continue;
+          if (trigOf(x.card.type) !== mode) continue;
+          hit = true;
           removeTrapAt(G, k, x);
           const before = G.discard.length;
           releaseTrap(G, x, false, { who: me, reason: 'kit' });
           if (G.discard.length > before) gone.push(G.discard[G.discard.length - 1]);
         }
+        if (hit) cells.push(k);
       }
-      log(G, `🧰 ${p.name}が${cellName(p.pos)}の周り3×3に解除キットを使った（罠カード${gone.length}枚を除去）`, me);
-      if (gone.length) log(G, `🧰 ${p.name}が解除キットで罠カード${gone.length}枚を捨て札へ（${gone.map(c => CARD_DEFS[c.type].name).join('、')}）`);
-      fx(G, 'kit', { who: me, k: p.pos, n: gone.length, cells }, me);
-      const msg = gone.length ? `🧰 ${cells.map(cellName).join('・')}の罠を除去：${gone.map(c => CARD_DEFS[c.type].name).join('、')}（捨て札へ）` : `🧰 ${cellName(p.pos)}の周り3×3に罠はなかった`;
+      log(G, `${icon} ${p.name}が${cellName(p.pos)}の周り3×3に${kindName}を使った（${kindTrap}カード${gone.length}枚を除去）`, me);
+      if (gone.length) log(G, `${icon} ${p.name}が${kindName}で${kindTrap}カード${gone.length}枚を捨て札へ（${gone.map(c => CARD_DEFS[c.type].name).join('、')}）`);
+      fx(G, 'kit', { who: me, k: p.pos, n: gone.length, cells, mode }, me);
+      const msg = gone.length
+        ? `${icon} ${cells.map(cellName).join('・')}の${kindTrap}を除去：${gone.map(c => CARD_DEFS[c.type].name).join('、')}（捨て札へ）`
+        : `${icon} ${cellName(p.pos)}の周り3×3に${kindTrap}はなかった`;
       log(G, msg, me); return { ok: true, result: gone.length, msg };
 }
+function playStepKit(G, ctx) { return playKitMode(G, ctx, 'step'); }
+function playDigKit(G, ctx) { return playKitMode(G, ctx, 'dig'); }
 
 function playBlow(G, ctx) {
   const { card, me, p, arg, t } = ctx;
@@ -2528,15 +2613,23 @@ function playTyphoon(G, ctx) {
       return { ok: true, dirs: td.list, flights, order: (td.order || []).slice(), msg: `🌪️ ${summary}` };
 }
 
-function playShield1(G, ctx) {
-  const { card, me, p, arg, t } = ctx;
-      holdHiddenPlay(G, card, { who: me, reason: 'play' }); p.shieldUntil = Math.max(p.shieldUntil || -1, buffUntil(G, 1)); fx(G, 'shield', { who: me }, me); log(G, `🛡️ ${p.name}がシールド(1ターン)を使った！次の自分の番の前まで罠が効かない`, me); return { ok: true, msg: '次の自分の番の前まで罠が効きません（相手には見えません）' };
+function playShieldMode(G, ctx, mode, turns) {
+  const { card, me, p } = ctx;
+  holdHiddenPlay(G, card, { who: me, reason: 'play' });
+  const key = mode === 'dig' ? 'digShieldUntil' : 'stepShieldUntil';
+  p[key] = Math.max(p[key] || -1, buffUntil(G, turns));
+  const name = mode === 'dig' ? '掘りシールド' : '踏みシールド';
+  const icon = mode === 'dig' ? '⛏️🛡️' : '👣🛡️';
+  const kindTrap = mode === 'dig' ? '掘る罠' : '踏む罠';
+  const dur = turns === 1 ? '次の自分の番の前まで' : '次の次の自分のターンが来るまで';
+  fx(G, 'shield', { who: me, mode, turns }, me);
+  log(G, `${icon} ${p.name}が${name}(${turns}ターン)を使った！${dur}、${kindTrap}が効かない`, me);
+  return { ok: true, msg: `${dur}、${kindTrap}が効きません（相手には見えません）` };
 }
-
-function playShield2(G, ctx) {
-  const { card, me, p, arg, t } = ctx;
-      holdHiddenPlay(G, card, { who: me, reason: 'play' }); p.shieldUntil = Math.max(p.shieldUntil || -1, buffUntil(G, 2)); fx(G, 'shield', { who: me }, me); log(G, `🛡️ ${p.name}がシールド(2ターン)を使った！次の次の自分のターンが来るまで罠が効かない`, me); return { ok: true, msg: '次の次の自分のターンが来るまで罠が効きません（相手には見えません）' };
-}
+function playStepShield1(G, ctx) { return playShieldMode(G, ctx, 'step', 1); }
+function playDigShield1(G, ctx) { return playShieldMode(G, ctx, 'dig', 1); }
+function playStepShield2(G, ctx) { return playShieldMode(G, ctx, 'step', 2); }
+function playDigShield2(G, ctx) { return playShieldMode(G, ctx, 'dig', 2); }
 
 function playStone1(G, ctx) {
   const { card, me, p, arg, t } = ctx;
@@ -2701,12 +2794,15 @@ if (!CARD_DEFS.tackle) throw new Error('missing CARD_DEFS.tackle'); CARD_DEFS.ta
 if (!CARD_DEFS.swap) throw new Error('missing CARD_DEFS.swap'); CARD_DEFS.swap.play = playSwap;
 if (!CARD_DEFS.expose) throw new Error('missing CARD_DEFS.expose'); CARD_DEFS.expose.play = playExpose;
 if (!CARD_DEFS.metal) throw new Error('missing CARD_DEFS.metal'); CARD_DEFS.metal.play = playMetal;
-if (!CARD_DEFS.kit) throw new Error('missing CARD_DEFS.kit'); CARD_DEFS.kit.play = playKit;
+if (!CARD_DEFS.stepKit) throw new Error('missing CARD_DEFS.stepKit'); CARD_DEFS.stepKit.play = playStepKit;
+if (!CARD_DEFS.digKit) throw new Error('missing CARD_DEFS.digKit'); CARD_DEFS.digKit.play = playDigKit;
 if (!CARD_DEFS.blow5) throw new Error('missing CARD_DEFS.blow5'); CARD_DEFS.blow5.play = playBlow;
 if (!CARD_DEFS.blow10) throw new Error('missing CARD_DEFS.blow10'); CARD_DEFS.blow10.play = playBlow;
 if (!CARD_DEFS.typhoon) throw new Error('missing CARD_DEFS.typhoon'); CARD_DEFS.typhoon.play = playTyphoon;
-if (!CARD_DEFS.shield1) throw new Error('missing CARD_DEFS.shield1'); CARD_DEFS.shield1.play = playShield1;
-if (!CARD_DEFS.shield2) throw new Error('missing CARD_DEFS.shield2'); CARD_DEFS.shield2.play = playShield2;
+if (!CARD_DEFS.stepShield1) throw new Error('missing CARD_DEFS.stepShield1'); CARD_DEFS.stepShield1.play = playStepShield1;
+if (!CARD_DEFS.digShield1) throw new Error('missing CARD_DEFS.digShield1'); CARD_DEFS.digShield1.play = playDigShield1;
+if (!CARD_DEFS.stepShield2) throw new Error('missing CARD_DEFS.stepShield2'); CARD_DEFS.stepShield2.play = playStepShield2;
+if (!CARD_DEFS.digShield2) throw new Error('missing CARD_DEFS.digShield2'); CARD_DEFS.digShield2.play = playDigShield2;
 if (!CARD_DEFS.stone1) throw new Error('missing CARD_DEFS.stone1'); CARD_DEFS.stone1.play = playStone1;
 if (!CARD_DEFS.stone2) throw new Error('missing CARD_DEFS.stone2'); CARD_DEFS.stone2.play = playStone2;
 if (!CARD_DEFS.beigoma) throw new Error('missing CARD_DEFS.beigoma'); CARD_DEFS.beigoma.play = playBeigoma;
@@ -2794,6 +2890,11 @@ function triggerTraps(G, k, victim, depth = 0, mode = 'step') { useGame(G);
   if (rest.length) G.traps[k] = rest; else delete G.traps[k];
   refreshMetalKnow(G, [k]);
   if (mode === 'dig') pubEvent(G, { type: 'digTrap', k });
+  const x2n = list.filter(tr => isX2Type(tr.card.type)).length;
+  if (x2n >= 2) {
+    log(G, `⚠️ ${cellName(k)}で×2の罠が2つ！`);
+    fx(G, 'x2stack', { k, n: x2n, who: victim, mode });
+  }
   let stop = false;
   for (const tr of list) {
     consumeCopy(G, tr, { who: victim, reason: 'trigger' });
@@ -2802,7 +2903,7 @@ function triggerTraps(G, k, victim, depth = 0, mode = 'step') { useGame(G);
     log(G, `⚠️ ${cellName(k)}の罠「${CARD_DEFS[typ].name}」を${G.players[victim].name}が${mode === 'dig' ? '掘り当てた' : '踏んだ'}！${tr.owner === victim ? '（自分の罠）' : ''}`);
     fx(G, 'trapTrigger', { k, type: typ, who: victim, mode });
     let target = victim;
-    if (blockShield(G, target)) continue;
+    if (blockShield(G, target, mode)) continue;
     if (target === victim) stop = true;
     applyTrap(G, typ, target, depth);
   }
@@ -2888,6 +2989,20 @@ function aiInit(G, i) { useGame(G);
 }
 const ownTrap = (G, i, k) => (G.traps[k] || []).some(t => t.owner === i);
 const ownTrapOf = (G, i, k, mode) => trapsOf(G, k, mode).some(t => t.owner === i);
+function pickX2Cells(G, i, type, spots) {
+  const can = k => canPlaceAt(G, i, type, k) && x2Room(G, k) >= 1;
+  const pool = [];
+  for (const k of spots) if (can(k) && !pool.includes(k)) pool.push(k);
+  const extra = placeCells(G.players[i].pos, type).filter(k => can(k) && !pool.includes(k));
+  shuffle(extra, G.rng);
+  for (const k of extra) pool.push(k);
+  const stackable = pool.filter(k => x2Room(G, k) >= 2);
+  const prefer = spots.find(k => stackable.includes(k));
+  if (prefer != null && (pool.length < 2 || G.rng() < 0.55)) return [prefer, prefer];
+  if (pool.length >= 2) return [pool[0], pool[1]];
+  if (stackable.length) return [stackable[0], stackable[0]];
+  return null;
+}
 function aiUpdateV46(G, i) { useGame(G);
   const ai = G.ai[i];
   for (; ai.ev < G.events.length; ai.ev++) {
@@ -3023,15 +3138,16 @@ function cpuSetup(G, i) { useGame(G);
   shuffle(cl, G.rng);
   const n = Math.min(traps.length, 1 + Math.floor(G.rng() * 2));
   let used = new Set();
-  const takeCell = (type) => {
-    for (const k of cl) if (!used.has(k) && canPlaceAt(G, i, type, k)) { used.add(k); return k; }
-    for (let k = 0; k < N * N; k++) if (!used.has(k) && canPlaceAt(G, i, type, k)) { used.add(k); return k; }
+  const takeCell = (type, allowStack) => {
+    for (const k of cl) if (!used.has(k) && canPlaceAt(G, i, type, k) && (!isX2Type(type) || x2Room(G, k) >= 1)) { used.add(k); return k; }
+    for (let k = 0; k < N * N; k++) if (!used.has(k) && canPlaceAt(G, i, type, k) && (!isX2Type(type) || x2Room(G, k) >= 1)) { used.add(k); return k; }
+    if (allowStack != null && canPlaceAt(G, i, type, allowStack) && x2Room(G, allowStack) >= 1) return allowStack;
     return placeCells(p.pos, type)[0] || 0;
   };
   for (let j = 0; j < n; j++) {
     const need = trapCopies(traps[j].type);
     const cells = [];
-    for (let t = 0; t < need; t++) cells.push(takeCell(traps[j].type));
+    for (let t = 0; t < need; t++) cells.push(takeCell(traps[j].type, cells[0]));
     setupPlace(G, i, traps[j].id, need === 1 ? cells[0] : cells);
   }
   setupDone(G, i);
@@ -3262,8 +3378,23 @@ async function cpuTurnV46(G, i, wait) {
     }
   }
   // 解除キット：宝のマスが怪しいなら掃除
-  const kitHere = async () => { const r = use('kit'); if (r.ok) for (const k of around(me.pos)) { ai.risk[k] = 0; ai.drisk[k] = 0; } await wait(); return r; };
-  if (G.revealed && has('kit') && left() >= 1 && around(me.pos).includes(G.treasure) && danger(G.treasure) + ddanger(G.treasure) > 0.3) { await kitHere(); if (!alive()) return; }
+  const kitTypeFor = (stepD, digD) => {
+    if (digD >= stepD && digD > 0 && has('digKit')) return 'digKit';
+    if (stepD > 0 && has('stepKit')) return 'stepKit';
+    if (digD > 0 && has('digKit')) return 'digKit';
+    return null;
+  };
+  const kitHere = async (typ) => {
+    typ = typ || kitTypeFor(1, 1);
+    if (!typ || !has(typ) || left() < 1) return { ok: false };
+    const r = use(typ);
+    if (r.ok) for (const k of around(me.pos)) {
+      if (typ === 'digKit') ai.drisk[k] = 0;
+      else ai.risk[k] = 0;
+    }
+    await wait(); return r;
+  };
+  if (G.revealed && left() >= 1 && around(me.pos).includes(G.treasure) && danger(G.treasure) + ddanger(G.treasure) > 0.3) { const typ = kitTypeFor(danger(G.treasure), ddanger(G.treasure)); if (typ) { await kitHere(typ); if (!alive()) return; } }
   // 金属探知機：周りが怪しいなら調べる
   if (has('metal') && left() >= 1 && ai.metalAt !== me.pos && around(me.pos).some(k => (ai.risk[k] > 0.15 && ai.risk[k] < 0.6) || (ai.drisk[k] > 0.15 && ai.drisk[k] < 0.5))) {
     ai.metalAt = me.pos;
@@ -3294,12 +3425,12 @@ async function cpuTurnV46(G, i, wait) {
   const moveAlong = async target => {
     const path = aiPlanV46(G, i, target, G.moves);
     const risky = path.reduce((a, k) => a + danger(k), 0);
-    if (risky > 0.4 && left() >= 1 && !shielded(G, i) && (has('shield1') || has('shield2'))) { use(has('shield1') ? 'shield1' : 'shield2'); await wait(); }
+    if (risky > 0.4 && left() >= 1 && !stepShielded(G, i) && (has('stepShield1') || has('stepShield2'))) { use(has('stepShield1') ? 'stepShield1' : 'stepShield2'); await wait(); }
     for (const k of path) { if (!alive() || !canMove(G)) break; stepTo(G, k); await resolveTackles(); if (!alive()) return; aiUpdateV46(G, i); await wait(); }
   };
   const startPos = me.pos, startDigs = G.digs[me.pos] || 0; let dugNow = false;
   let target = chooseTarget();
-  if (has('kit') && left() >= 1 && around(me.pos).includes(target) && danger(target) + ddanger(target) > 0.3) { await kitHere(); if (!alive()) return; }
+  if (left() >= 1 && around(me.pos).includes(target) && danger(target) + ddanger(target) > 0.3) { const typ = kitTypeFor(danger(target), ddanger(target)); if (typ) { await kitHere(typ); if (!alive()) return; } }
   // 体当たり：宝の上や近くにいる相手へ、残りの移動で踏み込めるなら使う（ダッシュとは併用不可）
   let wantTackle = false;
   if (has('tackle') && left() >= 1 && !G.stunned) {
@@ -3337,7 +3468,8 @@ async function cpuTurnV46(G, i, wait) {
   if (!alive()) return;
   let willDig = G.revealed ? me.pos === G.treasure : !!ai.cand[me.pos];
   if (willDig && ddanger(me.pos) > 0.35) {
-    if (has('kit') && left() >= 1) { await kitHere(); if (!alive()) return; }
+    if (has('digKit') && left() >= 1) { await kitHere('digKit'); if (!alive()) return; }
+    else if (!digShielded(G, i) && left() >= 1 && (has('digShield1') || has('digShield2'))) { use(has('digShield1') ? 'digShield1' : 'digShield2'); await wait(); if (!alive()) return; }
     else if (!G.revealed && (ownTrapOf(G, i, me.pos, 'dig') || ai.drisk[me.pos] > 0.6 / (1 + (ai.stall || 0))) && (ai.stall || 0) < 2 && (ai.noDig || 0) < 3 && candList().length > 3) willDig = false;
   }
   const winningNow = G.revealed && me.pos === G.treasure && G.treasureDigs + G.digsLeft >= 3;
@@ -3374,10 +3506,8 @@ async function cpuTurnV46(G, i, wait) {
       const multis = list.filter(c => trapCopies(c.type) === 2);
       let card = null, cells = null;
       if (multis.length) {
-        const extra = placeCells(me.pos, multis[0].type).filter(k => !spots.includes(k) && !ownTrap(G, i, k) && canPlaceAt(G, i, multis[0].type, k));
-        shuffle(extra, G.rng);
-        const pool = spots.concat(extra);
-        if (pool.length >= 2) { card = multis[multis.length - 1]; cells = pool.slice(0, 2); }
+        const picked = pickX2Cells(G, i, multis[0].type, spots);
+        if (picked) { card = multis[multis.length - 1]; cells = picked; }
       }
       if (!card && singles.length && spots.length) { card = singles[singles.length - 1]; cells = [spots[0]]; }
       if (card) { placeTrap(G, card.id, cells); await wait(); }
@@ -3439,11 +3569,11 @@ async function cpuTurn(G, i, wait) {
       const t = (leading && has('stone2')) ? 'stone2' : (has('stone1') ? 'stone1' : 'stone2');
       use(t); await wait(); if (!alive()) return;
     }
-  } else if (!shielded(G, i) && left() >= 1 && (has('shield1') || has('shield2'))) {
+  } else if (!stepShielded(G, i) && left() >= 1 && (has('stepShield1') || has('stepShield2'))) {
     const threatened = livingOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 4) || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, G.treasure) <= 5 && man(me.pos, G.treasure) <= 6));
     // 探査を残しつつ、たまに罠ではなく防御の❓を使って読みにくくする
     if (threatened && !has('bisect') && !has('radar') && G.rng() < 0.35) {
-      use(has('shield1') ? 'shield1' : 'shield2'); await wait(); if (!alive()) return;
+      use(has('stepShield1') ? 'stepShield1' : 'stepShield2'); await wait(); if (!alive()) return;
     }
   }
   if (has('beigoma') && left() >= 1 && !beigomaActive(G, i)) {
@@ -3534,8 +3664,23 @@ async function cpuTurn(G, i, wait) {
     }
   }
   // 解除キット：宝のマスが怪しいなら掃除
-  const kitHere = async () => { const r = use('kit'); if (r.ok) for (const k of around(me.pos)) { ai.risk[k] = 0; ai.drisk[k] = 0; } await wait(); return r; };
-  if (revealed && has('kit') && left() >= 1 && around(me.pos).includes(G.treasure) && danger(G.treasure) + ddanger(G.treasure) > 0.3) { await kitHere(); if (!alive()) return; }
+  const kitTypeFor = (stepD, digD) => {
+    if (digD >= stepD && digD > 0 && has('digKit')) return 'digKit';
+    if (stepD > 0 && has('stepKit')) return 'stepKit';
+    if (digD > 0 && has('digKit')) return 'digKit';
+    return null;
+  };
+  const kitHere = async (typ) => {
+    typ = typ || kitTypeFor(1, 1);
+    if (!typ || !has(typ) || left() < 1) return { ok: false };
+    const r = use(typ);
+    if (r.ok) for (const k of around(me.pos)) {
+      if (typ === 'digKit') ai.drisk[k] = 0;
+      else ai.risk[k] = 0;
+    }
+    await wait(); return r;
+  };
+  if (revealed && left() >= 1 && around(me.pos).includes(G.treasure) && danger(G.treasure) + ddanger(G.treasure) > 0.3) { const typ = kitTypeFor(danger(G.treasure), ddanger(G.treasure)); if (typ) { await kitHere(typ); if (!alive()) return; } }
   // 金属探知機：周りが怪しいなら調べる
   if (has('metal') && left() >= 1 && ai.metalAt !== me.pos && around(me.pos).some(k => (ai.risk[k] > 0.15 && ai.risk[k] < 0.6) || (ai.drisk[k] > 0.15 && ai.drisk[k] < 0.5))) {
     ai.metalAt = me.pos;
@@ -3590,7 +3735,7 @@ async function cpuTurn(G, i, wait) {
     const must = revealed && end === G.treasure;
     if (!must && maybeBeigomaCell(G, i, end) && path.length > 1) path = path.slice(0, -1);
     const risky = path.reduce((a, k) => a + danger(k), 0);
-    if (risky > 0.4 && left() >= 1 && !shielded(G, i) && (has('shield1') || has('shield2'))) { use(has('shield1') ? 'shield1' : 'shield2'); await wait(); }
+    if (risky > 0.4 && left() >= 1 && !stepShielded(G, i) && (has('stepShield1') || has('stepShield2'))) { use(has('stepShield1') ? 'stepShield1' : 'stepShield2'); await wait(); }
     let lastFrom = me.pos;
     G.inPathMove = true;
     try {
@@ -3601,7 +3746,7 @@ async function cpuTurn(G, i, wait) {
   };
   const startPos = me.pos, startDigs = G.digs[me.pos] || 0; let dugNow = false;
   let target = chooseTarget();
-  if (has('kit') && left() >= 1 && around(me.pos).includes(target) && danger(target) + ddanger(target) > 0.3) { await kitHere(); if (!alive()) return; }
+  if (left() >= 1 && around(me.pos).includes(target) && danger(target) + ddanger(target) > 0.3) { const typ = kitTypeFor(danger(target), ddanger(target)); if (typ) { await kitHere(typ); if (!alive()) return; } }
   // 体当たり：宝の上や近くにいる相手へ、残りの移動で踏み込めるなら使う（ダッシュとは併用不可）
   let wantTackle = false;
   if (has('tackle') && left() >= 1 && !G.stunned) {
@@ -3656,7 +3801,8 @@ async function cpuTurn(G, i, wait) {
   if (!alive()) return;
   let willDig = revealed ? me.pos === G.treasure : !!ai.cand[me.pos];
   if (willDig && ddanger(me.pos) > 0.35) {
-    if (has('kit') && left() >= 1) { await kitHere(); if (!alive()) return; }
+    if (has('digKit') && left() >= 1) { await kitHere('digKit'); if (!alive()) return; }
+    else if (!digShielded(G, i) && left() >= 1 && (has('digShield1') || has('digShield2'))) { use(has('digShield1') ? 'digShield1' : 'digShield2'); await wait(); if (!alive()) return; }
     else if (!revealed && (ownTrapOf(G, i, me.pos, 'dig') || ai.drisk[me.pos] > 0.6 / (1 + (ai.stall || 0))) && (ai.stall || 0) < 2 && (ai.noDig || 0) < 3 && candList().length > 3) willDig = false;
   }
   const winningNow = revealed && me.pos === G.treasure && tDigs + G.digsLeft >= 3;
@@ -3708,10 +3854,8 @@ async function cpuTurn(G, i, wait) {
       const multis = list.filter(c => trapCopies(c.type) === 2);
       let card = null, cells = null;
       if (multis.length) {
-        const extra = placeCells(me.pos, multis[0].type).filter(k => !spots.includes(k) && !ownTrap(G, i, k) && canPlaceAt(G, i, multis[0].type, k));
-        shuffle(extra, G.rng);
-        const pool = spots.concat(extra);
-        if (pool.length >= 2) { card = multis[multis.length - 1]; cells = pool.slice(0, 2); }
+        const picked = pickX2Cells(G, i, multis[0].type, spots);
+        if (picked) { card = multis[multis.length - 1]; cells = picked; }
       }
       if (!card && singles.length && spots.length) { card = singles[singles.length - 1]; cells = [spots[0]]; }
       if (card) { placeTrap(G, card.id, cells); await wait(); }
@@ -3736,7 +3880,7 @@ async function cpuTurn(G, i, wait) {
   if (alive()) endTurn(G);
 }
 if (typeof module !== 'undefined') {
-  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, knownShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, GAME_SAVE_VER };
+  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, x2Room, canAddX2Copies, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -4212,7 +4356,12 @@ function syncChars() {
     else el.classList.remove('on-treasure');
     el.classList.toggle('active', G.phase !== 'setup' && G.phase !== 'hide' && G.phase !== 'over' && G.cur === i && !G.players[i].out);
     el.classList.toggle('out', !!G.players[i].out);
-    el.classList.toggle('shielded', (typeof shielded === 'function' ? shielded(G, i) : (G.players[i].shieldUntil >= G.turn)) && G.phase !== 'over' && (typeof viewer === 'function' ? viewer() === i : false));
+    const ownView = G.phase !== 'over' && (typeof viewer === 'function' ? viewer() === i : false);
+    const stepOn = ownView && (typeof stepShielded === 'function' ? stepShielded(G, i) : ((G.players[i].stepShieldUntil || -1) >= G.turn));
+    const digOn = ownView && (typeof digShielded === 'function' ? digShielded(G, i) : ((G.players[i].digShieldUntil || -1) >= G.turn));
+    el.classList.toggle('shielded', stepOn || digOn);
+    el.classList.toggle('step-shielded', stepOn);
+    el.classList.toggle('dig-shielded', digOn);
     el.classList.toggle('stoned', (typeof stoned === 'function' ? stoned(G, i) : ((G.players[i].stoneUntil || -1) >= G.turn)) && G.phase !== 'over' && (typeof viewer === 'function' ? viewer() === i : false));
     el.classList.toggle('beigoma', (typeof beigomaActive === 'function' ? beigomaActive(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn)) && G.phase !== 'over' && (typeof viewer === 'function' ? viewer() === i : false));
 
@@ -4564,19 +4713,29 @@ async function runFx(e) {
       anim(box, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .8 }, { opacity: 0 }], 1300).then(() => box.remove());
       for (const k of (e.cells || [])) { const c = cellRect(k); burst(c.cx, c.cy, 10, [], { emoji: ['✨', '🔧', '⚙️'], spread: c.w, up: c.h, esize: 15 }); }
       await sleep(T(700)); burst(r.cx, r.cy, 12, [], { emoji: ['✨', '🔧'], spread: r.w * 1.5, up: r.h * 1.5, esize: 14 });
-      pop(r.cx, r.y, e.n ? `🧰 罠${e.n}枚除去！` : '🧰 罠なし', 'silver'); await sleep(T(800)); break;
+      {
+        const kitIcon = e.mode === 'dig' ? '⛏️🧰' : '👣🧰';
+        const kitKind = e.mode === 'dig' ? '掘る罠' : '踏む罠';
+        pop(r.cx, r.y, e.n ? `${kitIcon} ${kitKind}${e.n}枚除去！` : `${kitIcon} ${kitKind}はなかった`, 'silver');
+      }
+      await sleep(T(800)); break;
     }
     case 'shield': {
       const c = charCenter(e.who), r = c.r;
       const bub = spawn(fxLayer(), 'bubble', '', r.cx, r.y + r.h * .2, { width: r.w * 2.6 + 'px', height: r.w * 2.6 + 'px' });
       flash('#38bdf855', 500);
       await anim(bub, [{ transform: 'translate(-50%,-50%) scale(0)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1.5)', opacity: 1, offset: .35 }, { transform: 'translate(-50%,-50%) scale(.9)', opacity: 1, offset: .6 }, { transform: 'translate(-50%,-50%) scale(1.1)', opacity: 0 }], 1000);
-      bub.remove(); syncChars(); pop(c.x, c.y - 10, '🛡️ シールド！', 'cyan'); await sleep(T(300)); break;
+      {
+        const shIcon = e.mode === 'dig' ? '⛏️🛡️' : '👣🛡️';
+        const shName = e.mode === 'dig' ? '掘りシールド' : '踏みシールド';
+        bub.remove(); syncChars(); pop(c.x, c.y - 10, `${shIcon} ${shName}！`, e.mode === 'dig' ? 'gold' : 'cyan');
+      }
+      await sleep(T(300)); break;
     }
     case 'shieldBlock': {
       const c = charCenter(e.who), r = c.r; flash('#38bdf888', 400);
       ring(r.cx, r.y + r.h * .2, r.w * 3.5, '#38bdf8', 600); burst(r.cx, r.cy, 20, ['#7dd3fc', '#fff', '#38bdf8'], { spread: r.w * 1.6, up: r.h * 1.4 });
-      pop(c.x, c.y - 10, 'カキーン！🛡️ 無効！', 'cyan'); await sleep(T(800)); break;
+      pop(c.x, c.y - 10, e.mode === 'dig' ? 'カキーン！⛏️🛡️ 無効！' : 'カキーン！👣🛡️ 無効！', e.mode === 'dig' ? 'gold' : 'cyan'); await sleep(T(800)); break;
     }
     case 'stone': {
       const c = charCenter(e.who), r = c.r;
@@ -4708,6 +4867,15 @@ async function runFx(e) {
     }
     case 'draw': {
       await bigText('引き分け', 'silver', 1400); break;
+    }
+    case 'x2stack': {
+      const r = cellRect(e.k);
+      toast('×2の罠が2つ！', 'bad');
+      pop(r.cx, r.y - 6, '×2の罠が2つ！', 'gold');
+      flash('#f59e0b88', 400);
+      beep(280, .2, 'square', .12, 200);
+      await sleep(T(350));
+      break;
     }
     case 'trapTrigger': {
       const r = cellRect(e.k); beep(220, .3, 'sawtooth', .12, 110);
@@ -5401,7 +5569,7 @@ function renderGuide(v) {
   if (!placing) { el.className = ''; el.innerHTML = ''; return; }
   el.className = 'show';
   const where = ui.mode === 'setup' ? '好きなマス' : '光っているマス（自分のマスと周囲8マス。相手がいるマスは除く）';
-  el.innerHTML = `${cardIcon(c.type)} ${CARD_DEFS[c.type].name}：${where}を<b>2か所</b>クリック（<b>${ui.picks.length}/2</b>）`;
+  el.innerHTML = `${cardIcon(c.type)} ${CARD_DEFS[c.type].name}：${where}を<b>2か所</b>クリック。同じマスを2回選ぶとそこに2つ置けます（<b>${ui.picks.length}/2</b>）`;
 }
 function abandonMovePicker() {
   if (ui.mode !== 'move') return false;
@@ -5542,7 +5710,11 @@ function renderBoard(v) {
         if (tp.land === k) cls.push('tyland', sk);
         if (tp.start === k) cls.push('tystart', sk);
       }
-      let inner = (ui.mode === 'place' || ui.mode === 'setup') && ui.picks.includes(k) ? `<span class="pickmark">${ui.picks.indexOf(k) + 1}</span>` : '';
+      let inner = '';
+      if ((ui.mode === 'place' || ui.mode === 'setup') && ui.picks.includes(k)) {
+        const pn = ui.picks.filter(x => x === k).length;
+        inner = `<span class="pickmark">${pn >= 2 ? '②' : (ui.picks.indexOf(k) + 1)}</span>`;
+      }
       const mark = dogMark(dv, k);
       if (mark) inner += mark;
       const qs = qMarks(v).filter(h => h.pos === k);
@@ -5580,8 +5752,12 @@ function renderBoard(v) {
       const trs = (G.traps[k] || []).filter(t => showAll || t.owner === v);
       const st = trs.filter(t => trigOf(t.card.type) === 'step'), dt = trs.filter(t => trigOf(t.card.type) === 'dig');
       const tIcon = t => CARD_DEFS[effectType(t.card.type)].icon;
-      if (st.length) inner += `<span class="trp ${showAll ? seatKind(st[0].owner) : ''}" title="👣踏む罠"><i>👣</i>${st.map(tIcon).join('')}</span>`;
-      if (dt.length) inner += `<span class="trpd ${showAll ? seatKind(dt[0].owner) : ''}" title="⛏️掘る罠"><i>⛏️</i>${dt.map(tIcon).join('')}</span>`;
+      const x2badge = list => {
+        const n = list.filter(t => (typeof isX2Type === 'function' ? isX2Type(t.card.type) : false)).length;
+        return n >= 2 ? `<span class="x2badge" title="×2の罠が2つ">②</span>` : '';
+      };
+      if (st.length) inner += `<span class="trp ${showAll ? seatKind(st[0].owner) : ''}" title="👣踏む罠">${x2badge(st)}<i>👣</i>${st.map(tIcon).join('')}</span>`;
+      if (dt.length) inner += `<span class="trpd ${showAll ? seatKind(dt[0].owner) : ''}" title="⛏️掘る罠">${x2badge(dt)}<i>⛏️</i>${dt.map(tIcon).join('')}</span>`;
       const mk = !showAll && G.metalKnow && G.metalKnow[v] ? G.metalKnow[v][k] : null;
       if (mk === true) inner += `<span class="mmark" title="金属探知機：このマスに罠がある（自分だけに見える。種類はわからない）">🔍⚠</span>`;
       h += `<button class="${cls.join(' ')}" data-k="${k}" title="${cellName(k)}">${inner}</button>`;
@@ -5600,12 +5776,14 @@ function cardBlock(c) {
 function useBadge() { const u = G.used || 0; return `<span class="badge use${u >= MAX_USE ? ' full' : ''}">🃏 使用 ${u}/${MAX_USE}</span>`; }
 function renderInfo(v) {
   const pl = G.players.map((p, i) => {
-    const shOn = i === v && (typeof shielded === 'function' ? shielded(G, i) : p.shieldUntil >= G.turn);
+    const stepOn = i === v && (typeof stepShielded === 'function' ? stepShielded(G, i) : (p.stepShieldUntil || -1) >= G.turn);
+    const digOn = i === v && (typeof digShielded === 'function' ? digShielded(G, i) : (p.digShieldUntil || -1) >= G.turn);
     const stOn = i === v && (typeof stoned === 'function' ? stoned(G, i) : (p.stoneUntil || -1) >= G.turn);
     const bgOn = i === v && (typeof beigomaActive === 'function' ? beigomaActive(G, i) : (p.beigomaUntil || -1) >= G.turn);
-    const shLab = typeof buffLabel === 'function' ? buffLabel(G, p.shieldUntil) : (p.shieldUntil === G.turn ? '次の自分の番の前まで' : '次の次の自分のターンの前まで');
-    const stLab = typeof buffLabel === 'function' ? buffLabel(G, p.stoneUntil) : shLab;
-    const sh = shOn ? `<span class="badge sh">🛡️シールド中（${shLab}）</span>` : '';
+    const stepLab = typeof buffLabel === 'function' ? buffLabel(G, p.stepShieldUntil) : ((p.stepShieldUntil === G.turn) ? '次の自分の番の前まで' : '次の次の自分のターンの前まで');
+    const digLab = typeof buffLabel === 'function' ? buffLabel(G, p.digShieldUntil) : stepLab;
+    const stLab = typeof buffLabel === 'function' ? buffLabel(G, p.stoneUntil) : stepLab;
+    const sh = (stepOn ? `<span class="badge sh sh-step">👣🛡️踏みシールド中（${stepLab}）</span>` : '') + (digOn ? `<span class="badge sh sh-dig">⛏️🛡️掘りシールド中（${digLab}）</span>` : '');
     const stn = stOn ? `<span class="badge stn">🪨漬物石中（${stLab}）</span>` : '';
     const bgl = typeof buffLabel === 'function' ? buffLabel(G, p.beigomaUntil) : '次の自分の番の前まで';
     const bgm = bgOn ? `<span class="badge bgm">🌀ベーゴマ中（${bgl}）</span>` : '';
@@ -5821,8 +5999,8 @@ function renderActions(v) {
     h += `<button class="primary digbtn" ${G.digsLeft > 0 && !pending ? '' : 'disabled'} onclick="onDigBtn()">⛏️ ここを掘る${G.digsLeft > 1 ? `（残り${G.digsLeft}回）` : ''}</button>`;
     h += `<button ${pending ? 'disabled' : ''} onclick="onEndBtn()">${G.phase === 'afterDig' ? 'ターン終了' : '掘らずにターン終了'}</button>`;
   }
-  if (ui.mode === 'place' && placeNeed() === 2) h += `<button class="primary" ${ui.picks.length === 2 ? '' : 'disabled'} onclick="confirmPlace()">🤫 2マスにセット（${ui.picks.length}/2）</button>`;
-  if (ui.mode === 'setup' && placeNeed() === 2) h += `<button class="primary" ${ui.picks.length === 2 ? '' : 'disabled'} onclick="confirmSetupPlace()">🤫 2マスにセット（${ui.picks.length}/2）</button>`;
+  if (ui.mode === 'place' && placeNeed() === 2) { const stacked = ui.picks.length === 2 && ui.picks[0] === ui.picks[1]; h += `<button class="primary" ${ui.picks.length === 2 ? '' : 'disabled'} onclick="confirmPlace()">🤫 ${stacked ? '同じマスに2つセット' : '2マスにセット'}（${ui.picks.length}/2）</button>`; }
+  if (ui.mode === 'setup' && placeNeed() === 2) { const stacked = ui.picks.length === 2 && ui.picks[0] === ui.picks[1]; h += `<button class="primary" ${ui.picks.length === 2 ? '' : 'disabled'} onclick="confirmSetupPlace()">🤫 ${stacked ? '同じマスに2つセット' : '2マスにセット'}（${ui.picks.length}/2）</button>`; }
   if (ui.mode === 'tackledir') {
     h += blowPadHtml();
     h += `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmTackle()">🤜 この方向へ飛ばす</button>`;
@@ -5883,8 +6061,8 @@ function renderDetail() {
   const d = CARD_DEFS[c.type]; const mine = myTurn();
   let btn = '';
   if (mine) {
-    if (ui.mode === 'setup') btn = placeNeed() === 2 ? `<span class="hintb">👉 好きなマスを2か所クリック（${ui.picks.length}/2）</span><button class="primary" ${ui.picks.length === 2 ? '' : 'disabled'} onclick="confirmSetupPlace()">セット</button><button class="cancel" onclick="cancelMode()">キャンセル</button>` : `<span class="hintb">👉 光っているマスをクリックでセット</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
-    else if (ui.mode === 'place') btn = placeNeed() === 2 ? `<span class="hintb">👉 光るマスを2か所クリック（${ui.picks.length}/2）</span><button class="primary" ${ui.picks.length === 2 ? '' : 'disabled'} onclick="confirmPlace()">セット</button><button class="cancel" onclick="cancelMode()">キャンセル</button>` : `<span class="hintb">👉 光るマスをクリックでセット</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+    if (ui.mode === 'setup') btn = placeNeed() === 2 ? `<span class="hintb">👉 好きなマスを2か所（同じマス2回でも可）（${ui.picks.length}/2）</span><button class="primary" ${ui.picks.length === 2 ? '' : 'disabled'} onclick="confirmSetupPlace()">セット</button><button class="cancel" onclick="cancelMode()">キャンセル</button>` : `<span class="hintb">👉 光っているマスをクリックでセット</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+    else if (ui.mode === 'place') btn = placeNeed() === 2 ? `<span class="hintb">👉 光るマスを2か所（同じマス2回でも可）（${ui.picks.length}/2）</span><button class="primary" ${ui.picks.length === 2 ? '' : 'disabled'} onclick="confirmPlace()">セット</button><button class="cancel" onclick="cancelMode()">キャンセル</button>` : `<span class="hintb">👉 光るマスをクリックでセット</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     else if (ui.mode === 'move') btn = ui.moveTarget == null
       ? `<span class="hintb">行き先のマスを選んでください。</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`
       : `<span class="hintb">行き先をもう一度タップで移動。<br>道は曲がり角タップで変えられます。</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
@@ -6302,6 +6480,29 @@ function placeNeed() {
   const c = selectedCard();
   return c && typeof trapCopies === 'function' ? trapCopies(c.type) : 1;
 }
+function pickTrapCell(k, type) {
+  const need = placeNeed();
+  if (need === 1) { ui.picks = [k]; return 'done'; }
+  const nHere = ui.picks.filter(x => x === k).length;
+  const room = (typeof isX2Type === 'function' && isX2Type(type) && typeof x2Room === 'function') ? x2Room(G, k) : 99;
+  if (ui.picks.length >= need) {
+    if (nHere) { ui.picks.splice(ui.picks.lastIndexOf(k), 1); return 'edit'; }
+    toast('2マスまでです', 'bad');
+    return 'no';
+  }
+  if (nHere === 1 && ui.picks.length === 1) {
+    if (room < 2) { toast('×2の罠は同じマスに2つまでです', 'bad'); return 'no'; }
+    ui.picks.push(k);
+    return 'add';
+  }
+  if (nHere && !(nHere === 1 && ui.picks.length === 1)) {
+    ui.picks.splice(ui.picks.indexOf(k), 1);
+    return 'edit';
+  }
+  if (room < 1) { toast('×2の罠は同じマスに2つまでです', 'bad'); return 'no'; }
+  ui.picks.push(k);
+  return 'add';
+}
 async function confirmPlace() {
   if (ui.picks.length !== placeNeed() || busy) return;
   const id = ui.sel, cells = ui.picks.slice();
@@ -6470,10 +6671,8 @@ async function onCell(k) {
     if (!c || !canPlaceAt(G, G.cur, c.type, k)) { toast((c && placeDenyMsg(G, c.type, k)) || 'そこには置けません', 'bad'); return; }
     const need = placeNeed();
     if (need === 1) { ui.picks = [k]; return confirmPlace(); }
-    const i = ui.picks.indexOf(k);
-    if (i >= 0) ui.picks.splice(i, 1);
-    else if (ui.picks.length < need) ui.picks.push(k);
-    else toast('2マスまでです', 'bad');
+    const act = pickTrapCell(k, c.type);
+    if (act === 'no') return;
     beep(700, .05, 'triangle', .06);
     if (ui.picks.length === need) return confirmPlace();
     render(); return;
@@ -6488,10 +6687,8 @@ async function onCell(k) {
       const r = await act(() => call('setupPlace', viewer(), id, k));
       if (r && !r.ok) toast(r.msg, 'bad'); return;
     }
-    const i = ui.picks.indexOf(k);
-    if (i >= 0) ui.picks.splice(i, 1);
-    else if (ui.picks.length < need) ui.picks.push(k);
-    else toast('2マスまでです', 'bad');
+    const actp = pickTrapCell(k, c.type);
+    if (actp === 'no') return;
     beep(700, .05, 'triangle', .06);
     if (ui.picks.length === need) return confirmSetupPlace();
     render(); return;
@@ -6699,10 +6896,10 @@ document.addEventListener('DOMContentLoaded', () => {
     spring: '周囲8マスに仕掛ける👣踏む罠。',
     mine: '自分か周囲8マスに仕掛ける⛏️掘る罠。',
     jack: '自分か周囲8マスに仕掛ける⛏️掘る罠。',
-    bomb2: '違うマス2か所に地雷を仕掛ける。1枚扱い。',
-    spring2: '違うマス2か所にスプリングを仕掛ける。1枚扱い。',
-    mine2: '違うマス2か所に爆弾を仕掛ける。1枚扱い。',
-    jack2: '違うマス2か所にびっくり箱を仕掛ける。1枚扱い。',
+    bomb2: '違うマス2か所、または同じマスに2つ、地雷を仕掛ける。1枚扱い。',
+    spring2: '違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。1枚扱い。',
+    mine2: '違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。1枚扱い。',
+    jack2: '違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。1枚扱い。',
     expose: '相手1人の手札が、自分だけに見える。公開。',
     radar: '自分と周囲8マスに宝があるか、自分だけにわかる。',
     bisect: '宝が盤の上下・左右のどちら側か、自分だけにわかる。使うと捨て札にも山札にも戻らない。',
@@ -6711,9 +6908,12 @@ document.addEventListener('DOMContentLoaded', () => {
     wing: '残り移動+5マス以内へ、途中を踏まずに飛ぶ。公開。',
     nine: '自分と周囲8マスを同時に掘ってターン終了。',
     metal: '周囲8マスの罠のマスがわかる。種類はわからない。',
-    kit: '周囲8マスの罠をすべて捨て札へ。手札には入らない。',
-    shield1: '次の自分の番の前まで、食らう罠を無効化。非公開。',
-    shield2: '次の次の自分のターンが来るまで有効。非公開。',
+    stepKit: '周囲8マスの👣踏む罠だけを捨て札へ。掘る罠はそのまま。手札には入らない。',
+    digKit: '周囲8マスの⛏️掘る罠だけを捨て札へ。踏む罠はそのまま。手札には入らない。',
+    stepShield1: '次の自分の番の前まで、👣踏む罠だけ無効化。非公開。',
+    digShield1: '次の自分の番の前まで、⛏️掘る罠だけ無効化。非公開。',
+    stepShield2: '次の次の自分のターンが来るまで、👣踏む罠だけ無効化。非公開。',
+    digShield2: '次の次の自分のターンが来るまで、⛏️掘る罠だけ無効化。非公開。',
     stone1: '次の自分の番の前まで、飛ばしで動かない。非公開。',
     stone2: '次の次の自分のターンが来るまで有効。非公開。',
     blow5: '相手1人を上下左右へ5マス飛ばす。自分は動かない。',
@@ -6775,7 +6975,8 @@ function peekLocalSave() {
     const raw = localStorage.getItem(TD_SAVE_KEY);
     if (!raw) return null;
     const data = JSON.parse(raw);
-    if (!data || data.v !== (typeof GAME_SAVE_VER === 'number' ? GAME_SAVE_VER : 1) || !data.game) return null;
+    const ver = (typeof GAME_SAVE_VER === 'number' ? GAME_SAVE_VER : 2);
+    if (!data || !data.game || (data.v !== 1 && data.v !== ver)) return null;
     if (data.game.phase === 'over' || data.game.mode === 'online' || data.game.mode === 'sim') return null;
     return data;
   } catch (e) { return null; }
@@ -7262,7 +7463,7 @@ function viewFor(i) {
   const hid = (arr, base) => arr.map((c, n) => ({ id: base - n, type: 'hidden' }));
   S.players = G.players.map((p, j) => {
     const o = Object.assign({}, p, { hand: (j === i || over) ? p.hand.map(c => ({ id: c.id, type: c.type })) : hid(p.hand, -1 - j * 40) });
-    if (j !== i && !over) { o.stoneUntil = -1; o.shieldUntil = -1; o.beigomaUntil = -1; o.beigomaRevealedUntil = -1; } // 未公開の漬物石・シールド・ベーゴマは本人以外に期限を見せない
+    if (j !== i && !over) { o.stoneUntil = -1; o.shieldUntil = -1; o.stepShieldUntil = -1; o.digShieldUntil = -1; o.beigomaUntil = -1; o.beigomaRevealedUntil = -1; } // 未公開の漬物石・シールド・ベーゴマは本人以外に期限を見せない
     if (G.hideMode) {
       const canSee = over || j === i || p.foundPublic || (p.knownBy || []).includes(i);
       if (!canSee) { o.treasure = -1; o.treasureDigs = 0; }
