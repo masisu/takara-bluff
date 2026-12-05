@@ -55,13 +55,13 @@ main{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12
 #tgoldAura .tglint{animation:winglint 1.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 #tgoldAura .tglint2{animation-delay:.6s}
 .tc{display:none}
-#tprogHud{position:absolute;z-index:30;pointer-events:none;transform:translate(-50%,-108%);visibility:hidden}
+#tprogHud{position:absolute;z-index:55;pointer-events:none;transform:translate(calc(-50% + var(--prog-dx,0px)),calc(-100% - 2px));visibility:hidden}
 #tprogHud.show{visibility:visible}
-.tprog{display:flex;flex-direction:column;align-items:center;gap:2px}
-.tprog .tfrac{font-size:clamp(13px,3.7vw,18px);font-weight:900;line-height:1;color:#fff;background:linear-gradient(#f59e0b,#b45309);border:2px solid #fff;border-radius:999px;padding:2px 7px 3px;text-shadow:0 1px 0 #431407,0 0 4px #000a,-1px -1px 0 #7c2d12,1px 1px 0 #7c2d12;box-shadow:0 0 0 2px #7c2d12,0 2px 6px #000a;letter-spacing:.02em;white-space:nowrap}
+.tprog{display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:auto;filter:drop-shadow(0 2px 4px #000c)}
+.tprog .tfrac{font-size:clamp(13px,3.7vw,18px);font-weight:900;line-height:1;color:#fff;background:linear-gradient(#f59e0b,#9a3412);border:2px solid #fffef0;border-radius:999px;padding:2px 7px 3px;text-shadow:0 1px 0 #431407,0 0 4px #000a,-1px -1px 0 #7c2d12,1px 1px 0 #7c2d12;box-shadow:0 0 0 2px #431407,0 0 0 4px #fde68acc,0 3px 8px #000c;letter-spacing:.02em;white-space:nowrap}
 .tprog .tpips{display:flex;gap:3px}
-.tprog .tpip{width:8px;height:8px;border-radius:50%;background:#2a1908;border:2px solid #fff;box-shadow:0 0 0 1px #7c2d12,0 1px 2px #0008}
-.tprog .tpip.on{background:linear-gradient(#fde68a,#f59e0b);box-shadow:0 0 0 1px #7c2d12,0 0 6px #fbbf24}
+.tprog .tpip{width:8px;height:8px;border-radius:50%;background:#1a1008;border:2px solid #fffef0;box-shadow:0 0 0 1px #431407,0 1px 2px #0008}
+.tprog .tpip.on{background:linear-gradient(#fde68a,#f59e0b);box-shadow:0 0 0 1px #431407,0 0 6px #fbbf24}
 #tprogHud.pulse .tfrac{animation:tprogpulse .55s ease-out}
 #tprogHud.pulse .tpip.on{animation:tpippulse .55s ease-out}
 @keyframes tprogpulse{0%{transform:scale(1.5)}60%{transform:scale(.92)}100%{transform:scale(1)}}
@@ -230,16 +230,19 @@ a:hover,a:focus-visible{color:#fff8d6}
 .hidegem{position:absolute;left:50%;top:8%;transform:translateX(-50%);font-size:clamp(11px,2.4vw,16px);z-index:3;pointer-events:none;text-shadow:0 1px 2px #000a;opacity:.9}
 .hidegem.mine{opacity:.72;filter:saturate(.7) brightness(.95)}
 .hidegem.found{opacity:1;filter:none}
-.hidecount{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);font-size:clamp(7px,1.7vw,11px);font-weight:800;line-height:1.05;color:#fde68a;text-shadow:0 1px 2px #000c,0 0 2px #000;z-index:3;pointer-events:none;letter-spacing:.01em;text-align:center;display:flex;flex-direction:column;align-items:center;width:96%}
-.hidecount .hidewho{display:block;font-size:.92em;font-weight:900;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hidecount .hiden{display:block;line-height:1}
-.hidecount.secret{opacity:.95}
+.hidecount{position:absolute;left:50%;top:0;bottom:auto;transform:translate(calc(-50% + var(--prog-dx,0px)),calc(-100% - 2px));font-size:clamp(10px,2.8vw,13px);font-weight:900;line-height:1.05;color:#fff;background:linear-gradient(#1e293b,#0f172a);border:2px solid #fde68a;border-radius:999px;padding:2px 6px 3px;text-shadow:0 1px 0 #000,0 0 3px #000a;box-shadow:0 0 0 2px #1a1400,0 3px 8px #000c;z-index:55;pointer-events:auto;letter-spacing:.01em;text-align:center;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:3px;width:auto;max-width:min(120px,70vw);white-space:nowrap}
+.hidecount .hidewho{display:block;font-size:.92em;font-weight:900;line-height:1;max-width:3.2em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hidecount .hiden{display:block;line-height:1;color:#fff}
+.hidecount .tpips{display:flex;gap:2px;flex:0 0 auto}
+.hidecount .tpip{width:7px;height:7px;border-radius:50%;background:#1a1008;border:1.5px solid #fffef0;box-shadow:0 0 0 1px #1a1400}
+.hidecount .tpip.on{background:linear-gradient(#fde68a,#f59e0b)}
+.hidecount.secret{opacity:1}
 .hidecount.p1,.hidegem.p1{color:#93c5fd}
 .hidecount.p2,.hidegem.p2{color:#fca5a5}
 .hidecount.p3,.hidegem.p3{color:#fde68a}
 .hidecount.p4,.hidegem.p4{color:#6ee7b7}
 .hidecount.cpu,.hidegem.cpu{color:#e9d5ff}
-.hidestack{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);z-index:3;pointer-events:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:0}
+.hidestack{position:absolute;left:50%;top:0;bottom:auto;transform:translate(calc(-50% + var(--prog-dx,0px)),calc(-100% - 2px));z-index:55;pointer-events:none;width:auto;display:flex;flex-direction:column;align-items:center;gap:2px}
 .hidestack .hidecount{position:static;transform:none;width:auto}
 .cell.hidemine{box-shadow:inset 0 0 0 2px #fde68a66}
 .cell.hidemine.p1{box-shadow:inset 0 0 0 2px var(--p1)}
@@ -565,6 +568,13 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 #overlay.titleov::before{content:"";position:absolute;inset:-48px;pointer-events:none;opacity:.5;
   background:repeating-linear-gradient(#0000 0 27px,#e8d3a325 27px 28px),repeating-linear-gradient(90deg,#0000 0 27px,#e8d3a325 27px 28px);
   animation:boardShift 40s linear infinite}
+
+#leaveGuard{position:fixed;inset:0;z-index:95;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px}
+#leaveGuard.hidden{display:none}
+#leaveGuard .leavebox{background:linear-gradient(180deg,#323c55f5,#1e2638f7);border:2px solid #f6c343;border-radius:18px;padding:22px 20px 18px;max-width:min(92vw,380px);width:100%;text-align:center;color:var(--ink);box-shadow:0 16px 50px #000c,0 0 24px #f6c34333}
+#leaveGuard .leavebox p{margin:0 0 16px;font-size:17px;font-weight:800;line-height:1.5;color:#fff8d6}
+#leaveGuard .leavebtns{display:flex;flex-direction:column;gap:8px}
+#leaveGuard .leavebtns .big{width:100%}
 #overlay.titleov .ovbox{position:relative;z-index:1;background:linear-gradient(180deg,#323c55f5,#1e2638f7);border:1px solid #f6c34355;box-shadow:0 16px 50px #000c,0 0 0 1px #0008,0 0 36px #f6c34322;margin:0 auto}
 #overlay.titleov .ovbtns{margin:12px 0 0}
 #overlay.titleov .big{font-size:17px;padding:15px 14px;box-shadow:0 4px 0 #92400e,0 8px 22px #0006}
@@ -616,6 +626,8 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
   .meta{font-size:13px}.meta .discardbtn{min-height:40px;padding:8px 12px}
   .tprog .tfrac{font-size:15px;padding:3px 8px 4px;border-width:2.5px}
   .tprog .tpip{width:9px;height:9px}
+  .hidecount{font-size:12px;padding:3px 7px 3px}
+  .hidecount .tpip{width:8px;height:8px}
   .tbinfo{font-size:13px;padding:2px 8px}
   .tbinfo b{font-size:15px}
   .card{width:64px;height:84px}
@@ -844,7 +856,34 @@ const cellName = k => COLS[C(k)] + (R(k) + 1);
 
 /* ---- src/engine/02-board.js ---- */
 /* engine: RNG, placement, game setup, discard, setup phase */
-function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function mulberry32(a) {
+  const rng = function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  rng.state = () => (a | 0);
+  return rng;
+}
+const GAME_SAVE_VER = 1;
+function serializeGame(G) {
+  if (!G) return null;
+  const rngState = (G.rng && typeof G.rng.state === 'function') ? G.rng.state() : (typeof G.rngState === 'number' ? G.rngState : null);
+  if (rngState == null) return null;
+  const raw = {};
+  for (const k of Object.keys(G)) {
+    if (k === 'rng' || k === 'fx') continue; // 演出キューは保存しない
+    raw[k] = G[k];
+  }
+  try { return { v: GAME_SAVE_VER, rngState: rngState | 0, game: JSON.parse(JSON.stringify(raw)) }; }
+  catch (e) { return null; }
+}
+function restoreGame(data) {
+  if (!data || data.v !== GAME_SAVE_VER || !data.game || typeof data.rngState !== 'number') return null;
+  const G = data.game;
+  G.rng = mulberry32(data.rngState | 0);
+  G.fx = [];
+  if (!Array.isArray(G.log)) G.log = [];
+  if (!Array.isArray(G.events)) G.events = [];
+  if (typeof setBoardN === 'function') setBoardN(G.boardN);
+  return G;
+}
 function shuffle(arr, rng) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
 function around(k) { const res = []; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const r = R(k) + dr, c = C(k) + dc; if (inB(r, c)) res.push(K(r, c)); } return res; }
 const isTrap = c => CARD_DEFS[c.type].cat === 'trap';
@@ -3660,7 +3699,7 @@ async function cpuTurn(G, i, wait) {
   if (alive()) endTurn(G);
 }
 if (typeof module !== 'undefined') {
-  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, knownShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry };
+  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, knownShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -3830,11 +3869,12 @@ function hideCellOwnerHtml(here, v, found) {
     const name = pl.name || p.name || ownerDisplayName(i, v);
     const short = ownerShortLabel(i, v);
     const title = `${i === v ? '自分' : esc(name)}のお宝（${n}/3）`;
-    return { i, kind, n, short, title };
+    const pips = [1, 2, 3].map(j => `<span class="tpip${j <= n ? ' on' : ''}"></span>`).join('');
+    return { i, kind, n, short, title, pips };
   });
   if (!rows.length) return { html: '', kinds: [] };
   const gem = `<span class="hidegem ${found ? 'found' : 'mine'} ${rows[0].kind}">💎</span>`;
-  const count = rows.map(x => `<span class="hidecount ${found ? '' : 'secret'} ${x.kind}" title="${x.title}"><span class="hidewho">${esc(x.short)}</span><span class="hiden">${x.n}/3</span></span>`).join('');
+  const count = rows.map(x => `<span class="hidecount ${found ? '' : 'secret'} ${x.kind}" title="${x.title}"><span class="hidewho">${esc(x.short)}</span><span class="hiden">${x.n}/3</span><span class="tpips">${x.pips}</span></span>`).join('');
   const html = rows.length === 1 ? gem + count : gem + `<span class="hidestack">${count}</span>`;
   return { html, kinds: rows.map(x => x.kind) };
 }
@@ -4997,11 +5037,16 @@ function start(mode) {
   const cpuFlags = mode === 'cpu' ? [false].concat(Array(Math.max(0, playN - 1)).fill(true)) : undefined;
   const names = (typeof defaultNames === 'function' ? defaultNames(mode, playN, cpuFlags) : null) || undefined;
   if (names && names.length) names[0] = currentPlayerName();
-  G = newGame({ mode, n: playN, boardN: playBoardN, hideMode: !!playHideMode, cpu: cpuFlags, names });
+  const seed = (Math.random() * 0x100000000) >>> 0;
+  const rng = (typeof mulberry32 === 'function') ? mulberry32(seed) : Math.random;
+  if (mode === 'cpu' && typeof clearLocalSave === 'function') clearLocalSave();
+  G = newGame({ mode, n: playN, boardN: playBoardN, hideMode: !!playHideMode, cpu: cpuFlags, names, rng });
   shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [] }; revealBoard = false; fxIdx = 0; winFxDone = false;
   dispPos = G.players.map(p => p.pos);
   $('toasts').innerHTML = '';
   hideOverlay(); render(); buildChars(); syncChars();
+  if (typeof ensureHistoryGuard === 'function') ensureHistoryGuard(true);
+  if (typeof saveLocalGame === 'function') saveLocalGame();
   if (G.mode === 'cpu') { busy = true; playFx().then(() => { busy = false; render(); afterAction(); }); }
   else fxIdx = G.fx.length;
 }
@@ -5083,7 +5128,7 @@ function showStart() {
   <div class="optrow"><div class="optlab">盤の大きさ</div><div class="nbar" id="bbar">${[10, 8, 6].map(n => `<button type="button" class="nbtn${playBoardN === n ? ' on' : ''}" onclick="setPlayBoardN(${n})">${n}×${n}</button>`).join('')}</div></div>
   <div class="optrow"><div class="optlab">参加人数</div><div class="nbar" id="nbar">${[2, 3, 4].map(n => `<button type="button" class="nbtn${playN === n ? ' on' : ''}" onclick="setPlayN(${n})">${n}人</button>`).join('')}</div></div>
   <div class="optrow"><div class="optlab">モード</div><div class="nbar" id="mbar"><button type="button" class="nbtn${playHideMode ? '' : ' on'}" onclick="setPlayHideMode(false)">通常（宝を探す）</button><button type="button" class="nbtn${playHideMode ? ' on' : ''}" onclick="setPlayHideMode(true)">お宝隠し</button></div></div>
-  <div class="ovbtns"><button class="big" onclick="start('cpu')">🤖 コンピューターと対戦</button>
+  <div class="ovbtns">${typeof peekLocalSave === 'function' && peekLocalSave() ? `<button class="big" onclick="resumeLocalGame()">${esc(resumeSaveLabel(peekLocalSave()))}</button><button type="button" class="big alt" onclick="discardLocalSaveAndRefresh()">保存を破棄</button>` : ''}<button class="big" onclick="start('cpu')">🤖 コンピューターと対戦</button>
   <button class="big net" onclick="showOnline()">🌐 オンライン対戦</button>
   <button type="button" class="rulesbtn" onclick="$('help').classList.remove('hidden')">📖 ルールを見る</button></div>`);
   $('overlay').classList.add('titleov');
@@ -5593,8 +5638,37 @@ function placeTreasureGoldAura(wrap, cell, n) {
   aura.style.width = cr.width + 'px';
   aura.style.height = cr.height + 'px';
 }
+// 宝の進捗バッジが盤や画面の左右からはみ出さないようにする（10×10の端マス・狭いスマホ対策）
+function clampProgBadges(wrap) {
+  if (!wrap) return;
+  const wr = wrap.getBoundingClientRect();
+  const pad = 2;
+  const els = [...wrap.querySelectorAll('#tprogHud.show, .cell .hidestack, .cell > .hidecount')];
+  els.forEach(el => { el.style.setProperty('--prog-dx', '0px'); delete el.dataset.progDx; });
+  void wrap.offsetWidth;
+  els.forEach(el => {
+    const er = el.getBoundingClientRect();
+    if (!er.width) return;
+    let dx = 0;
+    const minL = Math.max(wr.left + pad, pad);
+    const maxR = Math.min(wr.right - pad, window.innerWidth - pad);
+    if (er.left < minL) dx += minL - er.left;
+    if (er.right + dx > maxR) dx += maxR - (er.right + dx);
+    if (dx) {
+      el.dataset.progDx = String(dx);
+      el.style.setProperty('--prog-dx', dx + 'px');
+    }
+  });
+}
+
 function renderTreasureHud() {
-  if (G && G.hideMode) { hideTreasureGoldAura(); const el0 = $('tprogHud'); if (el0) { el0.className = ''; el0.innerHTML = ''; el0.style.visibility = 'hidden'; } return; }
+  if (G && G.hideMode) {
+    hideTreasureGoldAura();
+    const el0 = $('tprogHud');
+    if (el0) { el0.className = ''; el0.innerHTML = ''; el0.style.visibility = 'hidden'; }
+    clampProgBadges($('boardWrap'));
+    return;
+  }
   const wrap = $('boardWrap'); if (!wrap) return;
   let el = $('tprogHud');
   if (!el) { el = document.createElement('div'); el.id = 'tprogHud'; el.setAttribute('aria-live', 'polite'); wrap.appendChild(el); }
@@ -5624,7 +5698,9 @@ function renderTreasureHud() {
   el.style.left = (cr.left - wr.left + cr.width / 2) + 'px';
   el.style.top = (cr.top - wr.top) + 'px';
   el.setAttribute('aria-label', '宝 ' + n + '/3');
+  el.style.setProperty('--prog-dx', '0px');
   placeTreasureGoldAura(wrap, cell, n);
+  clampProgBadges(wrap);
 }
 function myDiscard() {
   if (busy || !G || G.phase !== 'discard' || passPending()) return false;
@@ -6039,6 +6115,7 @@ async function act(fn) {
   } finally { busy = false; }
   render();
   await maybeAutoEndStuckTurn();
+  if (typeof saveLocalGame === 'function') saveLocalGame();
   afterAction(); return r;
 }
 function confirmDiscard() {
@@ -6397,6 +6474,7 @@ async function onCell(k) {
 async function afterAction() {
   if (!G || busy || G.phase === 'over') {
     if (G && G.phase === 'over' && typeof clearPendingSelect === 'function') { clearPendingSelect(); clearRoutePreview(true); }
+    if (typeof saveLocalGame === 'function') saveLocalGame();
     if (G && G.mode === 'online' && typeof netPump === 'function') netPump();
     return;
   }
@@ -6428,6 +6506,7 @@ async function afterAction() {
     return afterAction();
   }
   if (!G.players[G.cur] || !G.players[G.cur].cpu) {
+    if (typeof saveLocalGame === 'function') saveLocalGame();
     if (G.mode === 'online') netPump();
     return;
   }
@@ -6441,10 +6520,11 @@ async function afterAction() {
   busy = false; render();
   if (G.mode === 'online') netPump();
   if (G && G.phase === 'discard' && G.players[G.discardWho] && G.players[G.discardWho].cpu) return afterAction();
+  if (typeof saveLocalGame === 'function') saveLocalGame();
+}
 
 /* ---- src/ui/08-help.js ---- */
 /* ui: tooltips, help, boot */
-}
 function showTip(btn) {
   const id = +((btn.getAttribute('onclick') || '').match(/\d+/) || [0])[0]; const v = V(); if (v < 0) return;
   const c = G.players[v].hand.find(x => x.id === id); if (!c) return;
@@ -6634,6 +6714,157 @@ document.addEventListener('DOMContentLoaded', () => {
   showStart();
 });
 
+/* ---- src/ui/09-persist.js ---- */
+/* ui: local save/resume, back-button guard, beforeunload */
+const TD_SAVE_KEY = 'tdSaveV1';
+const TD_HIST = 'horibato-play';
+let tdLeaving = false;
+let tdLeaveOpen = false;
+
+function localPlayActive() {
+  return !!(G && G.mode !== 'online' && G.mode !== 'sim' && G.phase && G.phase !== 'over');
+}
+function onlineSessionActive() {
+  return !!(typeof NET !== 'undefined' && NET && (NET.role === 'host' || NET.role === 'guest'));
+}
+function historyGuardActive() {
+  return !tdLeaving && (localPlayActive() || onlineSessionActive());
+}
+
+function peekLocalSave() {
+  try {
+    const raw = localStorage.getItem(TD_SAVE_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (!data || data.v !== (typeof GAME_SAVE_VER === 'number' ? GAME_SAVE_VER : 1) || !data.game) return null;
+    if (data.game.phase === 'over' || data.game.mode === 'online' || data.game.mode === 'sim') return null;
+    return data;
+  } catch (e) { return null; }
+}
+function clearLocalSave() {
+  try { localStorage.removeItem(TD_SAVE_KEY); } catch (e) {}
+}
+function saveLocalGame() {
+  if (!localPlayActive()) {
+    if (G && G.phase === 'over' && G.mode !== 'online') clearLocalSave();
+    return false;
+  }
+  if (typeof serializeGame !== 'function') return false;
+  const data = serializeGame(G);
+  if (!data) return false;
+  data.savedAt = Date.now();
+  try { localStorage.setItem(TD_SAVE_KEY, JSON.stringify(data)); return true; }
+  catch (e) { return false; }
+}
+
+function resumeLocalGame() {
+  const data = peekLocalSave();
+  if (!data || typeof restoreGame !== 'function') {
+    if (typeof toast === 'function') toast('続きのゲームがありません', 'bad');
+    return false;
+  }
+  const game = restoreGame(data);
+  if (!game) { clearLocalSave(); if (typeof toast === 'function') toast('続きを読めませんでした', 'bad'); return false; }
+  if (typeof bgmUnlock === 'function') bgmUnlock();
+  if (typeof BGM !== 'undefined') BGM.menu = false;
+  if (typeof netClose === 'function') netClose();
+  G = game;
+  playN = G.n || 2;
+  playBoardN = (typeof clampBoardN === 'function' ? clampBoardN(G.boardN) : (G.boardN || 10));
+  playHideMode = !!G.hideMode;
+  shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [] }; revealBoard = false;
+  fxIdx = (G.fx && G.fx.length) || 0; winFxDone = false;
+  dispPos = G.players.map(p => p.pos);
+  const t = $('toasts'); if (t) t.innerHTML = '';
+  hideOverlay();
+  render(); buildChars(); syncChars();
+  if (typeof renderTreasureHud === 'function') renderTreasureHud();
+  ensureHistoryGuard(true);
+  if (typeof afterAction === 'function') afterAction();
+  return true;
+}
+
+function discardLocalSaveAndRefresh() {
+  clearLocalSave();
+  if (typeof showStart === 'function') showStart();
+}
+
+function resumeSaveLabel(data) {
+  if (!data || !data.game) return '前回のゲームの続きから遊ぶ';
+  const g = data.game;
+  const turn = g.turn ? 'ターン' + g.turn : '';
+  const mode = g.hideMode ? 'お宝隠し' : '通常';
+  const n = g.n ? g.n + '人' : '';
+  const board = g.boardN ? g.boardN + '×' + g.boardN : '';
+  const bits = [mode, n, board, turn].filter(Boolean).join('・');
+  return bits ? ('前回のゲームの続きから遊ぶ（' + bits + '）') : '前回のゲームの続きから遊ぶ';
+}
+
+function ensureHistoryGuard(force) {
+  if (!historyGuardActive()) return;
+  try {
+    if (!force && history.state && history.state.tdGuard === TD_HIST) return;
+    history.pushState({ tdGuard: TD_HIST }, '', location.href);
+  } catch (e) {}
+}
+
+function stayInGame() {
+  tdLeaveOpen = false;
+  hideLeaveGuard();
+  ensureHistoryGuard(true);
+}
+function leaveToTitle() {
+  tdLeaveOpen = false;
+  hideLeaveGuard();
+  tdLeaving = true;
+  if (localPlayActive()) saveLocalGame();
+  if (typeof netClose === 'function') netClose();
+  G = null;
+  shownPlayer = -1; busy = false; revealBoard = false;
+  if (typeof showStart === 'function') showStart();
+  tdLeaving = false;
+}
+function hideLeaveGuard() {
+  const el = $('leaveGuard');
+  if (el) { el.classList.add('hidden'); el.setAttribute('aria-hidden', 'true'); }
+  tdLeaveOpen = false;
+}
+function showLeaveGuard() {
+  let el = $('leaveGuard');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'leaveGuard';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-labelledby', 'leaveGuardMsg');
+    document.body.appendChild(el);
+  }
+  const msg = localPlayActive()
+    ? 'ゲームをやめてタイトルに戻りますか？'
+    : '部屋をやめてタイトルに戻りますか？';
+  el.innerHTML = `<div class="leavebox"><p id="leaveGuardMsg">${msg}</p><div class="leavebtns"><button type="button" class="big" onclick="stayInGame()">続ける</button><button type="button" class="big alt" onclick="leaveToTitle()">やめる</button></div></div>`;
+  el.classList.remove('hidden');
+  el.setAttribute('aria-hidden', 'false');
+  tdLeaveOpen = true;
+  const stay = el.querySelector('button');
+  if (stay && stay.focus) stay.focus();
+}
+
+if (!window._tdPersistBound) {
+  window._tdPersistBound = true;
+  window.addEventListener('popstate', () => {
+    if (!historyGuardActive()) return;
+    showLeaveGuard();
+    ensureHistoryGuard(true);
+  });
+  window.addEventListener('beforeunload', e => {
+    if (!historyGuardActive()) return;
+    if (localPlayActive()) saveLocalGame();
+    e.preventDefault();
+    e.returnValue = '';
+  });
+}
+
 // ===== オンライン対戦（PeerJS / WebRTC、ホストが正、ゲストには見てよい情報だけ送る） =====
 const NET = { role: null, me: 0, peer: null, conn: null, seats: [], n: 2, started: false, code: '', token: '', fxSent: 0, lastSeen: 0, status: '', pend: {}, seq: 0, timer: null, retry: null, closing: false, retries: 0, needPump: false };
 const PEER_PREFIX = 'takarabluff-v1-';
@@ -6779,7 +7010,7 @@ async function netHost() {
   NET.started = false; NET.seats = [];
   for (let i = 1; i < NET.n; i++) NET.seats.push({ seat: i, token: '', conn: null, lastSeen: 0, name: onlineNames(NET.n)[i] });
   const peer = NET.peer = new Peer(PEER_PREFIX + NET.code);
-  peer.on('open', () => { setNet('wait', '🟡 相手を待っています（部屋 ' + NET.code + '・' + NET.n + '人）'); showHostLobby(); });
+  peer.on('open', () => { setNet('wait', '🟡 相手を待っています（部屋 ' + NET.code + '・' + NET.n + '人）'); showHostLobby(); if (typeof ensureHistoryGuard === 'function') ensureHistoryGuard(true); });
   peer.on('connection', conn => hostAccept(conn));
   peer.on('disconnected', () => { if (!NET.closing && NET.peer === peer) { setNet('bad', '🟠 サーバーと再接続中…'); setTimeout(() => { try { peer.reconnect(); } catch (e) { } }, 1500); } });
   peer.on('error', e => {
@@ -6944,6 +7175,7 @@ function hostStartGame(fillCpu) {
   NET.started = true;
   G = newGame({ mode: 'online', n, cpu, names, boardN: netBoardN(NET.boardN), hideMode: !!NET.hideMode });
   resetBoardUI(); fxIdx = 0; NET.fxSent = 0;
+  if (typeof ensureHistoryGuard === 'function') ensureHistoryGuard(true);
   setNet('ok', '🟢 オンライン対戦中（部屋 ' + NET.code + '）');
   netSync(true, true);
   busy = true; playFx().then(() => { busy = false; render(); afterAction(); });
@@ -7050,6 +7282,7 @@ async function netJoin(code) {
   netClose(); waitBox('<h2>🚪 部屋 ' + esc(code) + ' に入ります…</h2><p>接続しています</p>');
   try { await loadPeerJS(); } catch (e) { showOnline('PeerJS を読み込めませんでした（インターネット接続を確認してください）'); return; }
   NET.role = 'guest'; NET.me = 1; NET.code = code; NET.retries = 0;
+  if (typeof ensureHistoryGuard === 'function') ensureHistoryGuard(true);
   try {
     const prev = sessionStorage.getItem('tdTok') || '';
     NET.token = (prev && prev.length >= 16) ? prev : genToken();
