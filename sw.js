@@ -1,6 +1,6 @@
 /* ホリバト service worker.
    CACHE_VERSION is stamped by build.sh from a hash of the published app shell. */
-const CACHE_VERSION = 'b5c0c48c03bb';
+const CACHE_VERSION = 'c8be34a78b1c';
 const CACHE = 'horibato-' + CACHE_VERSION;
 const SHELL = [
   './',
@@ -9,12 +9,8 @@ const SHELL = [
   './icon-192.png',
   './icon-512.png',
   './icon-512-maskable.png',
-  './apple-touch-icon.png'
-];
-// Script only (not signalling / WebSocket). Optional precache for offline vs-CPU.
-const PEER_CDNS = [
-  'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',
-  'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
+  './apple-touch-icon.png',
+  './peerjs.min.js'
 ];
 
 self.addEventListener('install', event => {
@@ -45,17 +41,10 @@ self.addEventListener('fetch', event => {
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  const isPeerScript = PEER_CDNS.indexOf(url.href) !== -1;
-  // Never intercept cross-origin traffic (PeerJS signalling, WebSockets, other CDNs),
-  // except the PeerJS library script itself (stale-while-revalidate).
-  if (url.origin !== self.location.origin && !isPeerScript) return;
+  // Never intercept cross-origin traffic (PeerJS signalling, WebSockets, CDNs).
+  if (url.origin !== self.location.origin) return;
   // Let the browser update this worker; do not serve sw.js from the cache.
   if (url.pathname.endsWith('/sw.js')) return;
-
-  if (isPeerScript) {
-    event.respondWith(staleWhileRevalidate(req));
-    return;
-  }
 
   const isNav = req.mode === 'navigate'
     || req.destination === 'document'
@@ -66,7 +55,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  const isShell = /\/(manifest\.webmanifest|icon-192\.png|icon-512\.png|icon-512-maskable\.png|apple-touch-icon\.png)$/.test(url.pathname);
+  const isShell = /\/(manifest\.webmanifest|icon-192\.png|icon-512\.png|icon-512-maskable\.png|apple-touch-icon\.png|peerjs\.min\.js)$/.test(url.pathname);
   if (isShell) {
     event.respondWith(cacheFirst(req));
     return;

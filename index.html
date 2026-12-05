@@ -4,6 +4,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1d2330">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com https://*.peerjs.com wss://*.peerjs.com stun:stun.l.google.com:19302 turn:0.peerjs.com:3478 turns:0.peerjs.com:443; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1009,6 +1010,8 @@ function nameWidth(s) {
 function sanitizePlayerName(s, fallback) {
   const fb = fallback == null ? 'User1' : fallback;
   let raw = String(s == null ? '' : s).replace(/[\r\n\t]+/g, ' ').trim();
+  // HTML / 属性に混ざっても壊れないよう、マークアップ用の文字は使わない
+  raw = raw.replace(/[<>&"'`\\/]/g, '');
   let out = '', w = 0;
   for (const ch of raw) {
     const cw = nameCharWidth(ch);
@@ -3523,7 +3526,7 @@ function beep(freq = 880, dur = 0.08, type = 'square', vol = 0.12, slideTo) {
 function toggleMute() { MUTE = !MUTE; try { localStorage.setItem('tdMute', MUTE ? '1' : '0'); } catch (e) {} $('muteBtn').textContent = MUTE ? '🔇 効果音：オフ' : '🔊 効果音：オン'; if (!MUTE) beep(990, .08); if (typeof bgmUnlock === 'function') bgmUnlock(); }
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 function formatCardDesc(s) {
   const t = String(s || '').trim();
   if (!t) return '';
@@ -6401,7 +6404,60 @@ document.addEventListener('DOMContentLoaded', () => {
 // ===== オンライン対戦（PeerJS / WebRTC、ホストが正、ゲストには見てよい情報だけ送る） =====
 const NET = { role: null, me: 0, peer: null, conn: null, seats: [], n: 2, started: false, code: '', token: '', fxSent: 0, lastSeen: 0, status: '', pend: {}, seq: 0, timer: null, retry: null, closing: false, retries: 0, needPump: false };
 const PEER_PREFIX = 'takarabluff-v1-';
+const PEER_JS_VER = '1.5.4';
+const PEER_JS_SRI = 'sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR';
+const NET_MAX_MSG = 64 * 1024;
+const NET_MAX_ARGS = 16;
+const HOST_MSG = new Set(['hello', 'name', 'act', 'ping']);
+const GUEST_MSG = new Set(['full', 'welcome', 'lobby', 'res', 'state', 'ping']);
 function netBoardN(v) { return (typeof clampBoardN === 'function') ? clampBoardN(v) : ((+v === 6 || +v === 8) ? +v : 10); }
+function netRandBytes(n) {
+  const buf = new Uint8Array(n);
+  if (typeof crypto !== 'undefined' && crypto.getRandomValues) crypto.getRandomValues(buf);
+  else for (let i = 0; i < n; i++) buf[i] = Math.floor(Math.random() * 256);
+  return buf;
+}
+function genToken() {
+  return Array.from(netRandBytes(16), b => b.toString(16).padStart(2, '0')).join('');
+}
+function netRateOk(bag, key, limit, windowMs) {
+  const now = Date.now();
+  const q = (bag[key] || []).filter(t => now - t < windowMs);
+  if (q.length >= limit) { bag[key] = q; return false; }
+  q.push(now); bag[key] = q; return true;
+}
+function safeNetData(d) {
+  if (d == null || typeof d !== 'object' || Array.isArray(d)) return null;
+  if (Object.prototype.hasOwnProperty.call(d, '__proto__') || Object.prototype.hasOwnProperty.call(d, 'constructor') || Object.prototype.hasOwnProperty.call(d, 'prototype')) return null;
+  try {
+    const s = JSON.stringify(d);
+    if (!s || s.length > NET_MAX_MSG) return null;
+    return JSON.parse(s, (k, v) => (k === '__proto__' || k === 'constructor' || k === 'prototype') ? undefined : v);
+  } catch (e) { return null; }
+}
+function safeActArgs(args) {
+  if (!Array.isArray(args) || args.length > NET_MAX_ARGS) return null;
+  const walk = (v, depth) => {
+    if (depth > 4) return false;
+    if (v == null) return true;
+    const t = typeof v;
+    if (t === 'string') return v.length <= 80;
+    if (t === 'number') return Number.isFinite(v);
+    if (t === 'boolean') return true;
+    if (Array.isArray(v)) return v.length <= 32 && v.every(x => walk(x, depth + 1));
+    if (t === 'object') {
+      const keys = Object.keys(v);
+      if (keys.length > 16) return false;
+      if (keys.some(k => k === '__proto__' || k === 'constructor' || k === 'prototype')) return false;
+      return keys.every(k => walk(v[k], depth + 1));
+    }
+    return false;
+  };
+  return walk(args, 0) ? args : null;
+}
+function sanitizeIncomingName(raw, fallback) {
+  return (typeof sanitizePlayerName === 'function') ? sanitizePlayerName(raw, fallback) : (String(raw == null ? '' : raw).replace(/[<>&"'`\\/]/g, '').trim() || fallback);
+}
 const ENG = { stepTo, movePath, placeTrap, playCard, dig, endTurn, setupPlace, setupDone, discardCards, tackleDir, hideTreasure };
 async function call(name, ...args) {
   if (G.mode === 'online' && NET.role === 'guest') return netRequest(name, args);
@@ -6411,8 +6467,20 @@ async function call(name, ...args) {
 }
 function loadPeerJS() {
   if (window.Peer) return Promise.resolve();
-  const urls = ['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
-  return urls.reduce((p, u) => p.catch(() => new Promise((ok, ng) => { const s = document.createElement('script'); s.src = u; s.onload = () => window.Peer ? ok() : ng(); s.onerror = ng; document.head.appendChild(s); })), Promise.reject());
+  const urls = [
+    { src: 'peerjs.min.js' },
+    { src: 'https://unpkg.com/peerjs@' + PEER_JS_VER + '/dist/peerjs.min.js', sri: PEER_JS_SRI },
+    { src: 'https://cdn.jsdelivr.net/npm/peerjs@' + PEER_JS_VER + '/dist/peerjs.min.js', sri: PEER_JS_SRI }
+  ];
+  return urls.reduce((p, u) => p.catch(() => new Promise((ok, ng) => {
+    const s = document.createElement('script');
+    s.src = u.src;
+    s.async = true;
+    if (u.sri) { s.integrity = u.sri; s.crossOrigin = 'anonymous'; }
+    s.onload = () => window.Peer ? ok() : ng(new Error('no Peer'));
+    s.onerror = () => ng(new Error('load fail'));
+    document.head.appendChild(s);
+  })), Promise.reject());
 }
 function setNet(st, text) {
   NET.status = st; const el = $('netStatus'); if (!el) return;
@@ -6437,7 +6505,18 @@ function showOnline(msg) {
   if (typeof fitTitleBlurb === 'function') fitTitleBlurb();
   setTimeout(() => { const i = $('roomIn'); if (i && innerWidth > 700) i.focus(); }, 50);
 }
-function genCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+function genCode() {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const n = A.length;
+  let s = '';
+  while (s.length < 6) {
+    const buf = netRandBytes(8);
+    for (let i = 0; i < buf.length && s.length < 6; i++) {
+      if (buf[i] < Math.floor(256 / n) * n) s += A[buf[i] % n];
+    }
+  }
+  return s;
+}
 function waitBox(html) { showOverlay(html + `<div class="ovbtns"><button class="cancel" onclick="netClose();showStart()">✖ やめる</button></div>`); }
 function onlineNames(n) { return (typeof defaultNames === 'function' ? defaultNames('online', n) : ['User1', 'User2', 'User3', 'User4'].slice(0, n)); }
 function hostPlayerName() { return (typeof currentPlayerName === 'function') ? currentPlayerName() : (typeof sanitizePlayerName === 'function' ? sanitizePlayerName((typeof playName !== 'undefined' && playName) || '', 'User1') : 'User1'); }
@@ -6525,36 +6604,51 @@ function showGuestLobby(d) {
   waitBox(`<h2>🚪 部屋 ${esc(d.code || NET.code)}</h2><p class="small">${d.n || NET.n}人対戦　盤 ${bn}×${bn}　モード ${NET.hideMode ? 'お宝隠し' : '通常（宝を探す）'}　ホストが始めるのを待っています…</p><div class="lobby">${rows.join('')}</div>`);
 }
 function hostAccept(conn) {
-  conn.on('data', d => {
-    if (!d || typeof d !== 'object') return;
-    if (d.t === 'hello') { hostHello(conn, d); return; }
+  conn.on('data', raw => {
+    const d = safeNetData(raw);
+    if (!d || !HOST_MSG.has(d.t)) return;
+    if (d.t === 'hello') {
+      if (!netRateOk(conn, '_hello', 4, 4000)) return;
+      hostHello(conn, d); return;
+    }
     const seat = NET.seats.find(s => s.conn === conn);
     if (!seat) return;
+    if (!netRateOk(seat, '_rx', 24, 2000)) return;
     seat.lastSeen = Date.now();
+    if (d.t === 'ping') return;
     if (d.t === 'name') { hostSetSeatName(seat, d.name); return; }
-    if (d.t === 'act') hostHandle(d, seat);
+    if (d.t === 'act') {
+      if (!netRateOk(seat, '_act', 10, 2000)) {
+        netSendTo(seat.conn, { t: 'res', id: (typeof d.id === 'number' && Number.isFinite(d.id)) ? d.id : 0, r: { ok: false, msg: '操作が早すぎます。少し待ってください' } });
+        return;
+      }
+      hostHandle(d, seat);
+    }
   });
   conn.on('close', () => hostConnClosed(conn));
 }
 function hostHello(conn, d) {
-  const token = String(d.token || '');
-  let seat = token ? NET.seats.find(s => s.token && s.token === token) : null;
+  const token = String((d && d.token) || '');
+  let seat = (token && token.length >= 8) ? NET.seats.find(s => s.token && s.token === token) : null;
   if (!seat) {
     if (NET.started) { conn.send({ t: 'full' }); setTimeout(() => conn.close(), 300); return; }
-    seat = NET.seats.find(s => !s.token || !(s.conn && s.conn.open));
-    if (!seat) { conn.send({ t: 'full' }); setTimeout(() => conn.close(), 300); return; }
-    // 別のゲストが使っている席は上書きしない
-    if (seat.conn && seat.conn !== conn && seat.conn.open && Date.now() - seat.lastSeen < 8000 && seat.token && seat.token !== token) {
-      const empty = NET.seats.find(s => !s.token || !(s.conn && s.conn.open));
-      if (!empty || empty === seat) { conn.send({ t: 'full' }); setTimeout(() => conn.close(), 300); return; }
-      seat = empty;
+    // 未使用の席だけ新規参加に使う。切断中の席はトークン再接続のみ（上で一致したもの）
+    seat = NET.seats.find(s => !s.token && !(s.conn && s.conn.open));
+    if (!seat) {
+      // ロビーで長時間切断した席は、時間が経てば別の人に回す
+      seat = NET.seats.find(s => !(s.conn && s.conn.open) && (Date.now() - (s.lastSeen || 0) > 20000));
+      if (seat) seat.token = '';
     }
+    if (!seat) { conn.send({ t: 'full' }); setTimeout(() => conn.close(), 300); return; }
+  }
+  if (seat.conn && seat.conn !== conn && seat.conn.open && Date.now() - seat.lastSeen < 8000 && seat.token && seat.token !== token) {
+    conn.send({ t: 'full' }); setTimeout(() => conn.close(), 300); return;
   }
   if (seat.conn && seat.conn !== conn) try { seat.conn.close(); } catch (e) { }
-  seat.conn = conn; seat.token = token || seat.token || Math.random().toString(36).slice(2);
+  seat.conn = conn; seat.token = (token && token.length >= 8) ? token : (seat.token || genToken());
   seat.lastSeen = Date.now();
   const fallback = seatDefaultName(seat.seat);
-  if (d && d.name != null) seat.name = (typeof sanitizePlayerName === 'function') ? sanitizePlayerName(d.name, fallback) : (String(d.name).trim() || fallback);
+  if (d && d.name != null) seat.name = sanitizeIncomingName(d.name, fallback);
   else if (!seat.name) seat.name = fallback;
   NET.conn = NET.seats[0] && NET.seats[0].conn; // 2人互換（先頭ゲスト）
   conn.send({ t: 'welcome', seat: seat.seat, n: NET.n, boardN: netBoardN(NET.boardN), hideMode: !!NET.hideMode, token: seat.token });
@@ -6595,7 +6689,7 @@ function hostConnClosed(conn) {
 function hostSetSeatName(seat, raw) {
   if (!seat || NET.started) return;
   const fallback = seatDefaultName(seat.seat);
-  seat.name = (typeof sanitizePlayerName === 'function') ? sanitizePlayerName(raw, fallback) : (String(raw || '').trim() || fallback);
+  seat.name = sanitizeIncomingName(raw, fallback);
   showHostLobby();
   hostBroadcastLobby();
 }
@@ -6612,7 +6706,7 @@ function hostStartGame(fillCpu) {
       if (!fillCpu && n > 2 && liveSeats().length < n - 1) { toast('まだ空きがあります。CPUで埋めるか、全員が揃うまで待ってください', 'bad'); return; }
       cpu[i] = true;
       names[i] = (typeof nextCpuName === 'function') ? nextCpuName(names) : cpuSeatName(i, n, names);
-    } else names[i] = (typeof sanitizePlayerName === 'function') ? sanitizePlayerName(s.name, names[i]) : (s.name || names[i]);
+    } else names[i] = sanitizeIncomingName(s.name, names[i]);
   }
   NET.started = true;
   G = newGame({ mode: 'online', n, cpu, names, boardN: netBoardN(NET.boardN), hideMode: !!NET.hideMode });
@@ -6632,26 +6726,32 @@ function netRematch() {
 const GUEST_OK = new Set(['stepTo', 'movePath', 'placeTrap', 'playCard', 'dig', 'endTurn', 'setupPlace', 'setupDone', 'discardCards', 'tackleDir', 'hideTreasure']);
 function hostHandle(d, seat) {
   let r;
-  const name = d.name, args = Array.isArray(d.args) ? d.args : [];
+  const name = (typeof d.name === 'string') ? d.name : '';
+  const args = safeActArgs(Array.isArray(d.args) ? d.args : []);
+  const reqId = (typeof d.id === 'number' && Number.isFinite(d.id)) ? d.id : 0;
   const i = seat.seat;
-  if (!G || G.mode !== 'online' || !GUEST_OK.has(name)) r = { ok: false, msg: '不正な操作です' };
-  else if (name === 'hideTreasure') r = (G.phase === 'hide' && G.hidePlayer === i && args[0] === i) ? ENG[name](G, ...args) : { ok: false, msg: '今はお宝を隠せません' };
-  else if (name === 'setupPlace' || name === 'setupDone') r = (G.phase === 'setup' && G.setupPlayer === i && args[0] === i) ? ENG[name](G, ...args) : { ok: false, msg: '今は準備できません' };
-  else if (name === 'discardCards') r = (G.phase === 'discard' && G.discardWho === i && args[0] === i) ? ENG[name](G, ...args) : { ok: false, msg: '今は捨て札を選べません' };
+  if (args == null || !G || G.mode !== 'online' || !GUEST_OK.has(name)) r = { ok: false, msg: '不正な操作です' };
+  else if (name === 'hideTreasure') r = (G.phase === 'hide' && G.hidePlayer === i && args[0] === i) ? tryEng(name, args) : { ok: false, msg: '今はお宝を隠せません' };
+  else if (name === 'setupPlace' || name === 'setupDone') r = (G.phase === 'setup' && G.setupPlayer === i && args[0] === i) ? tryEng(name, args) : { ok: false, msg: '今は準備できません' };
+  else if (name === 'discardCards') r = (G.phase === 'discard' && G.discardWho === i && args[0] === i) ? tryEng(name, args) : { ok: false, msg: '今は捨て札を選べません' };
   else if (!(G.cur === i && (G.phase === 'main' || G.phase === 'afterDig'))) r = { ok: false, msg: 'あなたの番ではありません' };
-  else r = ENG[name](G, ...args);
+  else r = tryEng(name, args);
   r = r || { ok: true };
   if (name === 'hideTreasure') while (G.phase === 'hide' && G.players[G.hidePlayer] && G.players[G.hidePlayer].cpu) cpuHideTreasure(G, G.hidePlayer);
   if (name === 'setupDone' || (name === 'hideTreasure' && G.phase === 'setup')) while (G.phase === 'setup' && G.players[G.setupPlayer] && G.players[G.setupPlayer].cpu) cpuSetup(G, G.setupPlayer);
   netSync();
-  netSendTo(seat.conn, { t: 'res', id: d.id, r: { ok: !!r.ok, msg: r.msg || '', result: r.result, scared: r.scared, pathFail: r.pathFail } });
+  netSendTo(seat.conn, { t: 'res', id: reqId, r: { ok: !!r.ok, msg: r.msg || '', result: r.result, scared: r.scared, pathFail: r.pathFail } });
   afterAction();
+}
+function tryEng(name, args) {
+  try { return ENG[name](G, ...args); }
+  catch (e) { return { ok: false, msg: '操作を処理できませんでした' }; }
 }
 // ゲストに見せてよい情報だけの状態
 function viewFor(i) {
   const over = G.phase === 'over';
   const S = {};
-  const hide = new Set(['rng', 'ai', 'events', 'fx', 'deck', 'discard', 'discardHist', 'heldHidden', 'removed', 'groups', 'traps', 'players', 'log', 'nextGid', 'nextId', 'metalKnow', 'secretFinder']);
+  const hide = new Set(['rng', 'ai', 'events', 'fx', 'deck', 'discard', 'discardHist', 'heldHidden', 'removed', 'groups', 'traps', 'players', 'log', 'nextGid', 'nextId', 'metalKnow', 'secretFinder', 'lastHidden', 'lastHiddenBy', 'hiddenAt', 'hideSneak']);
   for (const k in G) if (!hide.has(k)) S[k] = G[k];
   const hid = (arr, base) => arr.map((c, n) => ({ id: base - n, type: 'hidden' }));
   S.players = G.players.map((p, j) => {
@@ -6679,6 +6779,7 @@ function viewFor(i) {
   S.treasureDigs = (G.revealed || over || secret) ? (G.treasureDigs || 0) : 0;
   S.treasure = (G.revealed || over || secret) ? G.treasure : -1;
   S.sneakOn = (G.cur === i) ? !!G.sneakOn : false;
+  S.hideSneak = (G.cur === i) ? !!G.hideSneak : false;
   S.secretFinder = undefined;
   S.setupCount = Array(G.players.length).fill(0);
   if (G.cur !== i && !over) { S.twin = false; S.placedTrap = false; S.turnPlaced = 0; S.moves = 0; S.digsLeft = Math.min(1, G.digsLeft); S.path = []; S.doubleDig = false; S.sneakOn = false; }
@@ -6709,12 +6810,16 @@ function netSync(full, fresh) {
 
 // ---------- ゲスト ----------
 async function netJoin(code) {
-  code = String(code || '').toUpperCase().trim();
-  if (code.length < 4) { showOnline('部屋コードを入力してください'); return; }
+  code = String(code || '').toUpperCase().trim().replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-Z0-9]{5,6}$/.test(code)) { showOnline('部屋コードを入力してください（5〜6文字）'); return; }
   netClose(); waitBox('<h2>🚪 部屋 ' + esc(code) + ' に入ります…</h2><p>接続しています</p>');
   try { await loadPeerJS(); } catch (e) { showOnline('PeerJS を読み込めませんでした（インターネット接続を確認してください）'); return; }
   NET.role = 'guest'; NET.me = 1; NET.code = code; NET.retries = 0;
-  NET.token = sessionStorage.getItem('tdTok') || Math.random().toString(36).slice(2); sessionStorage.setItem('tdTok', NET.token);
+  try {
+    const prev = sessionStorage.getItem('tdTok') || '';
+    NET.token = (prev && prev.length >= 16) ? prev : genToken();
+    sessionStorage.setItem('tdTok', NET.token);
+  } catch (e) { NET.token = genToken(); }
   const peer = NET.peer = new Peer();
   peer.on('open', () => guestConnect());
   peer.on('disconnected', () => { if (!NET.closing && NET.peer === peer) setTimeout(() => { try { peer.reconnect(); } catch (e) { } }, 1500); });
@@ -6731,7 +6836,7 @@ function guestConnect() {
   if (!NET.peer || NET.role !== 'guest') return;
   const conn = NET.peer.connect(PEER_PREFIX + NET.code, { reliable: true, serialization: 'json' });
   conn.on('open', () => { NET.conn = conn; NET.lastSeen = Date.now(); conn.send({ t: 'hello', token: NET.token, name: hostPlayerName() }); setNet('ok', '🟢 オンライン対戦中（部屋 ' + NET.code + '）'); startHeartbeat(); });
-  conn.on('data', d => { if (conn !== NET.conn || !d) return; NET.lastSeen = Date.now(); guestData(d); });
+  conn.on('data', raw => { if (conn !== NET.conn) return; const d = safeNetData(raw); if (!d) return; NET.lastSeen = Date.now(); guestData(d); });
   conn.on('close', () => { if (conn === NET.conn && !NET.closing && NET.role === 'guest') { setNet('bad', '🔴 接続が切れました…再接続中'); toast('🔴 接続が切れました。再接続しています…', 'warn'); guestRetry(); } });
 }
 function guestRetry() {
@@ -6745,16 +6850,77 @@ function guestRetry() {
   NET.retry = setTimeout(() => { if (NET.role === 'guest' && (!NET.conn || !NET.conn.open || Date.now() - NET.lastSeen > 10000)) guestConnect(); }, 3000);
 }
 function guestData(d) {
+  if (!d || !GUEST_MSG.has(d.t)) return;
+  if (d.t === 'ping') return;
   if (d.t === 'full') { netClose(); showOnline('その部屋はもう満員です'); return; }
-  if (d.t === 'welcome') { NET.me = d.seat; NET.n = d.n || NET.n; if (d.boardN) NET.boardN = netBoardN(d.boardN); if (d.hideMode != null) NET.hideMode = !!d.hideMode; if (d.token) NET.token = d.token; return; }
-  if (d.t === 'lobby') { NET.me = d.me != null ? d.me : NET.me; NET.n = d.n || NET.n; if (d.boardN) NET.boardN = netBoardN(d.boardN); if (d.hideMode != null) NET.hideMode = !!d.hideMode; showGuestLobby(d); return; }
-  if (d.t === 'res') { const f = NET.pend[d.id]; if (f) { delete NET.pend[d.id]; f(d.r); } return; }
-  if (d.t !== 'state') return;
+  if (d.t === 'welcome') {
+    const seat = (Number.isInteger(d.seat) && d.seat >= 1 && d.seat <= 3) ? d.seat : NET.me;
+    NET.me = seat;
+    NET.n = (d.n === 3 || d.n === 4) ? d.n : (d.n === 2 ? 2 : NET.n);
+    if (d.boardN) NET.boardN = netBoardN(d.boardN);
+    if (d.hideMode != null) NET.hideMode = !!d.hideMode;
+    if (typeof d.token === 'string' && d.token.length >= 8 && d.token.length <= 80) {
+      NET.token = d.token;
+      try { sessionStorage.setItem('tdTok', NET.token); } catch (e) {}
+    }
+    return;
+  }
+  if (d.t === 'lobby') {
+    if (!Array.isArray(d.seats) || d.seats.length > 4) return;
+    NET.me = (Number.isInteger(d.me) && d.me >= 1 && d.me <= 3) ? d.me : NET.me;
+    NET.n = (d.n === 3 || d.n === 4) ? d.n : (d.n === 2 ? 2 : NET.n);
+    if (d.boardN) NET.boardN = netBoardN(d.boardN);
+    if (d.hideMode != null) NET.hideMode = !!d.hideMode;
+    d.seats = d.seats.slice(0, 4).map((s, i) => ({
+      seat: Number.isInteger(s && s.seat) ? s.seat : i,
+      name: sanitizeIncomingName(s && s.name, seatDefaultName(Number.isInteger(s && s.seat) ? s.seat : i)),
+      ready: !!(s && s.ready)
+    }));
+    showGuestLobby(d); return;
+  }
+  if (d.t === 'res') {
+    const id = (typeof d.id === 'number' && Number.isFinite(d.id)) ? d.id : null;
+    const f = id != null ? NET.pend[id] : null;
+    if (f) { delete NET.pend[id]; f(d.r && typeof d.r === 'object' ? d.r : { ok: false }); }
+    return;
+  }
+  if (d.t !== 'state' || !d.S || typeof d.S !== 'object') return;
+  const S = applyHostState(d.S);
+  if (!S) return;
   const fresh = d.fresh || !G || G.mode !== 'online';
-  const S = d.S; S.fx = (fresh || d.full) ? [] : G.fx; for (const f of d.fx) S.fx.push(f);
+  const fxIn = Array.isArray(d.fx) ? d.fx.slice(0, 80) : [];
+  S.fx = (fresh || d.full) ? [] : ((G && G.fx) || []);
+  for (const f of fxIn) if (f && typeof f === 'object') S.fx.push(f);
+  if (S.fx.length > 400) S.fx = S.fx.slice(-200);
   if (fresh || d.full) { G = S; if (typeof setBoardN === 'function') setBoardN(G.boardN); fxIdx = d.full && !d.fresh ? G.fx.length : 0; resetBoardUI(); if (d.full && !d.fresh) toast('🟢 再接続しました'); }
   else { G = S; if (typeof setBoardN === 'function') setBoardN(G.boardN); }
   netPump();
+}
+function applyHostState(raw) {
+  const S = safeNetData(raw);
+  if (!S) return null;
+  S.mode = 'online';
+  S.n = (S.n === 3 || S.n === 4) ? S.n : 2;
+  S.boardN = netBoardN(S.boardN);
+  if (Array.isArray(S.players)) {
+    S.players = S.players.slice(0, 4).map((p, i) => {
+      if (!p || typeof p !== 'object') p = {};
+      p.name = sanitizeIncomingName(p.name, 'User' + (i + 1));
+      if (!Array.isArray(p.hand)) p.hand = [];
+      if (p.hand.length > 12) p.hand = p.hand.slice(0, 12);
+      return p;
+    });
+  }
+  if (Array.isArray(S.log)) {
+    S.log = S.log.slice(-150).map(l => ({
+      turn: (l && Number.isFinite(+l.turn)) ? +l.turn : 0,
+      text: String((l && l.text) || '').slice(0, 400),
+      vis: l && l.vis
+    }));
+  }
+  delete S.rng; delete S.ai; delete S.events; delete S.secretFinder; delete S.nextId; delete S.nextGid;
+  delete S.heldHidden; delete S.lastHidden; delete S.lastHiddenBy; delete S.hiddenAt;
+  return S;
 }
 function netRequest(name, args) {
   return new Promise(res => {
