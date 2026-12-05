@@ -466,7 +466,8 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .nbtn{padding:8px 18px;background:#3a4560;border-radius:999px;font-weight:bold}
 .nbtn.on{background:linear-gradient(#f6c343,#e0a01e);color:#2a1d00;box-shadow:0 2px 0 #92400e,0 0 12px #f6c34355}
 .titleblurb{margin:0 0 10px;line-height:1.7;color:#eef1f7;font-weight:600}
-.titleblurb .tbline{display:block;white-space:nowrap}
+.tbline{display:block;white-space:nowrap}
+.onblurb{margin:0 0 12px;line-height:1.7}
 .optrow{display:flex;flex-direction:column;align-items:center;margin:7px 0 0;gap:5px;width:100%;box-sizing:border-box;background:linear-gradient(180deg,#2a3348ee,#1c2436ee);border:1px solid #f6c34344;border-radius:14px;padding:7px 10px 9px;box-shadow:inset 0 1px 0 #ffffff14,0 2px 8px #0005}
 .optlab{font-size:12px;font-weight:bold;letter-spacing:.16em;color:var(--gold);line-height:1.2;text-shadow:0 0 8px #f6c34355}
 .optrow .nbar{margin:0}
@@ -4556,7 +4557,7 @@ function showStart() {
   if (typeof bgmUnlock === 'function') bgmUnlock();
   BGM.menu = true; if (typeof bgmUpdate === 'function') bgmUpdate();
   const modeBlurb = playHideMode
-    ? '開始前に、各自がお宝を1つ隠します。<br>最後までお宝を取られなかった人が勝ち！'
+    ? '<span class="tbline">開始前に、各自がお宝を1つ隠します。</span><span class="tbline">最後までお宝を取られなかった人が勝ち！</span>'
     : '<span class="tbline">盤に埋まった宝を先に見つけた人が勝ち。</span><span class="tbline">宝は深くに埋まっているので、３回掘らないと取れないぞ。</span><span class="tbline">カードをうまく使って、誰よりも先に宝を掘りだせ！</span>';
   showOverlay(`<div class="titlehero">
     <div class="titleart" aria-hidden="true">
@@ -4597,17 +4598,28 @@ function showStart() {
   fitTitleBlurb();
 }
 function fitTitleBlurb() {
-  const p = document.querySelector('#ovbox .titleblurb');
-  if (!p) return;
-  const lines = p.querySelectorAll('.tbline');
-  if (!lines.length) return;
-  p.style.fontSize = '';
-  let size = parseFloat(getComputedStyle(p).fontSize) || 15;
-  const fits = () => [...lines].every(el => el.scrollWidth <= el.clientWidth + 1);
-  while (size > 11 && !fits()) {
-    size -= 0.25;
-    p.style.fontSize = size + 'px';
+  const groups = new Map();
+  for (const el of document.querySelectorAll('#ovbox .tbline')) {
+    const p = el.parentElement;
+    if (!p) continue;
+    if (!groups.has(p)) groups.set(p, []);
+    groups.get(p).push(el);
   }
+  for (const [p, lines] of groups) {
+    p.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(p).fontSize) || 15;
+    const maxW = () => Math.max(0, p.clientWidth);
+    const fits = () => lines.every(el => el.scrollWidth <= maxW() + 0.5);
+    let guard = 0;
+    while (size > 9 && !fits() && guard++ < 80) {
+      size = Math.max(9, size - 0.25);
+      p.style.fontSize = size + 'px';
+    }
+  }
+}
+if (!window._fitBlurbResize) {
+  window._fitBlurbResize = true;
+  window.addEventListener('resize', () => { if (typeof fitTitleBlurb === 'function') fitTitleBlurb(); });
 }
 function setPlayN(n) {
   playN = (n === 3 || n === 4) ? n : 2;
@@ -6099,11 +6111,12 @@ function netClose() {
 function showOnline(msg) {
   if (typeof bgmUnlock === 'function') bgmUnlock();
   BGM.menu = true;
-  showOverlay(`<h2>🌐 オンライン対戦</h2><p>部屋を作って部屋コードを相手に伝えるか、<br>相手から伝えられた部屋コードを入力して部屋に入ります。</p>
+  showOverlay(`<h2>🌐 オンライン対戦</h2><p class="onblurb"><span class="tbline">部屋を作って部屋コードを相手に伝えるか、</span><span class="tbline">相手から伝えられた部屋コードを入力して部屋に入ります。</span></p>
   ${msg ? `<p class="neterr">${esc(msg)}</p>` : ''}
   <div class="ovbtns"><button class="big net" onclick="netHost()">🏠 部屋を作る</button></div>
   <div class="joinrow"><input id="roomIn" maxlength="6" placeholder="部屋コード" autocomplete="off" autocapitalize="characters" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button class="big" onclick="netJoin($('roomIn').value)">🚪 部屋に入る</button></div>
   <div class="ovbtns"><button class="cancel" onclick="netClose();showStart()">← 戻る</button></div>`);
+  if (typeof fitTitleBlurb === 'function') fitTitleBlurb();
   setTimeout(() => { const i = $('roomIn'); if (i && innerWidth > 700) i.focus(); }, 50);
 }
 function genCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
