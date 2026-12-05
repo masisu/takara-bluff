@@ -9,17 +9,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ホリバト">
 <style>
-:root{--bg:#1d2330;--panel:#273043;--ink:#eef1f7;--muted:#9aa6bd;--sand:#e8d3a3;--sand2:#d9bd83;--dug:#a8834f;--p1:#3b82f6;--p2:#ef4444;--p3:#f59e0b;--p4:#10b981;--gold:#f6c343}
+:root{--bg:#1d2330;--panel:#273043;--ink:#eef1f7;--muted:#c9d4e8;--sand:#e8d3a3;--sand2:#d9bd83;--dug:#a8834f;--p1:#3b82f6;--p2:#ef4444;--p3:#f59e0b;--p4:#10b981;--gold:#f6c343}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 30% 0,#2c3550,#161b26);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;min-height:100vh}
 header{position:relative;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:8px;flex-wrap:wrap}
-h1{font-size:20px;margin:0}h1 small{font-size:12px;color:var(--muted);font-weight:normal}
+h1{font-size:20px;margin:0}h1 small{font-size:13px;color:var(--muted);font-weight:normal}
 button{font:inherit;cursor:pointer;border:none;border-radius:8px;padding:8px 12px;background:#3a4560;color:var(--ink)}
 @media (hover:hover){button:hover{filter:brightness(1.15)}}button:disabled{opacity:.4;cursor:default}
 button.primary{background:linear-gradient(#f6c343,#e0a01e);color:#2a1d00;font-weight:bold}button.cancel{background:#6b2b2b}
 main{display:flex;gap:16px;padding:0 16px 24px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
 #boardWrap{flex:0 1 600px;width:min(96vw,600px)}
 #board{display:grid;grid-template-columns:20px repeat(var(--bn, 10),1fr);gap:3px;background:#5b4426;padding:6px;border-radius:12px;box-shadow:0 8px 30px #0008}
-.lbl{color:#f3e2bd;font-size:11px;display:flex;align-items:center;justify-content:center;opacity:.8}
+.lbl{color:#f3e2bd;font-size:11px;display:flex;align-items:center;justify-content:center}
 .cell{position:relative;aspect-ratio:1;padding:0;border-radius:5px;background:var(--sand);color:#3a2a10;font-size:clamp(10px,2.6vw,15px);display:flex;align-items:center;justify-content:center;overflow:visible;box-shadow:inset 0 -3px 0 var(--sand2)}
 .cell.dug{background:var(--dug);box-shadow:inset 0 2px 6px #0006}
 .cell.path{outline:3px solid #22c55eaa;outline-offset:-3px}
@@ -82,12 +82,12 @@ main{display:flex;gap:16px;padding:0 16px 24px;flex-wrap:wrap;justify-content:ce
 .plist{display:flex;flex-direction:column;gap:4px}.pinfo{padding:5px 8px;border-radius:8px;margin-bottom:4px;border-left:5px solid}.pinfo.p1{border-color:var(--p1)}.pinfo.p2{border-color:var(--p2)}.pinfo.p3{border-color:var(--p3)}.pinfo.p4{border-color:var(--p4)}.pinfo.cpu{border-color:#7c3aed}.pinfo.pickable{outline:2px dashed var(--gold);cursor:pointer;animation:pulse 1s infinite}
 .pinfo.turnnow{background:#ffffff14}
 .badge{display:inline-block;font-size:12px;padding:1px 6px;border-radius:10px;margin-left:4px}.badge.sh{background:#0e7490}.badge.sk{background:#7f1d1d}.badge.dg{background:#b45309}
-.status{margin:6px 0 2px}.meta{font-size:12px;color:var(--muted)}.thinking{color:var(--gold);animation:pulse 1s infinite}
-#actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hint{width:100%;font-size:12px;color:var(--muted)}
+.status{margin:6px 0 2px}.meta{font-size:13px;color:var(--muted)}.thinking{color:var(--gold);animation:pulse 1s infinite}
+#actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hint{width:100%;font-size:13px;color:var(--muted)}
 h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 #hand{display:flex;flex-wrap:wrap;gap:6px}
 .card{width:76px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:10px;border:2px solid #fff3;padding:4px}
-.card .ci{font-size:26px;display:flex;align-items:center;justify-content:center;height:36px;line-height:1}.card .cn{font-size:11px;line-height:1.2;text-align:center}
+.card .ci{font-size:26px;display:flex;align-items:center;justify-content:center;height:36px;line-height:1}.card .cn{font-size:12px;line-height:1.2;text-align:center}
 .card .ci svg.molesvg{width:44px;height:32px;display:block;overflow:visible}
 .ci .mole-mound,.bc-icon .mole-mound,.flycard .mole-mound,#cardList .mole-mound,#discards .mole-mound,.detail b .mole-mound,#tip .mole-mound,.js-mole-icon .mole-mound,#guide .mole-mound,#confirmBtn .mole-mound,#prompt .mole-mound{display:none}
 .bc-icon svg.molesvg{width:clamp(64px,18vw,96px);height:auto;display:block;margin:4px auto;overflow:visible}
@@ -98,9 +98,11 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card.dsel{border-color:#fbbf24;transform:translateY(-4px);box-shadow:0 0 0 3px #f59e0b,0 6px 14px #0008}
 .card.trap,.detail.trap{background:#7f2d2d}.card.search,.detail.search{background:#1e4f86}.card.action,.detail.action{background:#256b3c}.card.defense,.detail.defense{background:#5b3a8a}.card.special,.detail.special{background:#8a6512}
 .detail{margin-top:8px;padding:8px 10px;border-radius:10px}.detail p{margin:4px 0;font-size:13px}.dbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-#oppHand{font-size:12px;color:var(--muted);margin-top:8px}.back{display:inline-block;width:12px;height:16px;background:repeating-linear-gradient(45deg,#556,#556 3px,#778 3px,#778 6px);border-radius:2px;margin-right:2px;vertical-align:middle}
-#log{max-height:260px;overflow:auto;font-size:12.5px}.le{padding:3px 0;border-bottom:1px solid #ffffff10}.le.priv{color:#fde68a}.le.sep{color:var(--muted);margin-top:4px}
-.small{font-size:12px;color:var(--muted)}
+#oppHand{font-size:13px;color:var(--muted);margin-top:8px}.back{display:inline-block;width:12px;height:16px;background:repeating-linear-gradient(45deg,#556,#556 3px,#778 3px,#778 6px);border-radius:2px;margin-right:2px;vertical-align:middle}
+#log{max-height:260px;overflow:auto;font-size:13.5px}.le{padding:3px 0;border-bottom:1px solid #ffffff10}.le.priv{color:#fde68a}.le.sep{color:var(--muted);margin-top:4px}
+.small{font-size:13px;color:var(--muted)}
+a{color:#fde68a;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+a:hover,a:focus-visible{color:#fff8d6}
 #overlay{position:fixed;inset:0;background:#0b0f18ee;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
 .ovbox{background:var(--panel);border-radius:16px;padding:22px;max-width:480px;width:100%;text-align:center;box-shadow:0 10px 40px #000}
 .ovbox h2{margin-top:0}.ovbtns{display:flex;flex-direction:column;gap:10px;margin:14px 0}.big{padding:14px;font-size:16px;background:linear-gradient(#f6c343,#e0a01e);color:#2a1d00;font-weight:bold}.big.alt{background:#3a4560;color:var(--ink)}
@@ -143,14 +145,14 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
   .wintitle{font-size:clamp(20px,7.2vw,30px);margin:4px 0 2px}
   #overlay.winov .ovbtns{gap:8px}.big{padding:12px}
 }
-.opt{font-size:13px;color:var(--muted)}.recent{text-align:left;font-size:13px;background:#0003;border-radius:8px;padding:8px}.recent ul{margin:4px 0;padding-left:18px}
+.opt{font-size:14px;color:var(--muted)}.recent{text-align:left;font-size:13px;background:#0003;border-radius:8px;padding:8px}.recent ul{margin:4px 0;padding-left:18px}
 .hidden{display:none!important}
 #help,#discardView{position:fixed;inset:0;background:#000b;z-index:60;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
-#help .ovbox,#discardView .ovbox{text-align:left;max-width:640px;font-size:14px}#help li{margin-bottom:5px}#cardList{padding-left:0;list-style:none}#cardList li{padding:6px 8px;border-radius:8px;margin-bottom:5px}
+#help .ovbox,#discardView .ovbox{text-align:left;max-width:640px;font-size:15px;color:var(--ink)}#help li{margin-bottom:5px}#cardList{padding-left:0;list-style:none}#cardList li{padding:6px 8px;border-radius:8px;margin-bottom:5px}
 .meta .discardbtn{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;margin:0 0 0 4px;min-height:36px;font-size:13px;line-height:1.2;border-radius:999px;background:#3a4560;color:#eef1f7;border:1px solid #f6c34399;vertical-align:middle}
 .dgroup,.drecent{list-style:none;padding:0;margin:0 0 12px}#discardView h3{color:var(--ink);font-size:18px}#discardView h4{margin:12px 0 6px;font-size:14px;color:var(--muted)}
 .dgroup li,.drecent li{padding:8px 10px;border-radius:8px;margin-bottom:6px;background:#1f2738;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.drecent li .dmeta{font-size:12px;color:var(--muted)}
+.drecent li .dmeta{font-size:13px;color:var(--muted)}
 #discardBody{max-height:70vh;overflow:auto;-webkit-overflow-scrolling:touch}
 #cardList li.trap{background:#7f2d2d}#cardList li.search{background:#1e4f86}#cardList li.action{background:#256b3c}#cardList li.defense{background:#5b3a8a}#cardList li.special{background:#8a6512}
 
@@ -308,7 +310,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .bigtext .bt-line{display:block;white-space:nowrap}.bigtext.purple{color:#e9d5ff;font-size:clamp(20px,6vw,44px);text-shadow:0 3px 0 #581c87,0 0 24px #a855f7}
 .bigcard{position:absolute;left:50%;top:44%;width:min(52vw,220px);padding:14px 12px;border-radius:18px;border:4px solid #fff;text-align:center;box-shadow:0 0 0 4px #0006,0 0 50px #fde68a,0 20px 50px #000a;backface-visibility:hidden}
 .bigcard.trap{background:linear-gradient(160deg,#b91c1c,#7f1d1d)}.bigcard.search{background:linear-gradient(160deg,#2563eb,#1e3a8a)}.bigcard.action{background:linear-gradient(160deg,#16a34a,#14532d)}.bigcard.defense{background:linear-gradient(160deg,#7c3aed,#4c1d95)}.bigcard.special{background:linear-gradient(160deg,#d97706,#78350f)}
-.bc-who{font-size:12px;opacity:.9}.bc-icon{font-size:clamp(48px,14vw,72px);line-height:1.2}.bc-name{font-size:clamp(17px,4.5vw,22px);font-weight:900}.bc-desc{font-size:11px;opacity:.9;margin-top:6px;line-height:1.4}
+.bc-who{font-size:13px;opacity:.95}.bc-icon{font-size:clamp(48px,14vw,72px);line-height:1.2}.bc-name{font-size:clamp(17px,4.5vw,22px);font-weight:900}.bc-desc{font-size:13px;opacity:.95;margin-top:6px;line-height:1.4;color:#f8fafc}
 .bigeye{position:absolute;left:50%;top:45%;font-size:min(42vw,280px);filter:drop-shadow(0 0 40px #a855f7)}
 .flycard{position:absolute;width:44px;height:58px;border-radius:8px;background:#7f2d2d;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 6px 16px #000a}
 .conf{position:absolute;top:0;border-radius:2px}
@@ -318,7 +320,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 #toasts{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:6px;width:min(94vw,440px);pointer-events:none}
 @media (min-width:1000px){#toasts{left:auto;right:16px;top:56px;transform:none;width:380px}}
 @media (max-width:999px){#toasts{top:auto;bottom:8px;flex-direction:column}}
-.toast{background:#0f172aee;border:2px solid #475569;border-radius:12px;padding:8px 12px;font-size:14px;box-shadow:0 6px 20px #000a;animation:tin .28s cubic-bezier(.3,1.6,.6,1)}
+.toast{background:#0f172aee;border:2px solid #475569;border-radius:12px;padding:8px 12px;font-size:14px;color:var(--ink);box-shadow:0 6px 20px #000a;animation:tin .28s cubic-bezier(.3,1.6,.6,1)}
 .toast.priv{border-color:#f6c343;background:#2a2410f2;color:#fde68a}.toast.warn{border-color:#ef4444;background:#3b0d0df2}.toast.bad{border-color:#ef4444}
 .toast.turn{text-align:center;font-weight:900;font-size:17px;background:linear-gradient(90deg,#1e3a8a,#7c3aed);border-color:#c4b5fd}
 .toast.opp{border-color:#a78bfa;background:#1e1b4bf2}
@@ -351,7 +353,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 
 .card.attack,.detail.attack,#cardList li.attack{background:#b45309}.bigcard.attack{background:linear-gradient(160deg,#f97316,#9a3412)}
 .badge.tw{background:#6d28d9}
-#tip{position:fixed;z-index:95;background:#0f172af5;border:2px solid #f6c343;border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;box-shadow:0 8px 24px #000a}
+#tip{position:fixed;z-index:95;background:#0f172af5;border:2px solid #f6c343;border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.5;color:var(--ink);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;box-shadow:0 8px 24px #000a}
 #tip.show{opacity:1;transform:none}#tip b{display:block;margin-bottom:2px;font-size:14px}
 #tip.trap{border-color:#ef4444}#tip.search{border-color:#3b82f6}#tip.action{border-color:#22c55e}#tip.defense{border-color:#a855f7}#tip.special{border-color:#f59e0b}#tip.attack{border-color:#f97316}
 table.vis{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}table.vis th,table.vis td{border:1px solid #475569;padding:6px;vertical-align:top}
@@ -363,7 +365,7 @@ table.trapsheet thead th{background:#1e293b;color:#fde68a;font-weight:800;font-s
 table.trapsheet tbody th{background:#2a2410;color:#fde68a;text-align:left;padding-left:5px;font-size:12px;font-weight:800}
 table.trapsheet td{background:#1a2230;color:#e2e8f0}
 .trapnote{font-size:12px;margin:4px 0 0;color:#cbd5e1;line-height:1.45}
-@media (max-width:700px){table.trapsheet{font-size:11px}table.trapsheet th,table.trapsheet td{padding:4px 2px}table.trapsheet thead th{font-size:10px}table.trapsheet tbody th{font-size:11px;padding-left:3px}.trapnote{font-size:11px}}
+@media (max-width:700px){table.trapsheet{font-size:12px}table.trapsheet th,table.trapsheet td{padding:4px 2px}table.trapsheet thead th{font-size:12px}table.trapsheet tbody th{font-size:12px;padding-left:3px}.trapnote{font-size:13px}}
 .hintb{font-size:13px;color:#fde68a;font-weight:bold}
 .pinfo.cpu{border-color:#7c3aed}
 
@@ -389,7 +391,7 @@ table.trapsheet td{background:#1a2230;color:#e2e8f0}
 .qghost svg{width:100%;height:100%}
 .qsum{border:1px solid #a78bfa;background:#2e1065aa}
 .qsum ol{margin:4px 0 2px 18px;padding:0;text-align:left}
-#netStatus{font-size:12px;padding:4px 8px;border-radius:10px;font-weight:bold;margin-right:4px;white-space:nowrap}
+#netStatus{font-size:13px;padding:4px 8px;border-radius:10px;font-weight:bold;margin-right:4px;white-space:nowrap}
 .net-ok{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}.net-wait{background:#713f12;color:#fde68a;border:1px solid #f59e0b}.net-bad{background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;animation:qpulse 1s infinite alternate}
 button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .roomcode{font-size:44px;font-weight:900;letter-spacing:10px;margin:10px auto;padding:8px 16px;background:#0f172a;border:3px dashed #38bdf8;border-radius:14px;display:inline-block;color:#e0f2fe;user-select:all}
@@ -407,8 +409,8 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 @keyframes dpulse{from{box-shadow:0 0 10px #f59e0b}to{box-shadow:0 0 30px #fdba74}}
 @media (max-width:700px){#guide{top:auto;bottom:calc(env(safe-area-inset-bottom) + 8px);font-size:14px}#guide.show.dogguide,#guide.show.moveguide{left:50%;right:auto;transform:translateX(-50%);top:auto;bottom:calc(env(safe-area-inset-bottom) + 118px);max-width:min(94vw,560px);text-align:center;font-size:13px}}
 .bgmbox{display:inline-flex;align-items:center;gap:4px}#bgmVol{width:70px;accent-color:#a855f7;vertical-align:middle}
-@media (max-width:700px){header{padding:6px 8px;gap:4px}header h1{font-size:17px}header>div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}header>div button{font-size:12px;padding:5px 8px}#bgmVol{width:56px}}
-.titlesub{margin:-6px 0 14px;color:var(--muted);font-weight:bold;letter-spacing:.18em}
+@media (max-width:700px){header{padding:6px 8px;gap:4px}header h1{font-size:17px}header>div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}header>div button{font-size:13px;padding:5px 8px}#bgmVol{width:56px}}
+.titlesub{margin:2px 0 0;color:#fde68a;font-weight:bold;letter-spacing:.28em;font-size:13px;text-shadow:0 0 10px #f6c34388}
 
 .cell.blowpath{outline:3px solid #38bdf8cc;outline-offset:-3px;background:#bae6fd}
 .cell.dug.blowpath{background:#7dd3fc}
@@ -462,27 +464,87 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .qmark.p4{color:#6ee7b7;text-shadow:0 0 4px #047857,0 0 2px #000}
 .nbar{display:flex;justify-content:center;gap:10px;margin:8px 0}
 .nbtn{padding:8px 18px;background:#3a4560;border-radius:999px;font-weight:bold}
-.nbtn.on{background:linear-gradient(#f6c343,#e0a01e);color:#2a1d00}
-#bbar{margin-bottom:2px}
-@media (max-width:700px){.nbar{margin:6px 0;gap:6px;flex-wrap:wrap}.nbtn{padding:8px 12px}}
+.nbtn.on{background:linear-gradient(#f6c343,#e0a01e);color:#2a1d00;box-shadow:0 2px 0 #92400e,0 0 12px #f6c34355}
+.titleblurb{margin:0 0 10px;line-height:1.7;color:#eef1f7;font-weight:600}
+.titleblurb .tbline{display:block;white-space:nowrap}
+.optrow{display:flex;flex-direction:column;align-items:center;margin:7px 0 0;gap:5px;width:100%;box-sizing:border-box;background:linear-gradient(180deg,#2a3348ee,#1c2436ee);border:1px solid #f6c34344;border-radius:14px;padding:7px 10px 9px;box-shadow:inset 0 1px 0 #ffffff14,0 2px 8px #0005}
+.optlab{font-size:12px;font-weight:bold;letter-spacing:.16em;color:var(--gold);line-height:1.2;text-shadow:0 0 8px #f6c34355}
+.optrow .nbar{margin:0}
+.rulesbtn{padding:11px 14px;font-size:15px;font-weight:bold;border-radius:10px;background:#2c364c;color:#fde68a;border:2px solid #f6c343;box-shadow:0 2px 0 #92400e}
+.rulesbtn:hover{filter:brightness(1.12)}
+.titlehero{position:relative;margin:0 0 8px;padding:2px 0 4px}
+.titleart{position:relative;width:92px;height:68px;margin:0 auto 2px}
+.title-gem{width:92px;height:68px;display:block;filter:drop-shadow(0 4px 8px #0008) drop-shadow(0 0 14px #f6c34366);animation:gemBob 2.8s ease-in-out infinite}
+.titleart .spark{position:absolute;color:#fff8d6;font-size:13px;line-height:1;pointer-events:none;animation:sparkTwinkle 1.8s ease-in-out infinite;text-shadow:0 0 8px #fff,0 0 12px #f6c343}
+.titleart .spark.s1{left:6px;top:8px;animation-delay:0s}
+.titleart .spark.s2{right:4px;top:2px;animation-delay:.6s;font-size:11px}
+.titleart .spark.s3{right:18px;bottom:10px;animation-delay:1.1s;font-size:12px}
+.titlelogo-wrap{position:relative;display:inline-block;overflow:hidden;padding:0 10px;margin:0 auto}
+.titlelogo{margin:2px 0 0;font-size:clamp(26px,7.4vw,40px);font-weight:900;letter-spacing:.04em;line-height:1.15;
+  background:linear-gradient(180deg,#fff8d6 0%,#ffe08a 28%,#f6c343 55%,#e0a01e 80%,#fff3b0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #7a4a08) drop-shadow(0 0 14px #f6c343aa);
+  position:relative}
+.titlelogo-wrap .title-shine{position:absolute;left:-30%;top:0;width:22%;height:100%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#fff8d688,transparent);transform:skewX(-22deg);
+  animation:titleShine 4.2s ease-in-out 1.2s infinite}
+#overlay.titleov{background-color:#120e0a;background-image:radial-gradient(ellipse at 50% -8%,#f6c3432e,transparent 48%),radial-gradient(circle at 50% 30%,#2a3148cc,#120e0af2 72%);overflow:auto;padding:20px;padding-top:76px;align-items:center}
+#overlay.titleov::before{content:"";position:absolute;inset:-48px;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(#0000 0 27px,#e8d3a325 27px 28px),repeating-linear-gradient(90deg,#0000 0 27px,#e8d3a325 27px 28px);
+  animation:boardShift 40s linear infinite}
+#overlay.titleov .ovbox{position:relative;z-index:1;background:linear-gradient(180deg,#323c55f5,#1e2638f7);border:1px solid #f6c34355;box-shadow:0 16px 50px #000c,0 0 0 1px #0008,0 0 36px #f6c34322;margin:0 auto}
+#overlay.titleov .ovbtns{margin:12px 0 0}
+#overlay.titleov .big{font-size:17px;padding:15px 14px;box-shadow:0 4px 0 #92400e,0 8px 22px #0006}
+#overlay.titleov .big.net{box-shadow:0 4px 0 #1e3a8a,0 8px 22px #0006}
+@keyframes gemBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes sparkTwinkle{0%,100%{opacity:.15;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(18deg)}}
+@keyframes titleShine{0%{left:-25%;opacity:0}12%{opacity:.7}28%{left:110%;opacity:0}100%{left:110%;opacity:0}}
+@keyframes boardShift{to{transform:translate(28px,28px)}}
+@media (prefers-reduced-motion:reduce){
+  .title-gem,.titleart .spark,.titlehero .title-shine,#overlay.titleov::before{animation:none!important}
+  .titleart .spark{opacity:.7}
+}
+@media (min-width:700px){
+  .optrow{flex-direction:row;align-items:center;justify-content:center;gap:12px;margin:8px 0 0;padding:8px 14px}
+  .optlab{flex:0 0 6.5em;text-align:right;letter-spacing:.1em;font-size:13px}
+  .optrow .nbar{flex:1 1 auto;justify-content:flex-start}
+  .titleart{width:110px;height:80px}
+  .title-gem{width:110px;height:80px}
+  #overlay.titleov .ovbox{padding:26px 28px}
+}
+@media (max-width:700px){
+  .nbar{margin:6px 0;gap:6px;flex-wrap:wrap}.nbtn{padding:8px 12px}
+  .optrow{margin:5px 0 0;gap:3px;padding:6px 8px 7px}
+  .optrow .nbar{margin:0}
+  .optlab{font-size:12px;letter-spacing:.12em}
+  .titleblurb{margin:0 0 6px;font-size:14px;line-height:1.65}
+  .titleart{width:72px;height:54px;margin-bottom:0}
+  .title-gem{width:72px;height:54px}
+  .titlelogo{font-size:clamp(24px,7.2vw,32px)}
+  #overlay.titleov{padding:8px 10px 12px;padding-top:92px;align-items:flex-start}
+  #overlay.titleov .ovbox{padding:14px 14px 16px;margin:0 auto}
+  #overlay.titleov .ovbtns{margin:10px 0 0;gap:8px}
+  #overlay.titleov .big{font-size:16px;padding:13px 12px}
+  .rulesbtn{font-size:14px;padding:10px 12px}
+}
 .lobby{text-align:left;margin:10px auto;max-width:320px}
 .seat{padding:6px 10px;border-left:5px solid #64748b;margin:4px 0;border-radius:6px;background:#0003}
 .seat.p1{border-color:var(--p1)}.seat.p2{border-color:var(--p2)}.seat.p3{border-color:var(--p3)}.seat.p4{border-color:var(--p4)}
 @media (max-width:700px){
   .plist.n3,.plist.n4{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-  .pinfo{font-size:11px;padding:3px 6px;margin:0;line-height:1.35}
-  .pinfo b{font-size:12px}
-  .badge{font-size:10px;padding:0 4px;margin-left:2px}
-  #log{max-height:140px;font-size:11px}
-  #oppHand{font-size:11px;line-height:1.45}
-  .status{font-size:13px}
-  .meta{font-size:11px}.meta .discardbtn{min-height:40px;padding:8px 12px}
+  .pinfo{font-size:13px;padding:3px 6px;margin:0;line-height:1.35}
+  .pinfo b{font-size:13px}
+  .badge{font-size:11px;padding:0 4px;margin-left:2px}
+  #log{max-height:140px;font-size:13px}
+  #oppHand{font-size:13px;line-height:1.45}
+  .status{font-size:14px}
+  .meta{font-size:13px}.meta .discardbtn{min-height:40px;padding:8px 12px}
   .tprog .tfrac{font-size:15px;padding:3px 8px 4px;border-width:2.5px}
   .tprog .tpip{width:9px;height:9px}
   .tbinfo{font-size:13px;padding:2px 8px}
   .tbinfo b{font-size:15px}
   .card{width:64px;height:84px}
-  .card .ci{font-size:22px;height:32px}.card .ci svg.molesvg{width:38px;height:28px}.card .cn{font-size:10px}
+  .card .ci{font-size:22px;height:32px}.card .ci svg.molesvg{width:38px;height:28px}.card .cn{font-size:12px}
   #side{flex:1 1 100%;max-width:100%}
   #boardWrap{width:min(96vw,600px)}
   .ch-name{font-size:clamp(6px,2.4vw,9px)}
@@ -4495,15 +4557,58 @@ function showStart() {
   BGM.menu = true; if (typeof bgmUpdate === 'function') bgmUpdate();
   const modeBlurb = playHideMode
     ? 'お宝隠し：開始前に各自がお宝を1つ隠し、3回掘られたら負け。最後まで3/3にならなかった人が勝ちです。'
-    : '10×10、8×8、または6×6の盤に埋まった宝を、カードと罠のかけひきで奪い合おう！';
-  showOverlay(`<h2>💎 掘り掘りバトル</h2><p class="titlesub">ホリバト</p><p>${modeBlurb}</p>
-  <div class="nbar" id="bbar">${[10, 8, 6].map(n => `<button type="button" class="nbtn${playBoardN === n ? ' on' : ''}" onclick="setPlayBoardN(${n})">${n}×${n}</button>`).join('')}</div>
-  <div class="nbar" id="nbar">${[2, 3, 4].map(n => `<button type="button" class="nbtn${playN === n ? ' on' : ''}" onclick="setPlayN(${n})">${n}人</button>`).join('')}</div>
-  <div class="nbar" id="mbar"><button type="button" class="nbtn${playHideMode ? '' : ' on'}" onclick="setPlayHideMode(false)">通常（宝を探す）</button><button type="button" class="nbtn${playHideMode ? ' on' : ''}" onclick="setPlayHideMode(true)">お宝隠し</button></div>
-  <p class="small">盤の大きさ・人数・モードを選んでから対戦方法を選んでください（あなた＋CPU、またはオンライン）。オンラインでは部屋を作った人の選択が全員に適用されます。</p>
+    : '<span class="tbline">盤に埋まった宝を先に見つけた人が勝ち。</span><span class="tbline">宝は深くに埋まっているので、３回掘らないと取れないぞ。</span><span class="tbline">カードをうまく使って、誰よりも先に宝を掘りだせ！</span>';
+  showOverlay(`<div class="titlehero">
+    <div class="titleart" aria-hidden="true">
+      <svg class="title-gem" viewBox="0 0 140 96" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="62" cy="88" rx="42" ry="8" fill="#0005"/>
+        <ellipse cx="62" cy="82" rx="40" ry="12" fill="#8a6a3a"/>
+        <ellipse cx="64" cy="79" rx="30" ry="9" fill="#e8d3a3"/>
+        <ellipse cx="50" cy="80" rx="8" ry="4" fill="#c4a36a"/>
+        <g transform="translate(18 0) rotate(-26 108 50)">
+          <rect x="106" y="4" width="6" height="48" rx="2.2" fill="#8b5a2b"/>
+          <rect x="100.5" y="2" width="17" height="13" rx="3.5" fill="none" stroke="#8b5a2b" stroke-width="4"/>
+          <rect x="100" y="48" width="18" height="8" rx="2" fill="#e0b34a"/>
+          <path d="M96 55 h26 l-4.5 22 q-8.5 10 -17 0z" fill="#e8edf3" stroke="#4b5563" stroke-width="1.2"/>
+          <path d="M101 58 l6 20 q2 1.5 4 0 l-3-20z" fill="#fff" opacity=".45"/>
+        </g>
+        <polygon points="58,8 96,40 58,80 20,40" fill="#c99218"/>
+        <polygon points="58,8 77,40 58,80 39,40" fill="#f6c343"/>
+        <polygon points="20,40 96,40 58,8" fill="#ffe9a0"/>
+        <polygon points="39,40 77,40 58,18" fill="#fff8d6"/>
+        <line x1="20" y1="40" x2="96" y2="40" stroke="#8a5a12" stroke-width="1.4"/>
+        <polygon points="46,22 48.6,30 46,38 43.4,30" fill="#fff"/>
+        <polygon points="38,30 46,32.6 54,30 46,27.4" fill="#fff"/>
+      </svg>
+      <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+    </div>
+    <div class="titlelogo-wrap"><span class="title-shine" aria-hidden="true"></span>
+    <h2 class="titlelogo">掘り掘りバトル</h2></div>
+    <p class="titlesub">ホリバト</p>
+  </div>
+  <p class="titleblurb">${modeBlurb}</p>
+  <div class="optrow"><div class="optlab">盤の大きさ</div><div class="nbar" id="bbar">${[10, 8, 6].map(n => `<button type="button" class="nbtn${playBoardN === n ? ' on' : ''}" onclick="setPlayBoardN(${n})">${n}×${n}</button>`).join('')}</div></div>
+  <div class="optrow"><div class="optlab">参加人数</div><div class="nbar" id="nbar">${[2, 3, 4].map(n => `<button type="button" class="nbtn${playN === n ? ' on' : ''}" onclick="setPlayN(${n})">${n}人</button>`).join('')}</div></div>
+  <div class="optrow"><div class="optlab">モード</div><div class="nbar" id="mbar"><button type="button" class="nbtn${playHideMode ? '' : ' on'}" onclick="setPlayHideMode(false)">通常（宝を探す）</button><button type="button" class="nbtn${playHideMode ? ' on' : ''}" onclick="setPlayHideMode(true)">お宝隠し</button></div></div>
+  <p class="small">選んだら対戦方法を選んでください。オンラインでは部屋を作った人の設定が全員に適用されます。</p>
   <div class="ovbtns"><button class="big" onclick="start('cpu')">🤖 コンピューターと対戦</button>
-  <button class="big net" onclick="showOnline()">🌐 オンライン対戦（部屋コード）</button></div>
-  <p class="small"><a href="#" onclick="$('help').classList.remove('hidden');return false;">ルールを見る</a></p>`);
+  <button class="big net" onclick="showOnline()">🌐 オンライン対戦（部屋コード）</button>
+  <button type="button" class="rulesbtn" onclick="$('help').classList.remove('hidden')">📖 ルールを見る</button></div>`);
+  $('overlay').classList.add('titleov');
+  fitTitleBlurb();
+}
+function fitTitleBlurb() {
+  const p = document.querySelector('#ovbox .titleblurb');
+  if (!p) return;
+  const lines = p.querySelectorAll('.tbline');
+  if (!lines.length) return;
+  p.style.fontSize = '';
+  let size = parseFloat(getComputedStyle(p).fontSize) || 15;
+  const fits = () => [...lines].every(el => el.scrollWidth <= el.clientWidth + 1);
+  while (size > 11 && !fits()) {
+    size -= 0.25;
+    p.style.fontSize = size + 'px';
+  }
 }
 function setPlayN(n) {
   playN = (n === 3 || n === 4) ? n : 2;
@@ -4565,8 +4670,8 @@ function refreshDiscardPile() {
   const el = $('discardView');
   if (el && !el.classList.contains('hidden')) fillDiscardPile();
 }
-function showOverlay(html) { $('ovbox').innerHTML = html; const ov = $('overlay'); ov.classList.remove('winov'); ov.classList.remove('hidden'); }
-function hideOverlay() { const ov = $('overlay'); ov.classList.add('hidden'); ov.classList.remove('winov'); }
+function showOverlay(html) { $('ovbox').innerHTML = html; const ov = $('overlay'); ov.classList.remove('winov', 'titleov'); ov.classList.remove('hidden'); }
+function hideOverlay() { const ov = $('overlay'); ov.classList.add('hidden'); ov.classList.remove('winov', 'titleov'); }
 function overButtons() {
   return `<div class="ovbtns"><button class="big" onclick="revealBoard=true;hideOverlay();render();">盤面を見る（罠も全部公開）</button>
       ${G.mode === 'online' ? (NET.role === 'host' ? '<button class="big net" onclick="netRematch()">🔁 同じ相手ともう一度</button>' : '<p class="small">部屋を作った人が「もう一度」を押すと次のゲームが始まります</p>') : ''}
@@ -4613,7 +4718,7 @@ function showGameOver() {
       ${hideTreasureSummary()}
       ${overButtons()}
     </div>`;
-    ov.classList.add('winov'); ov.classList.remove('hidden');
+    ov.classList.add('winov'); ov.classList.remove('hidden', 'titleov');
     if (!winFxDone) {
       winFxDone = true;
       confetti(ov);
@@ -4632,7 +4737,7 @@ function showGameOver() {
       <p class="winwhere">宝は <b>${cellName(G.treasure)}</b> に埋まっていました。</p>
       ${overButtons()}
     </div>`;
-  ov.classList.add('winov'); ov.classList.remove('hidden');
+  ov.classList.add('winov'); ov.classList.remove('hidden', 'titleov');
   if (!winFxDone) {
     winFxDone = true;
     confetti(ov);
@@ -6049,7 +6154,7 @@ function showHostLobby() {
   const start = need === 0 ? `<button class="big net" onclick="hostStartGame(false)">▶ ゲームを始める</button>` : `<p class="small">⏳ 参加者を待っています（${liveSeats().length}/${NET.n - 1}人参加）</p>`;
   waitBox(`<h2>🏠 部屋を作りました</h2><p>この<b>部屋コード</b>を相手に伝えてください：</p><div class="roomcode" id="roomCode">${NET.code}</div>
     <p class="small">${NET.n}人対戦　盤 ${netBoardN(NET.boardN)}×${netBoardN(NET.boardN)}　モード ${NET.hideMode ? 'お宝隠し' : '通常（宝を探す）'}</p>
-    <div class="nbar" id="hmodebar">${['通常（宝を探す）', 'お宝隠し'].map((lab, i) => `<button type="button" class="nbtn${!!NET.hideMode === !!i ? ' on' : ''}" onclick="setNetHideMode(${!!i})">${lab}</button>`).join('')}</div>
+    <div class="optrow"><div class="optlab">モード</div><div class="nbar" id="hmodebar">${['通常（宝を探す）', 'お宝隠し'].map((lab, i) => `<button type="button" class="nbtn${!!NET.hideMode === !!i ? ' on' : ''}" onclick="setNetHideMode(${!!i})">${lab}</button>`).join('')}</div></div>
     <div class="lobby">${rows.join('')}</div>
     <div class="ovbtns"><button class="big" onclick="copyCode()">📋 コードをコピー</button>${fill}${need === 0 ? start : ''}</div>${need === 0 ? '' : start}`);
 }
