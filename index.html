@@ -239,6 +239,10 @@ a:hover,a:focus-visible{color:#fff8d6}
 .wintitle{margin:6px 0 4px;font-size:clamp(22px,7vw,36px);color:#fde68a;text-shadow:0 0 18px #facc15,0 2px 0 #78350f,0 0 40px #f59e0b;animation:wintitlein .6s .25s both}
 .winwhere{margin:0 0 4px;color:#fef3c7;font-weight:bold}
 #overlay.winov .ovbtns{position:relative;z-index:4;margin:10px 0 0}
+.hiderace h2{margin:0 0 10px;color:#fde68a;text-shadow:0 0 12px #facc15}
+.hiderace p{margin:0 0 8px;font-size:16px;line-height:1.7;color:var(--ink)}
+.hideracebanner{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#3f2f0c;border:1px solid #f6c34399;color:#fde68a;font-size:13px;font-weight:800;line-height:1.5}
+
 @keyframes winspin{to{transform:rotate(360deg)}}
 @keyframes winglow{from{opacity:.65;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
 @keyframes winzoom{0%{transform:scale(.18) translateY(48px);opacity:0}55%{transform:scale(1.16) translateY(-10px);opacity:1}78%{transform:scale(.94) translateY(4px)}100%{transform:scale(1) translateY(0)}}
@@ -859,6 +863,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li>各お宝も3回掘られます。<br>1/3・2/3ではまだ脱落せず、<b>3/3</b>で負けます。<br>自分のお宝を掘っても数えます。</li>
 <li>公開の1/3でマスが公開されます。<br>こっそり掘りの1/3は、自分にだけ見えます。<br>3/3の負けは全員に公開されます。</li>
 <li>最後まで3/3にならなかった1人の勝ち。<br>同時に3/3になったら引き分けです。<br>800ターン超は、まだ3/3でない人の勝ちです。</li>
+<li>残った全員が同じマスに宝を隠しているときは、そのマスを先に3/3まで掘りきった人の勝ちです。<br>その状況になったとき（4人全員が同じマスなら隠し終わった直後）に説明を表示します。<br>持ち主でない人がそのマスを3/3まで掘った場合は、そのマスの持ち主は全員負けです。</li>
 <li>探知は、まだ0/3の相手のお宝だけを見ます。</li>
 </ul>
 
@@ -1289,6 +1294,9 @@ function newGame(opts = {}) {
   G.hideFoundThis = [];
   G.hideDeferWin = 0;
   G.hideSneak = false;
+  G.hideRaceAnnounced = false;
+  G.hideRaceCell = -1;
+  G.hideRaceWin = false;
   G.winners = null;
   const starts = startCells(n, bn);
   for (let i = 0; i < n; i++) G.players[i].pos = starts[i];
@@ -1297,7 +1305,7 @@ function newGame(opts = {}) {
     G.treasureDigs = 0;
     G.revealed = false;
     G.phase = 'hide';
-    log(G, 'お宝隠し：ゲーム開始前に、各自が自分のお宝を1つ隠します。お宝は3回掘られたら負け、最後まで3/3にならなかった人が勝ちです。');
+    log(G, 'お宝隠し：ゲーム開始前に、各自が自分のお宝を1つ隠します。お宝は3回掘られたら負け、最後まで3/3にならなかった人が勝ちです。残った全員が同じマスに隠しているときは、そのマスを先に3/3まで掘りきった人の勝ちです。');
   } else {
     const cands = candidateCells(G);
     G.treasure = cands[Math.floor(rng() * cands.length)];
@@ -1536,6 +1544,34 @@ function setupDone(G, i) { useGame(G);
 /* engine: hide-mode (お宝隠し) rules and CPU */
 function isHideMode(G) { return !!(G && G.hideMode); }
 function hideAlive(G) { useGame(G); return G.players.filter(p => !p.out && p.treasure >= 0); }
+const HIDE_RACE_MSG = '残った全員が同じマスに宝を隠しています。このマスを先に3/3まで掘りきった人の勝ちです！';
+function hideSharedRaceCell(G) {
+  useGame(G);
+  if (!G || !G.hideMode || G.phase === 'over' || G.phase === 'hide') return -1;
+  const alive = hideAlive(G);
+  if (alive.length < 2) return -1;
+  const k = alive[0].treasure;
+  if (!Number.isInteger(k) || k < 0) return -1;
+  return alive.every(p => p.treasure === k) ? k : -1;
+}
+function maybeAnnounceHideRace(G) {
+  useGame(G);
+  if (!G.hideMode || G.hideRaceAnnounced || G.phase === 'over' || G.phase === 'hide') return false;
+  const k = hideSharedRaceCell(G);
+  if (k < 0) return false;
+  G.hideRaceAnnounced = true;
+  G.hideRaceCell = k;
+  const alive = hideAlive(G);
+  const everyone = G.players.map(p => p.i);
+  for (const p of alive) {
+    p.foundPublic = true;
+    p.knownBy = [...new Set((p.knownBy || [p.i]).concat(everyone))];
+  }
+  log(G, `💎 ${HIDE_RACE_MSG}（${cellName(k)}）`);
+  fx(G, 'hideRace', { k, owners: alive.map(p => p.i), text: HIDE_RACE_MSG });
+  pubEvent(G, { type: 'hideRace', k, owners: alive.map(p => p.i) });
+  return true;
+}
 function hideLivingOthers(G, i) { return livingOthers(G, i); }
 function visibleHideTreasures(G, i) {
   useGame(G);
@@ -1569,6 +1605,7 @@ function finishHideToSetup(G) { useGame(G);
   G.phase = 'setup';
   G.setupPlayer = 0;
   log(G, '全員がお宝を隠しました。準備フェーズ：手札の罠を好きなマスに仕掛けて置けます。');
+  maybeAnnounceHideRace(G);
 }
 function hideTreasure(G, i, k) { useGame(G);
   if (!G.hideMode || G.phase !== 'hide') return { ok: false, msg: '今はお宝を隠せません' };
@@ -1641,13 +1678,17 @@ function checkHideWin(G) { useGame(G);
     log(G, found.length
       ? `引き分け：残っていたお宝が同時に3/3になった（${names}）`
       : '引き分け：3/3になっていないお宝がなくなった');
+    return;
   }
+  maybeAnnounceHideRace(G);
 }
 function applyHideDig(G, k, who, sneakOn) { useGame(G);
   // お宝隠しは通常と同じく 0→1→2→3。脱落は 3/3 だけ。
   // こっそり掘り：1/3・2/3 は発見者と持ち主だけに見え、脱落しない。
   // こっそりで 3/3 になったときだけ、負けもマスも全員に公開する。
+  // 残った全員が同じマスのときは、そのマスを先に 3/3 まで掘りきった人が勝ち（脱落ではない）。
   const sneak = !!(sneakOn || G.hideSneak);
+  const racing = hideSharedRaceCell(G) === k;
   const hits = G.players.filter(p => p.treasure === k && !p.out && (p.treasureDigs || 0) < 3);
   if (!hits.length) {
     const already = G.players.some(p => p.treasure === k && (p.out || (p.treasureDigs || 0) >= 3) && p.foundPublic);
@@ -1665,16 +1706,36 @@ function applyHideDig(G, k, who, sneakOn) { useGame(G);
     maxN = Math.max(maxN, p.treasureDigs);
     p.knownBy = [...new Set((p.knownBy || [p.i]).concat([who, p.i]))];
     if (p.treasureDigs >= 3) {
-      p.out = true;
       p.foundPublic = true;
-      G.hideFoundThis.push(p.i);
-      becameOut.push(p);
+      if (racing && hits.some(h => h.i === who)) {
+        // レース中は掘った人の勝ち。ここではまだ脱落処理しない。
+      } else {
+        p.out = true;
+        G.hideFoundThis.push(p.i);
+        becameOut.push(p);
+      }
     } else if (!sneak || wasPublic) {
       p.foundPublic = true;
     }
   }
   // 同じマスが公開になったら、そこに重なっているお宝も場所は公開（掘り回数は各自）
   if (hits.some(p => p.foundPublic || p.out)) for (const p of hits) p.foundPublic = true;
+  if (racing && maxN >= 3 && hits.some(p => p.i === who)) {
+    const winner = G.players[who];
+    G.hideRaceWin = true;
+    G.hideRaceCell = k;
+    G.winner = who;
+    G.winners = [who];
+    G.phase = 'over';
+    for (const p of hits) {
+      if (p.i !== who) { p.out = true; p.foundPublic = true; }
+    }
+    fx(G, 'hideFound', { k, who, owners: owners.slice(), n: maxN, sneak: false, publicCell: true, out: false, hideRaceWin: true });
+    fx(G, 'win', { who, hide: true, hideRace: true });
+    log(G, `🏆 ${winner.name}が${cellName(k)}を先に3/3まで掘りきった！ ${winner.name}の勝ち`);
+    pubEvent(G, { type: 'hideFound', k, who, owners: owners.slice(), n: maxN, sneak: !!sneak, publicCell: true, out: false, hideRaceWin: true });
+    return;
+  }
   const publicNow = hits.some(p => p.foundPublic);
   const know = [...new Set([who].concat(owners))];
   const namesOf = arr => arr.map(p => p.name).join('・');
@@ -1738,7 +1799,7 @@ function aiUpdateHide(G, i) { useGame(G);
   const ai = G.ai[i]; if (!ai) return;
   ai.finish = ai.finish || {};
   const own = G.players[i].treasure;
-  if (own >= 0) ai.cand[own] = false;
+  if (own >= 0 && hideSharedRaceCell(G) < 0) ai.cand[own] = false;
   for (; ai.ev < G.events.length; ai.ev++) {
     const e = G.events[ai.ev];
     if (e.type === 'dig' || e.type === 'hideMiss') {
@@ -1780,11 +1841,13 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
   const ai = G.ai[i] || (G.ai[i] = aiInit(G, i));
   const me = G.players[i];
   const own = me.treasure;
-  if (own >= 0) ai.cand[own] = false;
+  const raceK = hideSharedRaceCell(G);
+  const racing = raceK >= 0;
+  if (own >= 0 && !racing) ai.cand[own] = false;
   const has = t => me.hand.find(c => c.type === t);
   const left = () => MAX_USE - (G.used || 0);
   const use = (t, arg) => { const c = has(t); if (!c || left() <= 0) return { ok: false }; return playCard(G, c.id, arg); };
-  const candList = () => { const a = []; ai.cand.forEach((v, k) => { if (v && k !== own) a.push(k); }); return a; };
+  const candList = () => { const a = []; ai.cand.forEach((v, k) => { if (v && (k !== own || racing)) a.push(k); }); return a; };
   const danger = k => (ai.risk[k] || 0) + ((ai.avoid && ai.avoid[k]) || 0) * 0.4 + (ownTrapOf(G, i, k, 'step') ? 3 : 0);
   const ddanger = k => (ai.drisk[k] || 0) + (ownTrapOf(G, i, k, 'dig') ? 3 : 0);
   const living = hideLivingOthers(G, i);
@@ -1799,7 +1862,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
     const out = [];
     for (const key of Object.keys(ai.finish || {})) {
       const k = +key, rec = ai.finish[k];
-      if (k !== own && rec && (rec.n || 0) < 3) out.push(k);
+      if ((k !== own || racing) && rec && (rec.n || 0) < 3) out.push(k);
     }
     return out;
   };
@@ -1816,7 +1879,8 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
   }
 
   const scoreHunt = k => {
-    if (k === own) return -1e9;
+    if (k === own && !racing) return -1e9;
+    if (racing && k === raceK) return 1e8 - man(me.pos, k);
     let sc = (ai.heat[k] || 0) * 20 + 8;
     const r = R(k), c = C(k);
     if (r === 0 || c === 0 || r === N - 1 || c === N - 1) sc += 6;
@@ -1827,6 +1891,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
     return sc;
   };
   const chooseTarget = () => {
+    if (racing) return raceK;
     // 公開された 1/3・2/3（または自分がこっそり見つけたマス）を優先して 3/3 まで掘る
     const fl = finishList();
     if (fl.length) {
@@ -1837,7 +1902,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
     if (!cl.length) {
       // 候補が尽きたら、自分のお宝以外の未掘マスへ（他者のお宝は見ない）
       const rest = [];
-      for (let k = 0; k < N * N; k++) if (k !== own) rest.push(k);
+      for (let k = 0; k < N * N; k++) if (k !== own || racing) rest.push(k);
       return rest.length ? rest[Math.floor(G.rng() * rest.length)] : me.pos;
     }
     cl.sort((a, b) => scoreHunt(b) - scoreHunt(a));
@@ -1959,18 +2024,18 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
   const nineCells = around(me.pos);
   const isFinish = k => k !== own && ai.finish && ai.finish[k] && (ai.finish[k].n || 0) < 3;
   const nineCands = nineCells.filter(k => k !== own && (ai.cand[k] || isFinish(k)));
-  const nineHitsOwn = own >= 0 && nineCells.includes(own) && !me.out;
+  const nineHitsOwn = own >= 0 && nineCells.includes(own) && !me.out && !racing;
   const nineFinish = nineCands.filter(k => isFinish(k));
   const wantNine = has('nine') && left() >= 1 && !G.stunned && G.phase === 'main' && !nineHitsOwn && (nineFinish.length >= 1 || nineCands.length >= 2);
-  let willDig = me.pos !== own && !me.out && (!!ai.cand[me.pos] || isFinish(me.pos));
+  let willDig = (me.pos !== own || racing) && !me.out && (racing && me.pos === raceK || !!ai.cand[me.pos] || isFinish(me.pos));
   if (willDig && !isFinish(me.pos) && ddanger(me.pos) > 0.7 && candList().length > 4) willDig = false;
 
   if (wantNine && left() >= 1) { use('nine'); await wait(); }
   else if (willDig && G.digsLeft > 0 && (G.phase === 'main' || G.phase === 'afterDig')) {
     if (isFinish(me.pos) && (ai.finish[me.pos].n || 0) === 1 && has('double') && left() >= 1 && G.phase === 'main') { use('double'); await wait(); }
     else if (has('sneak') && left() >= 1 && G.phase === 'main' && !isFinish(me.pos) && candList().length <= 8) { use('sneak'); await wait(); }
-    if (alive() && canDigAt(G, me.pos) && me.pos !== own) { dig(G, me.pos); await wait(); }
-    if (alive() && isFinish(me.pos) && G.digsLeft > 0 && canDigAt(G, me.pos) && me.pos !== own && G.phase !== 'over') { dig(G, me.pos); await wait(); }
+    if (alive() && canDigAt(G, me.pos) && (me.pos !== own || racing)) { dig(G, me.pos); await wait(); }
+    if (alive() && isFinish(me.pos) && G.digsLeft > 0 && canDigAt(G, me.pos) && (me.pos !== own || racing) && G.phase !== 'over') { dig(G, me.pos); await wait(); }
   }
   if (alive()) endTurn(G);
 }
@@ -3968,7 +4033,7 @@ async function cpuTurn(G, i, wait) {
   if (alive()) endTurn(G);
 }
 if (typeof module !== 'undefined') {
-  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, x2Room, canAddX2Copies, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, x2Room, canAddX2Copies, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -5243,6 +5308,13 @@ async function runFx(e) {
       render();
       await sleep(T(200)); break;
     }
+    case 'hideRace': {
+      const msg = e.text || (typeof HIDE_RACE_MSG === 'string' ? HIDE_RACE_MSG : '残った全員が同じマスに宝を隠しています。このマスを先に3/3まで掘りきった人の勝ちです！');
+      toast(msg, 'gold');
+      if (typeof maybeShowHideRaceNotice === 'function') maybeShowHideRaceNotice();
+      await sleep(T(200));
+      break;
+    }
     case 'draw': {
       await bigText('引き分け', 'silver', 1400); break;
     }
@@ -5626,7 +5698,7 @@ function start(mode) {
   const rng = (typeof mulberry32 === 'function') ? mulberry32(seed) : Math.random;
   if (mode === 'cpu' && typeof clearLocalSave === 'function') clearLocalSave();
   G = newGame({ mode, n: playN, boardN: playBoardN, hideMode: !!playHideMode, cpu: cpuFlags, names, rng });
-  shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [] }; revealBoard = false; fxIdx = 0; winFxDone = false;
+  shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [], hideRaceSeen: false }; revealBoard = false; fxIdx = 0; winFxDone = false;
   dispPos = G.players.map(p => p.pos);
   $('toasts').innerHTML = '';
   hideOverlay(); render(); buildChars(); syncChars();
@@ -5849,7 +5921,9 @@ function showGameOver() {
       <div class="winfx" aria-hidden="true"><div class="winrays"></div><div class="winglow"></div></div>
       <div class="winhero">${charWinSVG(kind, p.cpu)}<div class="winspark" aria-hidden="true">${sparks}</div></div>
       <h2 class="wintitle">🎉 ${esc(p.name)}の勝利！</h2>
-      <p class="winwhere">最後までお宝は3回掘られませんでした。</p>
+      <p class="winwhere">${G.hideRaceWin
+        ? `同じマスに隠していたお宝を、先に3/3まで掘りきった勝ちです${G.hideRaceCell >= 0 ? '（' + cellName(G.hideRaceCell) + '）' : ''}。`
+        : '最後までお宝は3回掘られませんでした。'}</p>
       ${hideTreasureSummary()}
       ${overButtons()}
     </div>`;
@@ -5880,6 +5954,30 @@ function showGameOver() {
     if (typeof burst === 'function') burst(window.innerWidth / 2, Math.min(window.innerHeight * 0.34, 280), 28, [], { emoji: ['✨', '💎', '⭐', '🌟'], spread: 150, up: 130, esize: 22, dur: 1700, layer: ov, fall: 50 });
   }
   if (typeof bgmUpdate === 'function') bgmUpdate();
+}
+
+function maybeShowHideRaceNotice() {
+  if (!G || !G.hideMode || G.phase === 'over' || G.phase === 'hide') return;
+  if (!G.hideRaceAnnounced && typeof maybeAnnounceHideRace === 'function') maybeAnnounceHideRace(G);
+  if (!G.hideRaceAnnounced) return;
+  if (ui && ui.hideRaceSeen) return;
+  const ov = $('overlay');
+  if (ov && !ov.classList.contains('hidden') && (ov.classList.contains('winov') || ov.classList.contains('titleov'))) return;
+  const k = (G.hideRaceCell != null && G.hideRaceCell >= 0) ? G.hideRaceCell : (typeof hideSharedRaceCell === 'function' ? hideSharedRaceCell(G) : -1);
+  const cell = (k >= 0 && typeof cellName === 'function') ? cellName(k) : '';
+  const msg = (typeof HIDE_RACE_MSG === 'string') ? HIDE_RACE_MSG : '残った全員が同じマスに宝を隠しています。このマスを先に3/3まで掘りきった人の勝ちです！';
+  showOverlay(`<div class="hiderace">
+    <h2>💎 同じマスの勝負！</h2>
+    <p>${msg}</p>
+    ${cell ? `<p class="winwhere">対象のマス：<b>${esc(cell)}</b></p>` : ''}
+    <div class="ovbtns"><button type="button" class="big" onclick="dismissHideRaceNotice()">わかった</button></div>
+  </div>`);
+  if (ui) ui.hideRaceSeen = true;
+}
+function dismissHideRaceNotice() {
+  if (ui) ui.hideRaceSeen = true;
+  hideOverlay();
+  if (typeof render === 'function') render();
 }
 
 /* ---- src/ui/05-panels.js ---- */
@@ -6000,7 +6098,7 @@ function render() {
     const ov = $('overlay');
     const already = ov && !ov.classList.contains('hidden') && (ov.classList.contains('winov') || (G.winner < 0 && ($('ovbox').innerText || '').includes('引き分け')));
     if (!already) showGameOver();
-  }
+  } else if (typeof maybeShowHideRaceNotice === 'function') maybeShowHideRaceNotice();
 }
 function treasureGoldSVG(n) {
   const stage = n >= 2 ? 2 : 1;
@@ -6207,7 +6305,9 @@ function renderInfo(v) {
   if (G.hideMode) {
     const aliveN = G.players.filter(p => !p.out).length;
     const outN = G.players.length - aliveN;
+    const raceK = typeof hideSharedRaceCell === 'function' ? hideSharedRaceCell(G) : -1;
     tbadge = `<span class="tbinfo">💎 お宝隠し　生存 <b>${aliveN}</b>人${outN ? '／脱落 ' + outN + '人' : ''}</span>`;
+    if (raceK >= 0) tbadge += `<div class="hideracebanner">💎 同じマスの勝負！先に3/3まで掘りきった人の勝ち（${cellName(raceK)}）</div>`;
   } else {
     const tShow = typeof shownTreasure === 'function' ? shownTreasure() : { revealed: !!(G.revealed || G.phase === 'over'), n: G.treasureDigs || 0, k: (G.revealed || G.phase === 'over') ? G.treasure : -1 };
     tbadge = tShow.revealed
@@ -7404,7 +7504,7 @@ function resumeLocalGame() {
   playN = G.n || 2;
   playBoardN = (typeof clampBoardN === 'function' ? clampBoardN(G.boardN) : (G.boardN || 10));
   playHideMode = !!G.hideMode;
-  shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [] }; revealBoard = false;
+  shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [], hideRaceSeen: false }; revealBoard = false;
   fxIdx = (G.fx && G.fx.length) || 0; winFxDone = false;
   dispPos = G.players.map(p => p.pos);
   const t = $('toasts'); if (t) t.innerHTML = '';
@@ -7857,7 +7957,8 @@ function viewFor(i) {
     const o = Object.assign({}, p, { hand: (j === i || over) ? p.hand.map(c => ({ id: c.id, type: c.type })) : hid(p.hand, -1 - j * 40) });
     if (j !== i && !over) { o.stoneUntil = -1; o.shieldUntil = -1; o.stepShieldUntil = -1; o.digShieldUntil = -1; o.beigomaUntil = -1; o.beigomaRevealedUntil = -1; } // 未公開の漬物石・シールド・人間独楽は本人以外に期限を見せない
     if (G.hideMode) {
-      const canSee = over || j === i || p.foundPublic || (p.knownBy || []).includes(i);
+      const raceK = (G.hideRaceCell != null && G.hideRaceCell >= 0) ? G.hideRaceCell : -1;
+      const canSee = over || j === i || p.foundPublic || (p.knownBy || []).includes(i) || (raceK >= 0 && !p.out && p.treasure === raceK);
       if (!canSee) { o.treasure = -1; o.treasureDigs = 0; }
       o.out = !!p.out;
       o.foundPublic = !!(over || p.foundPublic);
