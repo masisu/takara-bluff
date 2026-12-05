@@ -119,7 +119,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card .ci svg.stonesvg{width:40px;height:22px;display:block;overflow:visible}
 .card .ci svg.wingsvg{width:48px;height:36px;display:block;overflow:visible}
 .card .ci svg.typhoonsvg{width:40px;height:32px;display:block;overflow:visible}
-.card .ci svg.beigomasvg{width:40px;height:30px;display:block;overflow:visible}
+.card .ci svg.beigomasvg{width:30px;height:36px;display:block;overflow:visible}
 .card .ci .tornadoico{font-size:28px;line-height:1;display:block}
 .card .ci .typhoonico{display:block;position:relative;width:40px;height:32px}
 .card .ci .typhoonico .t-back{position:absolute;top:8px;font-size:16px;line-height:1}
@@ -145,8 +145,8 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 }
 #cardList .tornadoico,#discards .tornadoico,.detail b .tornadoico,#tip b .tornadoico,.js-tornado-icon .tornadoico,
 #guide .tornadoico,#confirmBtn .tornadoico,#prompt .tornadoico,.badge .tornadoico,#log .tornadoico,.pop .tornadoico,.toast .tornadoico{font-size:1.15em}
-#cardList svg.beigomasvg,#discards svg.beigomasvg,.detail b svg.beigomasvg,#tip b svg.beigomasvg,.js-beigoma-icon svg.beigomasvg{width:1.35em;height:1.05em;display:inline-block;vertical-align:-0.2em;overflow:visible}
-.badge svg.beigomasvg,#log svg.beigomasvg,.pop svg.beigomasvg,.toast svg.beigomasvg{width:1.25em;height:.95em;display:inline-block;vertical-align:-0.18em;overflow:visible}
+#cardList svg.beigomasvg,#discards svg.beigomasvg,.detail b svg.beigomasvg,#tip b svg.beigomasvg,.js-beigoma-icon svg.beigomasvg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
+.badge svg.beigomasvg,#log svg.beigomasvg,.pop svg.beigomasvg,.toast svg.beigomasvg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
 .card .ci svg.tacklesvg{width:38px;height:32px;display:block;overflow:visible}
 .card .ci .x2ico{position:absolute;right:1px;bottom:1px;font-size:11px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 1px #000;line-height:1;pointer-events:none}
 .bc-icon{position:relative}
@@ -178,7 +178,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .char.stoned .ch-stone{display:block}
 .char .ch-wing{bottom:68%;width:36px;height:30px}
 .char.winging .ch-wing{display:block;animation:wingflap .28s ease-in-out infinite alternate}
-.char .ch-beigoma{bottom:64%;width:26px;height:20px}
+.char .ch-beigoma{bottom:62%;width:24px;height:29px}
 .char.beigoma .ch-beigoma{display:block}
 .char .ch-stone svg,.char .ch-wing svg,.char .ch-beigoma svg{width:100%;height:100%;display:block;overflow:visible}
 
@@ -917,7 +917,7 @@ const CARD_DEFS = {
   dog:     { name: 'ここ掘れワンワン', cat: 'special', icon: '🐶', desc: '選んだマスまで道をなぞるか、曲がり角をクリックして歩かせ、1回掘らせる。道中の👣踏む罠に足を取られると失敗し、カードは捨て札へ行く。成功するとターン終了。失敗してもターンは終わらず、残りの移動と掘りができる。ルートは歩き始めてから公開される。' },
   mole:    { name: 'モグラ', cat: 'special', icon: '', desc: '選んだマスまで道をなぞって掘り進み、1回掘る。道中（出発マスと終点を除く）の⛏️掘る罠に引っかかると失敗する。道中の👣踏む罠には引っかからず、罠はそのまま残る。成功するとターン終了。ルートは動き始めてから公開される。' },
   sneak:  { name: 'こっそり掘り', cat: 'special', icon: '🤫', desc: 'このあとのふつうの掘りを隠す。まだ未発見の宝を掘って1/3になったときだけ、発見は自分にだけ見える。すでに1/3や2/3のマス、宝がないマスは隠さない。使ったことは相手に見えない。' },
-  beigoma:{ name: 'ベーゴマ', cat: 'special', icon: '', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。1回弾き返すと消える。使ったことは非公開で、弾き返したとき初めて公開される。' },
+  beigoma:{ name: '人間独楽', cat: 'special', icon: '', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。1回弾き返すと消える。使ったことは非公開で、弾き返したとき初めて公開される。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。' },
   typhoon: { name: '台風', cat: 'attack', icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
 
@@ -2389,7 +2389,7 @@ function settleBeigoma(G, who, from, opt) { useGame(G);
   const dr = -Math.sign(R(here) - R(from)), dc = -Math.sign(C(here) - C(from));
   consumeBeigoma(G, owner);
   fx(G, 'beigoma', { who: owner.i, target: who, from, to: here, dr, dc, n: BEIGOMA_RANGE });
-  log(G, `🌀 ${owner.name}のベーゴマが高速回転！${p.name}をやってきた方向へ${BEIGOMA_RANGE}マス弾き飛ばす`);
+  log(G, `🌀 ${owner.name}の人間独楽が高速回転！${p.name}をやってきた方向へ${BEIGOMA_RANGE}マス弾き飛ばす`);
   launchBeigomaVictim(G, owner, who, dr, dc, (opt && opt.depth) || 0, 'arrive');
   return true;
 }
@@ -2410,7 +2410,7 @@ function settleBeigomaSameCell(G, me, depth) { useGame(G);
     const d = dirDelta(dir);
     const dr = d ? d[0] : 0, dc = d ? d[1] : 0;
     const label = (DIR_LABEL && DIR_LABEL[dir]) || dir || '';
-    log(G, `🌀 ${owner.name}のベーゴマが高速回転！同じマスにいた${o.name}を${label}へ${BEIGOMA_RANGE}マス弾き飛ばす`);
+    log(G, `🌀 ${owner.name}の人間独楽が高速回転！同じマスにいた${o.name}を${label}へ${BEIGOMA_RANGE}マス弾き飛ばす`);
     launchBeigomaVictim(G, owner, id, dr, dc, depth || 0, 'same');
   }
   return true;
@@ -2731,7 +2731,7 @@ function playBeigoma(G, ctx) {
         return { ok: true, msg: '同じマスにいた相手を弾き飛ばしました' };
       }
       fx(G, 'beigomaArm', { who: me }, me);
-      log(G, `🌀 ${p.name}がベーゴマを使った！次の自分の番の前までに、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。同じマスに既にいる相手も弾き飛ばす`, me);
+      log(G, `🌀 ${p.name}が人間独楽を使った！次の自分の番の前までに、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。同じマスに既にいる相手も弾き飛ばす`, me);
       return { ok: true, msg: '次の自分の番の前まで、自分のマスに止まった相手を弾き飛ばします。同じマスに既にいる相手も弾き飛ばします（相手には見えません）' };
 }
 
@@ -4518,24 +4518,34 @@ function tackleSVG() {
 </svg>`;
 }
 function beigomaSVG() {
-  // 横から見たオーソドックスな独楽。広い胴に厚みのある側面、短い軸、下の小さな先、色の輪。
-  return `<svg viewBox="0 0 40 30" class="beigomasvg" aria-hidden="true">
-  <ellipse cx="20" cy="28.7" rx="11" ry="1.15" fill="#0003"/>
-  <rect x="17.6" y="1.1" width="4.8" height="5.0" rx="1.1" fill="#c48a38" stroke="#6a3e14" stroke-width=".55"/>
-  <rect x="18.1" y="1.4" width="1.5" height="4.4" rx=".5" fill="#f0d08a" opacity=".85"/>
-  <ellipse cx="20" cy="1.25" rx="2.5" ry="1.1" fill="#e0a24a" stroke="#6a3e14" stroke-width=".5"/>
-  <ellipse cx="19.3" cy="1.05" rx="1.1" ry=".42" fill="#ffe9b0"/>
-  <path d="M5.3 8.0 L5.3 18.6 C5.3 22.2 11.6 24.6 20 24.6 C28.4 24.6 34.7 22.2 34.7 18.6 L34.7 8.0 C34.7 11.4 28.4 13.8 20 13.8 C11.6 13.8 5.3 11.4 5.3 8.0 Z" fill="#9a3412" stroke="#7c2d12" stroke-width=".6"/>
-  <path d="M5.3 11.2 L5.3 15.6 C11.6 17.6 28.4 17.6 34.7 15.6 L34.7 11.2 C28.4 13.2 11.6 13.2 5.3 11.2 Z" fill="#dc2626"/>
-  <path d="M6.2 8.2 C6.6 11.2 7.2 17.8 7.0 18.8 C10.5 16.6 10.2 10.4 9.8 8.6 Z" fill="#fbbf24" opacity=".35"/>
-  <path d="M5.3 8.0 L5.3 18.6 C5.3 22.2 11.6 24.6 20 24.6 C28.4 24.6 34.7 22.2 34.7 18.6 L34.7 8.0 C34.7 11.4 28.4 13.8 20 13.8 C11.6 13.8 5.3 11.4 5.3 8.0 Z" fill="none" stroke="#7c2d12" stroke-width=".6"/>
-  <ellipse cx="20" cy="8.0" rx="14.7" ry="3.95" fill="#dc2626" stroke="#7c2d12" stroke-width=".6"/>
-  <ellipse cx="20" cy="7.9" rx="11.1" ry="3.0" fill="#fbbf24" stroke="#9a4a12" stroke-width=".35"/>
-  <ellipse cx="20" cy="7.85" rx="7.3" ry="2.0" fill="#2563eb" stroke="#1e3a8a" stroke-width=".3"/>
-  <ellipse cx="20" cy="7.75" rx="3.5" ry="1.0" fill="#fde68a"/>
-  <ellipse cx="20" cy="7.55" rx="10" ry="1.2" fill="#fff" opacity=".18"/>
-  <path d="M10.4 23.2 L20 28.7 L29.6 23.2 C26.2 25.4 13.8 25.4 10.4 23.2 Z" fill="#6b7280" stroke="#3f3f46" stroke-width=".5" stroke-linejoin="round"/>
-  <path d="M18.8 24.0 L20 27.8 L21.2 24.0" fill="none" stroke="#d4d4d8" stroke-width=".4" stroke-linecap="round"/>
+  // 厚いオーソドックスな独楽を土台に、翼と同じ後ろ姿の人（茶髪・青シャツ・紺ズボン）が胴の上に立っている。
+  // 人は翼アイコンと同じパスを縮小して中央へ。軸の代わりに人が乗っている。
+  return `<svg viewBox="0 0 40 48" class="beigomasvg" aria-hidden="true">
+  <ellipse cx="20" cy="46.5" rx="11" ry="1.15" fill="#0003"/>
+  <g transform="translate(0,16.5)">
+    <path d="M5.3 8.0 L5.3 18.6 C5.3 22.2 11.6 24.6 20 24.6 C28.4 24.6 34.7 22.2 34.7 18.6 L34.7 8.0 C34.7 11.4 28.4 13.8 20 13.8 C11.6 13.8 5.3 11.4 5.3 8.0 Z" fill="#9a3412" stroke="#7c2d12" stroke-width=".6"/>
+    <path d="M5.3 11.2 L5.3 15.6 C11.6 17.6 28.4 17.6 34.7 15.6 L34.7 11.2 C28.4 13.2 11.6 13.2 5.3 11.2 Z" fill="#dc2626"/>
+    <path d="M6.2 8.2 C6.6 11.2 7.2 17.8 7.0 18.8 C10.5 16.6 10.2 10.4 9.8 8.6 Z" fill="#fbbf24" opacity=".35"/>
+    <path d="M5.3 8.0 L5.3 18.6 C5.3 22.2 11.6 24.6 20 24.6 C28.4 24.6 34.7 22.2 34.7 18.6 L34.7 8.0 C34.7 11.4 28.4 13.8 20 13.8 C11.6 13.8 5.3 11.4 5.3 8.0 Z" fill="none" stroke="#7c2d12" stroke-width=".6"/>
+    <ellipse cx="20" cy="8.0" rx="14.7" ry="3.95" fill="#dc2626" stroke="#7c2d12" stroke-width=".6"/>
+    <ellipse cx="20" cy="7.9" rx="11.1" ry="3.0" fill="#fbbf24" stroke="#9a4a12" stroke-width=".35"/>
+    <ellipse cx="20" cy="7.85" rx="7.3" ry="2.0" fill="#2563eb" stroke="#1e3a8a" stroke-width=".3"/>
+    <ellipse cx="20" cy="7.75" rx="3.5" ry="1.0" fill="#fde68a"/>
+    <ellipse cx="20" cy="7.55" rx="10" ry="1.2" fill="#fff" opacity=".18"/>
+    <path d="M10.4 23.2 L20 28.7 L29.6 23.2 C26.2 25.4 13.8 25.4 10.4 23.2 Z" fill="#6b7280" stroke="#3f3f46" stroke-width=".5" stroke-linejoin="round"/>
+    <path d="M18.8 24.0 L20 27.8 L21.2 24.0" fill="none" stroke="#d4d4d8" stroke-width=".4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(20,24.8) scale(0.42) translate(-50,-79)">
+    <path d="M45.2 58 C44.2 67 43.2 74.5 44.4 78.2 C45.6 79 48.2 79 49 76.5 C49.4 70 49.4 64 49.2 58 Z" fill="#1e3a8a" stroke="#172554" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M54.8 58 C55.8 67 56.8 74.5 55.6 78.2 C54.4 79 51.8 79 51 76.5 C50.6 70 50.6 64 50.8 58 Z" fill="#1e3a8a" stroke="#172554" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M41.5 41.5 C35 43.5 32.2 50.5 33.6 56 C34.8 58.4 37.4 57.6 38.8 54 C40.2 49.5 41.6 44.5 42.4 42.5 Z" fill="#f0c7a0" stroke="#5c4a3a" stroke-width="1.05" stroke-linejoin="round"/>
+    <path d="M58.5 41.5 C65 43.5 67.8 50.5 66.4 56 C65.2 58.4 62.6 57.6 61.2 54 C59.8 49.5 58.4 44.5 57.6 42.5 Z" fill="#f0c7a0" stroke="#5c4a3a" stroke-width="1.05" stroke-linejoin="round"/>
+    <path d="M41.2 39.5 C41.2 36.8 44.2 35.6 50 35.6 C55.8 35.6 58.8 36.8 58.8 39.5 L57.6 57.2 C56.8 59.6 53.6 60.8 50 60.8 C46.4 60.8 43.2 59.6 42.4 57.2 Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.15" stroke-linejoin="round"/>
+    <path d="M47.2 35.8 L52.8 35.8 L52.4 38.6 C51.6 39.4 48.4 39.4 47.6 38.6 Z" fill="#f0c7a0" stroke="#5c4a3a" stroke-width=".95" stroke-linejoin="round"/>
+    <circle cx="50" cy="29.2" r="6.7" fill="#f0c7a0" stroke="#5c4a3a" stroke-width="1.15"/>
+    <path d="M43.2 33.2 C42.0 30.2 42.4 25.2 45.2 22.6 C47.2 21.0 52.8 21.0 54.8 22.6 C57.6 25.2 58.0 30.2 56.8 33.2 C54.6 31.8 52.3 31.2 50 31.2 C47.7 31.2 45.4 31.8 43.2 33.2 Z" fill="#3d2a1c"/>
+    <path d="M50 21.2 C47.4 21.2 45.4 22.4 44.4 24.4 C46.6 23.2 48.2 22.8 50 22.8 C51.8 22.8 53.4 23.2 55.6 24.4 C54.6 22.4 52.6 21.2 50 21.2 Z" fill="#5a3d28"/>
+  </g>
 </svg>`;
 }
 function cardIcon(type) {
@@ -4567,7 +4577,7 @@ function decorateIcons(s) {
     .replace(/👣🧰/g, () => wrap(stepKitSVG))
     .replace(/⛏️🧰/g, () => wrap(digKitSVG))
     .replace(/🌀 ビヨーン/g, () => wrap(springSVG) + ' ビヨーン');
-  if (/ベーゴマ|ブーン|弾き飛ばし/.test(out)) out = out.replace(/🌀 ?/g, () => wrap(beigomaSVG) + ' ');
+  if (/人間独楽|ブーン|弾き飛ばし/.test(out)) out = out.replace(/🌀 ?/g, () => wrap(beigomaSVG) + ' ');
   return out
     .replace(/🌪️ 台風/g, () => wrap(typhoonSVG) + ' 台風')
     .replace(/🌪️(?=[^🌪️]*吹き飛ばし(?:\(10マス|\s*10マス))/g, () => wrap(tornadoBlueSVG))
@@ -4908,7 +4918,7 @@ async function runFx(e) {
     }
     case 'card': await bigCard(e.type, e.who); break;
     case 'beigomaArm': {
-      const c = charCenter(e.who); pop(c.x, c.y - 8, '🌀 ベーゴマ', 'purple'); await sleep(T(350)); break;
+      const c = charCenter(e.who); pop(c.x, c.y - 8, '🌀 人間独楽', 'purple'); await sleep(T(350)); break;
     }
     case 'beigoma': {
       const tids = (e.targets && e.targets.length) ? e.targets.slice() : (e.target != null ? [e.target] : []);
@@ -4917,7 +4927,7 @@ async function runFx(e) {
       const oc = charCenter(e.who);
       if (owner) { owner.classList.add('spinning'); }
       beep(660, .12, 'square', .1, 1400); beep(990, .2, 'square', .1, 1800);
-      pop(oc.x, oc.y - 10, e.sameCell ? '🌀 ベーゴマ！同じマス' : '🌀 ベーゴマ！', 'gold');
+      pop(oc.x, oc.y - 10, e.sameCell ? '🌀 人間独楽！同じマス' : '🌀 人間独楽！', 'gold');
       flash('#fde68a88', 400);
       await sleep(T(700));
       if (owner) owner.classList.remove('spinning');
@@ -6078,7 +6088,7 @@ function renderInfo(v) {
     const sh = (stepOn ? `<span class="badge sh sh-step">${decorateIcons('👣🛡️')}踏みシールド中（${stepLab}）</span>` : '') + (digOn ? `<span class="badge sh sh-dig">${decorateIcons('⛏️🛡️')}掘りシールド中（${digLab}）</span>` : '');
     const stn = stOn ? `<span class="badge stn">${decorateIcons('🪨')}漬物石中（${stLab}）</span>` : '';
     const bgl = typeof buffLabel === 'function' ? buffLabel(G, p.beigomaUntil) : '次の自分の番の前まで';
-    const bgm = bgOn ? `<span class="badge bgm">${decorateIcons('🌀ベーゴマ')}中（${bgl}）</span>` : '';
+    const bgm = bgOn ? `<span class="badge bgm">${decorateIcons('🌀人間独楽')}中（${bgl}）</span>` : '';
     const sk = p.skip > 0 ? `<span class="badge sk">💥次ターン休み${p.skip > 1 ? '×' + p.skip : ''}</span>` : '';
     const turn = G.phase !== 'setup' && G.phase !== 'hide' && G.phase !== 'over' && G.cur === i && !p.out ? ' turnnow' : '';
     const qn = qCount(i); const qb = qn ? `<span class="badge qb">❓×${qn} このターンのアイテム</span>` : '';
@@ -7768,7 +7778,7 @@ function viewFor(i) {
   const hid = (arr, base) => arr.map((c, n) => ({ id: base - n, type: 'hidden' }));
   S.players = G.players.map((p, j) => {
     const o = Object.assign({}, p, { hand: (j === i || over) ? p.hand.map(c => ({ id: c.id, type: c.type })) : hid(p.hand, -1 - j * 40) });
-    if (j !== i && !over) { o.stoneUntil = -1; o.shieldUntil = -1; o.stepShieldUntil = -1; o.digShieldUntil = -1; o.beigomaUntil = -1; o.beigomaRevealedUntil = -1; } // 未公開の漬物石・シールド・ベーゴマは本人以外に期限を見せない
+    if (j !== i && !over) { o.stoneUntil = -1; o.shieldUntil = -1; o.stepShieldUntil = -1; o.digShieldUntil = -1; o.beigomaUntil = -1; o.beigomaRevealedUntil = -1; } // 未公開の漬物石・シールド・人間独楽は本人以外に期限を見せない
     if (G.hideMode) {
       const canSee = over || j === i || p.foundPublic || (p.knownBy || []).includes(i);
       if (!canSee) { o.treasure = -1; o.treasureDigs = 0; }
