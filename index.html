@@ -4556,7 +4556,7 @@ function showStart() {
   if (typeof bgmUnlock === 'function') bgmUnlock();
   BGM.menu = true; if (typeof bgmUpdate === 'function') bgmUpdate();
   const modeBlurb = playHideMode
-    ? 'お宝隠し：開始前に各自がお宝を1つ隠し、3回掘られたら負け。最後まで3/3にならなかった人が勝ちです。'
+    ? '開始前に、各自がお宝を1つ隠します。<br>最後までお宝を取られなかった人が勝ち！'
     : '<span class="tbline">盤に埋まった宝を先に見つけた人が勝ち。</span><span class="tbline">宝は深くに埋まっているので、３回掘らないと取れないぞ。</span><span class="tbline">カードをうまく使って、誰よりも先に宝を掘りだせ！</span>';
   showOverlay(`<div class="titlehero">
     <div class="titleart" aria-hidden="true">
@@ -4590,9 +4590,8 @@ function showStart() {
   <div class="optrow"><div class="optlab">盤の大きさ</div><div class="nbar" id="bbar">${[10, 8, 6].map(n => `<button type="button" class="nbtn${playBoardN === n ? ' on' : ''}" onclick="setPlayBoardN(${n})">${n}×${n}</button>`).join('')}</div></div>
   <div class="optrow"><div class="optlab">参加人数</div><div class="nbar" id="nbar">${[2, 3, 4].map(n => `<button type="button" class="nbtn${playN === n ? ' on' : ''}" onclick="setPlayN(${n})">${n}人</button>`).join('')}</div></div>
   <div class="optrow"><div class="optlab">モード</div><div class="nbar" id="mbar"><button type="button" class="nbtn${playHideMode ? '' : ' on'}" onclick="setPlayHideMode(false)">通常（宝を探す）</button><button type="button" class="nbtn${playHideMode ? ' on' : ''}" onclick="setPlayHideMode(true)">お宝隠し</button></div></div>
-  <p class="small">選んだら対戦方法を選んでください。オンラインでは部屋を作った人の設定が全員に適用されます。</p>
   <div class="ovbtns"><button class="big" onclick="start('cpu')">🤖 コンピューターと対戦</button>
-  <button class="big net" onclick="showOnline()">🌐 オンライン対戦（部屋コード）</button>
+  <button class="big net" onclick="showOnline()">🌐 オンライン対戦</button>
   <button type="button" class="rulesbtn" onclick="$('help').classList.remove('hidden')">📖 ルールを見る</button></div>`);
   $('overlay').classList.add('titleov');
   fitTitleBlurb();
@@ -6100,14 +6099,10 @@ function netClose() {
 function showOnline(msg) {
   if (typeof bgmUnlock === 'function') bgmUnlock();
   BGM.menu = true;
-  const n = (typeof playN === 'number' ? playN : 2);
-  const bn = netBoardN(typeof playBoardN === 'number' ? playBoardN : 10);
-  showOverlay(`<h2>🌐 オンライン対戦</h2><p>ログイン不要。部屋を作って<b>部屋コード</b>を相手に伝えるか、相手のコードを入力して入ります。</p>
-  <p class="small">タイトルで選んだ人数：<b>${n}人</b>（ホスト＋最大${n - 1}人。足りない席はホストがCPUで埋められます）／盤：<b>${bn}×${bn}</b>（部屋を作った人の選択が使われます）</p>
+  showOverlay(`<h2>🌐 オンライン対戦</h2><p>部屋を作って部屋コードを相手に伝えるか、<br>相手から伝えられた部屋コードを入力して部屋に入ります。</p>
   ${msg ? `<p class="neterr">${esc(msg)}</p>` : ''}
   <div class="ovbtns"><button class="big net" onclick="netHost()">🏠 部屋を作る</button></div>
   <div class="joinrow"><input id="roomIn" maxlength="6" placeholder="部屋コード" autocomplete="off" autocapitalize="characters" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button class="big" onclick="netJoin($('roomIn').value)">🚪 部屋に入る</button></div>
-  <p class="small">※ オンライン対戦だけインターネット接続と PeerJS（無料の公開サーバー）を使います。CPU戦はオフラインでも遊べます。切断した席はCPUが代わりに続き、同じ部屋コード・同じ端末なら席を取り戻せます。部屋を作った人がページを閉じると終了します。</p>
   <div class="ovbtns"><button class="cancel" onclick="netClose();showStart()">← 戻る</button></div>`);
   setTimeout(() => { const i = $('roomIn'); if (i && innerWidth > 700) i.focus(); }, 50);
 }
