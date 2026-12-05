@@ -113,6 +113,9 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .char .ch-stepsh{right:-7px;top:6px;width:20px;height:24px}
 .char .ch-digsh{left:-7px;top:6px;width:20px;height:24px}
 .char .ch-stepsh svg.greavesvg,.char .ch-digsh svg.digshsvg{width:20px;height:24px;display:block}
+.char .ch-shmul{display:none;position:absolute;right:-6px;bottom:-7px;min-width:12px;padding:0 3px;border-radius:7px;border:1px solid #fff;font-size:9px;font-weight:900;line-height:1.2;color:#fff;background:#0e7490;box-shadow:0 0 4px #0008;z-index:5}
+.char .ch-digsh .ch-shmul{left:-6px;right:auto;background:#b45309}
+.char.step-shielded .ch-stepsh .ch-shmul:not(:empty),.char.dig-shielded .ch-digsh .ch-shmul:not(:empty){display:block}
 
 .card .ci{position:relative}
 .card .ci svg.stepkitsvg,.card .ci svg.digkitsvg,.card .ci svg.tornadosvg,.card .ci svg.springsvg,.card .ci svg.jacksvg{width:30px;height:36px;display:block;overflow:visible}
@@ -120,6 +123,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card .ci svg.wingsvg{width:48px;height:36px;display:block;overflow:visible}
 .card .ci svg.typhoonsvg{width:40px;height:32px;display:block;overflow:visible}
 .card .ci svg.beigomasvg{width:34px;height:36px;display:block;overflow:visible}
+.card .ci svg.dronesvg{width:36px;height:32px;display:block;overflow:visible}
 .card .ci .tornadoico{font-size:28px;line-height:1;display:block}
 .card .ci .typhoonico{display:block;position:relative;width:40px;height:32px}
 .card .ci .typhoonico .t-back{position:absolute;top:8px;font-size:16px;line-height:1}
@@ -151,9 +155,9 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card .ci .x2ico{position:absolute;right:1px;bottom:1px;font-size:11px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 1px #000;line-height:1;pointer-events:none}
 .bc-icon{position:relative}
 .bc-icon svg.stepkitsvg,.bc-icon svg.digkitsvg,.bc-icon svg.tornadosvg,.bc-icon svg.springsvg,.bc-icon svg.jacksvg,.bc-icon svg.beigomasvg,
-.bc-icon svg.stonesvg,.bc-icon svg.wingsvg,.bc-icon svg.typhoonsvg,.bc-icon svg.tacklesvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
+.bc-icon svg.stonesvg,.bc-icon svg.wingsvg,.bc-icon svg.typhoonsvg,.bc-icon svg.tacklesvg,.bc-icon svg.dronesvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
 .flycard svg.stepkitsvg,.flycard svg.digkitsvg,.flycard svg.tornadosvg,.flycard svg.springsvg,.flycard svg.jacksvg,.flycard svg.beigomasvg,
-.flycard svg.stonesvg,.flycard svg.wingsvg,.flycard svg.typhoonsvg,.flycard svg.tacklesvg{width:28px;height:auto;display:block;overflow:visible}
+.flycard svg.stonesvg,.flycard svg.wingsvg,.flycard svg.typhoonsvg,.flycard svg.tacklesvg,.flycard svg.dronesvg{width:28px;height:auto;display:block;overflow:visible}
 #cardList svg.stepkitsvg,#cardList svg.digkitsvg,#cardList svg.tornadosvg,#cardList svg.springsvg,#cardList svg.jacksvg,#cardList svg.beigomasvg,#cardList svg.tacklesvg,
 #discards svg.stepkitsvg,#discards svg.digkitsvg,#discards svg.tornadosvg,#discards svg.springsvg,#discards svg.jacksvg,#discards svg.beigomasvg,#discards svg.tacklesvg,
 .detail b svg.stepkitsvg,.detail b svg.digkitsvg,.detail b svg.tornadosvg,.detail b svg.springsvg,.detail b svg.jacksvg,.detail b svg.beigomasvg,.detail b svg.tacklesvg,
@@ -161,12 +165,13 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .js-stepkit-icon svg,.js-digkit-icon svg,.js-tornado-icon svg,.js-spring-icon svg,.js-jack-icon svg,.js-beigoma-icon svg,.js-tackle-icon svg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
 #cardList svg.stonesvg,#discards svg.stonesvg,.detail b svg.stonesvg,#tip b svg.stonesvg,.js-stone-icon svg{width:1.45em;height:.8em;display:inline-block;vertical-align:-0.12em;overflow:visible}
 #cardList svg.wingsvg,#discards svg.wingsvg,.detail b svg.wingsvg,#tip b svg.wingsvg,.js-wing-icon svg{width:1.35em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#cardList svg.dronesvg,#discards svg.dronesvg,.detail b svg.dronesvg,#tip b svg.dronesvg,.js-drone-icon svg.dronesvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #cardList svg.typhoonsvg,#discards svg.typhoonsvg,.detail b svg.typhoonsvg,#tip b svg.typhoonsvg,.js-typhoon-icon svg{width:1.5em;height:1.2em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #guide svg.stepkitsvg,#guide svg.digkitsvg,#guide svg.tornadosvg,#guide svg.springsvg,#guide svg.jacksvg,#guide svg.beigomasvg,#guide svg.tacklesvg,#guide svg.stonesvg,#guide svg.wingsvg,#guide svg.typhoonsvg,
 #confirmBtn svg,#prompt svg,button svg.tacklesvg,button svg.tornadosvg,button svg.typhoonsvg{width:1.15em;height:1.3em;display:inline-block;vertical-align:-0.25em;overflow:visible}
 .badge svg,.le svg,#log svg,.pop svg,.toast svg{width:1.1em;height:1.25em;display:inline-block;vertical-align:-0.28em;margin-right:1px;overflow:visible}
 .badge svg.stonesvg,#log svg.stonesvg,.pop svg.stonesvg{width:1.35em;height:.75em;vertical-align:-0.1em}
-.badge svg.wingsvg,#log svg.wingsvg,.pop svg.wingsvg,.toast svg.wingsvg{width:1.3em;height:1.1em;vertical-align:-0.22em}.badge svg.typhoonsvg,#log svg.typhoonsvg,.pop svg.typhoonsvg,.badge svg.tacklesvg{width:1.3em;height:1em}
+.badge svg.wingsvg,#log svg.wingsvg,.pop svg.wingsvg,.toast svg.wingsvg{width:1.3em;height:1.1em;vertical-align:-0.22em}.badge svg.dronesvg,#log svg.dronesvg,.pop svg.dronesvg,.toast svg.dronesvg,.dronefly svg.dronesvg{width:1.3em;height:1.15em;vertical-align:-0.2em}.badge svg.typhoonsvg,#log svg.typhoonsvg,.pop svg.typhoonsvg,.badge svg.tacklesvg{width:1.3em;height:1em}
 .trp svg,.trpd svg{width:13px;height:15px;display:inline-block;vertical-align:-3px;overflow:visible}
 .cl-ico{position:relative;display:inline-flex;align-items:center}
 .cl-ico .x2ico{font-size:.75em;font-weight:900;margin-left:1px}
@@ -536,7 +541,7 @@ table.trapsheet td{background:#1a2230;color:#e2e8f0}
 
 #oldtoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#111827;border:2px solid var(--gold);padding:10px 16px;border-radius:12px;z-index:70;transition:transform .3s;max-width:92vw;text-align:center}
 #toast.show{transform:translateX(-50%) translateY(0)}#toast.bad{border-color:#ef4444}
-@media (max-width:700px){main{padding:0 6px 20px}#board{gap:2px;padding:4px;grid-template-columns:14px repeat(var(--bn, 10),1fr)}.card{width:66px;height:84px}.card .ci{font-size:22px;height:32px}.card .ci svg.molesvg{width:38px;height:28px}.card .ci svg.greavesvg,.card .ci svg.digshsvg{width:26px;height:32px}}
+@media (max-width:700px){main{padding:0 6px 20px}#board{gap:2px;padding:4px;grid-template-columns:14px repeat(var(--bn, 10),1fr)}.card{width:66px;height:84px}.card .ci{font-size:22px;height:32px}.card .ci svg.molesvg{width:38px;height:28px}.card .ci svg.greavesvg,.card .ci svg.digshsvg{width:26px;height:32px}.card .ci svg.dronesvg{width:32px;height:28px}}
 .card.lim{opacity:.38;filter:grayscale(.85);cursor:not-allowed}
 .badge.use{background:#1e3a5f;color:#bfe1ff;border:1px solid #3b82f6}
 .badge.use.full{background:#5f1e1e;color:#ffd0d0;border-color:#ef4444}
@@ -552,6 +557,22 @@ table.trapsheet td{background:#1a2230;color:#e2e8f0}
 .toast.opp{border-color:#c084fc!important;background:linear-gradient(90deg,#4c1d95f2,#1e1b4bf2)!important;font-weight:900;font-size:16px;box-shadow:0 0 18px #a855f7}
 .qmark{position:absolute;top:0;left:1px;font-size:.62em;font-weight:900;color:#fff;background:#7c3aed;border-radius:6px;padding:0 2px;box-shadow:0 0 6px #a855f7;line-height:1.25;z-index:2;pointer-events:none}
 .mmark{position:absolute;top:0;right:1px;font-size:.58em;font-weight:900;color:#fff8e7;background:#b45309;border:1px solid #fde68a;border-radius:6px;padding:0 2px;box-shadow:0 0 7px #f59e0b;line-height:1.25;z-index:2;pointer-events:none}
+.dmark{position:absolute;bottom:0;right:1px;font-size:.62em;font-weight:900;border-radius:6px;padding:0 3px;line-height:1.25;z-index:2;pointer-events:none}
+.dmark.hit{color:#14532d;background:#fde68a;border:1px solid #facc15;box-shadow:0 0 7px #facc15}
+.dmark.miss{color:#e2e8f0;background:#334155;border:1px solid #94a3b8;box-shadow:0 0 5px #64748b}
+.cell.target.dronedest{box-shadow:inset 0 0 0 2px #22d3ee,0 0 8px #22d3ee88}
+.dronefly{position:absolute;z-index:70;pointer-events:none;filter:drop-shadow(0 2px 3px #0008)}
+.dronenoticewrap{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:90;width:min(340px,92vw);pointer-events:auto}
+.dronenoticewrap.hidden{display:none!important}
+.dronenotice{background:var(--panel,#1e293b);border:2px solid #22d3ee;border-radius:16px;padding:14px 16px 16px;text-align:center;box-shadow:0 8px 32px #000a,0 0 18px #22d3ee55;color:#e2e8f0}
+.dronenotice.hit{border-color:#facc15;box-shadow:0 8px 32px #000a,0 0 18px #facc1555}
+.dronenotice.miss{border-color:#94a3b8}
+.dronenotice .droneico{display:flex;justify-content:center;margin-bottom:6px}
+.dronenotice .droneico svg.dronesvg{width:72px;height:64px;overflow:visible}
+.dronenotice h3{margin:0 0 8px;font-size:18px;color:#f8fafc}
+.dronenotice .dronemsg{margin:0 0 6px;font-size:17px;font-weight:800;color:#fde68a}
+.dronenotice.miss .dronemsg{color:#cbd5e1}
+.dronenotice .dronesub{margin:0 0 12px;font-size:12px;color:#94a3b8;line-height:1.4}
 .qghost{position:absolute;opacity:.55;filter:drop-shadow(0 0 10px #a855f7) grayscale(.4);pointer-events:none;z-index:50}
 .qghost svg{width:100%;height:100%}
 .qsum{border:1px solid #a78bfa;background:#2e1065aa}
@@ -802,7 +823,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>⛏️掘る罠</b>（💣爆弾・<span class="js-jack-icon"></span>びっくり箱）：掘ったときだけ発動し、その掘りは無効です。</li>
 <li>同じマスにいくつでも重ねられ、発動する罠はまとめて発動します。</li>
 <li>本編では、👣踏む罠は今いるマスには置けず周囲8マスだけ。<br>⛏️掘る罠は自分のマスにも、宝のマスにも置けます。<br>相手が立っているマスには仕掛けられません。<br>準備ではスタート地点に👣は置けませんが、⛏️は置けます。</li>
-<li><b><span class="js-greave-icon"></span>踏みシールド</b>は踏む罠だけ、<b><span class="js-digsh-icon"></span>掘りシールド</b>は掘る罠だけ無効化します。<br>飛ばしとワンワンは防げません。<br>使ったことは相手に見えません。<br>1ターンは次の自分の番の前まで、2ターンは次の次の自分のターンが来るまでです。</li>
+<li><b><span class="js-greave-icon"></span>踏みシールド</b>は踏む罠だけ、<b><span class="js-digsh-icon"></span>掘りシールド</b>は掘る罠だけ防ぎます。<br>使うと、防ぐまでずっと張り続けます。<br>同じ種類は重ねて張れます。重ねた分だけ防げます（2枚なら罠2回分）。<br>1回食らうと1枚弾けて減ります。<br>踏みと掘りは同時に張れます。<br>飛ばしとワンワンは防げません。<br>使ったことは相手に見えません。防いだとき初めて公開されます。<br>山札に各2枚あります。</li>
 <li id="stonenote"><span class="js-stone-icon"></span><b>漬物石</b>は使ったことが相手に見えません。<br>飛ばしでは動きませんが、罠の効果自体は残ります。</li>
 </ul>
 <h4>罠早見表</h4>
@@ -822,7 +843,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <p class="trapnote">※スプリングはターンを強制終了しません。<br>移動と掘りはできませんが、未使用のカードは使えます。<br>×2は違うマス2か所に仕掛けます。<br>👣踏む罠は自分のマスには置けません。<br>⛏️掘る罠は置けます。<br>スプリングとびっくり箱はランダムに5マス飛ばします。<br>吹き飛ばしなどで飛ばされているときは、道中の👣踏む罠にはかからず、着地したマスの👣踏む罠だけが発動します。</p>
 
 <h3 id="help-cards">カード一覧</h3>
-<p>山札は全<span id="deckTotal">60</span>枚。<br>効果は下の1行と、早見表を見てください。</p>
+<p>山札は全<span id="deckTotal">61</span>枚。<br>効果は下の1行と、早見表を見てください。</p>
 <ul>
 <li><b>🐶 ここ掘れワンワン</b>：①まずワンちゃんに掘らせるマスを選び、ルートをなぞるか曲がり角をクリックします。<br>同じ行・列にないときはまず横です。<br>行き先をもう一度タップで決定します。<br>キャンセルできます。<br>道中の👣踏む罠か終点の罠で失敗すると、カードは捨て札へ入り、ターンは終わらず続きます。<br>成功したらターン終了です。<br>描いている途中の道は見えず、歩き始めてから見えます。</li>
 <li><b><span class="js-mole-icon"></span> モグラ</b>：選んだマスまで掘り進みます。<br>行き先をもう一度タップで決定します。<br>道中（出発マスと終点を除く）の⛏️掘る罠で失敗します。</li>
@@ -832,6 +853,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>9マス掘り</b>は、自分と周囲8マスを掘ってターン終了します。<br>盤の外は掘れません。<br>⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れます。</li>
 <li><b><span class="js-stepkit-icon"></span>踏み解除キット</b>は周囲8マスの踏む罠だけ、<b><span class="js-digkit-icon"></span>掘り解除キット</b>は掘る罠だけ外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
 <li><b>罠探知</b>は周囲8マスの罠のマスがわかります。<br>種類はわかりません。<br>分かったマスには🔍⚠が付きます。</li>
+<li><b><span class="js-drone-icon"></span>ドローンお宝探知</b>は、盤の好きな1マスを指定して、そこにお宝があるかないかが自分だけにわかります。<br>誰のお宝か・何個あるかはわかりません。<br>自分のお宝も反応します。<br>飛ばしたマスは全員にわかりますが、結果は自分だけです。<br>分かったマスには○／×の印が付きます。<br>山札に2枚あります。</li>
 <li><b>二分探知</b>は山札に2枚。<br>使うと捨て札にも山札にも戻らず、その場でなくなります。</li>
 </ul>
 <ul id="cardList"></ul>
@@ -903,6 +925,7 @@ const CARD_DEFS = {
   jack:    { name: 'びっくり箱', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。掘りは無効になり、斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。踏んでも発動しない。' },
   expose:  { name: '暴露', cat: 'search', icon: '👁️', desc: '相手1人の今の手札が、自分だけにすべて見える。3人以上のときは相手を選ぶ。使ったことは公開される。' },
   radar:   { name: 'お宝探知', cat: 'search', icon: '📡', desc: '自分のマスと周囲8マスに宝があるかが、自分だけにわかる。' },
+  drone:   { name: 'ドローンお宝探知', cat: 'search', icon: '', desc: '盤の好きな1マスを指定して、そこにお宝があるかないかが自分だけにわかる。誰のお宝か、何個あるかはわからない。自分のお宝も反応する。飛ばしたマスは全員に公開されるが、結果は自分だけ。山札に2枚。' },
   bisect:  { name: '二分探知', cat: 'search', icon: '🧭', desc: '盤を上下か左右に分け、宝がどちら側か自分だけにわかる。山札に2枚。使うと捨て札にも山札にも戻らず、その場でなくなる。' },
   double:  { name: '連続掘り', cat: 'action', icon: '⛏️', desc: '今いるマスを2回掘ってターン終了。ふつうの掘りとは組み合わせられない。1回目が⛏️掘る罠で無効なら2回目もなくなる。' },
   dash:    { name: 'ダッシュ', cat: 'action', icon: '👟', desc: 'このターンの移動が+5され、合計8マスになる。すでに歩いたあとに使っても、残りに+5される。' },
@@ -910,10 +933,12 @@ const CARD_DEFS = {
   metal:   { name: '罠探知', cat: 'defense', icon: '🔍', desc: '自分と周囲8マスの罠のマスがわかる。種類はわからない。該当マスに🔍⚠の印が付く。結果は自分だけ。' },
   stepKit: { name: '踏み解除キット', cat: 'defense', icon: '', desc: '自分と周囲8マスの👣踏む罠だけを取り除き、捨て札に置く。手札には入らない。⛏️掘る罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
   digKit:  { name: '掘り解除キット', cat: 'defense', icon: '', desc: '自分と周囲8マスの⛏️掘る罠だけを取り除き、捨て札に置く。手札には入らない。👣踏む罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
-  stepShield1: { name: '踏みシールド(1ターン)', cat: 'defense', icon: '', desc: '次の自分の番の前まで、👣踏む罠だけを無効化する。⛏️掘る罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
-  digShield1:  { name: '掘りシールド(1ターン)', cat: 'defense', icon: '', desc: '次の自分の番の前まで、⛏️掘る罠だけを無効化する。👣踏む罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
-  stepShield2: { name: '踏みシールド(2ターン)', cat: 'defense', icon: '', desc: '次の次の自分のターンが来るまで、👣踏む罠だけを無効化する。⛏️掘る罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
-  digShield2:  { name: '掘りシールド(2ターン)', cat: 'defense', icon: '', desc: '次の次の自分のターンが来るまで、⛏️掘る罠だけを無効化する。👣踏む罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  stepShield: { name: '踏みシールド', cat: 'defense', icon: '', desc: '使うと、踏む罠1回分のシールドを張り続ける。⛏️掘る罠は防げない。同じ踏みシールドを重ねて張れ、重ねた分だけ防げる。1回防ぐと1枚弾けて減る。食らわなければずっと有効。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  digShield:  { name: '掘りシールド', cat: 'defense', icon: '', desc: '使うと、掘る罠1回分のシールドを張り続ける。👣踏む罠は防げない。同じ掘りシールドを重ねて張れ、重ねた分だけ防げる。1回防ぐと1枚弾けて減る。食らわなければずっと有効。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  stepShield1: { name: '踏みシールド', cat: 'defense', icon: '', desc: '（旧カード。セーブ互換）' },
+  digShield1:  { name: '掘りシールド', cat: 'defense', icon: '', desc: '（旧カード。セーブ互換）' },
+  stepShield2: { name: '踏みシールド', cat: 'defense', icon: '', desc: '（旧カード。セーブ互換）' },
+  digShield2:  { name: '掘りシールド', cat: 'defense', icon: '', desc: '（旧カード。セーブ互換）' },
   stone1:  { name: '漬物石(1ターン)', cat: 'defense', icon: '', desc: '次の自分の番の前まで、吹き飛ばしなどで飛ばされなくなる。使ったことは相手に見えず、飛ばなかったとき初めて公開される。' },
   stone2:  { name: '漬物石(2ターン)', cat: 'defense', icon: '', desc: '次の次の自分のターンが来るまで、吹き飛ばしなどで飛ばされなくなる。使ったことは相手に見えず、飛ばなかったとき初めて公開される。' },
 
@@ -935,7 +960,7 @@ const CARD_DEFS = {
   swap:    { name: 'カード全取っ替え', cat: 'action', icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
 };
-const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, expose: 2, radar: 4, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield1: 2, digShield1: 2, stepShield2: 1, stone1: 2, stone2: 1, dog: 2, mole: 2, sneak: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2 };
+const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, expose: 2, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, stone1: 2, stone2: 1, dog: 2, mole: 2, sneak: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2 };
 const HAND_LIMIT = 5; // 手札上限（超えた分は選んで捨て札へ）
 const START_HAND = 3; // 最初に配る枚数（以前は5枚）
 const SWAP_DRAW = 5; // カード全取っ替えで引き直す枚数
@@ -960,7 +985,7 @@ function mulberry32(a) {
   rng.state = () => (a | 0);
   return rng;
 }
-const GAME_SAVE_VER = 2;
+const GAME_SAVE_VER = 3;
 function migrateV1Game(G) {
   if (!G) return G;
   let nKit = 0, nSh1 = 0;
@@ -988,6 +1013,50 @@ function migrateV1Game(G) {
   if (Array.isArray(G.lastHiddenBy)) for (const arr of G.lastHiddenBy) walk(arr);
   return G;
 }
+function migrateV2Game(G) {
+  if (!G) return G;
+  const conv = (c) => {
+    if (!c || !c.type) return;
+    if (c.type === 'stepShield1' || c.type === 'stepShield2') c.type = 'stepShield';
+    else if (c.type === 'digShield1' || c.type === 'digShield2') c.type = 'digShield';
+  };
+  const walk = (arr) => { if (Array.isArray(arr)) arr.forEach(conv); };
+  walk(G.deck); walk(G.discard); walk(G.discardHist); walk(G.removed);
+  for (const p of G.players || []) walk(p.hand);
+  for (const h of G.heldHidden || []) if (h && h.card) conv(h.card);
+  for (const k of Object.keys(G.traps || {})) walk((G.traps[k] || []).map(tr => tr && tr.card));
+  for (const g of Object.values(G.groups || {})) if (g && g.card) conv(g.card);
+  if (Array.isArray(G.lastHiddenBy)) for (const arr of G.lastHiddenBy) walk(arr);
+  const turn = G.turn || 0;
+  const active = (until) => (until || -1) >= turn;
+  for (const p of G.players || []) {
+    if (p.stepShieldOn || active(p.stepShieldUntil)) p.stepShieldOn = true;
+    else p.stepShieldOn = false;
+    if (p.digShieldOn || active(p.digShieldUntil)) p.digShieldOn = true;
+    else p.digShieldOn = false;
+    p.stepShieldRevealed = !!(p.stepShieldOn && (p.stepShieldRevealed || active(p.stepShieldRevealedUntil)));
+    p.digShieldRevealed = !!(p.digShieldOn && (p.digShieldRevealed || active(p.digShieldRevealedUntil)));
+    p.stepShieldUntil = -1; p.digShieldUntil = -1;
+    p.stepShieldRevealedUntil = -1; p.digShieldRevealedUntil = -1;
+  }
+  return normalizeShieldLayers(G);
+}
+function normalizeShieldLayers(G) {
+  if (!G) return G;
+  const turn = G.turn || 0;
+  const active = (until) => (until || -1) >= turn;
+  for (const p of G.players || []) {
+    const stepN = p.stepShieldLayers | 0;
+    const digN = p.digShieldLayers | 0;
+    const stepOn = !!(p.stepShieldOn || active(p.stepShieldUntil));
+    const digOn = !!(p.digShieldOn || active(p.digShieldUntil));
+    p.stepShieldLayers = stepN > 0 ? stepN : (stepOn ? 1 : 0);
+    p.digShieldLayers = digN > 0 ? digN : (digOn ? 1 : 0);
+    p.stepShieldOn = p.stepShieldLayers > 0;
+    p.digShieldOn = p.digShieldLayers > 0;
+  }
+  return G;
+}
 function serializeGame(G) {
   if (!G) return null;
   const rngState = (G.rng && typeof G.rng.state === 'function') ? G.rng.state() : (typeof G.rngState === 'number' ? G.rngState : null);
@@ -1002,9 +1071,11 @@ function serializeGame(G) {
 }
 function restoreGame(data) {
   if (!data || !data.game || typeof data.rngState !== 'number') return null;
-  if (data.v !== 1 && data.v !== GAME_SAVE_VER) return null;
+  if (data.v !== 1 && data.v !== 2 && data.v !== GAME_SAVE_VER) return null;
   const G = data.game;
   if (data.v < 2) migrateV1Game(G);
+  if (data.v < 3) migrateV2Game(G);
+  normalizeShieldLayers(G);
   G.rng = mulberry32(data.rngState | 0);
   G.fx = [];
   if (!Array.isArray(G.log)) G.log = [];
@@ -1278,13 +1349,14 @@ function newGame(opts = {}) {
   const names = opts.names || defaultNames(mode, n, cpuFlags);
   const G = {
     rng, mode, n, boardN: bn,
-    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), hand: [], pos: 0, skip: 0, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false })),
+    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), hand: [], pos: 0, skip: 0, stepShieldOn: false, digShieldOn: false, stepShieldLayers: 0, digShieldLayers: 0, stepShieldRevealed: false, digShieldRevealed: false, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false })),
     traps: {}, digs: {}, treasure: -1, treasureDigs: 0, revealed: false, secretFinder: -1, sneakOn: false,
     deck: [], discard: [], discardHist: [], heldHidden: [], cur: 0, turn: 0, phase: 'setup', setupPlayer: 0, setupCount: Array(n).fill(0),
     moves: 0, path: [], digsLeft: 0, doubleDig: false, placedTrap: false, turnPlaced: 0, turnHidden: 0,
     log: [], fx: [], groups: {}, nextGid: 1, removed: [], winner: null, events: [], ai: Array(n).fill(null), nextId: 1, stunned: false,
     lastHiddenBy: Array(n).fill(null),
     metalKnow: Array.from({ length: n }, () => ({})),
+    droneKnow: Array.from({ length: n }, () => ({})),
     tackleOn: false, tackleWait: false, tackleQueue: [], tackleCell: null,
   };
   for (const t in DECK_COUNTS) for (let i = 0; i < DECK_COUNTS[t]; i++) G.deck.push({ id: G.nextId++, type: t });
@@ -1344,6 +1416,22 @@ function metalMaps(G) {
   if (!G.metalKnow) G.metalKnow = Array.from({ length: G.n }, () => ({}));
   while (G.metalKnow.length < G.n) G.metalKnow.push({});
   return G.metalKnow;
+}
+function droneMaps(G) {
+  if (!G.droneKnow) G.droneKnow = Array.from({ length: G.n }, () => ({}));
+  while (G.droneKnow.length < G.n) G.droneKnow.push({});
+  return G.droneKnow;
+}
+function parseDroneDest(G, arg) { useGame(G);
+  const k = (arg && typeof arg === 'object' && !Array.isArray(arg) && arg.k != null) ? +arg.k : +arg;
+  if (!Number.isInteger(k) || k < 0 || k >= N * N) return { ok: false, msg: '探知するマスを選んでください' };
+  return { ok: true, k };
+}
+// そのマスに、まだ生き残っている誰かのお宝があるか（自分のお宝も含む）。誰のか・何個かは返さない。
+function droneTreasureHit(G, k) { useGame(G);
+  if (!Number.isInteger(k) || k < 0 || k >= N * N) return false;
+  if (G.hideMode) return G.players.some(p => p && !p.out && p.treasure >= 0 && p.treasure === k);
+  return G.treasure === k;
 }
 function trapPresent(G, k) { return !!(G.traps[k] && G.traps[k].length); }
 // 罠探知の記憶は、罠が消えるか、そのマスの「罠がある／ない」が変わったら捨てる
@@ -1425,7 +1513,7 @@ function cardKeepScore(G, i, type) { useGame(G);
     }
     case 'double': return revealed && digs >= 1 ? 95 : 52;
     case 'nine': return revealed && around(me.pos).includes(G.treasure) ? 96 : (revealed ? 40 : 58);
-    case 'stepShield1': case 'stepShield2': case 'digShield1': case 'digShield2': return 76;
+    case 'stepShield': case 'stepShield1': case 'stepShield2': case 'digShield': case 'digShield1': case 'digShield2': return 76;
     case 'stone1': case 'stone2': return nearT ? 82 : 74;
     case 'stepKit': case 'digKit': return 70;
     case 'dash': return revealed ? 66 : 46;
@@ -1438,6 +1526,7 @@ function cardKeepScore(G, i, type) { useGame(G);
     case 'spring': case 'spring2': case 'pit': case 'pit2': case 'jack': case 'jack2': return 50;
     case 'metal': return 48;
     case 'radar': return revealed ? 12 : 60;
+    case 'drone': return revealed ? 14 : 72;
     case 'bisect': return revealed ? 8 : 62;
     case 'expose': return 30;
     case 'swap': {
@@ -1870,8 +1959,8 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
   if (!stoned(G, i) && left() >= 1 && (has('stone1') || has('stone2')) && (ownThreatened || approached)) {
     use(has('stone2') && (ownThreatened || ownPublic) ? 'stone2' : (has('stone1') ? 'stone1' : 'stone2'));
     await wait(); if (!alive()) return;
-  } else if (!stepShielded(G, i) && left() >= 1 && (has('stepShield1') || has('stepShield2')) && (ownThreatened || approached) && (ownPublic || G.rng() < 0.55)) {
-    use(has('stepShield1') ? 'stepShield1' : 'stepShield2'); await wait(); if (!alive()) return;
+  } else if (left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2 && (ownThreatened || approached) && (ownPublic || G.rng() < 0.55)) {
+    use('stepShield'); await wait(); if (!alive()) return;
   }
   const onSame = living.some(j => G.players[j].pos === me.pos);
   if (has('beigoma') && left() >= 1 && !beigomaActive(G, i) && (ownThreatened || approached || onSame || (own >= 0 && me.pos === own))) {
@@ -1898,6 +1987,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
       fl.sort((a, b) => ((ai.finish[b].n || 0) - (ai.finish[a].n || 0)) || (man(me.pos, a) - man(me.pos, b)));
       return fl[0];
     }
+    if (ai.droneHit != null && ai.cand[ai.droneHit]) return ai.droneHit;
     const cl = candList();
     if (!cl.length) {
       // 候補が尽きたら、自分のお宝以外の未掘マスへ（他者のお宝は見ない）
@@ -1938,6 +2028,14 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
         if (r.result) { for (const k of cl) if (!A.has(k)) ai.cand[k] = false; for (const k of inA) ai.heat[k] = (ai.heat[k] || 0) + 2; }
         else for (const k of A) if (k !== own) ai.cand[k] = false;
       }
+      await wait(); if (!alive()) return;
+    }
+  }
+  if (has('drone') && left() >= 1 && !finishList().length) {
+    const k = (typeof cpuPickDroneCell === 'function') ? cpuPickDroneCell(G, i, candList) : null;
+    if (k != null) {
+      const r = use('drone', k);
+      if (typeof cpuApplyDrone === 'function') cpuApplyDrone(G, i, r, k, candList);
       await wait(); if (!alive()) return;
     }
   }
@@ -2341,11 +2439,11 @@ function turnHasNoAction(G) { useGame(G);
   if (hasLegalCardAction(G)) return false;
   return true;
 }
-const PUBLIC_CARDS = new Set(['dog', 'mole', 'expose', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing']);
+const PUBLIC_CARDS = new Set(['dog', 'mole', 'expose', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone']);
 
 // Sync registry fields onto CARD_DEFS so a new card can be described in one place.
-const CARD_TARGET = { expose: 'player', blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', dog: 'route', mole: 'route' };
-const CARD_UIMODE = { dog: 'route', mole: 'route', wing: 'wing', blow5: 'blow', blow10: 'blow', bisect: 'axis' };
+const CARD_TARGET = { expose: 'player', blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', drone: 'cell', dog: 'route', mole: 'route' };
+const CARD_UIMODE = { dog: 'route', mole: 'route', wing: 'wing', drone: 'drone', blow5: 'blow', blow10: 'blow', bisect: 'axis' };
 function syncCardRegistry() {
   for (const t of Object.keys(DECK_COUNTS)) if (CARD_DEFS[t]) CARD_DEFS[t].copies = DECK_COUNTS[t];
   for (const t of PUBLIC_CARDS) if (CARD_DEFS[t]) CARD_DEFS[t].public = true;
@@ -2386,14 +2484,16 @@ function buffLabel(G, until) {
   const n = G.players.length;
   return (until - G.turn) < n ? '次の自分の番の前まで' : '次の次の自分のターンの前まで';
 }
-function stepShielded(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].stepShieldUntil)); }
-function digShielded(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].digShieldUntil)); }
+function stepShieldLayers(G, i) { useGame(G); const p = G.players[i]; if (!p) return 0; const n = p.stepShieldLayers | 0; if (n > 0) return n; return (p.stepShieldOn || buffActive(G, p.stepShieldUntil)) ? 1 : 0; }
+function digShieldLayers(G, i) { useGame(G); const p = G.players[i]; if (!p) return 0; const n = p.digShieldLayers | 0; if (n > 0) return n; return (p.digShieldOn || buffActive(G, p.digShieldUntil)) ? 1 : 0; }
+function stepShielded(G, i) { return stepShieldLayers(G, i) > 0; }
+function digShielded(G, i) { return digShieldLayers(G, i) > 0; }
 function shielded(G, i) { return stepShielded(G, i) || digShielded(G, i); }
-function knownStepShielded(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].stepShieldRevealedUntil)); }
-function knownDigShielded(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].digShieldRevealedUntil)); }
+function knownStepShielded(G, i) { useGame(G); const p = G.players[i]; return !!(p && (p.stepShieldRevealed || buffActive(G, p.stepShieldRevealedUntil)) && stepShielded(G, i)); }
+function knownDigShielded(G, i) { useGame(G); const p = G.players[i]; return !!(p && (p.digShieldRevealed || buffActive(G, p.digShieldRevealedUntil)) && digShielded(G, i)); }
 function knownShielded(G, i) { return knownStepShielded(G, i) || knownDigShielded(G, i); }
-const STEP_SHIELD_TYPES = ['stepShield1', 'stepShield2'];
-const DIG_SHIELD_TYPES = ['digShield1', 'digShield2'];
+const STEP_SHIELD_TYPES = ['stepShield', 'stepShield1', 'stepShield2'];
+const DIG_SHIELD_TYPES = ['digShield', 'digShield1', 'digShield2'];
 const ALL_SHIELD_TYPES = STEP_SHIELD_TYPES.concat(DIG_SHIELD_TYPES);
 function stoned(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].stoneUntil)); }
 function knownStoned(G, i) { useGame(G); return !!(G.players[i] && buffActive(G, G.players[i].stoneRevealedUntil)); }
@@ -2493,15 +2593,25 @@ function blockShield(G, who, mode) {
   const on = mode === 'dig' ? digShielded(G, who) : stepShielded(G, who);
   if (!on) return false;
   if (mode === 'dig') {
-    p.digShieldRevealedUntil = Math.max(p.digShieldRevealedUntil || -1, p.digShieldUntil || -1);
+    const left = Math.max(0, digShieldLayers(G, who) - 1);
+    p.digShieldLayers = left;
+    p.digShieldOn = left > 0;
+    p.digShieldUntil = -1;
+    p.digShieldRevealedUntil = -1;
+    p.digShieldRevealed = left > 0;
     revealHeldShield(G, who, 'dig');
-    fx(G, 'shieldBlock', { who, mode: 'dig' });
-    log(G, `⛏️🛡️ ${p.name}の掘りシールドで無効化`);
+    fx(G, 'shieldBlock', { who, mode: 'dig', popped: true, left });
+    log(G, `⛏️🛡️ ${p.name}の掘りシールドが弾けて無効化した`);
   } else {
-    p.stepShieldRevealedUntil = Math.max(p.stepShieldRevealedUntil || -1, p.stepShieldUntil || -1);
+    const left = Math.max(0, stepShieldLayers(G, who) - 1);
+    p.stepShieldLayers = left;
+    p.stepShieldOn = left > 0;
+    p.stepShieldUntil = -1;
+    p.stepShieldRevealedUntil = -1;
+    p.stepShieldRevealed = left > 0;
     revealHeldShield(G, who, 'step');
-    fx(G, 'shieldBlock', { who, mode: 'step' });
-    log(G, `👣🛡️ ${p.name}の踏みシールドで無効化`);
+    fx(G, 'shieldBlock', { who, mode: 'step', popped: true, left });
+    log(G, `👣🛡️ ${p.name}の踏みシールドが弾けて無効化した`);
   }
   return true;
 }
@@ -2539,6 +2649,7 @@ function playCard0(G, cardId, arg) { useGame(G);
   if (def.cat === 'trap') return { ok: false, msg: '罠カードはマスに置いて使います' };
   if (t === 'dog' || t === 'mole') { const vr = validDogRoute(G, arg); if (!vr.ok) return vr; }
   if (t === 'wing') { const wr = parseWingDest(G, arg); if (!wr.ok) return wr; }
+  if (t === 'drone') { const dr = parseDroneDest(G, arg); if (!dr.ok) return dr; }
   if (t === 'bisect' && arg !== 'ud' && arg !== 'lr') return { ok: false, msg: '上下か左右を選んでください' };
   if (G.used >= MAX_USE) return { ok: false, msg: LIMIT_MSG };
   if (G.stunned && STUN_BLOCK_CARDS.has(t)) return { ok: false, msg: 'このターンはもう移動も掘りもできません' };
@@ -2552,6 +2663,25 @@ function playCard0(G, cardId, arg) { useGame(G);
 
 
 // ---- per-card play handlers (registered on CARD_DEFS[type].play) ----
+
+function playDrone(G, ctx) {
+  const { card, me, p, arg } = ctx;
+      const dr = parseDroneDest(G, arg);
+      if (!dr.ok) { p.hand.push(card); G.used--; return dr; }
+      discardPush(G, card, { who: me, reason: 'play' });
+      const k = dr.k;
+      const hit = !!droneTreasureHit(G, k);
+      const map = droneMaps(G)[me] || (droneMaps(G)[me] = {});
+      map[k] = hit;
+      log(G, `${p.name}がドローンで${cellName(k)}を探知した`);
+      fx(G, 'drone', { who: me, k });
+      pubEvent(G, { type: 'droneScan', who: me, k });
+      const msg = `ドローン探知：${cellName(k)}に、お宝は${hit ? '【ある】！' : '【ない】'}`;
+      log(G, msg, me);
+      fx(G, 'droneResult', { who: me, k, hit }, me);
+      return { ok: true, result: hit, k, msg };
+}
+
 function playRadar(G, ctx) {
   const { card, me, p, arg, t } = ctx;
       discardPush(G, card, { who: me, reason: 'play' });
@@ -2766,23 +2896,25 @@ function playTyphoon(G, ctx) {
       return { ok: true, dirs: td.list, flights, order: (td.order || []).slice(), msg: `🌪️ ${summary}` };
 }
 
-function playShieldMode(G, ctx, mode, turns) {
+function playShieldMode(G, ctx, mode) {
   const { card, me, p } = ctx;
   holdHiddenPlay(G, card, { who: me, reason: 'play' });
-  const key = mode === 'dig' ? 'digShieldUntil' : 'stepShieldUntil';
-  p[key] = Math.max(p[key] || -1, buffUntil(G, turns));
+  const n = (mode === 'dig' ? digShieldLayers(G, me) : stepShieldLayers(G, me)) + 1;
+  if (mode === 'dig') { p.digShieldLayers = n; p.digShieldOn = true; p.digShieldUntil = -1; }
+  else { p.stepShieldLayers = n; p.stepShieldOn = true; p.stepShieldUntil = -1; }
   const name = mode === 'dig' ? '掘りシールド' : '踏みシールド';
   const icon = mode === 'dig' ? '⛏️🛡️' : '👣🛡️';
   const kindTrap = mode === 'dig' ? '掘る罠' : '踏む罠';
-  const dur = turns === 1 ? '次の自分の番の前まで' : '次の次の自分のターンが来るまで';
-  fx(G, 'shield', { who: me, mode, turns }, me);
-  log(G, `${icon} ${p.name}が${name}(${turns}ターン)を使った！${dur}、${kindTrap}が効かない`, me);
-  return { ok: true, msg: `${dur}、${kindTrap}が効きません（相手には見えません）` };
+  fx(G, 'shield', { who: me, mode, n }, me);
+  log(G, `${icon} ${p.name}が${name}を使った！${kindTrap}${n}回分を防ぐまで有効（相手には見えない）`, me);
+  return { ok: true, msg: `${kindTrap}${n}回分のシールドを張りました（防ぐまで有効。相手には見えません）`, n };
 }
-function playStepShield1(G, ctx) { return playShieldMode(G, ctx, 'step', 1); }
-function playDigShield1(G, ctx) { return playShieldMode(G, ctx, 'dig', 1); }
-function playStepShield2(G, ctx) { return playShieldMode(G, ctx, 'step', 2); }
-function playDigShield2(G, ctx) { return playShieldMode(G, ctx, 'dig', 2); }
+function playStepShield(G, ctx) { return playShieldMode(G, ctx, 'step'); }
+function playDigShield(G, ctx) { return playShieldMode(G, ctx, 'dig'); }
+function playStepShield1(G, ctx) { return playStepShield(G, ctx); }
+function playDigShield1(G, ctx) { return playDigShield(G, ctx); }
+function playStepShield2(G, ctx) { return playStepShield(G, ctx); }
+function playDigShield2(G, ctx) { return playDigShield(G, ctx); }
 
 function playStone1(G, ctx) {
   const { card, me, p, arg, t } = ctx;
@@ -2938,6 +3070,7 @@ function playNine(G, ctx) {
 }
 
 if (!CARD_DEFS.radar) throw new Error('missing CARD_DEFS.radar'); CARD_DEFS.radar.play = playRadar;
+if (!CARD_DEFS.drone) throw new Error('missing CARD_DEFS.drone'); CARD_DEFS.drone.play = playDrone;
 if (!CARD_DEFS.bisect) throw new Error('missing CARD_DEFS.bisect'); CARD_DEFS.bisect.play = playBisect;
 if (!CARD_DEFS.double) throw new Error('missing CARD_DEFS.double'); CARD_DEFS.double.play = playDouble;
 if (!CARD_DEFS.dash) throw new Error('missing CARD_DEFS.dash'); CARD_DEFS.dash.play = playDash;
@@ -2952,10 +3085,12 @@ if (!CARD_DEFS.digKit) throw new Error('missing CARD_DEFS.digKit'); CARD_DEFS.di
 if (!CARD_DEFS.blow5) throw new Error('missing CARD_DEFS.blow5'); CARD_DEFS.blow5.play = playBlow;
 if (!CARD_DEFS.blow10) throw new Error('missing CARD_DEFS.blow10'); CARD_DEFS.blow10.play = playBlow;
 if (!CARD_DEFS.typhoon) throw new Error('missing CARD_DEFS.typhoon'); CARD_DEFS.typhoon.play = playTyphoon;
-if (!CARD_DEFS.stepShield1) throw new Error('missing CARD_DEFS.stepShield1'); CARD_DEFS.stepShield1.play = playStepShield1;
-if (!CARD_DEFS.digShield1) throw new Error('missing CARD_DEFS.digShield1'); CARD_DEFS.digShield1.play = playDigShield1;
-if (!CARD_DEFS.stepShield2) throw new Error('missing CARD_DEFS.stepShield2'); CARD_DEFS.stepShield2.play = playStepShield2;
-if (!CARD_DEFS.digShield2) throw new Error('missing CARD_DEFS.digShield2'); CARD_DEFS.digShield2.play = playDigShield2;
+if (!CARD_DEFS.stepShield) throw new Error('missing CARD_DEFS.stepShield'); CARD_DEFS.stepShield.play = playStepShield;
+if (!CARD_DEFS.digShield) throw new Error('missing CARD_DEFS.digShield'); CARD_DEFS.digShield.play = playDigShield;
+if (CARD_DEFS.stepShield1) CARD_DEFS.stepShield1.play = playStepShield;
+if (CARD_DEFS.digShield1) CARD_DEFS.digShield1.play = playDigShield;
+if (CARD_DEFS.stepShield2) CARD_DEFS.stepShield2.play = playStepShield;
+if (CARD_DEFS.digShield2) CARD_DEFS.digShield2.play = playDigShield;
 if (!CARD_DEFS.stone1) throw new Error('missing CARD_DEFS.stone1'); CARD_DEFS.stone1.play = playStone1;
 if (!CARD_DEFS.stone2) throw new Error('missing CARD_DEFS.stone2'); CARD_DEFS.stone2.play = playStone2;
 if (!CARD_DEFS.beigoma) throw new Error('missing CARD_DEFS.beigoma'); CARD_DEFS.beigoma.play = playBeigoma;
@@ -2994,6 +3129,14 @@ function authorizeAction(G, name, seatI, args) {
     return { ok: true, spec };
   }
   if (!(G.cur === seatI && (G.phase === 'main' || G.phase === 'afterDig'))) return { ok: false, msg: 'あなたの番ではありません' };
+  if (name === 'playCard') {
+    const p = G.players[seatI];
+    const card = p && p.hand && p.hand.find(c => c && c.id === args[0]);
+    if (card && card.type === 'drone') {
+      const dr = parseDroneDest(G, args[1]);
+      if (!dr.ok) return dr;
+    }
+  }
   return { ok: true, spec };
 }
 
@@ -3142,6 +3285,41 @@ function aiInit(G, i) { useGame(G);
 }
 const ownTrap = (G, i, k) => (G.traps[k] || []).some(t => t.owner === i);
 const ownTrapOf = (G, i, k, mode) => trapsOf(G, k, mode).some(t => t.owner === i);
+// ドローンお宝探知：まだ知らない怪しいマスを1つ調べ、結果を記憶する。本編では「ある」なら宝の位置が確定。
+function cpuApplyDrone(G, i, r, k, candList) {
+  const ai = G.ai[i]; if (!ai || !r || !r.ok) return;
+  const map = (typeof droneMaps === 'function' ? droneMaps(G) : (G.droneKnow || []))[i] || {};
+  map[k] = !!r.result;
+  if (r.result) {
+    ai.droneHit = k;
+    ai.heat = ai.heat || [];
+    ai.heat[k] = (ai.heat[k] || 0) + 6;
+    if (!G.hideMode) {
+      for (const c of candList()) if (c !== k) ai.cand[c] = false;
+      ai.cand[k] = true;
+    }
+  } else {
+    ai.cand[k] = false;
+    if (ai.droneHit === k) ai.droneHit = null;
+  }
+}
+function cpuPickDroneCell(G, i, candList) {
+  const me = G.players[i], ai = G.ai[i];
+  const map = (typeof droneMaps === 'function' ? droneMaps(G) : (G.droneKnow || []))[i] || {};
+  const own = (G.hideMode && me && me.treasure >= 0) ? me.treasure : -1;
+  if (ai && ai.droneHit != null && ai.cand[ai.droneHit] && map[ai.droneHit] === true) return null; // もう位置が分かっている
+  const cl = candList().filter(k => k !== own && map[k] !== true && map[k] !== false);
+  if (cl.length < 2) return null;
+  const oppPos = new Set((G.players || []).filter(p => p && p.i !== i && !p.out).map(p => p.pos));
+  cl.sort((a, b) => {
+    const ha = (ai && ai.heat && ai.heat[a]) || 0, hb = (ai && ai.heat && ai.heat[b]) || 0;
+    const oa = oppPos.has(a) ? 1 : 0, ob = oppPos.has(b) ? 1 : 0;
+    const da = man(me.pos, a), db = man(me.pos, b);
+    return (hb + ob * 2 + db * 0.15) - (ha + oa * 2 + da * 0.15) || (db - da);
+  });
+  return cl[0];
+}
+
 function pickX2Cells(G, i, type, spots) {
   const can = k => canPlaceAt(G, i, type, k) && x2Room(G, k) >= 1;
   const pool = [];
@@ -3578,7 +3756,7 @@ async function cpuTurnV46(G, i, wait) {
   const moveAlong = async target => {
     const path = aiPlanV46(G, i, target, G.moves);
     const risky = path.reduce((a, k) => a + danger(k), 0);
-    if (risky > 0.4 && left() >= 1 && !stepShielded(G, i) && (has('stepShield1') || has('stepShield2'))) { use(has('stepShield1') ? 'stepShield1' : 'stepShield2'); await wait(); }
+    if (risky > 0.4 && left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2) { use('stepShield'); await wait(); }
     for (const k of path) { if (!alive() || !canMove(G)) break; stepTo(G, k); await resolveTackles(); if (!alive()) return; aiUpdateV46(G, i); await wait(); }
   };
   const startPos = me.pos, startDigs = G.digs[me.pos] || 0; let dugNow = false;
@@ -3622,7 +3800,7 @@ async function cpuTurnV46(G, i, wait) {
   let willDig = G.revealed ? me.pos === G.treasure : !!ai.cand[me.pos];
   if (willDig && ddanger(me.pos) > 0.35) {
     if (has('digKit') && left() >= 1) { await kitHere('digKit'); if (!alive()) return; }
-    else if (!digShielded(G, i) && left() >= 1 && (has('digShield1') || has('digShield2'))) { use(has('digShield1') ? 'digShield1' : 'digShield2'); await wait(); if (!alive()) return; }
+    else if (left() >= 1 && (has('digShield')) && digShieldLayers(G, i) < 2) { use('digShield'); await wait(); if (!alive()) return; }
     else if (!G.revealed && (ownTrapOf(G, i, me.pos, 'dig') || ai.drisk[me.pos] > 0.6 / (1 + (ai.stall || 0))) && (ai.stall || 0) < 2 && (ai.noDig || 0) < 3 && candList().length > 3) willDig = false;
   }
   const winningNow = G.revealed && me.pos === G.treasure && G.treasureDigs + G.digsLeft >= 3;
@@ -3722,11 +3900,11 @@ async function cpuTurn(G, i, wait) {
       const t = (leading && has('stone2')) ? 'stone2' : (has('stone1') ? 'stone1' : 'stone2');
       use(t); await wait(); if (!alive()) return;
     }
-  } else if (!stepShielded(G, i) && left() >= 1 && (has('stepShield1') || has('stepShield2'))) {
+  } else if (left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2) {
     const threatened = livingOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 4) || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, G.treasure) <= 5 && man(me.pos, G.treasure) <= 6));
     // 探査を残しつつ、たまに罠ではなく防御の❓を使って読みにくくする
     if (threatened && !has('bisect') && !has('radar') && G.rng() < 0.35) {
-      use(has('stepShield1') ? 'stepShield1' : 'stepShield2'); await wait(); if (!alive()) return;
+      use('stepShield'); await wait(); if (!alive()) return;
     }
   }
   if (has('beigoma') && left() >= 1 && !beigomaActive(G, i)) {
@@ -3816,6 +3994,15 @@ async function cpuTurn(G, i, wait) {
       await wait();
     }
   }
+  // ドローンお宝探知：遠い／怪しいマスをピンポイントで調べてから動く
+  if (!revealed && has('drone') && left() >= 1) {
+    const k = cpuPickDroneCell(G, i, candList);
+    if (k != null) {
+      const r = use('drone', k);
+      cpuApplyDrone(G, i, r, k, candList);
+      await wait(); if (!alive()) return;
+    }
+  }
   // 解除キット：宝のマスが怪しいなら掃除
   const kitTypeFor = (stepD, digD) => {
     if (digD >= stepD && digD > 0 && has('digKit')) return 'digKit';
@@ -3850,6 +4037,7 @@ async function cpuTurn(G, i, wait) {
   const cluster = k => { let n = 0; const cl = candList(); for (const c of cl) if (cheb(c, k) <= 2) n++; return n; };
   const chooseTarget = () => {
     if (revealed) return G.treasure;
+    if (ai.droneHit != null && ai.cand[ai.droneHit]) return ai.droneHit;
     const cl = candList(); if (!cl.length) return me.pos;
     const bold = 1 + (ai.stall || 0) + (ai.noDig || 0) / 2;
     let heatMax = 0;
@@ -3888,7 +4076,7 @@ async function cpuTurn(G, i, wait) {
     const must = revealed && end === G.treasure;
     if (!must && maybeBeigomaCell(G, i, end) && path.length > 1) path = path.slice(0, -1);
     const risky = path.reduce((a, k) => a + danger(k), 0);
-    if (risky > 0.4 && left() >= 1 && !stepShielded(G, i) && (has('stepShield1') || has('stepShield2'))) { use(has('stepShield1') ? 'stepShield1' : 'stepShield2'); await wait(); }
+    if (risky > 0.4 && left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2) { use('stepShield'); await wait(); }
     let lastFrom = me.pos;
     G.inPathMove = true;
     try {
@@ -3955,7 +4143,7 @@ async function cpuTurn(G, i, wait) {
   let willDig = revealed ? me.pos === G.treasure : !!ai.cand[me.pos];
   if (willDig && ddanger(me.pos) > 0.35) {
     if (has('digKit') && left() >= 1) { await kitHere('digKit'); if (!alive()) return; }
-    else if (!digShielded(G, i) && left() >= 1 && (has('digShield1') || has('digShield2'))) { use(has('digShield1') ? 'digShield1' : 'digShield2'); await wait(); if (!alive()) return; }
+    else if (left() >= 1 && (has('digShield')) && digShieldLayers(G, i) < 2) { use('digShield'); await wait(); if (!alive()) return; }
     else if (!revealed && (ownTrapOf(G, i, me.pos, 'dig') || ai.drisk[me.pos] > 0.6 / (1 + (ai.stall || 0))) && (ai.stall || 0) < 2 && (ai.noDig || 0) < 3 && candList().length > 3) willDig = false;
   }
   const winningNow = revealed && me.pos === G.treasure && tDigs + G.digsLeft >= 3;
@@ -4021,9 +4209,6 @@ async function cpuTurn(G, i, wait) {
     else if (alive() && canDigAt(G, me.pos)) {
       if (has('sneak') && left() >= 1 && !revealed && G.phase === 'main' && ai.cand[me.pos] && candList().length <= 5) {
         use('sneak'); await wait();
-
-/* ---- src/engine/08-exports.js ---- */
-/* engine: Node test exports */
       }
       if (alive() && canDigAt(G, me.pos) && G.digsLeft > 0) { dugNow = true; dig(G, me.pos); await wait(); }
     }
@@ -4032,8 +4217,11 @@ async function cpuTurn(G, i, wait) {
   ai.stall = (me.pos === startPos && (G.digs[me.pos] || 0) === startDigs) ? (ai.stall || 0) + 1 : 0;
   if (alive()) endTurn(G);
 }
+
+/* ---- src/engine/08-exports.js ---- */
+/* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, x2Room, canAddX2Copies, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, x2Room, canAddX2Copies, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -4649,6 +4837,31 @@ function beigomaSVG() {
   <path d="M29.0 47.2 C30.6 46.0 32.0 46.8" fill="none" stroke="#78716c" stroke-width=".5" stroke-linecap="round"/>
 </svg>`;
 }
+
+function droneSVG() {
+  // クアッドコプターと、下に小さな宝石＋探知ビーム。フラット、CSP 安全。
+  return `<svg viewBox="0 0 40 36" class="dronesvg" aria-hidden="true">
+  <ellipse cx="20" cy="34.6" rx="9" ry="1.15" fill="#0003"/>
+  <polygon points="20,16 12,31 28,31" fill="#67e8f9" opacity=".42"/>
+  <polygon points="20,18 15,29 25,29" fill="#a5f3fc" opacity=".55"/>
+  <polygon points="20,24.2 16.6,30.6 23.4,30.6 20,33.2" fill="#facc15" stroke="#b45309" stroke-width=".7" stroke-linejoin="round"/>
+  <polygon points="20,25.2 18.3,28.4 20,29.4 21.7,28.4" fill="#fff8c8"/>
+  <ellipse cx="8" cy="8.6" rx="5.4" ry="1.35" fill="#94a3b8" stroke="#1e293b" stroke-width=".7"/>
+  <ellipse cx="32" cy="8.6" rx="5.4" ry="1.35" fill="#94a3b8" stroke="#1e293b" stroke-width=".7"/>
+  <ellipse cx="8" cy="20.4" rx="5.4" ry="1.35" fill="#94a3b8" stroke="#1e293b" stroke-width=".7"/>
+  <ellipse cx="32" cy="20.4" rx="5.4" ry="1.35" fill="#94a3b8" stroke="#1e293b" stroke-width=".7"/>
+  <path d="M8 8.6 L8 20.4 M32 8.6 L32 20.4 M8 8.6 L32 8.6 M8 20.4 L32 20.4" fill="none" stroke="#334155" stroke-width="1.15" stroke-linecap="round"/>
+  <circle cx="8" cy="8.6" r="1.15" fill="#0f172a"/>
+  <circle cx="32" cy="8.6" r="1.15" fill="#0f172a"/>
+  <circle cx="8" cy="20.4" r="1.15" fill="#0f172a"/>
+  <circle cx="32" cy="20.4" r="1.15" fill="#0f172a"/>
+  <rect x="13.2" y="11.2" width="13.6" height="8.2" rx="2.4" fill="#0f766e" stroke="#042f2e" stroke-width=".85"/>
+  <rect x="14.2" y="12.1" width="11.6" height="3.1" rx="1.2" fill="#5eead4" opacity=".45"/>
+  <rect x="16.4" y="13.4" width="7.2" height="3.4" rx="1.1" fill="#ecfeff" stroke="#155e75" stroke-width=".55"/>
+  <circle cx="20" cy="15.1" r=".7" fill="#0e7490"/>
+  <path d="M18.6 19.4 L18.6 21.2 L21.4 21.2 L21.4 19.4" fill="#134e4a" stroke="#042f2e" stroke-width=".55"/>
+</svg>`;
+}
 function jackSVG() {
   // 今の🎁と同じ赤い箱と金のリボン。ふたは開いて、白いお化けが舌を出して顔を出す。
   return `<svg viewBox="0 0 32 40" class="jacksvg" aria-hidden="true">
@@ -4687,8 +4900,8 @@ function jackSVG() {
 }
 function cardIcon(type) {
   if (type === 'mole') return typeof moleSVG === 'function' ? moleSVG() : '';
-  if (type === 'stepShield1' || type === 'stepShield2') return typeof greaveSVG === 'function' ? greaveSVG() : '';
-  if (type === 'digShield1' || type === 'digShield2') return typeof digShieldSVG === 'function' ? digShieldSVG() : '';
+  if (type === 'stepShield' || type === 'stepShield1' || type === 'stepShield2') return typeof greaveSVG === 'function' ? greaveSVG() : '';
+  if (type === 'digShield' || type === 'digShield1' || type === 'digShield2') return typeof digShieldSVG === 'function' ? digShieldSVG() : '';
   if (type === 'stepKit') return typeof stepKitSVG === 'function' ? stepKitSVG() : '';
   if (type === 'digKit') return typeof digKitSVG === 'function' ? digKitSVG() : '';
   if (type === 'stone1' || type === 'stone2') return typeof stoneSVG === 'function' ? stoneSVG() : '';
@@ -4706,6 +4919,7 @@ function cardIcon(type) {
   }
   if (type === 'tackle') return typeof tackleSVG === 'function' ? tackleSVG() : '';
   if (type === 'beigoma') return typeof beigomaSVG === 'function' ? beigomaSVG() : '';
+  if (type === 'drone') return typeof droneSVG === 'function' ? droneSVG() : '';
   const d = CARD_DEFS[type];
   return (d && d.icon) ? d.icon : '';
 }
@@ -4724,6 +4938,7 @@ function decorateIcons(s) {
     .replace(/🌪️(?=[^🌪️]*吹き飛ばし(?:\(10マス|\s*10マス))/g, () => wrap(tornadoBlueSVG))
     .replace(/🪨/g, () => wrap(stoneSVG))
     .replace(/🪽/g, () => wrap(wingSVG))
+    .replace(/🚁/g, () => wrap(droneSVG))
     .replace(/🎁/g, () => wrap(jackSVG))
     .replace(/🤜/g, () => wrap(tackleSVG));
 }
@@ -4731,7 +4946,7 @@ function decorateIcons(s) {
 /* ---- src/ui/02-board-chars.js ---- */
 /* ui: character tokens on the board */
 function buildChars() {
-  $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div><div class="ch-stepsh">${typeof greaveSVG==='function'?greaveSVG():''}</div><div class="ch-digsh">${typeof digShieldSVG==='function'?digShieldSVG():''}</div><div class="ch-stone">${typeof stoneSVG==='function'?stoneSVG():''}</div><div class="ch-wing">${typeof wingSVG==='function'?wingSVG():''}</div><div class="ch-beigoma">${typeof beigomaSVG==='function'?beigomaSVG():''}</div></div>`).join('');
+  $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div><div class="ch-stepsh">${typeof greaveSVG==='function'?greaveSVG():''}<span class="ch-shmul"></span></div><div class="ch-digsh">${typeof digShieldSVG==='function'?digShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-stone">${typeof stoneSVG==='function'?stoneSVG():''}</div><div class="ch-wing">${typeof wingSVG==='function'?wingSVG():''}</div><div class="ch-beigoma">${typeof beigomaSVG==='function'?beigomaSVG():''}</div></div>`).join('');
   dogEl = null;
   if (typeof fitCharNames === 'function') fitCharNames();
 }
@@ -4800,11 +5015,17 @@ function syncChars() {
     el.classList.toggle('active', G.phase !== 'setup' && G.phase !== 'hide' && G.phase !== 'over' && G.cur === i && !G.players[i].out);
     el.classList.toggle('out', !!G.players[i].out);
     const ownView = G.phase !== 'over' && (typeof viewer === 'function' ? viewer() === i : false);
-    const stepOn = ownView && (typeof stepShielded === 'function' ? stepShielded(G, i) : ((G.players[i].stepShieldUntil || -1) >= G.turn));
-    const digOn = ownView && (typeof digShielded === 'function' ? digShielded(G, i) : ((G.players[i].digShieldUntil || -1) >= G.turn));
+    const stepN = ownView ? (typeof stepShieldLayers === 'function' ? stepShieldLayers(G, i) : (((G.players[i].stepShieldLayers | 0) || ((G.players[i].stepShieldUntil || -1) >= G.turn ? 1 : 0)))) : 0;
+    const digN = ownView ? (typeof digShieldLayers === 'function' ? digShieldLayers(G, i) : (((G.players[i].digShieldLayers | 0) || ((G.players[i].digShieldUntil || -1) >= G.turn ? 1 : 0)))) : 0;
+    const stepOn = stepN > 0;
+    const digOn = digN > 0;
     el.classList.toggle('shielded', stepOn || digOn);
     el.classList.toggle('step-shielded', stepOn);
     el.classList.toggle('dig-shielded', digOn);
+    const stepMul = el.querySelector('.ch-stepsh .ch-shmul');
+    if (stepMul) { stepMul.textContent = stepN >= 2 ? ('×' + stepN) : ''; stepMul.hidden = stepN < 2; }
+    const digMul = el.querySelector('.ch-digsh .ch-shmul');
+    if (digMul) { digMul.textContent = digN >= 2 ? ('×' + digN) : ''; digMul.hidden = digN < 2; }
     el.classList.toggle('stoned', (typeof stoned === 'function' ? stoned(G, i) : ((G.players[i].stoneUntil || -1) >= G.turn)) && G.phase !== 'over' && (typeof viewer === 'function' ? viewer() === i : false));
     el.classList.toggle('beigoma', (typeof beigomaActive === 'function' ? beigomaActive(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn)) && G.phase !== 'over' && (typeof viewer === 'function' ? viewer() === i : false));
 
@@ -5132,7 +5353,49 @@ async function runFx(e) {
       await anim(hl, [{ opacity: 0, transform: 'scale(1.08)' }, { opacity: 1, transform: 'scale(1)', offset: .12 }, { opacity: .5, offset: .3 }, { opacity: 1, offset: .45 }, { opacity: .5, offset: .6 }, { opacity: 1, offset: .75 }, { opacity: 0 }], 2600);
       hl.remove(); break;
     }
-    case 'radarResult': case 'metalResult': {
+    case 'drone': {
+      const r = cellRect(e.k);
+      const ico = typeof droneSVG === 'function' ? droneSVG() : '🚁';
+      const from = (typeof charCenter === 'function' && e.who != null) ? charCenter(e.who) : { x: r.cx, y: r.cy - 80 };
+      const el = spawn(fxLayer(), 'dronefly', ico, from.x, from.y - 16);
+      const svg = el.querySelector('svg');
+      if (svg) { svg.style.width = '36px'; svg.style.height = '32px'; }
+      beep(880, .08, 'triangle', .06, 1200);
+      setTimeout(() => beep(1320, .1, 'triangle', .05, 1600), T(200));
+      await anim(el, [
+        { transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 },
+        { transform: 'translate(-50%,-80%) scale(1)', opacity: 1, offset: .15 },
+        { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy - 28 - (from.y - 16)}px)) scale(1)`, opacity: 1, offset: .75 },
+        { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy - 8 - (from.y - 16)}px)) scale(.85)`, opacity: .9 }
+      ], 700, { easing: 'cubic-bezier(.2,.7,.3,1)' });
+      ring(r.cx, r.cy, r.w * 2.2, '#22d3ee', 600);
+      pop(r.cx, r.y - r.h * .2, '探知', 'cyan');
+      await anim(el, [
+        { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy - 8 - (from.y - 16)}px)) scale(.85)`, opacity: .9 },
+        { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy + 10 - (from.y - 16)}px)) scale(.4)`, opacity: 0 }
+      ], 280);
+      el.remove();
+      break;
+    }
+    case 'droneResult': {
+      const r = cellRect(e.k), hit = !!e.hit;
+      const col = hit ? '#facc15' : '#94a3b8';
+      const box = spawn(fxLayer(), 'area' + (hit ? ' hitarea' : ''), '', r.cx, r.cy, { width: r.w * 1.15 + 'px', height: r.h * 1.15 + 'px', borderColor: col });
+      if (hit) {
+        fanfare(); flash('#fde047aa', 500);
+        burst(r.cx, r.cy, 16, [], { emoji: ['✨', '💎'], spread: r.w * 1.6, up: r.h * 1.8, esize: 16, dur: 900 });
+        pop(r.cx, r.y - 6, '○ お宝あり', 'gold');
+      } else {
+        beep(440, .14, 'triangle', .1, 330); await sleep(T(120)); beep(330, .18, 'triangle', .08, 220);
+        pop(r.cx, r.y - 6, '× お宝なし', 'gray');
+      }
+      anim(box, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .7 }, { opacity: 0 }], 900).then(() => box.remove());
+      if (typeof showDroneNotice === 'function') showDroneNotice({ k: e.k, result: hit, hit, msg: e.msg });
+      if (typeof renderBoard === 'function') renderBoard(typeof V === 'function' ? V() : shownPlayer);
+      await sleep(T(500));
+      break;
+    }
+        case 'radarResult': case 'metalResult': {
       const trap = e.kind === 'metalResult';
       if (e.hit) await detectHit(e.who, e.k, trap, e.cells); else await detectMiss(e.who, e.k, trap);
       if (trap && typeof renderBoard === 'function') renderBoard(typeof V === 'function' ? V() : shownPlayer);
@@ -5178,7 +5441,7 @@ async function runFx(e) {
     case 'shieldBlock': {
       const c = charCenter(e.who), r = c.r; flash('#38bdf888', 400);
       ring(r.cx, r.y + r.h * .2, r.w * 3.5, '#38bdf8', 600); burst(r.cx, r.cy, 20, ['#7dd3fc', '#fff', '#38bdf8'], { spread: r.w * 1.6, up: r.h * 1.4 });
-      pop(c.x, c.y - 10, e.mode === 'dig' ? 'カキーン！⛏️🛡️ 無効！' : 'カキーン！👣🛡️ 無効！', e.mode === 'dig' ? 'gold' : 'cyan'); await sleep(T(800)); break;
+      pop(c.x, c.y - 10, e.mode === 'dig' ? 'カキーン！⛏️🛡️ 弾けた！' : 'カキーン！👣🛡️ 弾けた！', e.mode === 'dig' ? 'gold' : 'cyan'); await sleep(T(800)); break;
     }
     case 'stone': {
       const c = charCenter(e.who), r = c.r;
@@ -5980,6 +6243,34 @@ function dismissHideRaceNotice() {
   if (typeof render === 'function') render();
 }
 
+function showDroneNotice(r) {
+  if (!r) return;
+  const k = (r.k != null) ? r.k : r.cell;
+  const hit = !!(r.result || r.hit);
+  const name = (typeof cellName === 'function' && k != null) ? cellName(k) : String(k);
+  let el = $('droneNotice');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'droneNotice';
+    document.body.appendChild(el);
+  }
+  const ico = typeof droneSVG === 'function' ? droneSVG() : '';
+  const msg = r.msg || (`ドローン探知：${name}に、お宝は${hit ? '【ある】！' : '【ない】'}`);
+  el.className = 'dronenoticewrap';
+  el.innerHTML = `<div class="dronenotice ${hit ? 'hit' : 'miss'}" role="dialog" aria-label="ドローンお宝探知の結果">
+    <div class="droneico">${ico}</div>
+    <h3>ドローンお宝探知</h3>
+    <p class="dronemsg">${typeof esc === 'function' ? esc(msg) : msg}</p>
+    <p class="dronesub">この結果は自分だけに見えます。飛ばしたマスは全員にわかっています。</p>
+    <div class="ovbtns"><button type="button" class="big" onclick="dismissDroneNotice()">わかった</button></div>
+  </div>`;
+  el.classList.remove('hidden');
+}
+function dismissDroneNotice() {
+  const el = $('droneNotice');
+  if (el) { el.classList.add('hidden'); el.innerHTML = ''; }
+}
+
 /* ---- src/ui/05-panels.js ---- */
 /* ui: board render, info, hand, actions, card detail */
 function toggleSpeed() { SPD = SPD === 1 ? 0.5 : 1; localStorage.setItem('tdSpd', SPD); $('spdBtn').textContent = SPD === 1 ? '🎬 演出：ふつう' : '⏩ 演出：はやい'; }
@@ -6137,7 +6428,7 @@ function treasureGoldAuraHTML(n) {
 }
 function renderBoard(v) {
   const drawing = ((petMode() && ui.dogStep === 2 && ui.dogTarget != null) || (ui.mode === 'move' && ui.moveTarget != null)) && myTurn();
-  const picking = ((petMode() && (ui.dogStep !== 2 || ui.dogTarget == null)) || (ui.mode === 'move' && ui.moveTarget == null) || ui.mode === 'wing') && myTurn();
+  const picking = ((petMode() && (ui.dogStep !== 2 || ui.dogTarget == null)) || (ui.mode === 'move' && ui.moveTarget == null) || ui.mode === 'wing' || ui.mode === 'drone') && myTurn();
   const typhooning = ui.mode === 'typhoon' && myTurn();
   const blowing = (ui.mode === 'blowdir' || ui.mode === 'tackledir') && myTurn();
   if ($('boardWrap')) { $('boardWrap').classList.toggle('dogdraw', drawing); $('boardWrap').classList.toggle('dogpick', picking); }
@@ -6163,6 +6454,7 @@ function renderBoard(v) {
       if (pathSet.has(k)) cls.push('path');
       if (mine && G.phase === 'main' && !ui.mode && canMove(G) && k !== p.pos && man(p.pos, k) <= G.moves) cls.push('reach');
       if (mine && ui.mode === 'wing' && G.phase === 'main' && k !== p.pos && typeof wingRange === 'function' && man(p.pos, k) <= wingRange(G)) cls.push('target', 'wingdest');
+      if (mine && ui.mode === 'drone' && G.phase === 'main') cls.push('target', 'dronedest');
       const placeCard = (ui.mode === 'place' || ui.mode === 'setup') && ui.sel != null && (v >= 0 ? G.players[v].hand.find(c => c.id === ui.sel) : null);
       if (mine && ui.mode === 'place' && G.phase === 'main' && placeCard && canPlaceAt(G, G.cur, placeCard.type, k)) cls.push('target');
       if (mine && (ui.mode === 'place' || ui.mode === 'setup') && ui.picks.includes(k)) cls.push('picked');
@@ -6236,6 +6528,9 @@ function renderBoard(v) {
       if (dt.length) inner += `<span class="trpd ${showAll ? seatKind(dt[0].owner) : ''}" title="⛏️掘る罠">${x2badge(dt)}<i>⛏️</i>${dt.map(tIcon).join('')}</span>`;
       const mk = !showAll && G.metalKnow && G.metalKnow[v] ? G.metalKnow[v][k] : null;
       if (mk === true) inner += `<span class="mmark" title="罠探知：このマスに罠がある（自分だけに見える。種類はわからない）">🔍⚠</span>`;
+      const dk = !showAll && G.droneKnow && G.droneKnow[v] ? G.droneKnow[v][k] : null;
+      if (dk === true) inner += `<span class="dmark hit" title="ドローン探知：このマスにお宝がある（自分だけに見える）">○</span>`;
+      else if (dk === false) inner += `<span class="dmark miss" title="ドローン探知：このマスにお宝はない（自分だけに見える）">×</span>`;
       h += `<button class="${cls.join(' ')}" data-k="${k}" title="${cellName(k)}">${inner}</button>`;
     }
   }
@@ -6252,14 +6547,16 @@ function cardBlock(c) {
 function useBadge() { const u = G.used || 0; return `<span class="badge use${u >= MAX_USE ? ' full' : ''}">🃏 使用 ${u}/${MAX_USE}</span>`; }
 function renderInfo(v) {
   const pl = G.players.map((p, i) => {
-    const stepOn = i === v && (typeof stepShielded === 'function' ? stepShielded(G, i) : (p.stepShieldUntil || -1) >= G.turn);
-    const digOn = i === v && (typeof digShielded === 'function' ? digShielded(G, i) : (p.digShieldUntil || -1) >= G.turn);
+    const stepN = i === v ? (typeof stepShieldLayers === 'function' ? stepShieldLayers(G, i) : ((p.stepShieldLayers | 0) || ((p.stepShieldUntil || -1) >= G.turn ? 1 : 0))) : 0;
+    const digN = i === v ? (typeof digShieldLayers === 'function' ? digShieldLayers(G, i) : ((p.digShieldLayers | 0) || ((p.digShieldUntil || -1) >= G.turn ? 1 : 0))) : 0;
+    const stepOn = stepN > 0;
+    const digOn = digN > 0;
+    const stepLab = stepN >= 2 ? `踏みシールド×${stepN}（罠${stepN}回分）` : '踏みシールド中（罠1回分）';
+    const digLab = digN >= 2 ? `掘りシールド×${digN}（罠${digN}回分）` : '掘りシールド中（罠1回分）';
     const stOn = i === v && (typeof stoned === 'function' ? stoned(G, i) : (p.stoneUntil || -1) >= G.turn);
     const bgOn = i === v && (typeof beigomaActive === 'function' ? beigomaActive(G, i) : (p.beigomaUntil || -1) >= G.turn);
-    const stepLab = typeof buffLabel === 'function' ? buffLabel(G, p.stepShieldUntil) : ((p.stepShieldUntil === G.turn) ? '次の自分の番の前まで' : '次の次の自分のターンの前まで');
-    const digLab = typeof buffLabel === 'function' ? buffLabel(G, p.digShieldUntil) : stepLab;
-    const stLab = typeof buffLabel === 'function' ? buffLabel(G, p.stoneUntil) : stepLab;
-    const sh = (stepOn ? `<span class="badge sh sh-step">${decorateIcons('👣🛡️')}踏みシールド中（${stepLab}）</span>` : '') + (digOn ? `<span class="badge sh sh-dig">${decorateIcons('⛏️🛡️')}掘りシールド中（${digLab}）</span>` : '');
+    const stLab = typeof buffLabel === 'function' ? buffLabel(G, p.stoneUntil) : '次の自分の番の前まで';
+    const sh = (stepOn ? `<span class="badge sh sh-step">${decorateIcons('👣🛡️')}${stepLab}</span>` : '') + (digOn ? `<span class="badge sh sh-dig">${decorateIcons('⛏️🛡️')}${digLab}</span>` : '');
     const stn = stOn ? `<span class="badge stn">${decorateIcons('🪨')}漬物石中（${stLab}）</span>` : '';
     const bgl = typeof buffLabel === 'function' ? buffLabel(G, p.beigomaUntil) : '次の自分の番の前まで';
     const bgm = bgOn ? `<span class="badge bgm">${decorateIcons('🌀人間独楽')}中（${bgl}）</span>` : '';
@@ -6560,6 +6857,9 @@ function renderDetail() {
       const n = typeof wingRange === 'function' ? wingRange(G) : ((typeof DASH_BONUS === 'number' ? DASH_BONUS : 5) + ((G && G.moves) || 0));
       btn = `<span class="hintb">👉 光っているマス（最大${n}マス）をクリックして飛ぶ。途中のマスは踏みません</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
+    else if (c.type === 'drone' || ui.mode === 'drone') {
+      btn = `<span class="hintb">👉 盤の好きな1マスをクリックして探知（どこでも可）。結果は自分だけに見え、飛ばしたマスは全員にわかります</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+    }
     else if (c.type === 'bisect') btn = `<button class="primary" onclick="useCard(${c.id},'ud')">上下で判定</button><button class="primary" onclick="useCard(${c.id},'lr')">左右で判定</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     else if (needsTargetCard(c) && targetOthers(v).length > 1 && ui.mode !== 'blowdir') {
       btn = targetOthers(v).map(i => `<button class="primary" onclick="pickTarget(${i})">${esc(G.players[i].name)}を選ぶ</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
@@ -6848,6 +7148,7 @@ function beginSelect(c) {
     else if (G.phase === 'main' && cat === 'trap') ui.mode = 'place';
     else if (G.phase === 'main' && mode === 'route') { ui.mode = c.type; ui.dogStep = 1; ui.dogTarget = null; ui.picks = []; }
     else if (G.phase === 'main' && mode === 'wing') { ui.mode = 'wing'; ui.picks = []; }
+    else if (G.phase === 'main' && mode === 'drone') { ui.mode = 'drone'; ui.picks = []; }
     else if (G.phase === 'main' && needsTargetCard(c) && targetOthers(viewer()).length > 1) ui.mode = 'target';
     else if (G.phase === 'main' && mode === 'blow') beginBlowDir();
   }
@@ -6993,6 +7294,15 @@ async function confirmSetupPlace() {
   const id = ui.sel, cells = ui.picks.slice();
   ui.sel = null; ui.mode = null; ui.picks = []; clearPendingSelect();
   const r = await act(() => call('setupPlace', viewer(), id, cells));
+  if (r && !r.ok) toast(r.msg, 'bad');
+}
+async function confirmDrone(k) {
+  if (!G || ui.mode !== 'drone' || !myTurn() || busy || ui.sel == null) return;
+  const dr = typeof parseDroneDest === 'function' ? parseDroneDest(G, k) : { ok: Number.isInteger(k) && k >= 0 };
+  if (!dr.ok) { toast((dr && dr.msg) || '探知するマスを選んでください', 'bad'); return; }
+  const id = ui.sel;
+  ui.sel = null; ui.mode = null; ui.picks = []; clearPendingSelect();
+  const r = await act(() => call('playCard', id, dr.k != null ? dr.k : k));
   if (r && !r.ok) toast(r.msg, 'bad');
 }
 async function confirmWing(k) {
@@ -7172,6 +7482,7 @@ async function onCell(k) {
     render(); return;
   }
   if (ui.mode === 'wing') { confirmWing(k); return; }
+  if (ui.mode === 'drone') { confirmDrone(k); return; }
   if (petMode()) {
     if (ui.dogStep !== 2 || ui.dogTarget == null) { pickDogTarget(k); return; }
     clickDogCorner(k); return;
@@ -7380,6 +7691,7 @@ document.addEventListener('DOMContentLoaded', () => {
     jack2: '違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。1枚扱い。',
     expose: '相手1人の手札が、自分だけに見える。公開。',
     radar: '自分と周囲8マスに宝があるか、自分だけにわかる。',
+    drone: '好きな1マスにお宝があるか、自分だけにわかる。飛ばしたマスは公開。結果は非公開。',
     bisect: '宝が盤の上下・左右のどちら側か、自分だけにわかる。使うと捨て札にも山札にも戻らない。',
     double: '今いるマスを2回掘ってターン終了。',
     dash: 'このターンの移動が+5。合計8マス。',
@@ -7388,10 +7700,8 @@ document.addEventListener('DOMContentLoaded', () => {
     metal: '周囲8マスの罠のマスがわかる。種類はわからない。',
     stepKit: '周囲8マスの👣踏む罠だけを捨て札へ。掘る罠はそのまま。手札には入らない。',
     digKit: '周囲8マスの⛏️掘る罠だけを捨て札へ。踏む罠はそのまま。手札には入らない。',
-    stepShield1: '次の自分の番の前まで、👣踏む罠だけ無効化。非公開。',
-    digShield1: '次の自分の番の前まで、⛏️掘る罠だけ無効化。非公開。',
-    stepShield2: '次の次の自分のターンが来るまで、👣踏む罠だけ無効化。非公開。',
-    digShield2: '次の次の自分のターンが来るまで、⛏️掘る罠だけ無効化。非公開。',
+    stepShield: '踏む罠を防ぐまで有効。重ねて張れ、1回防ぐと1枚弾ける。非公開。',
+    digShield: '掘る罠を防ぐまで有効。重ねて張れ、1回防ぐと1枚弾ける。非公開。',
     stone1: '次の自分の番の前まで、飛ばしで動かない。非公開。',
     stone2: '次の次の自分のターンが来るまで有効。非公開。',
     blow5: '相手1人を上下左右へ5マス飛ばす。自分は動かない。',
@@ -7437,6 +7747,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fillIco('.js-wing-icon', wingSVG);
   fillIco('.js-spring-icon', springSVG);
   fillIco('.js-jack-icon', jackSVG);
+  fillIco('.js-drone-icon', droneSVG);
   fillIco('.js-tackle-icon', tackleSVG);
   fillIco('.js-beigoma-icon', beigomaSVG);
   $('spdBtn').textContent = SPD === 1 ? '🎬 演出：ふつう' : '⏩ 演出：はやい';
@@ -7467,7 +7778,7 @@ function peekLocalSave() {
     const raw = localStorage.getItem(TD_SAVE_KEY);
     if (!raw) return null;
     const data = JSON.parse(raw);
-    const ver = (typeof GAME_SAVE_VER === 'number' ? GAME_SAVE_VER : 2);
+    const ver = (typeof GAME_SAVE_VER === 'number' ? GAME_SAVE_VER : 3);
     if (!data || !data.game || (data.v !== 1 && data.v !== ver)) return null;
     if (data.game.phase === 'over' || data.game.mode === 'online' || data.game.mode === 'sim') return null;
     return data;
@@ -7628,7 +7939,13 @@ function safeNetData(d) {
   try {
     const s = JSON.stringify(d);
     if (!s || s.length > NET_MAX_MSG) return null;
-    return JSON.parse(s, (k, v) => (k === '__proto__' || k === 'constructor' || k === 'prototype') ? undefined : v);
+    const out = JSON.parse(s, (k, v) => (k === '__proto__' || k === 'constructor' || k === 'prototype') ? undefined : v);
+    // playCard のマス指定（ドローンお宝探知など）は整数の盤インデックスだけ通す
+    if (out && (out.t === 'act' || out.name === 'playCard') && Array.isArray(out.args) && out.args.length >= 2 && typeof out.args[1] === 'number') {
+      const k = out.args[1];
+      if (!Number.isInteger(k) || k < 0 || k > 99) return null;
+    }
+    return out;
   } catch (e) { return null; }
 }
 function safeActArgs(args) {
@@ -7950,12 +8267,12 @@ function tryEng(name, args) {
 function viewFor(i) {
   const over = G.phase === 'over';
   const S = {};
-  const hide = new Set(['rng', 'ai', 'events', 'fx', 'deck', 'discard', 'discardHist', 'heldHidden', 'removed', 'groups', 'traps', 'players', 'log', 'nextGid', 'nextId', 'metalKnow', 'secretFinder', 'lastHidden', 'lastHiddenBy', 'hiddenAt', 'hideSneak']);
+  const hide = new Set(['rng', 'ai', 'events', 'fx', 'deck', 'discard', 'discardHist', 'heldHidden', 'removed', 'groups', 'traps', 'players', 'log', 'nextGid', 'nextId', 'metalKnow', 'droneKnow', 'secretFinder', 'lastHidden', 'lastHiddenBy', 'hiddenAt', 'hideSneak']);
   for (const k in G) if (!hide.has(k)) S[k] = G[k];
   const hid = (arr, base) => arr.map((c, n) => ({ id: base - n, type: 'hidden' }));
   S.players = G.players.map((p, j) => {
     const o = Object.assign({}, p, { hand: (j === i || over) ? p.hand.map(c => ({ id: c.id, type: c.type })) : hid(p.hand, -1 - j * 40) });
-    if (j !== i && !over) { o.stoneUntil = -1; o.shieldUntil = -1; o.stepShieldUntil = -1; o.digShieldUntil = -1; o.beigomaUntil = -1; o.beigomaRevealedUntil = -1; } // 未公開の漬物石・シールド・人間独楽は本人以外に期限を見せない
+    if (j !== i && !over) { o.stoneUntil = -1; o.shieldUntil = -1; o.stepShieldUntil = -1; o.digShieldUntil = -1; o.stepShieldOn = false; o.digShieldOn = false; o.stepShieldLayers = 0; o.digShieldLayers = 0; o.stepShieldRevealed = false; o.digShieldRevealed = false; o.beigomaUntil = -1; o.beigomaRevealedUntil = -1; } // 未公開の漬物石・シールド・人間独楽は本人以外に見せない
     if (G.hideMode) {
       const raceK = (G.hideRaceCell != null && G.hideRaceCell >= 0) ? G.hideRaceCell : -1;
       const canSee = over || j === i || p.foundPublic || (p.knownBy || []).includes(i) || (raceK >= 0 && !p.out && p.treasure === raceK);
@@ -7985,6 +8302,7 @@ function viewFor(i) {
   if (G.cur !== i && !over) { S.twin = false; S.placedTrap = false; S.turnPlaced = 0; S.moves = 0; S.digsLeft = Math.min(1, G.digsLeft); S.path = []; S.doubleDig = false; S.sneakOn = false; }
   S.log = G.log.filter(l => (typeof visOk === 'function' ? visOk(l.vis, i) : (l.vis === 'all' || l.vis === i))).slice(-150);
   S.metalKnow = Array.from({ length: G.n }, (_, j) => (j === i ? Object.assign({}, (G.metalKnow && G.metalKnow[i]) || {}) : {}));
+  S.droneKnow = Array.from({ length: G.n }, (_, j) => (j === i ? Object.assign({}, (G.droneKnow && G.droneKnow[i]) || {}) : {}));
   S.cpu = undefined;
   return S;
 }
