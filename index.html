@@ -816,7 +816,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b><span class="js-typhoon-icon"></span>台風</b>は、自分以外の全員を同時に、ランダムな方向（上下左右）へ10マス飛ばします。<br>自分は動きません。<br>各自の方向と着地は公開されます。</li>
 <li><b>9マス掘り</b>は、自分と周囲8マスを掘ってターン終了します。<br>盤の外は掘れません。<br>⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れます。</li>
 <li><b><span class="js-stepkit-icon"></span>踏み解除キット</b>は周囲8マスの踏む罠だけ、<b><span class="js-digkit-icon"></span>掘り解除キット</b>は掘る罠だけ外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
-<li><b>罠探知機</b>は周囲8マスの罠のマスがわかります。<br>種類はわかりません。<br>分かったマスには🔍⚠が付きます。</li>
+<li><b>罠探知</b>は周囲8マスの罠のマスがわかります。<br>種類はわかりません。<br>分かったマスには🔍⚠が付きます。</li>
 <li><b>二分探知</b>は山札に2枚。<br>使うと捨て札にも山札にも戻らず、その場でなくなります。</li>
 </ul>
 <ul id="cardList"></ul>
@@ -891,7 +891,7 @@ const CARD_DEFS = {
   double:  { name: '連続掘り', cat: 'action', icon: '⛏️', desc: '今いるマスを2回掘ってターン終了。ふつうの掘りとは組み合わせられない。1回目が⛏️掘る罠で無効なら2回目もなくなる。' },
   dash:    { name: 'ダッシュ', cat: 'action', icon: '👟', desc: 'このターンの移動が+5され、合計8マスになる。すでに歩いたあとに使っても、残りに+5される。' },
   wing:    { name: '翼', cat: 'action', icon: '', desc: '縦横で、残りの移動＋5マス以内へ、途中のマスを踏まずに飛ぶ。着地したマスの👣踏む罠だけが発動する。使ったことと着地したマスは公開される。' },
-  metal:   { name: '罠探知機', cat: 'defense', icon: '🔍', desc: '自分と周囲8マスの罠のマスがわかる。種類はわからない。該当マスに🔍⚠の印が付く。結果は自分だけ。' },
+  metal:   { name: '罠探知', cat: 'defense', icon: '🔍', desc: '自分と周囲8マスの罠のマスがわかる。種類はわからない。該当マスに🔍⚠の印が付く。結果は自分だけ。' },
   stepKit: { name: '踏み解除キット', cat: 'defense', icon: '', desc: '自分と周囲8マスの👣踏む罠だけを取り除き、捨て札に置く。手札には入らない。⛏️掘る罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
   digKit:  { name: '掘り解除キット', cat: 'defense', icon: '', desc: '自分と周囲8マスの⛏️掘る罠だけを取り除き、捨て札に置く。手札には入らない。👣踏む罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
   stepShield1: { name: '踏みシールド(1ターン)', cat: 'defense', icon: '', desc: '次の自分の番の前まで、👣踏む罠だけを無効化する。⛏️掘る罠は防げない。使ったことは相手に見えない。防いだとき初めて公開される。' },
@@ -907,7 +907,7 @@ const CARD_DEFS = {
   pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、落とし穴を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
   jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '🎁×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
   blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
-  blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', icon: '💨', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
+  blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   tackle:  { name: '体当たり', cat: 'attack', icon: '', desc: '移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと飛んだ方向は公開される。' },
   dog:     { name: 'ここ掘れワンワン', cat: 'special', icon: '🐶', desc: '選んだマスまで道をなぞるか、曲がり角をクリックして歩かせ、1回掘らせる。道中の👣踏む罠に足を取られると失敗し、カードは捨て札へ行く。成功するとターン終了。失敗してもターンは終わらず、残りの移動と掘りができる。ルートは歩き始めてから公開される。' },
   mole:    { name: 'モグラ', cat: 'special', icon: '', desc: '選んだマスまで道をなぞって掘り進み、1回掘る。道中（出発マスと終点を除く）の⛏️掘る罠に引っかかると失敗する。道中の👣踏む罠には引っかからず、罠はそのまま残る。成功するとターン終了。ルートは動き始めてから公開される。' },
@@ -2592,7 +2592,7 @@ function playMetal(G, ctx) {
         map[k] = has;
         if (has) cells.push(k); else clear.push(k);
       }
-      log(G, `🔍 ${p.name}が罠探知機を使った（${cellName(p.pos)}の周り）`, me); fx(G, 'metal', { who: me, k: p.pos }, me);
+      log(G, `🔍 ${p.name}が罠探知を使った（${cellName(p.pos)}の周り）`, me); fx(G, 'metal', { who: me, k: p.pos }, me);
       const msg = cells.length
         ? `🔍 ${cellName(p.pos)}と周囲8マスに罠は【ある】！（${cells.map(cellName).join('・')}）`
         : `🔍 ${cellName(p.pos)}と周囲8マスに罠は【ない】`;
@@ -2641,7 +2641,7 @@ function playBlow(G, ctx) {
       const cells = flyCells(o.pos, pd.dir, n);
       if (!cells.length) { p.hand.push(card); G.used--; return { ok: false, msg: 'その方向は盤の端なので飛ばせません' }; }
       discardPush(G, card, { who: me, reason: 'play' });
-      log(G, `💥 ${p.name}が${o.name}に吹き飛ばし(${n}マス・${DIR_LABEL[pd.dir]})を使った！`);
+      log(G, `🌪️ ${p.name}が${o.name}に吹き飛ばし(${n}マス・${DIR_LABEL[pd.dir]})を使った！`);
       fx(G, 'blow', { who: me, target: pt.target, n, dir: pd.dir });
       const from = o.pos;
       forcedMove(G, pt.target, n, 'blow', 0, DIR4, pd.dir);
@@ -3472,7 +3472,7 @@ async function cpuTurnV46(G, i, wait) {
     await wait(); return r;
   };
   if (G.revealed && left() >= 1 && around(me.pos).includes(G.treasure) && danger(G.treasure) + ddanger(G.treasure) > 0.3) { const typ = kitTypeFor(danger(G.treasure), ddanger(G.treasure)); if (typ) { await kitHere(typ); if (!alive()) return; } }
-  // 罠探知機：周りが怪しいなら調べる
+  // 罠探知：周りが怪しいなら調べる
   if (has('metal') && left() >= 1 && ai.metalAt !== me.pos && around(me.pos).some(k => (ai.risk[k] > 0.15 && ai.risk[k] < 0.6) || (ai.drisk[k] > 0.15 && ai.drisk[k] < 0.5))) {
     ai.metalAt = me.pos;
     const r = use('metal');
@@ -3758,7 +3758,7 @@ async function cpuTurn(G, i, wait) {
     await wait(); return r;
   };
   if (revealed && left() >= 1 && around(me.pos).includes(G.treasure) && danger(G.treasure) + ddanger(G.treasure) > 0.3) { const typ = kitTypeFor(danger(G.treasure), ddanger(G.treasure)); if (typ) { await kitHere(typ); if (!alive()) return; } }
-  // 罠探知機：周りが怪しいなら調べる
+  // 罠探知：周りが怪しいなら調べる
   if (has('metal') && left() >= 1 && ai.metalAt !== me.pos && around(me.pos).some(k => (ai.risk[k] > 0.15 && ai.risk[k] < 0.6) || (ai.drisk[k] > 0.15 && ai.drisk[k] < 0.5))) {
     ai.metalAt = me.pos;
     const r = use('metal');
@@ -4515,7 +4515,7 @@ function cardIcon(type) {
   if (type === 'stepKit') return typeof stepKitSVG === 'function' ? stepKitSVG() : '';
   if (type === 'digKit') return typeof digKitSVG === 'function' ? digKitSVG() : '';
   if (type === 'stone1' || type === 'stone2') return typeof stoneSVG === 'function' ? stoneSVG() : '';
-  if (type === 'blow5') return typeof tornadoSVG === 'function' ? tornadoSVG() : '';
+  if (type === 'blow5' || type === 'blow10') return typeof tornadoSVG === 'function' ? tornadoSVG() : '';
   if (type === 'typhoon') return typeof typhoonSVG === 'function' ? typhoonSVG() : '';
   if (type === 'wing') return typeof wingSVG === 'function' ? wingSVG() : '';
   if (type === 'spring' || type === 'spring2') {
@@ -5232,7 +5232,7 @@ async function runFx(e) {
         ? (e.target === v ? 'あなたが体当たりされた！' : (e.who === v ? '体当たり成功！' : `${G.players[e.target].name}が体当たりされた！`))
         : (e.target === v ? 'あなたが吹き飛ばされた！' : (e.who === v ? '相手が吹き飛んだ！' : `${G.players[e.target].name}が吹き飛んだ！`));
       const dlab = e.dir && typeof DIR_LABEL !== 'undefined' ? DIR_LABEL[e.dir] : '';
-      pop(a.x, a.y - 12, `${isT ? '🤜 体当たり' : '💥 吹き飛ばし'} ${e.n}マス${dlab ? '・' + dlab : ''}！`, isT ? 'orange' : 'red');
+      pop(a.x, a.y - 12, `${isT ? '🤜 体当たり' : '🌪️ 吹き飛ばし'} ${e.n}マス${dlab ? '・' + dlab : ''}！`, isT ? 'orange' : 'red');
       pop(b.x, b.y - 28, blowLabel, 'cyan');
       await bigText(blowLabel, 'trap', 1100); break;
     }
@@ -5790,7 +5790,7 @@ function renderGuide(v) {
     const land = cells.length ? cellName(cells[cells.length - 1]) : '';
     const isT = ui.mode === 'tackledir';
     el.className = 'show';
-    const ico = isT ? (typeof tackleSVG === 'function' ? tackleSVG() : '🤜') : '💨';
+    const ico = isT ? (typeof tackleSVG === 'function' ? tackleSVG() : '🤜') : (typeof tornadoSVG === 'function' ? tornadoSVG() : '🌪️');
     el.innerHTML = ui.blowDir
       ? `${ico} <b>${esc(t ? t.name : '相手')}を${dlab}へ ${cells.length}マス</b>（着地 ${land}）。よければ「この方向へ飛ばす」${isT ? '' : '。キャンセル可'}`
       : `${ico} <b>飛ばす方向を選んでください</b>（上下左右。${esc(t ? t.name : '相手')}が端にいる方向は選べません）${isT ? '。体当たりは方向を選ぶ必要があります' : '。決定前ならキャンセルできます'}`;
@@ -6018,7 +6018,7 @@ function renderBoard(v) {
       if (st.length) inner += `<span class="trp ${showAll ? seatKind(st[0].owner) : ''}" title="👣踏む罠">${x2badge(st)}<i>👣</i>${st.map(tIcon).join('')}</span>`;
       if (dt.length) inner += `<span class="trpd ${showAll ? seatKind(dt[0].owner) : ''}" title="⛏️掘る罠">${x2badge(dt)}<i>⛏️</i>${dt.map(tIcon).join('')}</span>`;
       const mk = !showAll && G.metalKnow && G.metalKnow[v] ? G.metalKnow[v][k] : null;
-      if (mk === true) inner += `<span class="mmark" title="罠探知機：このマスに罠がある（自分だけに見える。種類はわからない）">🔍⚠</span>`;
+      if (mk === true) inner += `<span class="mmark" title="罠探知：このマスに罠がある（自分だけに見える。種類はわからない）">🔍⚠</span>`;
       h += `<button class="${cls.join(' ')}" data-k="${k}" title="${cellName(k)}">${inner}</button>`;
     }
   }
@@ -6268,7 +6268,7 @@ function renderActions(v) {
   }
   if (ui.mode === 'blowdir') {
     h += blowPadHtml();
-    h += `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmBlow()">💨 この方向へ飛ばす</button>`;
+    h += `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmBlow()">${typeof tornadoSVG === 'function' ? tornadoSVG() : '🌪️'} この方向へ飛ばす</button>`;
     if (targetOthers(v).length > 1) h += `<button class="cancel" onclick="repickBlowTarget()">⬅ 相手を選び直す</button>`;
     h += `<button class="cancel" onclick="cancelMode()">✖ キャンセル</button>`;
     h += `<div class="hint">👉 上下左右の矢印で方向を選び、盤の光るマスがルートと着地です。端にいる方向は選べません。決定前ならキャンセルでき、カードの切り替えもできます。</div>`;
@@ -6333,7 +6333,7 @@ function renderDetail() {
       btn = blowPadHtml() + `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmTackle()">${decorateIcons('🤜')} この方向へ飛ばす</button>`;
     }
     else if (ui.mode === 'blowdir') {
-      btn = blowPadHtml() + `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmBlow()">💨 この方向へ飛ばす</button>`
+      btn = blowPadHtml() + `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmBlow()">${typeof tornadoSVG === 'function' ? tornadoSVG() : '🌪️'} この方向へ飛ばす</button>`
         + (targetOthers(v).length > 1 ? `<button class="cancel" onclick="repickBlowTarget()">⬅ 相手を選び直す</button>` : '')
         + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
