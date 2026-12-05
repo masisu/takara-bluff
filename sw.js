@@ -1,6 +1,6 @@
 /* ホリバト service worker.
    CACHE_VERSION is stamped by build.sh from a hash of the published app shell. */
-const CACHE_VERSION = '7541b6e0d608';
+const CACHE_VERSION = 'b5c0c48c03bb';
 const CACHE = 'horibato-' + CACHE_VERSION;
 const SHELL = [
   './',

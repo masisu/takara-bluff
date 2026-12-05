@@ -100,11 +100,30 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 #cardList svg.molesvg,#discards svg.molesvg,.detail b svg.molesvg,#tip b svg.molesvg,.js-mole-icon svg.molesvg{width:1.45em;height:1.05em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #guide svg.molesvg,#confirmBtn svg.molesvg,button svg.molesvg,#prompt svg.molesvg{width:1.4em;height:1.05em;display:inline-block;vertical-align:-0.2em;overflow:visible}
 .card.sel{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 6px 14px #0008}
-.card.dsel{border-color:#fbbf24;transform:translateY(-4px);box-shadow:0 0 0 3px #f59e0b,0 6px 14px #0008}
+.card.dsel{border-color:#fecaca;transform:translateY(-4px);box-shadow:0 0 0 3px #ef4444,0 6px 14px #0008}
+#discardBanner{display:none;margin:0 0 8px;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#7f1d1d,#991b1b);color:#fff;border:2px solid #fca5a5;box-shadow:0 0 16px #ef444466;text-align:center;line-height:1.45}
+#discardBanner.show{display:block}
+#discardBanner .disctitle{font-size:18px;font-weight:900}
+#discardBanner .discmsg{font-size:14px;font-weight:700}
+#hand.discardmode .card{position:relative;animation:discpulse 1s ease-in-out infinite;box-shadow:0 0 0 2px #ef4444,0 0 10px #ef444466}
+#hand.discardmode .card .discmark{position:absolute;top:2px;left:3px;font-size:13px;line-height:1;z-index:2;filter:drop-shadow(0 1px 1px #000a)}
+#hand.discardmode .card.dsel{animation:none;border-color:#fecaca;box-shadow:0 0 0 3px #ef4444,0 8px 14px #0008}
+@keyframes discpulse{0%,100%{box-shadow:0 0 0 2px #ef4444,0 0 8px #ef444455}50%{box-shadow:0 0 0 4px #f87171,0 0 14px #ef4444aa}}
+#boardWrap.discardlock{opacity:.55;filter:grayscale(.25);pointer-events:none}
+#boardWrap.discardlock::after{content:"手札を1枚捨てるまで盤は使えません。";position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:8;background:#7f1d1dee;color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid #fca5a5;white-space:nowrap;pointer-events:none;max-width:94%}
+#actionPanel.discardlock .digbtn,#actionPanel.discardlock button:not(.primary){opacity:.45}
 .card.trap,.detail.trap{background:#7f2d2d}.card.search,.detail.search{background:#1e4f86}.card.action,.detail.action{background:#256b3c}.card.defense,.detail.defense{background:#5b3a8a}.card.special,.detail.special{background:#8a6512}
 .detail{margin-top:8px;padding:8px 10px;border-radius:10px}.detail p{margin:4px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.dbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #oppHand{font-size:13px;color:var(--muted);margin-top:8px}.back{display:inline-block;width:12px;height:16px;background:repeating-linear-gradient(45deg,#556,#556 3px,#778 3px,#778 6px);border-radius:2px;margin-right:2px;vertical-align:middle}
-#log{max-height:160px;overflow:auto;font-size:13.5px;-webkit-overflow-scrolling:touch}.le{padding:3px 0;border-bottom:1px solid #ffffff10}.le.priv{color:#fde68a}.le.sep{color:var(--muted);margin-top:4px}
+#log{max-height:160px;overflow:auto;font-size:13.5px;-webkit-overflow-scrolling:touch}.le{padding:3px 0;border-bottom:1px solid #ffffff10}.le.priv{color:#fde68a}
+.le.sep{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 5px;padding:8px 10px;border:0;border-radius:8px;font-size:13.5px;font-weight:800;line-height:1.3;color:#f8fafc;background:#141a26;box-shadow:inset 4px 0 0 var(--sep,#3b82f6),0 1px 0 #ffffff14}
+.le.sep.p1{--sep:var(--p1)}.le.sep.p2{--sep:var(--p2)}.le.sep.p3{--sep:var(--p3)}.le.sep.p4{--sep:var(--p4)}.le.sep.cpu{--sep:#7c3aed}
+.le.sep .sepdot{width:10px;height:10px;border-radius:50%;background:var(--sep,#3b82f6);box-shadow:0 0 0 2px #fff3,0 0 6px var(--sep,#3b82f6);flex:0 0 auto}
+.le.sep .seplabel{flex:1 1 auto;min-width:0}
+.le.sep .sepname{font-weight:800;font-size:13.5px}
+.le.sep .sepwhat{font-weight:800;font-size:13.5px}
+.le.sep .sepnum{margin-left:auto;font-size:12px;font-weight:700;color:#e2e8f0;opacity:.9}
+.le.sep .sepextra{width:100%;font-size:12px;font-weight:700;color:#fde68a}
 .small{font-size:13px;color:var(--muted)}
 a{color:#fde68a;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 a:hover,a:focus-visible{color:#fff8d6}
@@ -618,7 +637,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
  <section id="boardWrap"><div id="board"></div><div id="fx"></div></section>
  <section id="side">
   <div class="panel" id="infoPanel"><div id="info"></div></div>
-  <div class="panel" id="handPanel"><h3 id="handTitle">手札</h3><div id="hand"></div><div id="cardDetail"></div><div id="oppHand"></div></div>
+  <div class="panel" id="handPanel"><h3 id="handTitle">手札</h3><div id="discardBanner" hidden role="status" aria-live="polite"></div><div id="hand"></div><div id="cardDetail"></div><div id="oppHand"></div></div>
   <div class="panel" id="actionPanel"><div id="actions"></div></div>
  </section>
  <section id="logCol" class="panel logpanel"><h3>ログ（🔒は自分だけに見える情報）</h3><div id="log"></div></section>
@@ -653,7 +672,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 
 <h3 id="help-turn">1ターンの流れ</h3>
 <ol>
-<li>カードを1枚引く。手札の上限は5枚。<br>超えた分は選んで捨てます。<br>カードの名前は全員に見えます。</li>
+<li>カードを1枚引く。手札の上限は5枚。<br>超えたときはカードを1枚選んで捨てます。<br>カードの名前は全員に見えます。</li>
 <li>縦横に最大3マス移動できます。<br>隣のマスはすぐ1歩。<br>2マス以上先は縦→横のL字が出ます。<br>行き先をもう一度タップで移動。<br>道はなぞるか曲がり角タップで変えられます。<br>ダッシュ後の8マスは合計8マスで、体当たりの移動も同じです。</li>
 <li>掘る前なら、カードを<b>1ターンに1枚</b>まで使えます（使用 0/1）。<br>スプリング×2／地雷×2を2マスに仕掛けても1枚です。</li>
 <li><b>ターンの流れ</b>の最後は掘る（しなくてもOK）。<br>通常は今いるマスを1回掘ります。<br><b>連続掘り</b>を使うと、今いるマスを2回掘ってターン終了。<br><b>9マス掘り</b>も使ったらターン終了です。</li>
@@ -698,7 +717,8 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>🐶 ここ掘れワンワン</b>：①まずワンちゃんに掘らせるマスを選び、ルートをなぞるか曲がり角をクリックします。<br>同じ行・列にないときはまず横です。<br>行き先をもう一度タップで決定します。<br>キャンセルできます。<br>道中の👣踏む罠か終点の罠で失敗すると、カードは捨て札へ入り、ターンは終わらず続きます。<br>成功したらターン終了です。<br>描いている途中の道は見えず、歩き始めてから見えます。</li>
 <li><b><span class="js-mole-icon"></span> モグラ</b>：選んだマスまで掘り進みます。<br>行き先をもう一度タップで決定します。<br>道中（出発マスと終点を除く）の⛏️掘る罠で失敗します。</li>
 <li><b>吹き飛ばし</b>は、どこにいる相手でも上下左右へ5マスまたは10マス飛ばします。<br>飛ばされるのは選んだ相手だけが飛ぶ。<br>自分は動かない。</li>
-<li><b>台風</b>は、自分以外の全員をランダムな方向（上下左右）へ10マス飛ばします。<br>飛ばされる順番はランダムです。</li>
+<li><b>体当たり</b>は、移動で入ったマスの相手を上下左右のランダムな方向へ5マス飛ばします。<br>方向は選べません。<br>飛んだ方向は公開されます。</li>
+<li><b>台風</b>は、自分以外の全員を同時に、ランダムな方向（上下左右）へ10マス飛ばします。<br>自分は動きません。<br>各自の方向と着地は公開されます。</li>
 <li><b>9マス掘り</b>は、自分と周囲8マスを掘ってターン終了します。<br>盤の外は掘れません。<br>⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れます。</li>
 <li><b>解除キット</b>は周囲8マスの罠を外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
 <li><b>金属探知機</b>は周囲8マスの罠のマスがわかります。<br>種類はわかりません。<br>分かったマスには🔍⚠が付きます。</li>
@@ -722,7 +742,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li>位置と移動。<br>ワンワン／モグラは決定後に選んだルートが見える。</li>
 <li>掘った場所と、宝の掘り進み。</li>
 <li>捨て札の中身（カード名。盤上の罠は含まない。手札の上限5を超えて捨てた分も含む）。</li>
-<li>台風で飛ばす方向と順番（方向はランダム）。</li>
+<li>台風で飛ばす方向と着地（方向はランダム。全員同時）。</li>
 </ul>
 </div>
 </div>
@@ -786,13 +806,13 @@ const CARD_DEFS = {
   jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '🎁×2', desc: '⛏️掘る罠。違うマス2か所にびっくり箱を仕掛ける。両方なくなると、発動でも解除キットでも捨て札へ。' },
   blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', icon: '💨', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
-  tackle:  { name: '体当たり', cat: 'attack', icon: '🤜', desc: '移動で入ったマスの相手を、上下左右へ5マス飛ばす。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
+  tackle:  { name: '体当たり', cat: 'attack', icon: '🤜', desc: '移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと飛んだ方向は公開される。' },
   dog:     { name: 'ここ掘れワンワン', cat: 'special', icon: '🐶', desc: '選んだマスまで道をなぞるか、曲がり角をクリックして歩かせ、1回掘らせる。道中の👣踏む罠に足を取られると失敗し、カードは捨て札へ行く。成功するとターン終了。失敗してもターンは終わらず、残りの移動と掘りができる。ルートは歩き始めてから公開される。' },
   mole:    { name: 'モグラ', cat: 'special', icon: '', desc: '選んだマスまで道をなぞって掘り進み、1回掘る。道中（出発マスと終点を除く）の⛏️掘る罠に引っかかると失敗する。道中の👣踏む罠には引っかからず、罠はそのまま残る。成功するとターン終了。ルートは動き始めてから公開される。' },
   sneak:  { name: 'こっそり掘り', cat: 'special', icon: '🤫', desc: 'このあとのふつうの掘りを隠す。まだ未発見の宝を掘って1/3になったときだけ、発見は自分にだけ見える。すでに1/3や2/3のマス、宝がないマスは隠さない。使ったことは相手に見えない。' },
   beigoma:{ name: 'ベーゴマ', cat: 'special', icon: '🌀', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。1回弾き返すと消える。使ったことは非公開で、弾き返したとき初めて公開される。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。' },
-  typhoon: { name: '台風', cat: 'attack', icon: '🌪️', desc: '自分以外のプレイヤー全員を、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。飛ばされる順番はランダム。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったこと・方向と順番は公開される。' },
+  typhoon: { name: '台風', cat: 'attack', icon: '🌪️', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
 
   swap:    { name: 'カード全取っ替え', cat: 'action', icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
@@ -1684,7 +1704,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
     if (placed) { await wait(); if (!alive()) return; }
   }
 
-  const resolveTackles = async () => { while (alive() && G.tackleWait) { const dir = pickBlowDir(G, i, (G.tackleQueue || [])[0], TACKLE_RANGE); if (!dir) break; tackleDir(G, dir); await wait(); } };
+  const resolveTackles = async () => { if (alive() && G.tackleWait) { resolvePendingTackles(G); await wait(); } };
   const moveAlong = async (dest) => {
     if (!alive() || dest == null || dest === me.pos || !canMove(G)) return;
     let path = pathTo(me.pos, dest);
@@ -1826,7 +1846,7 @@ function canDigAt(G, k) { useGame(G);
   if (k == null || k < 0 || k >= N * N) return false;
   return k === cp(G).pos;
 }
-function stepTo(G, k) { useGame(G); const r = stepTo0(G, k); if (r && r.ok && !G.tackleWait) finishAction(G); return r; }
+function stepTo(G, k) { useGame(G); const r = stepTo0(G, k); if (r && r.ok && G.tackleWait && !G.inPathMove) resolvePendingTackles(G); if (r && r.ok && !G.tackleWait) finishAction(G); return r; }
 function opponentsAt(G, k, except) { useGame(G); return G.players.filter(p => p.i !== except && p.pos === k && !p.out).map(p => p.i); }
 function tacklePending(G) { useGame(G); return !!(G.tackleOn && G.tackleWait && (G.tackleQueue || []).length); }
 function stepTo0(G, k) { useGame(G);
@@ -1837,9 +1857,9 @@ function stepTo0(G, k) { useGame(G);
   if (G.tackleOn) {
     const hits = opponentsAt(G, k, G.cur);
     if (hits.length) {
-      G.tackleQueue = hits; G.tackleWait = true; G.tackleCell = k;
+      G.tackleQueue = hits.slice(); G.tackleWait = true; G.tackleCell = k;
       const names = hits.map(i => G.players[i].name).join('・');
-      log(G, `🤜 ${p.name}が${cellName(k)}で${names}に体当たり！吹き飛ばす方向を選んでください`);
+      log(G, `🤜 ${p.name}が${cellName(k)}で${names}に体当たり！`);
       fx(G, 'tackleHit', { who: G.cur, k, targets: hits.slice() });
       G.tackleFrom = from;
       return { ok: true, tackle: hits.slice() };
@@ -1850,9 +1870,27 @@ function stepTo0(G, k) { useGame(G);
   return { ok: true };
 }
 // 体当たり：入ったマスの相手を一人ずつ、選んだ方向へ5マス飛ばす（シールドは吹き飛ばしと同じ＝飛行自体は無効化せず、着地の罠だけ無効）
+function resolvePendingTackles(G) { useGame(G);
+  let last = { ok: true };
+  while (tacklePending(G)) {
+    const t = G.tackleQueue[0];
+    const o = G.players[t];
+    if (!o || o.out) { G.tackleQueue.shift(); continue; }
+    const dir = pickTyphoonDir(G, o.pos, TACKLE_RANGE);
+    last = tackleDir(G, dir);
+    if (!last || !last.ok) {
+      G.tackleQueue.shift();
+      if (!G.tackleQueue.length) {
+        G.tackleWait = false; G.tackleCell = null;
+      }
+      break;
+    }
+  }
+  return last;
+}
 function tackleDir(G, dir) { useGame(G);
-  if (!G.tackleOn || !G.tackleWait || !(G.tackleQueue || []).length) return { ok: false, msg: '今は体当たりの方向を選べません' };
-  if (G.phase !== 'main') return { ok: false, msg: '今は体当たりの方向を選べません' };
+  if (!G.tackleOn || !G.tackleWait || !(G.tackleQueue || []).length) return { ok: false, msg: '今は体当たりできません' };
+  if (G.phase !== 'main') return { ok: false, msg: '今は体当たりできません' };
   const pd = parseDir(dir); if (!pd.ok) return pd;
   const me = G.cur, p = cp(G);
   const target = G.tackleQueue[0];
@@ -1864,7 +1902,7 @@ function tackleDir(G, dir) { useGame(G);
   fx(G, 'blow', { who: me, target, n: TACKLE_RANGE, dir: pd.dir, tackle: true });
   forcedMove(G, target, TACKLE_RANGE, 'blow', 0, DIR4, pd.dir);
   G.tackleQueue.shift();
-  if (G.tackleQueue.length) return { ok: true, more: true, target: G.tackleQueue[0], msg: `${o.name}を${DIR_LABEL[pd.dir]}へ吹き飛ばした！次の相手の方向を選んでください` };
+  if (G.tackleQueue.length) return { ok: true, more: true, target: G.tackleQueue[0], dir: pd.dir, msg: `${o.name}を${DIR_LABEL[pd.dir]}へ吹き飛ばした！` };
   G.tackleWait = false; G.tackleQueue = [];
   const k = G.tackleCell; G.tackleCell = null;
   if (k != null && G.phase !== 'over') {
@@ -1939,9 +1977,10 @@ function movePath(G, route) { useGame(G);
       if (!r || !r.ok) return walked.length ? { ok: true, walked, stopped: true, msg: r && r.msg } : (r || { ok: false, msg: '移動できませんでした' });
       lastFrom = from;
       walked.push(route[i]);
-      if (G.tackleWait || G.phase === 'over') break;
+      if (G.tackleWait || (r && r.tackle && r.tackle.length) || G.phase === 'over') break;
     }
   } finally { G.inPathMove = false; }
+  if (G.tackleWait) resolvePendingTackles(G);
   if (!G.tackleWait && G.phase !== 'over' && G.cur === me0 && G.turn === tn0 && walked.length)
     settleBeigoma(G, me0, lastFrom);
   if (G.forceEnd && G.phase !== 'over') finishAction(G);
@@ -2295,15 +2334,40 @@ function playCard0(G, cardId, arg) { useGame(G);
       const td = typhoonResolveList(G, me, arg);
       if (!td.ok) { p.hand.push(card); G.used--; return td; }
       discardPush(G, card, { who: me, reason: 'play' });
-      const label = td.list.map(({ target, dir }) => `${G.players[target].name}を${DIR_LABEL[dir]}へ`).join('、');
-      const orderLabel = td.list.map(({ target }) => G.players[target].name).join('→');
-      log(G, `🌪️ ${p.name}が台風を使った！${label}10マス吹き飛ばす（飛ばす順：${orderLabel}）`);
-      fx(G, 'typhoon', { who: me, n: TYPHOON_RANGE, dirs: td.list.map(({ target, dir }) => ({ target, dir })), order: (td.order || []).slice() });
+      const flights = [];
       for (const { target, dir } of td.list) {
-        if (G.phase === 'over') break;
-        forcedMove(G, target, TYPHOON_RANGE, 'blow', 0, DIR4, dir);
+        const o = G.players[target];
+        if (!o || o.out) continue;
+        const from = o.pos;
+        if (blockFlight(G, target)) {
+          flights.push({ target, dir, from, to: from, path: [], blocked: true, name: o.name });
+          continue;
+        }
+        const cells = flyCells(from, dir, TYPHOON_RANGE);
+        const land = cells.length ? cells[cells.length - 1] : from;
+        flights.push({ target, dir, from, to: land, path: cells.slice(), blocked: false, name: o.name });
       }
-      return { ok: true, dirs: td.list, order: (td.order || []).slice(), msg: `${label}10マス吹き飛ばした！（飛ばす順：${orderLabel}）` };
+      const parts = flights.filter(f => f.to !== f.from).map(f => `${f.name}は${DIR_LABEL[f.dir]}の${cellName(f.to)}へ`);
+      const summary = parts.length ? `${parts.join('、')}10マス飛ばされた。` : '誰も飛ばなかった。';
+      log(G, `🌪️ ${p.name}が台風を使った！${summary}`);
+      fx(G, 'typhoon', {
+        who: me, n: TYPHOON_RANGE,
+        dirs: flights.map(f => ({ target: f.target, dir: f.dir })),
+        order: (td.order || []).slice(),
+        flights: flights.map(f => ({ target: f.target, dir: f.dir, from: f.from, to: f.to, path: f.path.slice(), blocked: !!f.blocked }))
+      });
+      for (const f of flights) {
+        if (f.blocked || !f.path.length || f.to === f.from) continue;
+        G.players[f.target].pos = f.to;
+      }
+      for (const f of flights) {
+        if (G.phase === 'over') break;
+        if (f.blocked || !f.path.length || f.to === f.from) continue;
+        enterCell(G, f.target, f.to, 1);
+        const o = G.players[f.target];
+        if (o && o.pos === f.to) settleBeigoma(G, f.target, f.from, { depth: 1 });
+      }
+      return { ok: true, dirs: td.list, flights, order: (td.order || []).slice(), msg: `🌪️ ${summary}` };
     }
     case 'shield1': holdHiddenPlay(G, card, { who: me, reason: 'play' }); p.shieldUntil = Math.max(p.shieldUntil || -1, buffUntil(G, 1)); fx(G, 'shield', { who: me }, me); log(G, `🛡️ ${p.name}がシールド(1ターン)を使った！次の自分の番の前まで罠が効かない`, me); return { ok: true, msg: '次の自分の番の前まで罠が効きません（相手には見えません）' };
     case 'shield2': holdHiddenPlay(G, card, { who: me, reason: 'play' }); p.shieldUntil = Math.max(p.shieldUntil || -1, buffUntil(G, 2)); fx(G, 'shield', { who: me }, me); log(G, `🛡️ ${p.name}がシールド(2ターン)を使った！次の次の自分のターンが来るまで罠が効かない`, me); return { ok: true, msg: '次の次の自分のターンが来るまで罠が効きません（相手には見えません）' };
@@ -2980,14 +3044,7 @@ async function cpuTurnV46(G, i, wait) {
     return best;
   };
   const resolveTackles = async () => {
-    while (tacklePending(G) && G.cur === i && alive()) {
-      const t = G.tackleQueue[0];
-      const dir = pickBlowDir(G, i, t, TACKLE_RANGE) || ['up', 'down', 'left', 'right'].find(d => flyCells(G.players[t].pos, d, TACKLE_RANGE).length);
-      if (!dir) break;
-      const r = tackleDir(G, dir);
-      if (!r || !r.ok) break;
-      aiUpdateV46(G, i); await wait();
-    }
+    if (tacklePending(G) && G.cur === i && alive()) { resolvePendingTackles(G); aiUpdateV46(G, i); await wait(); }
   };
   const moveAlong = async target => {
     const path = aiPlanV46(G, i, target, G.moves);
@@ -3277,14 +3334,7 @@ async function cpuTurn(G, i, wait) {
     return best;
   };
   const resolveTackles = async () => {
-    while (tacklePending(G) && G.cur === i && alive()) {
-      const t = G.tackleQueue[0];
-      const dir = pickBlowDir(G, i, t, TACKLE_RANGE) || ['up', 'down', 'left', 'right'].find(d => flyCells(G.players[t].pos, d, TACKLE_RANGE).length);
-      if (!dir) break;
-      const r = tackleDir(G, dir);
-      if (!r || !r.ok) break;
-      aiUpdate(G, i); await wait();
-    }
+    if (tacklePending(G) && G.cur === i && alive()) { resolvePendingTackles(G); aiUpdate(G, i); await wait(); }
   };
   const moveAlong = async target => {
     if (me.pos === target) return;
@@ -3437,7 +3487,7 @@ async function cpuTurn(G, i, wait) {
   if (alive()) endTurn(G);
 }
 if (typeof module !== 'undefined') {
-  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, knownShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS };
+  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, knownShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -4456,9 +4506,27 @@ async function runFx(e) {
         anim(l, [{ transform: 'translateX(-80px)', opacity: 0 }, { transform: 'translateX(40px)', opacity: 1, offset: .25 }, { transform: 'translateX(' + (br.width + 80) + 'px)', opacity: 0 }], 700, { delay: T(i * 28) }).then(() => l.remove());
       }
       burst((br.left + br.width / 2), (br.top + br.height / 2), 22, [], { emoji: ['💨', '🌪️', '🍃', '💦'], spread: br.width * .7, up: br.height * .5, esize: 24, dur: 1100 });
+      const flights = (e.flights || []).filter(f => f && f.to != null && f.to !== f.from && !f.blocked);
       const dirs = (e.dirs || []).map(d => (G.players[d.target] ? G.players[d.target].name : '相手') + 'を' + ((typeof DIR_LABEL !== 'undefined' && DIR_LABEL[d.dir]) || d.dir)).join('、');
       pop(innerWidth / 2, innerHeight * .38, dirs ? ('🌪️ ' + dirs) : '🌪️ 台風！', 'cyan');
-      await bigText('🌪️ 台風！', 'trap', 1300);
+      await bigText('🌪️ 台風！', 'trap', 900);
+      await Promise.all(flights.map(async f => {
+        const el = $('char' + f.target);
+        if (el && f.from != null) { dispPos[f.target] = f.from; placeEl(el, f.from); }
+        const a = cellRect(f.from);
+        const dist = Math.max(1, typeof cheb === 'function' ? cheb(f.from, f.to) : 4);
+        const dur = T(Math.min(1400, 450 + dist * 170));
+        const body = el && el.querySelector('.ch-body');
+        if (body) body.animate([{ transform: 'translateY(0) rotate(0) scale(1)' }, { transform: `translateY(${-a.h * (1.2 + dist * .5)}px) rotate(600deg) scale(1.6)`, offset: .5 }, { transform: 'translateY(0) rotate(1080deg) scale(1)' }], { duration: dur, easing: 'ease-in-out' });
+        await moveChar(f.target, f.to, dur, null);
+      }));
+      for (const f of flights) {
+        const b = cellRect(f.to);
+        dirt(f.to, 10);
+        pop(b.cx, b.y, 'ドスン！', 'brown');
+      }
+      if (flights.length) shake(false);
+      await sleep(T(250));
       break;
     }
     case 'blow': {
@@ -4654,7 +4722,11 @@ async function runFx(e) {
     }
     case 'needDiscard': {
       const self = e.who === fxViewer();
-      toast(self ? `🗑️ 手札が${HAND_LIMIT}枚を超えたので${e.n}枚捨ててください` : `🗑️ ${G.players[e.who].name}が手札を${e.n}枚捨てます`, self ? 'warn' : '');
+      toast(self ? '🗑️ 手札がいっぱい！捨てるカードを選んでください。' : `🗑️ ${G.players[e.who].name}が手札を1枚捨てます`, self ? 'warn' : '');
+      if (self) {
+        if (typeof beep === 'function') beep(520, .12, 'triangle', .1, 380);
+        try { if (navigator.vibrate) navigator.vibrate(50); } catch (err) {}
+      }
       await sleep(T(400)); break;
     }
     case 'discard': {
@@ -5088,6 +5160,12 @@ function render() {
   const side = $('side'); const act = $('actions');
   if (side) side.classList.toggle('hassel', hasSel);
   if (act) act.classList.toggle('hassel', hasSel);
+  const discarding = typeof myDiscard === 'function' && myDiscard();
+  const wrap = $('boardWrap');
+  if (wrap) wrap.classList.toggle('discardlock', discarding);
+  const ap = $('actionPanel');
+  if (ap) ap.classList.toggle('discardlock', discarding);
+  if (typeof ensureDiscardInView === 'function') ensureDiscardInView();
   if (busy || (typeof winRevealPending === 'function' && winRevealPending())) return;
   if (G.phase === 'over' && !revealBoard) {
     const ov = $('overlay');
@@ -5274,7 +5352,7 @@ function renderInfo(v) {
   else if (G.phase === 'discard') {
     const d = G.players[G.discardWho];
     const n = discardNeed(G, G.discardWho);
-    st = v === G.discardWho ? `🗑️ 手札が${HAND_LIMIT}枚を超えています。<b>${n}枚</b>選んで捨ててください（捨てたカードの名前は全員に見えます）` : `🗑️ ${esc(d.name)}が手札を${HAND_LIMIT}枚まで捨てています…`;
+    st = v === G.discardWho ? `🗑️ 手札が${HAND_LIMIT}枚を超えています。捨てるカードを1枚選んでください。` : `🗑️ ${esc(d.name)}が手札を1枚捨てています…`;
   }
   else {
     const p = G.players[G.cur];
@@ -5354,17 +5432,60 @@ function myDiscard() {
   const v = viewer();
   return G.discardWho === v && !G.players[v].cpu;
 }
+function renderDiscardBanner(v) {
+  let el = $('discardBanner');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'discardBanner';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    const title = $('handTitle');
+    if (title && title.parentNode) title.insertAdjacentElement('afterend', el);
+  }
+  if (!G || G.phase !== 'discard') {
+    el.hidden = true; el.className = ''; el.innerHTML = '';
+    return;
+  }
+  el.hidden = false;
+  if (typeof myDiscard === 'function' && myDiscard()) {
+    el.className = 'show';
+    el.innerHTML = '<div class="disctitle">手札がいっぱい！</div><div class="discmsg">捨てるカードを選んでください。</div>';
+  } else {
+    const d = G.players[G.discardWho] || { name: '相手' };
+    el.className = 'show';
+    el.innerHTML = `<div class="disctitle">${esc(d.name)}が手札を捨てています…</div>`;
+  }
+}
+function ensureDiscardInView() {
+  if (typeof myDiscard !== 'function' || !myDiscard()) { ui._discardPinned = false; return; }
+  const banner = $('discardBanner');
+  const hand = $('hand');
+  const btn = document.querySelector('#actions button.primary, #actionPanel button.primary');
+  const vis = el => {
+    if (!el) return true;
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight || 0;
+    return r.bottom > 12 && r.top < vh - 12 && r.width > 0;
+  };
+  const card = hand && hand.querySelector('.card');
+  if (vis(banner) && vis(card) && vis(btn)) { ui._discardPinned = true; return; }
+  const target = banner || $('handPanel') || hand;
+  if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  if (btn && !vis(btn)) btn.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  ui._discardPinned = true;
+}
 function renderActions(v) {
   const a = $('actions'); const mine = myTurn(); let h = '';
   if (!G || G.phase === 'over') { a.innerHTML = `<button onclick="showStart()">新しいゲーム</button>`; return; }
   if (G.phase === 'discard') {
     if (myDiscard()) {
       const need = discardNeed(G, v);
-      h += `<button class="primary" ${ui.picks.length === need ? '' : 'disabled'} onclick="confirmDiscard()">🗑️ ${need}枚捨てる（${ui.picks.length}/${need}）</button>`;
-      h += `<div class="hint">手札の上限は${HAND_LIMIT}枚です。捨てるカードを選んでください。すでに${need}枚選んでいるときに別のカードをタップすると、いちばん新しく選んだカードと入れ替わります。選んだカードをもう一度タップすると外れます。相手には枚数だけが見えます。</div>`;
+      const ready = ui.picks.length === need && need > 0;
+      h += `<button class="primary" ${ready ? '' : 'disabled'} onclick="confirmDiscard()">🗑️ このカードを捨てる</button>`;
+      h += `<div class="hint">捨てるカードを1枚タップして選んでください。<br>もう一度タップすると外れます。<br>相手にはカードの名前が見えます。</div>`;
     } else {
       const d = G.players[G.discardWho] || { name: '相手' };
-      h += `<div class="hint">${esc(d.name)}が手札を${HAND_LIMIT}枚まで捨てています…</div>`;
+      h += `<div class="hint">${esc(d.name)}が手札を1枚捨てています…</div>`;
     }
     a.innerHTML = h; return;
   }
@@ -5413,6 +5534,9 @@ function renderActions(v) {
   if (hint) h += `<div class="hint">${hint}</div>`;
   else if (mine && G.phase === 'main') h += `<div class="hint">光るマスをクリックで移動（隣はすぐ1歩。2マス以上先は道が出ます。行き先をもう一度タップで移動。道は曲がり角タップで変えられます。ダッシュ中は最大8マス、体当たりも同じです）。罠カードはクリック → マスをクリックでセット（👣踏む罠は今いるマスには置けません。相手がいるマスにはどの罠も置けません）。連続掘りは使うと今いるマスを2回掘ってターン終了。</div>`;
   else if (mine && G.phase === 'setup') h += `<div class="hint">罠カードをクリック → 好きなマスをクリックでセット（×2は2マス。👣踏む罠はスタート地点には置けません）。終わったら「準備完了」。</div>`;
+  if (ui.sel != null && G.phase !== 'discard' && h.indexOf('cancelMode()') < 0) {
+    h += `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+  }
   a.innerHTML = h;
 }
 function renderHand(v) {
@@ -5421,21 +5545,25 @@ function renderHand(v) {
   if (v < 0) { hd.innerHTML = '<div class="small">（非表示）</div>'; $('cardDetail').innerHTML = ''; $('oppHand').innerHTML = ''; return; }
   const p = G.players[v];
   const over = p.hand.length > HAND_LIMIT || G.phase === 'discard' && G.discardWho === v;
+  const discarding = G.phase === 'discard' && G.discardWho === v;
   $('handTitle').innerHTML = `${esc(p.name)}の手札（${p.hand.length}枚／上限${HAND_LIMIT}）` + (over ? ' <span class="badge sk">上限オーバー</span>' : '') + (G.phase === 'main' && G.cur === v ? ' ' + useBadge() : '');
+  if (typeof renderDiscardBanner === 'function') renderDiscardBanner(v);
+  hd.classList.toggle('discardmode', !!(discarding && typeof myDiscard === 'function' && myDiscard()));
   hd.innerHTML = p.hand.map(c => {
     const d = CARD_DEFS[c.type];
-    const discarding = G.phase === 'discard' && G.discardWho === v;
     const bl = discarding ? '' : cardBlock(c);
     const tw = '';
     const tg = d.cat === 'trap' ? (trigOf(c.type) === 'dig' ? '<span class="trig">⛏️掘る</span>' : '<span class="trig">👣踏む</span>') : '';
+    const mark = discarding && typeof myDiscard === 'function' && myDiscard() ? '<span class="discmark" aria-hidden="true">🗑</span>' : '';
     const chosen = discarding && ui.picks.includes(c.id);
-    return `<button class="card${tw} ${d.cat}${d.cat === 'trap' && trigOf(c.type) === 'dig' ? ' digtrap' : ''}${ui.sel === c.id && !discarding ? ' sel' : ''}${chosen ? ' dsel' : ''}${bl ? ' lim' : ''}" aria-disabled="${bl ? 'true' : 'false'}" onclick="selectCard(${c.id})">${tg}<span class="ci">${cardIcon(c.type)}</span><span class="cn">${d.name}</span></button>`;
+    return `<button class="card${tw} ${d.cat}${d.cat === 'trap' && trigOf(c.type) === 'dig' ? ' digtrap' : ''}${ui.sel === c.id && !discarding ? ' sel' : ''}${chosen ? ' dsel' : ''}${bl ? ' lim' : ''}" aria-disabled="${bl ? 'true' : 'false'}" onclick="selectCard(${c.id})">${mark}${tg}<span class="ci">${cardIcon(c.type)}</span><span class="cn">${d.name}</span></button>`;
   }).join('') || '<div class="small">手札なし</div>';
   $('oppHand').innerHTML = G.players.map((o, i) => i === v ? '' : `${esc(o.name)}の手札：` + '<span class="back"></span>'.repeat(o.hand.length) + ` ${o.hand.length}枚`).filter(Boolean).join('<br>');
   renderDetail();
 }
 function renderDetail() {
   const el = $('cardDetail'); const v = V();
+  if (G && G.phase === 'discard') { el.innerHTML = ''; return; }
   if (!ui.sel || v < 0) { el.innerHTML = ''; return; }
   const c = G.players[v].hand.find(x => x.id === ui.sel); if (!c) { ui.sel = null; ui.mode = null; el.innerHTML = ''; return; }
   const d = CARD_DEFS[c.type]; const mine = myTurn();
@@ -5462,13 +5590,14 @@ function renderDetail() {
       const n = typeof wingRange === 'function' ? wingRange(G) : ((typeof DASH_BONUS === 'number' ? DASH_BONUS : 5) + ((G && G.moves) || 0));
       btn = `<span class="hintb">👉 光っているマス（最大${n}マス）をクリックして飛ぶ。途中のマスは踏みません</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
-    else if (c.type === 'bisect') btn = `<button class="primary" onclick="useCard(${c.id},'ud')">上下で判定</button><button class="primary" onclick="useCard(${c.id},'lr')">左右で判定</button>`;
+    else if (c.type === 'bisect') btn = `<button class="primary" onclick="useCard(${c.id},'ud')">上下で判定</button><button class="primary" onclick="useCard(${c.id},'lr')">左右で判定</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     else if (needsTargetCard(c) && targetOthers(v).length > 1 && ui.mode !== 'blowdir') {
       btn = targetOthers(v).map(i => `<button class="primary" onclick="pickTarget(${i})">${esc(G.players[i].name)}を選ぶ</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
     else if (c.type === 'blow5' || c.type === 'blow10') btn = `<button class="primary" onclick="beginBlowDir()">方向を選んで使う</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
-    else btn = `<button class="primary" onclick="useCard(${c.id})">使う！</button>`;
+    else btn = `<button class="primary" onclick="useCard(${c.id})">使う！</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
   }
+  if (ui.sel != null && btn.indexOf('cancelMode()') < 0) btn += `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
   el.innerHTML = `<div class="detail ${d.cat}"><b>${cardIcon(c.type)} ${d.name}</b><p>${formatCardDesc(d.desc)}</p><div class="dbtns">${btn}</div></div>`;
 }
 function pendingLogTexts(v) {
@@ -5490,9 +5619,30 @@ function visibleLogs(v) {
   }
   return items;
 }
+function isTurnSepLog(text) {
+  return /^(――|——|──)/.test(String(text || ''));
+}
+function formatTurnSepLog(l) {
+  const raw = String(l.text || '');
+  const m = raw.match(/^(?:――|——|──)+\s*(.+?)のターン\s*(?:――|——|──)+\s*(.*)$/);
+  const name = m ? m[1].trim() : raw.replace(/[―—─–\-]/g, ' ').replace(/のターン/g, ' ').trim();
+  const extra = m && m[2] ? m[2].trim() : '';
+  let kind = 'p1';
+  if (G && G.players) {
+    const idx = G.players.findIndex(p => p && p.name === name);
+    if (idx >= 0 && typeof charKind === 'function') kind = charKind(idx);
+  }
+  const turn = l.turn ? `<span class="sepnum">ターン${l.turn}</span>` : '';
+  const ex = extra ? `<span class="sepextra">${esc(extra)}</span>` : '';
+  return `<div class="le sep ${esc(kind)}"><span class="sepdot" aria-hidden="true"></span><span class="seplabel"><b class="sepname">${esc(name)}</b><span class="sepwhat">のターン</span></span>${turn}${ex}</div>`;
+}
 function renderLog(v) {
   const items = visibleLogs(v).slice(-80).reverse();
-  $('log').innerHTML = items.map(l => { const pv = l.vis !== 'all' && !l.text.startsWith('❓'); return `<div class="le${pv ? ' priv' : ''}${l.text.startsWith('――') ? ' sep' : ''}">${pv ? '🔒 ' : ''}${esc(l.text)}</div>`; }).join('');
+  $('log').innerHTML = items.map(l => {
+    if (isTurnSepLog(l.text)) return formatTurnSepLog(l);
+    const pv = l.vis !== 'all' && !l.text.startsWith('❓');
+    return `<div class="le${pv ? ' priv' : ''}">${pv ? '🔒 ' : ''}${esc(l.text)}</div>`;
+  }).join('');
 }
 
 // ---------- ワンワンのルート入力（なぞり／曲がり角クリック） ----------
@@ -5685,7 +5835,7 @@ function confirmDiscard() {
 function clearDogUi() { ui.dogStep = null; ui.dogTarget = null; ui.moveTarget = null; ui.dogSegs = []; ui.dogHover = null; ui.dogDrag = null; }
 // 選択中のカードの途中操作（×2の途中マス、ワンワンのルートなど）を、コストなしで取り消す。カード使用・捨て札・通信は発生しない
 function clearPendingSelect() { ui.mode = null; ui.sel = null; ui.picks = []; ui.blowDir = null; ui.blowTarget = null; ui.typhoon = false; ui.typhoonQueue = null; ui.typhoonDirs = null; clearDogUi(); }
-function cancelMode() { if (G && G.tackleWait && (ui.mode === 'tackledir' || typeof tacklePending === 'function' && tacklePending(G))) return; clearPendingSelect(); render(); }
+function cancelMode() { clearPendingSelect(); render(); }
 function beginSelect(c) {
   ui.sel = c.id; ui.mode = null; ui.picks = []; clearDogUi();
   if (c && myTurn()) {
@@ -5701,7 +5851,7 @@ function beginSelect(c) {
 function selectCard(id) {
   hideTip();
   if (busy) return;
-  if (G && G.tackleWait && ui.mode === 'tackledir') { toast('先に体当たりの方向を選んでください', 'bad'); return; }
+  if (G && G.tackleWait && ui.mode === 'tackledir') { /* 方向選択は廃止。選択解除はキャンセルで行う */ }
   if (G && G.phase === 'discard') {
     if (!myDiscard()) return;
     const need = discardNeed(G, viewer());
@@ -5916,13 +6066,8 @@ function typhoonPrev() { }
 
 function syncTackleUi() {
   if (!G) return;
-  const pending = typeof tacklePending === 'function' ? tacklePending(G) : !!(G.tackleOn && G.tackleWait && (G.tackleQueue || []).length);
-  if (pending && myTurn() && G.players[G.cur] && !G.players[G.cur].cpu) {
-    const t = G.tackleQueue[0];
-    if (ui.mode !== 'tackledir' || ui.blowTarget !== t) {
-      ui.mode = 'tackledir'; ui.blowTarget = t; ui.blowDir = null; ui.sel = null;
-    }
-  } else if (ui.mode === 'tackledir' && !pending) {
+  // 体当たりの方向はエンジンがランダムに即決するので、方向パッドは出さない
+  if (ui.mode === 'tackledir') {
     ui.mode = null; ui.blowTarget = null; ui.blowDir = null;
   }
 }
@@ -6218,8 +6363,8 @@ document.addEventListener('DOMContentLoaded', () => {
     stone2: '次の次の自分のターンが来るまで有効。非公開。',
     blow5: '相手1人を上下左右へ5マス飛ばす。自分は動かない。',
     blow10: '相手1人を上下左右へ10マス飛ばす。自分は動かない。',
-    tackle: '入ったマスの相手を5マス飛ばす。ダッシュ・翼とは同ターン不可。',
-    typhoon: '自分以外の全員を、ランダムな方向へ10マス飛ばす。',
+    tackle: '入ったマスの相手を、ランダムな方向へ5マス飛ばす。ダッシュ・翼とは同ターン不可。',
+    typhoon: '自分以外の全員を、同時にランダムな方向へ10マス飛ばす。',
     dog: '選んだマスまで歩いて1回掘る。公開。',
     mole: '選んだマスまで掘り進んで1回掘る。公開。',
     sneak: 'このターンのふつうの掘りを隠す。非公開。',
