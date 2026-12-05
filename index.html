@@ -829,7 +829,7 @@ const CARD_DEFS = {
   dog:     { name: 'ここ掘れワンワン', cat: 'special', icon: '🐶', desc: '選んだマスまで道をなぞるか、曲がり角をクリックして歩かせ、1回掘らせる。道中の👣踏む罠に足を取られると失敗し、カードは捨て札へ行く。成功するとターン終了。失敗してもターンは終わらず、残りの移動と掘りができる。ルートは歩き始めてから公開される。' },
   mole:    { name: 'モグラ', cat: 'special', icon: '', desc: '選んだマスまで道をなぞって掘り進み、1回掘る。道中（出発マスと終点を除く）の⛏️掘る罠に引っかかると失敗する。道中の👣踏む罠には引っかからず、罠はそのまま残る。成功するとターン終了。ルートは動き始めてから公開される。' },
   sneak:  { name: 'こっそり掘り', cat: 'special', icon: '🤫', desc: 'このあとのふつうの掘りを隠す。まだ未発見の宝を掘って1/3になったときだけ、発見は自分にだけ見える。すでに1/3や2/3のマス、宝がないマスは隠さない。使ったことは相手に見えない。' },
-  beigoma:{ name: 'ベーゴマ', cat: 'special', icon: '🌀', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。1回弾き返すと消える。使ったことは非公開で、弾き返したとき初めて公開される。' },
+  beigoma:{ name: 'ベーゴマ', cat: 'special', icon: '🌀', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。1回弾き返すと消える。使ったことは非公開で、弾き返したとき初めて公開される。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。' },
   typhoon: { name: '台風', cat: 'attack', icon: '🌪️', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
 
@@ -1667,7 +1667,8 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
   } else if (!shielded(G, i) && left() >= 1 && (has('shield1') || has('shield2')) && (ownThreatened || approached) && (ownPublic || G.rng() < 0.55)) {
     use(has('shield1') ? 'shield1' : 'shield2'); await wait(); if (!alive()) return;
   }
-  if (has('beigoma') && left() >= 1 && !beigomaActive(G, i) && (ownThreatened || approached || (own >= 0 && me.pos === own))) {
+  const onSame = living.some(j => G.players[j].pos === me.pos);
+  if (has('beigoma') && left() >= 1 && !beigomaActive(G, i) && (ownThreatened || approached || onSame || (own >= 0 && me.pos === own))) {
     use('beigoma'); await wait(); if (!alive()) return;
   }
 
@@ -2208,6 +2209,27 @@ function maybeBeigomaCell(G, i, k) { useGame(G);
   }
   return false;
 }
+function beigomaOccupants(G, me, k) {
+  return G.players.filter(o => o.i !== me && !o.out && o.pos === k);
+}
+function consumeBeigoma(G, owner) {
+  owner.beigomaRevealedUntil = Math.max(owner.beigomaRevealedUntil || -1, owner.beigomaUntil || -1);
+  revealHeldBeigoma(G, owner.i);
+  owner.beigomaUntil = -1;
+}
+function launchBeigomaVictim(G, owner, who, dr, dc, depth, reason) {
+  const p = G.players[who];
+  if (!p || p.out) return;
+  if (!dr && !dc) { log(G, `…しかし飛ばす方向が分からなかった`); return; }
+  const cells = [];
+  let r = R(p.pos), c = C(p.pos);
+  for (let s = 0; s < BEIGOMA_RANGE; s++) {
+    r += dr; c += dc; if (!inB(r, c)) break;
+    cells.push(K(r, c));
+  }
+  if (!cells.length) { log(G, `…しかしその方向は盤の端で、${p.name}を弾き飛ばせなかった`); return; }
+  forcedMove(G, who, BEIGOMA_RANGE, 'beigoma', depth || 0, null, { dr, dc });
+}
 function settleBeigoma(G, who, from, opt) { useGame(G);
   if (who == null || from == null || G.phase === 'over') return false;
   const p = G.players[who];
@@ -2218,21 +2240,32 @@ function settleBeigoma(G, who, from, opt) { useGame(G);
   if (!owners.length) return false;
   const owner = owners[0];
   const dr = -Math.sign(R(here) - R(from)), dc = -Math.sign(C(here) - C(from));
-  owner.beigomaRevealedUntil = Math.max(owner.beigomaRevealedUntil || -1, owner.beigomaUntil || -1);
-  revealHeldBeigoma(G, owner.i);
-  owner.beigomaUntil = -1;
+  consumeBeigoma(G, owner);
   fx(G, 'beigoma', { who: owner.i, target: who, from, to: here, dr, dc, n: BEIGOMA_RANGE });
   log(G, `🌀 ${owner.name}のベーゴマが高速回転！${p.name}をやってきた方向へ${BEIGOMA_RANGE}マス弾き飛ばす`);
-  if (!dr && !dc) { log(G, `…しかし飛ばす方向が分からなかった`); return true; }
-  const cells = [];
-  let r = R(here), c = C(here);
-  for (let s = 0; s < BEIGOMA_RANGE; s++) {
-    r += dr; c += dc; if (!inB(r, c)) break;
-    cells.push(K(r, c));
+  launchBeigomaVictim(G, owner, who, dr, dc, (opt && opt.depth) || 0, 'arrive');
+  return true;
+}
+function settleBeigomaSameCell(G, me, depth) { useGame(G);
+  if (G.phase === 'over') return false;
+  const owner = G.players[me];
+  if (!owner || owner.out || !beigomaActive(G, me)) return false;
+  const here = owner.pos;
+  const victims = beigomaOccupants(G, me, here);
+  if (!victims.length) return false;
+  const ids = victims.map(v => v.i);
+  consumeBeigoma(G, owner);
+  fx(G, 'beigoma', { who: me, target: ids[0], targets: ids.slice(), from: here, to: here, n: BEIGOMA_RANGE, sameCell: true });
+  for (const id of ids) {
+    const o = G.players[id];
+    if (!o || o.out || o.pos !== here) continue;
+    const dir = pickTyphoonDir(G, o.pos, BEIGOMA_RANGE);
+    const d = dirDelta(dir);
+    const dr = d ? d[0] : 0, dc = d ? d[1] : 0;
+    const label = (DIR_LABEL && DIR_LABEL[dir]) || dir || '';
+    log(G, `🌀 ${owner.name}のベーゴマが高速回転！同じマスにいた${o.name}を${label}へ${BEIGOMA_RANGE}マス弾き飛ばす`);
+    launchBeigomaVictim(G, owner, id, dr, dc, depth || 0, 'same');
   }
-  if (!cells.length) { log(G, `…しかしその方向は盤の端で、${p.name}を弾き飛ばせなかった`); return true; }
-  const depth = (opt && opt.depth) || 0;
-  forcedMove(G, who, BEIGOMA_RANGE, 'beigoma', depth, null, { dr, dc });
   return true;
 }
 function blockShield(G, who) {
@@ -2519,9 +2552,12 @@ function playBeigoma(G, ctx) {
   const { card, me, p, arg, t } = ctx;
       holdHiddenPlay(G, card, { who: me, reason: 'play' });
       p.beigomaUntil = Math.max(p.beigomaUntil || -1, buffUntil(G, 1));
+      if (settleBeigomaSameCell(G, me, 0)) {
+        return { ok: true, msg: '同じマスにいた相手を弾き飛ばしました' };
+      }
       fx(G, 'beigomaArm', { who: me }, me);
-      log(G, `🌀 ${p.name}がベーゴマを使った！次の自分の番の前までに、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす`, me);
-      return { ok: true, msg: '次の自分の番の前まで、自分のマスに止まった相手を弾き飛ばします（相手には見えません）' };
+      log(G, `🌀 ${p.name}がベーゴマを使った！次の自分の番の前までに、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。同じマスに既にいる相手も弾き飛ばす`, me);
+      return { ok: true, msg: '次の自分の番の前まで、自分のマスに止まった相手を弾き飛ばします。同じマスに既にいる相手も弾き飛ばします（相手には見えません）' };
 }
 
 function playDog(G, ctx) {
@@ -3412,9 +3448,10 @@ async function cpuTurn(G, i, wait) {
   }
   if (has('beigoma') && left() >= 1 && !beigomaActive(G, i)) {
     const onT = revealed && me.pos === G.treasure;
+    const onSame = livingOthers(G, i).some(j => G.players[j].pos === me.pos);
     const approached = livingOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 4)
       || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, G.treasure) <= 5 && man(me.pos, G.treasure) <= 3));
-    if (onT || approached) { use('beigoma'); await wait(); if (!alive()) return; }
+    if (onT || approached || onSame) { use('beigoma'); await wait(); if (!alive()) return; }
   }
   // 台風：相手が宝に近いとき、または未公開時は乱択で、全員をランダムな方向へ10マス飛ばしてかき乱す
   if (has('typhoon') && left() >= 1) {
@@ -4434,15 +4471,17 @@ async function runFx(e) {
       const c = charCenter(e.who); pop(c.x, c.y - 8, '🌀 ベーゴマ', 'purple'); await sleep(T(350)); break;
     }
     case 'beigoma': {
-      const owner = $('char' + e.who), victim = $('char' + e.target);
+      const tids = (e.targets && e.targets.length) ? e.targets.slice() : (e.target != null ? [e.target] : []);
+      const owner = $('char' + e.who);
+      const victims = tids.map(id => $('char' + id)).filter(Boolean);
       const oc = charCenter(e.who);
       if (owner) { owner.classList.add('spinning'); }
       beep(660, .12, 'square', .1, 1400); beep(990, .2, 'square', .1, 1800);
-      pop(oc.x, oc.y - 10, '🌀 ベーゴマ！', 'gold');
+      pop(oc.x, oc.y - 10, e.sameCell ? '🌀 ベーゴマ！同じマス' : '🌀 ベーゴマ！', 'gold');
       flash('#fde68a88', 400);
       await sleep(T(700));
       if (owner) owner.classList.remove('spinning');
-      if (victim) victim.classList.add('tumbling');
+      for (const victim of victims) victim.classList.add('tumbling');
       await sleep(T(80));
       break;
     }
@@ -6684,7 +6723,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dog: '選んだマスまで歩いて1回掘る。公開。',
     mole: '選んだマスまで掘り進んで1回掘る。公開。',
     sneak: 'このターンのふつうの掘りを隠す。非公開。',
-    beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。非公開。',
+    beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。非公開。',
     swap: '手札を捨て、山札から5枚引き直す。公開。'
   };
 
