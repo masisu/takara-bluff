@@ -16,8 +16,11 @@ h1{font-size:20px;margin:0}h1 small{font-size:13px;color:var(--muted);font-weigh
 button{font:inherit;cursor:pointer;border:none;border-radius:8px;padding:8px 12px;background:#3a4560;color:var(--ink)}
 @media (hover:hover){button:hover{filter:brightness(1.15)}}button:disabled{opacity:.4;cursor:default}
 button.primary{background:linear-gradient(#f6c343,#e0a01e);color:#2a1d00;font-weight:bold}button.cancel{background:#6b2b2b}
-main{display:flex;gap:16px;padding:0 16px 24px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
-#boardWrap{flex:0 1 600px;width:min(96vw,600px)}
+#app{display:flex;flex-direction:column;min-height:100dvh}
+main{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12px 24px;flex:1;width:100%;box-sizing:border-box}
+#boardWrap{flex:0 0 auto;width:min(96vw,600px);margin:0 auto;position:relative}
+#side{flex:1 1 auto;width:min(96vw,600px);max-width:100%;margin:0 auto}
+#logCol{flex:1 1 auto;width:min(96vw,600px);max-width:100%;margin:0 auto}
 #board{display:grid;grid-template-columns:20px repeat(var(--bn, 10),1fr);gap:3px;background:#5b4426;padding:6px;border-radius:12px;box-shadow:0 8px 30px #0008}
 .lbl{color:#f3e2bd;font-size:11px;display:flex;align-items:center;justify-content:center}
 .cell{position:relative;aspect-ratio:1;padding:0;border-radius:5px;background:var(--sand);color:#3a2a10;font-size:clamp(10px,2.6vw,15px);display:flex;align-items:center;justify-content:center;overflow:visible;box-shadow:inset 0 -3px 0 var(--sand2)}
@@ -77,7 +80,6 @@ main{display:flex;gap:16px;padding:0 16px 24px;flex-wrap:wrap;justify-content:ce
 .tok.p1{background:var(--p1)}.tok.p2{background:var(--p2)}.tok.p3{background:var(--p3)}.tok.p4{background:var(--p4)}.tok.active{animation:bob 1.2s infinite}
 .tok.shield{box-shadow:0 0 0 3px #7dd3fc,0 0 12px #7dd3fc}
 @keyframes bob{50%{transform:translateY(-3px)}}
-#side{flex:1 1 320px;max-width:460px;width:100%}
 .panel{background:var(--panel);border-radius:12px;padding:10px 12px;margin-bottom:10px;box-shadow:0 4px 16px #0005}
 .plist{display:flex;flex-direction:column;gap:4px}.pinfo{padding:5px 8px;border-radius:8px;margin-bottom:4px;border-left:5px solid}.pinfo.p1{border-color:var(--p1)}.pinfo.p2{border-color:var(--p2)}.pinfo.p3{border-color:var(--p3)}.pinfo.p4{border-color:var(--p4)}.pinfo.cpu{border-color:#7c3aed}.pinfo.pickable{outline:2px dashed var(--gold);cursor:pointer;animation:pulse 1s infinite}
 .pinfo.turnnow{background:#ffffff14}
@@ -97,9 +99,9 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card.sel{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 6px 14px #0008}
 .card.dsel{border-color:#fbbf24;transform:translateY(-4px);box-shadow:0 0 0 3px #f59e0b,0 6px 14px #0008}
 .card.trap,.detail.trap{background:#7f2d2d}.card.search,.detail.search{background:#1e4f86}.card.action,.detail.action{background:#256b3c}.card.defense,.detail.defense{background:#5b3a8a}.card.special,.detail.special{background:#8a6512}
-.detail{margin-top:8px;padding:8px 10px;border-radius:10px}.detail p{margin:4px 0;font-size:13px}.dbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.detail{margin-top:8px;padding:8px 10px;border-radius:10px}.detail p{margin:4px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.dbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #oppHand{font-size:13px;color:var(--muted);margin-top:8px}.back{display:inline-block;width:12px;height:16px;background:repeating-linear-gradient(45deg,#556,#556 3px,#778 3px,#778 6px);border-radius:2px;margin-right:2px;vertical-align:middle}
-#log{max-height:260px;overflow:auto;font-size:13.5px}.le{padding:3px 0;border-bottom:1px solid #ffffff10}.le.priv{color:#fde68a}.le.sep{color:var(--muted);margin-top:4px}
+#log{max-height:160px;overflow:auto;font-size:13.5px;-webkit-overflow-scrolling:touch}.le{padding:3px 0;border-bottom:1px solid #ffffff10}.le.priv{color:#fde68a}.le.sep{color:var(--muted);margin-top:4px}
 .small{font-size:13px;color:var(--muted)}
 a{color:#fde68a;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 a:hover,a:focus-visible{color:#fff8d6}
@@ -173,7 +175,7 @@ a:hover,a:focus-visible{color:#fff8d6}
 #cardList .cl-txt{flex:1 1 auto;min-width:0}
 #cardList .cl-txt b{margin-right:4px}
 #cardList .cl-n{font-size:13px;font-weight:700;color:var(--muted)}
-#cardList .cl-one{display:block;font-size:13px;line-height:1.5;margin-top:1px;color:var(--ink)}
+#cardList .cl-one{display:block;font-size:13px;line-height:1.5;margin-top:1px;color:var(--ink);overflow-wrap:anywhere}
 .trapnote{color:var(--muted)}
 @media (max-width:700px){
   #help{padding:8px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
@@ -343,9 +345,9 @@ a:hover,a:focus-visible{color:#fff8d6}
 .bigtext{position:absolute;left:50%;top:40%;font-size:clamp(28px,8vw,64px);font-weight:900;white-space:normal;text-align:center;line-height:1.15;color:#fff;text-shadow:0 4px 0 #000,0 0 20px #000}
 .bigtext.gold{color:#fde047;text-shadow:0 4px 0 #92400e,0 0 30px #f59e0b}
 .bigtext .bt-line{display:block;white-space:nowrap}.bigtext.purple{color:#e9d5ff;font-size:clamp(20px,6vw,44px);text-shadow:0 3px 0 #581c87,0 0 24px #a855f7}
-.bigcard{position:absolute;left:50%;top:44%;width:min(52vw,220px);padding:14px 12px;border-radius:18px;border:4px solid #fff;text-align:center;box-shadow:0 0 0 4px #0006,0 0 50px #fde68a,0 20px 50px #000a;backface-visibility:hidden}
+.bigcard{position:absolute;left:50%;top:44%;width:min(72vw,260px);padding:14px 12px;border-radius:18px;border:4px solid #fff;text-align:center;box-shadow:0 0 0 4px #0006,0 0 50px #fde68a,0 20px 50px #000a;backface-visibility:hidden}
 .bigcard.trap{background:linear-gradient(160deg,#b91c1c,#7f1d1d)}.bigcard.search{background:linear-gradient(160deg,#2563eb,#1e3a8a)}.bigcard.action{background:linear-gradient(160deg,#16a34a,#14532d)}.bigcard.defense{background:linear-gradient(160deg,#7c3aed,#4c1d95)}.bigcard.special{background:linear-gradient(160deg,#d97706,#78350f)}
-.bc-who{font-size:13px;opacity:.95}.bc-icon{font-size:clamp(48px,14vw,72px);line-height:1.2}.bc-name{font-size:clamp(17px,4.5vw,22px);font-weight:900}.bc-desc{font-size:13px;opacity:.95;margin-top:6px;line-height:1.4;color:#f8fafc}
+.bc-who{font-size:13px;opacity:.95}.bc-icon{font-size:clamp(48px,14vw,72px);line-height:1.2}.bc-name{font-size:clamp(17px,4.5vw,22px);font-weight:900}.bc-desc{font-size:12px;opacity:.95;margin-top:6px;line-height:1.45;color:#f8fafc;overflow-wrap:anywhere;text-align:left}
 .bigeye{position:absolute;left:50%;top:45%;font-size:min(42vw,280px);filter:drop-shadow(0 0 40px #a855f7)}
 .flycard{position:absolute;width:44px;height:58px;border-radius:8px;background:#7f2d2d;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 6px 16px #000a}
 .conf{position:absolute;top:0;border-radius:2px}
@@ -353,7 +355,7 @@ a:hover,a:focus-visible{color:#fff8d6}
 @keyframes shake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
 @keyframes shake2{10%{transform:translate(-12px,6px) rotate(-1deg)}25%{transform:translate(12px,-8px) rotate(1deg)}40%{transform:translate(-10px,4px)}55%{transform:translate(8px,-5px)}70%{transform:translate(-5px,3px)}85%{transform:translate(3px,-2px)}}
 #toasts{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:6px;width:min(94vw,440px);pointer-events:none}
-@media (min-width:1000px){#toasts{left:auto;right:16px;top:56px;transform:none;width:380px}}
+@media (min-width:1000px){#toasts{left:50%;right:auto;top:56px;transform:translateX(-50%);width:min(380px,36vw)}}
 @media (max-width:999px){#toasts{top:auto;bottom:8px;flex-direction:column}}
 .toast{background:#0f172aee;border:2px solid #475569;border-radius:12px;padding:8px 12px;font-size:14px;color:var(--ink);box-shadow:0 6px 20px #000a;animation:tin .28s cubic-bezier(.3,1.6,.6,1)}
 .toast.priv{border-color:#f6c343;background:#2a2410f2;color:#fde68a}.toast.warn{border-color:#ef4444;background:#3b0d0df2}.toast.bad{border-color:#ef4444}
@@ -389,7 +391,7 @@ a:hover,a:focus-visible{color:#fff8d6}
 .card.attack,.detail.attack,#cardList li.attack{background:#b45309}.bigcard.attack{background:linear-gradient(160deg,#f97316,#9a3412)}
 .badge.tw{background:#6d28d9}
 #tip{position:fixed;z-index:95;background:#0f172af5;border:2px solid #f6c343;border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.5;color:var(--ink);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;box-shadow:0 8px 24px #000a}
-#tip.show{opacity:1;transform:none}#tip b{display:block;margin-bottom:2px;font-size:14px}
+#tip.show{opacity:1;transform:none}#tip b{display:block;margin-bottom:2px;font-size:14px}#tip .tipdesc,#tip{overflow-wrap:anywhere;max-width:min(280px,calc(100vw - 16px))}
 #tip.trap{border-color:#ef4444}#tip.search{border-color:#3b82f6}#tip.action{border-color:#22c55e}#tip.defense{border-color:#a855f7}#tip.special{border-color:#f59e0b}#tip.attack{border-color:#f97316}
 table.vis{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}table.vis th,table.vis td{border:1px solid #475569;padding:6px;vertical-align:top}
 table.vis th{background:#1e293b}table.vis td:first-child{background:#2a2410;color:#fde68a}table.vis td:last-child{background:#0f2a1a;color:#bbf7d0}
@@ -507,6 +509,11 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .optrow{display:flex;flex-direction:column;align-items:center;margin:7px 0 0;gap:5px;width:100%;box-sizing:border-box;background:linear-gradient(180deg,#2a3348ee,#1c2436ee);border:1px solid #f6c34344;border-radius:14px;padding:7px 10px 9px;box-shadow:inset 0 1px 0 #ffffff14,0 2px 8px #0005}
 .optlab{font-size:12px;font-weight:bold;letter-spacing:.16em;color:var(--gold);line-height:1.2;text-shadow:0 0 8px #f6c34355}
 .optrow .nbar{margin:0}
+.namebar{display:flex;justify-content:center;width:100%}
+.namein{width:min(100%,11.5em);box-sizing:border-box;text-align:center;font-weight:bold;font-size:16px;padding:8px 14px;border-radius:999px;border:1px solid #f6c34366;background:#1c2436;color:var(--ink);caret-color:var(--gold);outline:none;box-shadow:inset 0 1px 0 #ffffff10}
+.namein:focus{border-color:#f6c343;box-shadow:0 0 0 2px #f6c34344,inset 0 1px 0 #ffffff10}
+.lobby .namein{width:min(100%,9.5em);font-size:15px;padding:5px 10px;margin:0 4px}
+.lobby .seat{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
 .rulesbtn{padding:11px 14px;font-size:15px;font-weight:bold;border-radius:10px;background:#2c364c;color:#fde68a;border:2px solid #f6c343;box-shadow:0 2px 0 #92400e}
 .rulesbtn:hover{filter:brightness(1.12)}
 .titlehero{position:relative;margin:0 0 8px;padding:2px 0 4px}
@@ -544,7 +551,8 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 @media (min-width:700px){
   .optrow{flex-direction:row;align-items:center;justify-content:center;gap:12px;margin:8px 0 0;padding:8px 14px}
   .optlab{flex:0 0 6.5em;text-align:right;letter-spacing:.1em;font-size:13px}
-  .optrow .nbar{flex:1 1 auto;justify-content:flex-start}
+  .optrow .nbar,.optrow .namebar{flex:1 1 auto;justify-content:flex-start}
+  .optrow .namein{text-align:left}
   .titleart{width:110px;height:80px}
   .title-gem{width:110px;height:80px}
   #overlay.titleov .ovbox{padding:26px 28px}
@@ -573,6 +581,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
   .pinfo b{font-size:13px}
   .badge{font-size:11px;padding:0 4px;margin-left:2px}
   #log{max-height:140px;font-size:13px}
+  #logCol{width:min(96vw,600px);max-width:100%}
   #oppHand{font-size:13px;line-height:1.45}
   .status{font-size:14px}
   .meta{font-size:13px}.meta .discardbtn{min-height:40px;padding:8px 12px}
@@ -582,9 +591,18 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
   .tbinfo b{font-size:15px}
   .card{width:64px;height:84px}
   .card .ci{font-size:22px;height:32px}.card .ci svg.molesvg{width:38px;height:28px}.card .cn{font-size:12px}
-  #side{flex:1 1 100%;max-width:100%}
-  #boardWrap{width:min(96vw,600px)}
+  #side{width:min(96vw,600px);max-width:100%}
+  #boardWrap{width:min(96vw,600px);margin:0 auto}
   .ch-name{font-size:clamp(6px,2.4vw,9px)}
+}
+
+@media (min-width:1000px){
+  main{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,min(78vh,calc(100vw - 500px),920px)) minmax(220px,1fr);grid-template-areas:"log board side";align-items:start;justify-content:stretch;gap:16px;padding:0 16px 16px;width:100%}
+  #logCol{grid-area:log;width:auto;max-width:none;margin:0;height:calc(100dvh - 72px);max-height:calc(100dvh - 72px);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+  #logCol h3{flex:0 0 auto}
+  #log{flex:1 1 auto;max-height:none;min-height:0;overflow:auto}
+  #boardWrap{grid-area:board;width:100%;max-width:none;margin:0;justify-self:center}
+  #side{grid-area:side;width:auto;max-width:none;margin:0;height:calc(100dvh - 72px);overflow:auto}
 }
 </style></head><body>
 <div id="app"><header><h1>💎 掘り掘りバトル <small>ホリバト</small></h1>
@@ -595,8 +613,8 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
   <div class="panel"><div id="info"></div></div>
   <div class="panel"><div id="actions"></div></div>
   <div class="panel"><h3 id="handTitle">手札</h3><div id="hand"></div><div id="cardDetail"></div><div id="oppHand"></div></div>
-  <div class="panel"><h3>ログ（🔒は自分だけに見える情報）</h3><div id="log"></div></div>
  </section>
+ <section id="logCol" class="panel logpanel"><h3>ログ（🔒は自分だけに見える情報）</h3><div id="log"></div></section>
 </main></div>
 <div id="overlay" class="hidden"><div class="ovbox" id="ovbox"></div></div>
 <div id="bigfx"></div><div id="tip"></div><div id="guide"></div><div id="toasts"></div>
@@ -673,7 +691,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>🐶 ここ掘れワンワン</b>：①まずワンちゃんに掘らせるマスを選び、ルートをなぞるか曲がり角をクリックして決めます。<br>同じ行・列にないときはまず横です。<br>決定までキャンセルできます。<br>道中の👣踏む罠か終点の罠で失敗すると、カードは捨て札へ入り、ターンは終わらず続きます。<br>成功したらターン終了です。<br>描いている途中の道は見えず、歩き始めてから見えます。</li>
 <li><b><span class="js-mole-icon"></span> モグラ</b>：選んだマスまで掘り進みます。<br>道中（出発マスと終点を除く）の⛏️掘る罠で失敗します。</li>
 <li><b>吹き飛ばし</b>は、どこにいる相手でも上下左右へ5マスまたは10マス飛ばします。<br>飛ばされるのは選んだ相手だけが飛ぶ。<br>自分は動かない。</li>
-<li><b>台風</b>は、一覧で自分以外の全員の方向を選んで確定し、10マス飛ばします。<br>飛ばされる順番はランダムです。</li>
+<li><b>台風</b>は、自分以外の全員をランダムな方向（上下左右）へ10マス飛ばします。<br>飛ばされる順番はランダムです。</li>
 <li><b>9マス掘り</b>は、自分と周囲8マスを掘ってターン終了します。<br>盤の外は掘れません。<br>⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れます。</li>
 <li><b>解除キット</b>は周囲8マスの罠を外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
 <li><b>金属探知機</b>は周囲8マスの罠のマスがわかります。<br>種類はわかりません。<br>分かったマスには🔍⚠が付きます。</li>
@@ -697,7 +715,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li>位置と移動。<br>ワンワン／モグラは決定後に選んだルートが見える。</li>
 <li>掘った場所と、宝の掘り進み。</li>
 <li>捨て札の中身（カード名。盤上の罠は含まない。手札の上限5を超えて捨てた分も含む）。</li>
-<li>台風で飛ばす方向は、相手ごとに選ぶ。</li>
+<li>台風で飛ばす方向と順番（方向はランダム）。</li>
 </ul>
 </div>
 </div>
@@ -736,40 +754,40 @@ function setBoardN(v) { N = clampBoardN(v); return N; }
 function boardNOf(g) { return clampBoardN(g && g.boardN); }
 function useGame(G) { if (G && G.boardN) setBoardN(G.boardN); return N; }
 const CARD_DEFS = {
-  bomb:    { name: '地雷', cat: 'trap', trig: 'step', icon: '🧨', desc: '👣踏む罠。自分のマスの周囲8マスの1マスに仕掛ける（今いるマスには仕掛けられない。本編では相手が立っているマスにも仕掛けられない。準備ではスタート地点にも仕掛けられない）。踏んだ（通った）人は次のターンが1回休み。自分のターン中に踏んだら、そのターンもその場で終了（もう移動・掘り・カード使用はできない）。' },
-  spring:  { name: 'スプリング', cat: 'trap', trig: 'step', icon: '🌀', desc: '👣踏む罠。自分のマスの周囲8マスの1マスに仕掛ける（今いるマスには仕掛けられない。本編では相手が立っているマスにも仕掛けられない。準備ではスタート地点にも仕掛けられない）。踏んだ（通った）人は、吹き飛ばしと同じようにランダムな方向（斜めも含む）へ5マス飛ばされ、そのターンはもう移動も掘りもできない（飛ばされた道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動）。' },
-  pit:     { name: '落とし穴', cat: 'trap', trig: 'dig', icon: '🕳️', desc: '⛏️掘る罠。自分のマスか周囲8マスの1マスに仕掛ける（公開された宝のマスにも仕掛けられる。ただし本編では相手が立っているマスには仕掛けられない。自分のマスには置ける）。そのマスを掘った人は穴に落ち、その掘りは無効（掘り回数にも宝にも数えない）になり、そのターンはもう掘れない。踏んでも発動しない。' },
-  mine:    { name: '爆弾', cat: 'trap', trig: 'dig', icon: '💣', desc: '⛏️掘る罠。自分のマスか周囲8マスの1マスに仕掛ける（公開された宝のマスにも仕掛けられる。ただし本編では相手が立っているマスには仕掛けられない。自分のマスには置ける）。そのマスを掘った人は爆発で掘りが無効になり、そのターンは終了＋次のターンが1回休み。踏んでも発動しない。' },
-  jack:    { name: 'びっくり箱', cat: 'trap', trig: 'dig', icon: '🎁', desc: '⛏️掘る罠。自分のマスか周囲8マスの1マスに仕掛ける（公開された宝のマスにも仕掛けられる。ただし本編では相手が立っているマスには仕掛けられない。自分のマスには置ける）。そのマスを掘った人は掘りが無効になり、吹き飛ばしと同じようにランダムな方向（斜めも含む）へ5マス飛ばされる（飛ばされた道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動）。そのターンの残りの移動・掘りはできない。踏んでも発動しない。' },
-  expose:  { name: '暴露', cat: 'search', icon: '👁️', desc: '使うと相手1人の今の手札がすべて見える（自分だけ）。3人以上のときは相手を選ぶ。暴露を使ったことは公開される。' },
-  radar:   { name: '周囲探知', cat: 'search', icon: '📡', desc: '自分のマスと周囲8マスに宝があるかどうかがわかる（結果は自分だけ）。' },
-  bisect:  { name: '二分探知', cat: 'search', icon: '🧭', desc: '盤全体を上下か左右の半分に分け、宝がどちら側にあるかわかる（結果は自分だけ）。山札に2枚。使うと捨て札にも山札にも戻らず、その場でなくなる。' },
-  double:  { name: '連続掘り', cat: 'action', icon: '⛏️', desc: '今いるマスを連続で2回掘る。このカードの2回がこのターンの掘りになり、ふつうの掘りと組み合わせることはできない。使うと移動はそこで終わり、2回ともすぐに解決されてターン終了。1回目が⛏️掘る罠で無効になったら2回目もなくなる。' },
-  dash:    { name: 'ダッシュ', cat: 'action', icon: '👟', desc: 'このターンの移動が+5マス（通常3マスと合わせて合計8マス）。すでに歩いたあとに使っても、残りの移動に+5される（そのターンの歩数は合計8マスになる）。' },
-  wing:    { name: '翼', cat: 'action', icon: '🪽', desc: '今いるマスから縦横で、ダッシュと同じ距離（通常の残り移動＋5マス。ターン開始時なら合計8マス）以内の好きなマスへ、途中のマスを踏まずに飛びます。道中の👣踏む罠や、マスに入ったときの効果は発動しません。着地したマスの👣踏む罠だけがふつうに発動します（シールドがあれば無効化）。すでに歩いたあとに使っても、残りの移動＋5マスまで飛べます。体当たりとは同じターンに組み合わせられません。使った瞬間は相手に「アイテムを使った」とだけ見えます。' },
-  metal:   { name: '金属探知機', cat: 'defense', icon: '🔍', desc: '自分のマスと周囲8マスにある罠のマスがわかる（結果は自分だけ。種類はわからない）。該当マスに🔍⚠の印が付き、そのマスの罠が消えるか、罠の状態が変わるまで残る。' },
-  kit:     { name: '解除キット', cat: 'defense', icon: '🧰', desc: '自分のマスと周囲8マス（3×3）の罠を👣⛏️・自分の罠・相手の罠を問わずすべて取り除き、捨て札に置く。手札には入らない。×2カード（地雷×2・スプリング×2・爆弾×2・びっくり箱×2）は2マスで1枚のカード。範囲にある分だけ消え、片方だけならカードは捨て札に行かず残った罠はそのまま。最後の1つ（または両方）を取り除いたときだけカード1枚が捨て札に入る。マスを選ぶ必要はない。' },
-  shield1: { name: 'シールド(1ターン)', cat: 'defense', icon: '🛡️', desc: '次の自分の番の前まで（使った残りの自分の番と、間の相手の番すべて。1回休みで飛ばされた番も「回ってきた」と数える）、食らう罠を、👣踏む罠も⛏️掘る罠も、いくつ重なっていても何回でもすべて無効化（無効化した罠は消える）。飛ばされること自体とワンちゃんは守れない（飛ばされにくくするのは漬物石）。使ったことは相手に見えない（罠を防いだ時にバレる）。罠を仕掛けたときと同じく「❓アイテムを使った」とだけ出る（捨て札にも出ない）。防いだとき初めて「シールドで無効化」と公開される。' },
-  shield2: { name: 'シールド(2ターン)', cat: 'defense', icon: '🛡️', desc: '次の次の自分のターンが来るまで（次の自分のターン中も有効。1回休みで飛ばされた番も「回ってきた」と数える）、食らう罠を👣踏む罠も⛏️掘る罠も、いくつ重なっていても何回でもすべて無効化（無効化した罠は消える）。飛ばされること自体とワンちゃんは守れない（飛ばされにくくするのは漬物石）。使ったことは相手に見えない（罠を防いだ時にバレる）。罠を仕掛けたときと同じく「❓アイテムを使った」とだけ出る（捨て札にも出ない）。防いだとき初めて「シールドで無効化」と公開される。' },
-  stone1:  { name: '漬物石(1ターン)', cat: 'defense', icon: '🪨', desc: '次の自分の番の前まで（使った残りの自分の番と、間の相手の番すべて。1回休みで飛ばされた番も「回ってきた」と数える）、吹き飛ばし・体当たり・台風・スプリング・びっくり箱などで飛ばされなくなる（その場に留まる）。相手が吹き飛ばし・体当たり・台風を使ったときは、ふつうに対象や方向を選べるが飛ばない（そのとき初めて「漬物石で動かない」と公開される）。罠の効果そのもの（休み・掘り無効など）は防げない（それはシールド）。使ったことは相手に見えず、罠を仕掛けたときと同じく「❓アイテムを使った」とだけ出る（捨て札にも出ない）。' },
-  stone2:  { name: '漬物石(2ターン)', cat: 'defense', icon: '🪨', desc: '次の次の自分のターンが来るまで（次の自分のターン中も有効。1回休みで飛ばされた番も「回ってきた」と数える）、吹き飛ばし・体当たり・台風・スプリング・びっくり箱などで飛ばされなくなる（その場に留まる）。相手が吹き飛ばし・体当たり・台風を使ったときは、ふつうに対象や方向を選べるが飛ばない（そのとき初めて「漬物石で動かない」と公開される）。罠の効果そのもの（休み・掘り無効など）は防げない（それはシールド）。使ったことは相手に見えず、罠を仕掛けたときと同じく「❓アイテムを使った」とだけ出る（捨て札にも出ない）。' },
+  bomb:    { name: '地雷', cat: 'trap', trig: 'step', icon: '🧨', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。踏んだ人は次のターンが1回休み。自分のターン中ならその場で終了。' },
+  spring:  { name: 'スプリング', cat: 'trap', trig: 'step', icon: '🌀', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。踏んだ人は斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。そのターンはもう移動も掘れない。' },
+  pit:     { name: '落とし穴', cat: 'trap', trig: 'dig', icon: '🕳️', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも仕掛けられる。掘った人の掘りは無効になり、そのターンはもう掘れない。踏んでも発動しない。' },
+  mine:    { name: '爆弾', cat: 'trap', trig: 'dig', icon: '💣', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。掘った人は掘りが無効になり、そのターンは終了＋次のターンが1回休み。踏んでも発動しない。' },
+  jack:    { name: 'びっくり箱', cat: 'trap', trig: 'dig', icon: '🎁', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。掘りは無効になり、斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。踏んでも発動しない。' },
+  expose:  { name: '暴露', cat: 'search', icon: '👁️', desc: '相手1人の今の手札が、自分だけにすべて見える。3人以上のときは相手を選ぶ。使ったことは公開される。' },
+  radar:   { name: '周囲探知', cat: 'search', icon: '📡', desc: '自分のマスと周囲8マスに宝があるかが、自分だけにわかる。' },
+  bisect:  { name: '二分探知', cat: 'search', icon: '🧭', desc: '盤を上下か左右に分け、宝がどちら側か自分だけにわかる。山札に2枚。使うと捨て札にも山札にも戻らず、その場でなくなる。' },
+  double:  { name: '連続掘り', cat: 'action', icon: '⛏️', desc: '今いるマスを2回掘ってターン終了。ふつうの掘りとは組み合わせられない。1回目が⛏️掘る罠で無効なら2回目もなくなる。' },
+  dash:    { name: 'ダッシュ', cat: 'action', icon: '👟', desc: 'このターンの移動が+5され、合計8マスになる。すでに歩いたあとに使っても、残りに+5される。' },
+  wing:    { name: '翼', cat: 'action', icon: '🪽', desc: '縦横で、残りの移動＋5マス以内へ、途中のマスを踏まずに飛ぶ。着地したマスの👣踏む罠だけが発動する。使ったことと着地したマスは公開される。' },
+  metal:   { name: '金属探知機', cat: 'defense', icon: '🔍', desc: '自分と周囲8マスの罠のマスがわかる。種類はわからない。該当マスに🔍⚠の印が付く。結果は自分だけ。' },
+  kit:     { name: '解除キット', cat: 'defense', icon: '🧰', desc: '自分と周囲8マスの罠をすべて取り除き、捨て札に置く。手札には入らない。片方だけの×2は、残った罠はそのまま。' },
+  shield1: { name: 'シールド(1ターン)', cat: 'defense', icon: '🛡️', desc: '次の自分の番の前まで、食らう罠をすべて無効化する。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  shield2: { name: 'シールド(2ターン)', cat: 'defense', icon: '🛡️', desc: '次の次の自分のターンが来るまで、食らう罠をすべて無効化する。使ったことは相手に見えない。防いだとき初めて公開される。' },
+  stone1:  { name: '漬物石(1ターン)', cat: 'defense', icon: '🪨', desc: '次の自分の番の前まで、吹き飛ばしなどで飛ばされなくなる。使ったことは相手に見えず、飛ばなかったとき初めて公開される。' },
+  stone2:  { name: '漬物石(2ターン)', cat: 'defense', icon: '🪨', desc: '次の次の自分のターンが来るまで、吹き飛ばしなどで飛ばされなくなる。使ったことは相手に見えず、飛ばなかったとき初めて公開される。' },
 
-  spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '🌀×2', desc: '👣踏む罠。1枚の使用で、周囲8マスのうち違うマス2か所にスプリングを仕掛ける（今いるマスには仕掛けられない。本編では相手が立っているマスにも仕掛けられない。このターンのカード使用は1枚）。それぞれのスプリングは通常のものと同じ（踏んだ人は、吹き飛ばしと同じようにランダムな方向（斜めも含む）へ5マス飛ばされ、そのターンはもう移動も掘りもできない）。片方だけ踏まれたり解除されてもカードは戻らず、残ったスプリングはそのまま。両方なくなると、発動でも解除キットでも捨て札へ。準備フェーズでも好きな2マスに仕掛けられるが、スタート地点のマスには仕掛けられない。' },
-  bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '🧨×2', desc: '👣踏む罠。1枚の使用で、周囲8マスのうち違うマス2か所に地雷を仕掛ける（今いるマスには仕掛けられない。本編では相手が立っているマスにも仕掛けられない。このターンのカード使用は1枚）。それぞれの地雷は通常のものと同じ（踏んだ人は次のターン休み。自分のターン中ならそのターンも終了）。片方だけ踏まれたり解除されてもカードは戻らず、残った地雷はそのまま。両方なくなると、発動でも解除キットでも捨て札へ。準備フェーズでも好きな2マスに仕掛けられるが、スタート地点のマスには仕掛けられない。' },
-  mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。1枚の使用で、自分のマスか周囲8マスのうち違うマス2か所に爆弾を仕掛ける（公開された宝のマスにも仕掛けられる。ただし本編では相手が立っているマスには仕掛けられない。自分のマスには置ける。このターンのカード使用は1枚）。それぞれの爆弾は通常のものと同じ（そのマスを掘った人は爆発で掘りが無効になり、そのターンは終了＋次のターンが1回休み。踏んでも発動しない）。片方だけ掘られたり解除されてもカードは戻らず、残った爆弾はそのまま。両方なくなると、発動でも解除キットでも捨て札へ。準備フェーズでも好きな2マスに仕掛けられる。' },
-  pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。1枚の使用で、自分のマスか周囲8マスのうち違うマス2か所に落とし穴を仕掛ける（公開された宝のマスにも仕掛けられる。ただし本編では相手が立っているマスには仕掛けられない。自分のマスには置ける。このターンのカード使用は1枚）。それぞれの落とし穴は通常のものと同じ（そのマスを掘った人は穴に落ち、その掘りは無効になり、そのターンはもう掘れない。踏んでも発動しない）。片方だけ掘られたり解除されてもカードは戻らず、残った落とし穴はそのまま。両方なくなると、発動でも解除キットでも捨て札へ。準備フェーズでも好きな2マスに仕掛けられる。' },
-  jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '🎁×2', desc: '⛏️掘る罠。1枚の使用で、自分のマスか周囲8マスのうち違うマス2か所にびっくり箱を仕掛ける（公開された宝のマスにも仕掛けられる。ただし本編では相手が立っているマスには仕掛けられない。自分のマスには置ける。このターンのカード使用は1枚）。それぞれは通常のものと同じ（そのマスを掘った人は掘りが無効になり、吹き飛ばしと同じようにランダムな方向へ5マス飛ばされる。踏んでも発動しない）。片方だけ掘られたり解除されてもカードは戻らず、残ったびっくり箱はそのまま。両方なくなると、発動でも解除キットでも捨て札へ。準備フェーズでも好きな2マスに仕掛けられる。' },
-  blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人でも使える（3人以上のときは相手を選ぶ）。上下左右の一方向を選んで、その人だけをまっすぐ5マス吹き飛ばす（斜めには飛ばせない。方向は自分で選ぶ。自分は動かない）。盤の端に当たったらそこで着地する。すでにその方向の端にいるときは、その方向は選べない。飛ばされているあいだに通るマスの👣踏む罠は発動せず、着地したマスの👣踏む罠だけがその人に発動。漬物石中の相手も選べるが飛ばず、そのとき「漬物石で動かない」と公開される。使ったこと・選んだ方向は公開される。' },
-  blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', icon: '💨', desc: '盤のどこにいる相手1人でも使える（3人以上のときは相手を選ぶ）。上下左右の一方向を選んで、その人だけをまっすぐ10マス吹き飛ばす（斜めには飛ばせない。方向は自分で選ぶ。自分は動かない）。盤の端に当たったらそこで着地する。すでにその方向の端にいるときは、その方向は選べない。飛ばされているあいだに通るマスの👣踏む罠は発動せず、着地したマスの👣踏む罠だけがその人に発動。漬物石中の相手も選べるが飛ばず、そのとき「漬物石で動かない」と公開される。使ったこと・選んだ方向は公開される。' },
-  tackle:  { name: '体当たり', cat: 'attack', icon: '🤜', desc: '移動の前や途中で使える（このターンのカード1枚。ダッシュとは同じターンに組み合わせられない）。使ったあとの移動で入ったマス（道中と最後のマス）にいる相手を、一人ずつ上下左右へ5マス吹き飛ばす（飛ばし方は吹き飛ばしと同じ。方向はその場で選ぶ。同じマスに複数いれば一人ずつ）。使うときにいたマスの相手は飛ばない。何人でも飛ばせる。一度飛ばした相手でも、同じターンにまたそのマスへ入れば再度飛ばせる。シールドとの関係は吹き飛ばしと同じ（体当たり自体は防げず、着地したマスの👣踏む罠だけ無効化）。漬物石中の相手にもふつうに方向を選ぶが飛ばず、そのとき「漬物石で動かない」と公開される。使ったこと・選んだ方向は公開される。効果は移動が終わるまで（掘る・ターン終了まで）。' },
-  dog:     { name: 'ここ掘れワンワン', cat: 'special', icon: '🐶', desc: '①まずワンちゃんに掘らせるマスを選ぶ。②そのマスまで、今いるマスから通る道を、盤を指やマウスでなぞるか、曲がり角ごとにクリックして「決定」（自分のマスを掘るなら、選んだあとすぐ決定できる。同じマスを通ったり道が交差してもよい。同じ行・列にないマスは「まず横、それから縦」のL字）。決定するまではキャンセルでき、カードは手札に戻る（使ったことにならない）。ワンちゃんはその道を歩いて選んだマスを1回掘る（宝の掘り回数に数える。3回目なら命令した人の勝ち）。道中（出発マスを除く、終点を含む）の👣踏む罠（地雷・スプリング）に足を取られるとそこで失敗して掘れない。その罠は公開されて消え、カードはほかの使ったカードと同じく捨て札へ行く（このターンのカード使用に数え、捨て札の枚数も+1）。道中の⛏️掘る罠は発動しない。終点に⛏️掘る罠だけがある場合も、罠は消え、掘りは無効になり、カードは捨て札へ行く。失敗したときはターンは終わらず、残りの移動とふつうの掘りができる。ワンちゃんが目標マスまで届いて掘れた（罠で止まらなかった）場合は、その掘りのあとターン終了（自分の移動も掘りもできない）。描いている途中の道は相手には見えず、決定してワンちゃんが歩き始めてからルートが見える。シールドはワンちゃんを守らない。' },
-  mole:    { name: 'モグラ', cat: 'special', icon: '', desc: '①まずモグラに掘らせるマスを選ぶ。②そのマスまで、今いるマスから通る道を、盤を指やマウスでなぞるか、曲がり角ごとにクリックして「決定」（自分のマスを掘るなら、選んだあとすぐ決定できる。同じマスを通ったり道が交差してもよい。同じ行・列にないマスは「まず横、それから縦」のL字）。決定するまではキャンセルでき、カードは手札に戻る（使ったことにならない）。モグラはその道を掘り進んで選んだマスを1回掘る（宝の掘り回数に数える。3回目なら命令した人の勝ち）。道中（出発マスと終点を除く）の⛏️掘る罠（爆弾・びっくり箱）に引っかかるとそこで失敗して掘れない。その罠は公開されて消え、カードはほかの使ったカードと同じく捨て札へ行く（このターンのカード使用に数え、捨て札の枚数も+1）。道中の👣踏む罠には引っかからず、罠はそのまま残る。終点に⛏️掘る罠がある場合はワンワンと同じで、罠は消え、掘りは無効になり、カードは捨て札へ行く。失敗したときはターンは終わらず、残りの移動とふつうの掘りができる。モグラが目標マスまで届いて掘れた（罠で止まらなかった）場合は、その掘りのあとターン終了（自分の移動も掘りもできない）。描いている途中の道は相手には見えず、決定してモグラが動き始めてからルートが見える。シールドはモグラを守らない。漬物石は関係ない。' },
-  sneak:  { name: 'こっそり掘り', cat: 'special', icon: '🤫', desc: 'このターンのカードとして使うと、このあとのふつうの掘りが「こっそり掘り」になる（1ターン1枚なので、ワンワン・モグラ・連続掘り・9マス掘りとは組み合わせられない）。まだ誰にも見つかっていない宝のマスを掘って1/3になったときだけ、発見は自分にだけ見える（相手の画面では未発見のまま。公開の日誌や発見演出も出ない）。相手には、ふつうに掘って宝がなかったときと同じように見える。宝がないマスを掘ったとき、またはすでに1/3や2/3まで進んでいるマスを掘ったときは、使わないときとまったく同じ（隠していた1/3のマスを誰かが掘れば、2/3として全員に公開される）。使ったことは相手に「❓アイテムを使った」とだけ見える。' },
-  beigoma:{ name: 'ベーゴマ', cat: 'special', icon: '🌀', desc: '使うと、次の自分の番が来る直前まで（シールド1ターンと同じ長さ）、自分のいるマスに止まったほかのプレイヤーを、やってきた方向へ5マス弾き飛ばす。通るだけで止まらなければ発動しない。ふつうの移動やダッシュの最後のマス、翼の着地、吹き飛ばし・体当たり・台風・スプリングなどの着地も「止まった」と数える（途中通過は対象外）。弾き飛ばしは強制の飛びで、相手に漬物石があれば飛ばない。踏み罠は着地マスだけ発動する。1回弾き返すと効果は消える。使ったことは相手に「❓アイテムを使った」とだけ見え、弾き返したときに初めて公開される。' },
-  nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分のマスと周囲8マス（3×3）を、同時に1マスずつ掘る。盤の外（壁）のマスは掘れない。このカードの使用がこのターンの掘りになり、ふつうの掘りや連続掘りとは組み合わせられない。使うと移動はそこで終わり、すぐ解決されてターン終了。⛏️掘る罠（爆弾・びっくり箱）があるマスだけ掘れず、ほかのマスは掘れる（宝が罠のないマスにあれば+1。宝のマス自体に罠があれば宝は進まない）。当たったすべての⛏️掘る罠の効果は、掘ったあとで受ける（爆弾が複数なら休みもその回数分、びっくり箱が複数ならその回数分飛ばされる）。シールド中は罠がすべて無効で、9マスとも掘り成功。掘ったマスは相手にも見える。' },
-  typhoon: { name: '台風', cat: 'attack', icon: '🌪️', desc: '🌪️ 自分以外のプレイヤー全員を、一人ずつ上下左右の一方向へまっすぐ10マス吹き飛ばす（斜めには飛ばせない。方向は相手ごとに自分で選ぶ。自分は動かない。飛ばされる順番はランダム）。吹き飛ばし(10マス)と同じく、盤の端に当たったらそこで着地する。すでにその方向の端にいるときは、その相手のその方向は選べない。飛ばされているあいだに通るマスの👣踏む罠は発動せず、着地したマスの👣踏む罠だけがその人に発動。シールドは移動自体は防げず、着地の罠の効果だけ無効。漬物石中の相手も方向を選ぶ（見た目のルートはふつう）。解決時にその人は飛ばず、そのとき「漬物石で動かない」と公開される。使ったこと・選んだ方向と飛ばす順は公開される。' },
+  spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '🌀×2', desc: '👣踏む罠。違うマス2か所にスプリングを仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。' },
+  bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '🧨×2', desc: '👣踏む罠。違うマス2か所に地雷を仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。' },
+  mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。違うマス2か所に爆弾を仕掛ける。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。両方なくなると、発動でも解除キットでも捨て札へ。' },
+  pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。違うマス2か所に落とし穴を仕掛ける。両方なくなると、発動でも解除キットでも捨て札へ。' },
+  jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '🎁×2', desc: '⛏️掘る罠。違うマス2か所にびっくり箱を仕掛ける。両方なくなると、発動でも解除キットでも捨て札へ。' },
+  blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
+  blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', icon: '💨', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
+  tackle:  { name: '体当たり', cat: 'attack', icon: '🤜', desc: '移動で入ったマスの相手を、上下左右へ5マス飛ばす。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
+  dog:     { name: 'ここ掘れワンワン', cat: 'special', icon: '🐶', desc: '選んだマスまで道をなぞるか、曲がり角をクリックして歩かせ、1回掘らせる。道中の👣踏む罠に足を取られると失敗し、カードは捨て札へ行く。成功するとターン終了。失敗してもターンは終わらず、残りの移動と掘りができる。ルートは歩き始めてから公開される。' },
+  mole:    { name: 'モグラ', cat: 'special', icon: '', desc: '選んだマスまで道をなぞって掘り進み、1回掘る。道中（出発マスと終点を除く）の⛏️掘る罠に引っかかると失敗する。道中の👣踏む罠には引っかからず、罠はそのまま残る。成功するとターン終了。ルートは動き始めてから公開される。' },
+  sneak:  { name: 'こっそり掘り', cat: 'special', icon: '🤫', desc: 'このあとのふつうの掘りを隠す。まだ未発見の宝を掘って1/3になったときだけ、発見は自分にだけ見える。すでに1/3や2/3のマス、宝がないマスは隠さない。使ったことは相手に見えない。' },
+  beigoma:{ name: 'ベーゴマ', cat: 'special', icon: '🌀', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。1回弾き返すと消える。使ったことは非公開で、弾き返したとき初めて公開される。' },
+  nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。' },
+  typhoon: { name: '台風', cat: 'attack', icon: '🌪️', desc: '自分以外のプレイヤー全員を、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。飛ばされる順番はランダム。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったこと・方向と順番は公開される。' },
 
-  swap:    { name: 'カード全取っ替え', cat: 'action', icon: '🔄', desc: '残っている手札をすべて捨て札に置き（このカードは「使用」、捨てた残りのカードは「全取っ替え」。名前は全員に見える）、山札から5枚引き直す。山札が足りなければ捨て札を切り直してから引く。このカードの使用がこのターンのカード1枚。使ったことは公開される。' },
+  swap:    { name: 'カード全取っ替え', cat: 'action', icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
 };
 const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, expose: 2, radar: 4, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, kit: 2, shield1: 2, shield2: 1, stone1: 2, stone2: 1, dog: 2, mole: 2, sneak: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2 };
@@ -893,14 +911,22 @@ function shuffleTyphoonOrder(G, others) { useGame(G);
   }
   return order;
 }
+function typhoonDirKeys() { return ['up', 'down', 'left', 'right']; }
+function legalTyphoonDirs(from, n) {
+  return typhoonDirKeys().filter(d => flyCells(from, d, n).length);
+}
+// ホスト（＝エンジンの G.rng）が方向を決める。オンラインはホストだけが playCard を実行して同期する。
+function pickTyphoonDir(G, from, n) { useGame(G);
+  const legal = legalTyphoonDirs(from, n != null ? n : TYPHOON_RANGE);
+  const pool = legal.length ? legal : typhoonDirKeys();
+  return pool[Math.floor(G.rng() * pool.length)];
+}
 function typhoonResolveList(G, me, arg) { useGame(G);
-  const td = parseTyphoonDirs(G, me, arg);
-  if (!td.ok) return td;
+  // arg の dirs は無視する（旧クライアント互換のため受け取るだけ）。方向は常に G.rng。
   const others = livingOthers(G, me);
-  const by = {};
-  for (const item of td.list) by[item.target] = item.dir;
   const order = shuffleTyphoonOrder(G, others);
-  return { ok: true, list: order.map(t => ({ target: t, dir: by[t] })), order };
+  const list = order.map(t => ({ target: t, dir: pickTyphoonDir(G, G.players[t].pos, TYPHOON_RANGE) }));
+  return { ok: true, list, order };
 }
 
 // 宝は盤の全マスから完全ランダム（スタート地点も含む）
@@ -929,11 +955,63 @@ function startCells(n, bn) {
   return [k(0, 0), k(0, L), k(L, L), k(L, 0)];
 }
 function clampPlayers(n) { n = n | 0; return n < 2 ? 2 : n > 4 ? 4 : n; }
-function defaultNames(mode, n) {
-  if (mode === 'cpu') return ['あなた'].concat(n === 2 ? ['CPU'] : Array.from({ length: n - 1 }, (_, i) => 'CPU' + (i + 2)));
-  if (mode === 'hot') return Array.from({ length: n }, (_, i) => 'プレイヤー' + (i + 1));
-  if (mode === 'online') return ['ホスト'].concat(n === 2 ? ['ゲスト'] : Array.from({ length: n - 1 }, (_, i) => i === 0 ? 'ゲスト' : 'ゲスト' + (i + 1)));
-  return Array.from({ length: n }, (_, i) => 'CPU' + (i + 1));
+const NAME_WIDTH_MAX = 8; // 全角4文字。全角=2、半角=1
+function nameCharWidth(ch) {
+  const c = (typeof ch === 'number') ? ch : String(ch).codePointAt(0);
+  if (c == null) return 0;
+  if (c <= 0x08 || (c >= 0x0E && c <= 0x1F) || c === 0x7F || (c >= 0x80 && c <= 0x9F)) return 0;
+  if (c === 0x200B || c === 0x200C || c === 0x200D || c === 0xFEFF) return 0;
+  if (c <= 0x7E) return 1;
+  if (c >= 0xFF61 && c <= 0xFF9F) return 1; // 半角カナ
+  if (c >= 0xFF00 && c <= 0xFF60) return 2;
+  if (c >= 0x3000 && c <= 0x30FF) return 2;
+  if (c >= 0x3400 && c <= 0x9FFF) return 2;
+  if (c >= 0xF900 && c <= 0xFAFF) return 2;
+  if (c >= 0xFE10 && c <= 0xFE6F) return 2;
+  if (c >= 0x20000 && c <= 0x3FFFF) return 2;
+  if (c >= 0x1100 && c <= 0x11FF) return 2;
+  if (c >= 0xAC00 && c <= 0xD7AF) return 2;
+  if (c >= 0x1F000) return 2;
+  return 1;
+}
+function nameWidth(s) {
+  let w = 0;
+  for (const ch of String(s || '')) w += nameCharWidth(ch);
+  return w;
+}
+function sanitizePlayerName(s, fallback) {
+  const fb = fallback == null ? 'User1' : fallback;
+  let raw = String(s == null ? '' : s).replace(/[\r\n\t]+/g, ' ').trim();
+  let out = '', w = 0;
+  for (const ch of raw) {
+    const cw = nameCharWidth(ch);
+    if (cw <= 0) continue;
+    if (w + cw > NAME_WIDTH_MAX) break;
+    out += ch; w += cw;
+  }
+  out = out.trim();
+  return out || fb;
+}
+function nextCpuName(names) {
+  const used = new Set();
+  for (const nm of (names || [])) {
+    const m = /^CPU(\d+)$/.exec(String(nm || ''));
+    if (m) used.add(+m[1]);
+  }
+  let k = 1;
+  while (used.has(k)) k++;
+  return 'CPU' + k;
+}
+function defaultNames(mode, n, cpu) {
+  n = clampPlayers(n);
+  let flags = cpu;
+  if (!flags || flags.length < n) {
+    flags = mode === 'cpu' ? [false].concat(Array(n - 1).fill(true))
+      : mode === 'sim' ? Array(n).fill(true)
+      : Array(n).fill(false);
+  }
+  let u = 0, c = 0;
+  return Array.from({ length: n }, (_, i) => flags[i] ? 'CPU' + (++c) : 'User' + (++u));
 }
 function parseTarget(G, me, arg) { useGame(G);
   let t = arg;
@@ -972,7 +1050,7 @@ function newGame(opts = {}) {
   const bn = clampBoardN(opts.boardN);
   setBoardN(bn);
   const cpuFlags = opts.cpu || (mode === 'cpu' ? [false].concat(Array(n - 1).fill(true)) : mode === 'sim' ? Array(n).fill(true) : Array(n).fill(false));
-  const names = opts.names || defaultNames(mode, n);
+  const names = opts.names || defaultNames(mode, n, cpuFlags);
   const G = {
     rng, mode, n, boardN: bn,
     players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), hand: [], pos: 0, skip: 0, shieldUntil: -1, shieldRevealedUntil: -1, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false })),
@@ -1945,7 +2023,7 @@ function turnHasNoAction(G) { useGame(G);
   if (hasLegalCardAction(G)) return false;
   return true;
 }
-const PUBLIC_CARDS = new Set(['dog', 'mole', 'expose', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap']);
+const PUBLIC_CARDS = new Set(['dog', 'mole', 'expose', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing']);
 function hiddenUse(G, me) { useGame(G); G.turnHidden++; (G.hiddenAt = G.hiddenAt || []).push({ pos: G.players[me].pos, step: Math.max(0, (G.path || [0]).length - 1), n: G.turnHidden }); // 使った瞬間の位置は公開情報（その場でキャラが見えている）
   const aud = othersOf(G, me);
   fx(G, 'cardHidden', { who: me }, aud); log(G, `❓ ${G.players[me].name}がアイテムを使った`, aud); }
@@ -2066,7 +2144,6 @@ function playCard0(G, cardId, arg) { useGame(G);
   if (t === 'dog' || t === 'mole') { const vr = validDogRoute(G, arg); if (!vr.ok) return vr; }
   if (t === 'wing') { const wr = parseWingDest(G, arg); if (!wr.ok) return wr; }
   if (t === 'bisect' && arg !== 'ud' && arg !== 'lr') return { ok: false, msg: '上下か左右を選んでください' };
-  if (t === 'typhoon') { const td = parseTyphoonDirs(G, me, arg); if (!td.ok) return td; }
   if (G.used >= MAX_USE) return { ok: false, msg: LIMIT_MSG };
   if (G.stunned && STUN_BLOCK_CARDS.has(t)) return { ok: false, msg: 'このターンはもう移動も掘りもできません' };
   p.hand.splice(p.hand.indexOf(card), 1); G.used++;
@@ -2117,8 +2194,8 @@ function playCard0(G, cardId, arg) { useGame(G);
       if (!wr.ok) { p.hand.push(card); G.used--; return wr; }
       discardPush(G, card, { who: me, reason: 'play' });
       const from = p.pos, land = wr.k;
-      log(G, `🪽 ${p.name}が翼を使った（${cellName(from)}→${cellName(land)}、最大${wr.range}マス）`, me);
-      fx(G, 'wing', { who: me, from, to: land, range: wr.range }, me);
+      log(G, `🪽 ${p.name}が翼を使った（${cellName(from)}→${cellName(land)}、最大${wr.range}マス）`);
+      fx(G, 'wing', { who: me, from, to: land, range: wr.range });
       p.pos = land; G.moves = 0; G.path.push(land);
       fx(G, 'fly', { who: me, from, to: land, style: 'wing', first: true, path: [] });
       log(G, `${p.name}は${cellName(land)}に着地`);
@@ -2210,13 +2287,6 @@ function playCard0(G, cardId, arg) { useGame(G);
     case 'typhoon': {
       const td = typhoonResolveList(G, me, arg);
       if (!td.ok) { p.hand.push(card); G.used--; return td; }
-      for (const { target, dir } of td.list) {
-        const o = G.players[target];
-        if (!o || !dir || !flyCells(o.pos, dir, TYPHOON_RANGE).length) {
-          p.hand.push(card); G.used--;
-          return { ok: false, msg: `${o ? o.name : '相手'}はその方向が盤の端なので飛ばせません` };
-        }
-      }
       discardPush(G, card, { who: me, reason: 'play' });
       const label = td.list.map(({ target, dir }) => `${G.players[target].name}を${DIR_LABEL[dir]}へ`).join('、');
       const orderLabel = td.list.map(({ target }) => G.players[target].name).join('→');
@@ -2826,23 +2896,17 @@ async function cpuTurnV46(G, i, wait) {
       use(t); await wait(); if (!alive()) return;
     }
   }
-  // 台風：相手が宝に近いとき、全員を10マス飛ばす（方向は相手ごとに宝から遠ざける／知っている踏む罠へ）
+  // 台風：相手が宝に近いとき、または未公開時は乱択で、全員をランダムな方向へ10マス飛ばしてかき乱す
   if (has('typhoon') && left() >= 1) {
     const others = livingOthers(G, i);
-    const dirs = {};
-    let okAll = others.length > 0;
-    for (const j of others) {
-      const dir = pickBlowDir(G, i, j, TYPHOON_RANGE);
-      if (!dir) { okAll = false; break; }
-      dirs[j] = dir;
-    }
+    const movable = others.some(j => !knownStoned(G, j));
     const threat = G.revealed
       ? others.some(j => {
         const d = man(G.players[j].pos, G.treasure);
         return G.players[j].pos === G.treasure || d <= 6 || (G.treasureDigs >= 1 && d <= 8);
       })
-      : G.rng() < 0.2;
-    if (threat && okAll && others.some(j => !knownStoned(G, j))) { use('typhoon', { dirs }); aiUpdateV46(G, i); await wait(); if (!alive()) return; }
+      : G.rng() < 0.3;
+    if (threat && movable) { use('typhoon'); aiUpdateV46(G, i); await wait(); if (!alive()) return; }
   }
   // 吹き飛ばし：近くにいる相手を宝から遠ざける
   const blow = ['blow10', 'blow5'].find(t => has(t));
@@ -3079,23 +3143,17 @@ async function cpuTurn(G, i, wait) {
       || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, G.treasure) <= 5 && man(me.pos, G.treasure) <= 3));
     if (onT || approached) { use('beigoma'); await wait(); if (!alive()) return; }
   }
-  // 台風：相手が宝に近いとき、全員を10マス飛ばす（方向は相手ごとに宝から遠ざける／知っている踏む罠へ）
+  // 台風：相手が宝に近いとき、または未公開時は乱択で、全員をランダムな方向へ10マス飛ばしてかき乱す
   if (has('typhoon') && left() >= 1) {
     const others = livingOthers(G, i);
-    const dirs = {};
-    let okAll = others.length > 0;
-    for (const j of others) {
-      const dir = pickBlowDir(G, i, j, TYPHOON_RANGE);
-      if (!dir) { okAll = false; break; }
-      dirs[j] = dir;
-    }
+    const movable = others.some(j => !knownStoned(G, j));
     const threat = revealed
       ? others.some(j => {
         const d = man(G.players[j].pos, G.treasure);
         return G.players[j].pos === G.treasure || d <= 6 || (tDigs >= 1 && d <= 8);
       })
-      : G.rng() < 0.2;
-    if (threat && okAll && others.some(j => !knownStoned(G, j))) { use('typhoon', { dirs }); aiUpdate(G, i); await wait(); if (!alive()) return; }
+      : G.rng() < 0.3;
+    if (threat && movable) { use('typhoon'); aiUpdate(G, i); await wait(); if (!alive()) return; }
   }
   // 吹き飛ばし：近くにいる相手を宝から遠ざける
   const blow = ['blow10', 'blow5'].find(t => has(t));
@@ -3372,7 +3430,7 @@ async function cpuTurn(G, i, wait) {
   if (alive()) endTurn(G);
 }
 if (typeof module !== 'undefined') {
-  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, knownShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS };
+  const _ex = { trigOf, trapsOf, isDigTrap, effectType, trapCopies, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, knownShielded, stoned, knownStoned, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, tacklePending, opponentsAt, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -3383,6 +3441,13 @@ if (typeof module !== 'undefined') {
 let G = null, shownPlayer = -1, busy = false, ui = { sel: null, mode: null, picks: [] }, revealBoard = false, fxIdx = 0, dispPos = [0, 0], dogEl = null, playN = 2, playBoardN = 10, playHideMode = false, winFxDone = false;
 try { const _bn = localStorage.getItem('tdBoardN'); if (_bn === '6' || _bn === '8' || _bn === '10') playBoardN = +_bn; } catch (e) {}
 try { playHideMode = localStorage.getItem('tdHideMode') === '1'; } catch (e) {}
+let playName = 'User1';
+try {
+  const _nm = (typeof sanitizePlayerName === 'function')
+    ? sanitizePlayerName(localStorage.getItem('tdPlayerName') || '', 'User1')
+    : (localStorage.getItem('tdPlayerName') || 'User1');
+  if (_nm) playName = _nm;
+} catch (e) {}
 let SPD = 1, MUTE = false, AC = null;
 try { SPD = +(localStorage.getItem('tdSpd') || 1) || 1; } catch (e) {}
 const T = ms => ms * SPD;
@@ -3402,6 +3467,15 @@ function toggleMute() { MUTE = !MUTE; try { localStorage.setItem('tdMute', MUTE 
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+function formatCardDesc(s) {
+  const t = String(s || '').trim();
+  if (!t) return '';
+  const ended = /[。]$/.test(t);
+  const parts = t.split('。').map(p => p.trim()).filter(p => p.length);
+  const lines = parts.map((p, i) => (ended || i < parts.length - 1) ? p + '。' : p);
+  return lines.map(esc).join('<br>');
+}
+
 const rnd = (a, b) => a + Math.random() * (b - a);
 function viewer() { if (G.mode === 'cpu') return 0; if (G.mode === 'online') return NET.me; if (G.phase === 'hide') return G.hidePlayer; return G.phase === 'setup' ? G.setupPlayer : G.cur; }
 function passPending() { return false; } // 1台で交代する2人対戦は廃止
@@ -3740,6 +3814,7 @@ function cardIcon(type) {
 function buildChars() {
   $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div></div>`).join('');
   dogEl = null;
+  if (typeof fitCharNames === 'function') fitCharNames();
 }
 function cellRect(k) {
   const c = document.querySelector(`#board [data-k="${k}"]`), f = $('fx');
@@ -3913,7 +3988,7 @@ function bigText(text, cls = '', dur = 1300, opt = {}) {
 }
 async function bigCard(type, who) {
   const d = CARD_DEFS[type];
-  const el = spawn($('bigfx'), 'bigcard ' + d.cat, `<div class="bc-who">${esc(G.players[who].name)}が使用！</div><div class="bc-icon">${cardIcon(e.type)}</div><div class="bc-name">${esc(d.name)}</div><div class="bc-desc">${esc(d.desc)}</div>`, null, null);
+  const el = spawn($('bigfx'), 'bigcard ' + d.cat, `<div class="bc-who">${esc(G.players[who].name)}が使用！</div><div class="bc-icon">${cardIcon(e.type)}</div><div class="bc-name">${esc(d.name)}</div><div class="bc-desc">${formatCardDesc(d.desc)}</div>`, null, null);
   const a = anim(el, [
     { transform: 'translate(-50%,-50%) perspective(800px) rotateY(180deg) scale(.15)', opacity: 0 },
     { transform: 'translate(-50%,-50%) perspective(800px) rotateY(0) scale(1.25)', opacity: 1, offset: .28 },
@@ -4633,7 +4708,10 @@ function start(mode) {
   if (typeof bgmUnlock === 'function') bgmUnlock();
   BGM.menu = false;
   if (typeof netClose === 'function') netClose();
-  G = newGame({ mode, n: playN, boardN: playBoardN, hideMode: !!playHideMode });
+  const cpuFlags = mode === 'cpu' ? [false].concat(Array(Math.max(0, playN - 1)).fill(true)) : undefined;
+  const names = (typeof defaultNames === 'function' ? defaultNames(mode, playN, cpuFlags) : null) || undefined;
+  if (names && names.length) names[0] = currentPlayerName();
+  G = newGame({ mode, n: playN, boardN: playBoardN, hideMode: !!playHideMode, cpu: cpuFlags, names });
   shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [] }; revealBoard = false; fxIdx = 0; winFxDone = false;
   dispPos = G.players.map(p => p.pos);
   $('toasts').innerHTML = '';
@@ -4641,7 +4719,46 @@ function start(mode) {
   if (G.mode === 'cpu') { busy = true; playFx().then(() => { busy = false; render(); afterAction(); }); }
   else fxIdx = G.fx.length;
 }
+function currentPlayerName() {
+  return (typeof sanitizePlayerName === 'function') ? sanitizePlayerName(playName, 'User1') : (playName || 'User1');
+}
+function savePlayName(v) {
+  playName = v;
+  try { localStorage.setItem('tdPlayerName', v); } catch (e) {}
+}
+function onPlayNameInput(el) {
+  if (!el) return;
+  const v = (typeof sanitizePlayerName === 'function') ? sanitizePlayerName(el.value, '') : String(el.value || '').trim();
+  if (el.value !== v) {
+    const pos = el.selectionStart;
+    el.value = v;
+    try { el.setSelectionRange(v.length, v.length); } catch (e) {}
+  }
+  if (v) savePlayName(v);
+}
+function onPlayNameCommit(el) {
+  if (!el) return;
+  const name = (typeof sanitizePlayerName === 'function') ? sanitizePlayerName(el.value, 'User1') : ((el.value || 'User1').trim() || 'User1');
+  el.value = name;
+  savePlayName(name);
+  if (typeof NET !== 'undefined' && NET && !NET.started && typeof sendLobbyName === 'function') sendLobbyName(name);
+}
+function fitCharNames() {
+  if (!G || !$('board')) return;
+  const cell = $('board').querySelector('.cell');
+  const cap = Math.max(28, (cell ? cell.getBoundingClientRect().width : 36) * 1.25);
+  for (const el of document.querySelectorAll('.ch-name')) {
+    el.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(el).fontSize) || 9;
+    let guard = 0;
+    while (size > 5 && el.scrollWidth > cap + 0.5 && guard++ < 40) {
+      size = Math.max(5, size - 0.25);
+      el.style.fontSize = size + 'px';
+    }
+  }
+}
 function showStart() {
+  const _t = $('toasts'); if (_t) _t.innerHTML = '';
   if (typeof bgmUnlock === 'function') bgmUnlock();
   BGM.menu = true; if (typeof bgmUpdate === 'function') bgmUpdate();
   const modeBlurb = playHideMode
@@ -4676,6 +4793,7 @@ function showStart() {
     <p class="titlesub">ホリバト</p>
   </div>
   <p class="titleblurb">${modeBlurb}</p>
+  <div class="optrow namerow"><div class="optlab">名前</div><div class="namebar"><input id="nameIn" class="namein" type="text" inputmode="text" autocomplete="nickname" spellcheck="false" value="${esc(currentPlayerName())}" oninput="onPlayNameInput(this)" onchange="onPlayNameCommit(this)" onblur="onPlayNameCommit(this)" aria-label="名前"></div></div>
   <div class="optrow"><div class="optlab">盤の大きさ</div><div class="nbar" id="bbar">${[10, 8, 6].map(n => `<button type="button" class="nbtn${playBoardN === n ? ' on' : ''}" onclick="setPlayBoardN(${n})">${n}×${n}</button>`).join('')}</div></div>
   <div class="optrow"><div class="optlab">参加人数</div><div class="nbar" id="nbar">${[2, 3, 4].map(n => `<button type="button" class="nbtn${playN === n ? ' on' : ''}" onclick="setPlayN(${n})">${n}人</button>`).join('')}</div></div>
   <div class="optrow"><div class="optlab">モード</div><div class="nbar" id="mbar"><button type="button" class="nbtn${playHideMode ? '' : ' on'}" onclick="setPlayHideMode(false)">通常（宝を探す）</button><button type="button" class="nbtn${playHideMode ? ' on' : ''}" onclick="setPlayHideMode(true)">お宝隠し</button></div></div>
@@ -4861,15 +4979,6 @@ function renderGuide(v) {
   if (ui.mode === 'target' && G && v >= 0 && myTurn()) {
     el.className = 'show';
     el.innerHTML = `🎯 <b>対象の相手を選んでください</b>（情報欄の名前か、下のボタン）`;
-    return;
-  }
-  if (ui.mode === 'typhoon' && G && v >= 0 && myTurn()) {
-    const n = typhoonTargets().length;
-    const set = typhoonPreviews().filter(p => p.dir).length;
-    el.className = 'show';
-    el.innerHTML = typhoonAllSet()
-      ? `🌪️ <b>全員の方向が揃いました。「確定」で飛ばします</b>（${set}/${n}人。決定前はキャンセル可。飛ばされる順番はランダム）`
-      : `🌪️ <b>一覧で全員の飛ばす方向を選んでください</b>（いま ${set}/${n}人。上下左右。端にいる方向は選べません。決定前はキャンセル可）`;
     return;
   }
   if ((ui.mode === 'blowdir' || ui.mode === 'tackledir') && G && v >= 0 && myTurn()) {
@@ -5266,15 +5375,6 @@ function renderActions(v) {
     h += `<div class="hint">👉 体当たり：上下左右の矢印で方向を選び、「この方向へ飛ばす」。端にいる方向は選べません。すでにマスに入っているのでキャンセルはできません。同じマスに複数いれば一人ずつ選びます。</div>`;
     a.innerHTML = h; return;
   }
-  if (ui.mode === 'typhoon') {
-    h += typhoonPanelHtml();
-    const n = typhoonTargets().length;
-    const set = typhoonPreviews().filter(p => p.dir).length;
-    h += `<button class="primary ty-go" id="typhoonConfirm" ${typhoonAllSet() ? '' : 'disabled'} onclick="confirmTyphoon()">🌪️ 確定（${set}/${n}人）</button>`;
-    h += `<button class="cancel" onclick="cancelMode()">✖ キャンセル</button>`;
-    h += `<div class="hint">👉 台風：一覧で全員の飛ばす方向を選び、「確定」（10マス。盤の色つきマスがルートと着地。端にいる方向は選べません）。全員分が揃うまで確定できません。決める前ならキャンセルできます。自分は動きません。飛ばされる順番はランダムです。</div>`;
-    a.innerHTML = h; return;
-  }
   if (ui.mode === 'blowdir') {
     h += blowPadHtml();
     h += `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmBlow()">💨 この方向へ飛ばす</button>`;
@@ -5349,11 +5449,6 @@ function renderDetail() {
     else if (ui.mode === 'tackledir') {
       btn = blowPadHtml() + `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmTackle()">🤜 この方向へ飛ばす</button>`;
     }
-    else if (ui.mode === 'typhoon') {
-      const n = typhoonTargets().length;
-      const set = typhoonPreviews().filter(x => x.dir).length;
-      btn = `<span class="hintb">👉 下の一覧で全員の飛ばす方向を選んで「確定」（${set}/${n}人）</span><button class="primary" ${typhoonAllSet() ? '' : 'disabled'} onclick="confirmTyphoon()">🌪️ 確定</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
-    }
     else if (ui.mode === 'blowdir') {
       btn = blowPadHtml() + `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmBlow()">💨 この方向へ飛ばす</button>`
         + (targetOthers(v).length > 1 ? `<button class="cancel" onclick="repickBlowTarget()">⬅ 相手を選び直す</button>` : '')
@@ -5367,11 +5462,10 @@ function renderDetail() {
     else if (needsTargetCard(c) && targetOthers(v).length > 1 && ui.mode !== 'blowdir') {
       btn = targetOthers(v).map(i => `<button class="primary" onclick="pickTarget(${i})">${esc(G.players[i].name)}を選ぶ</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
-    else if (c.type === 'typhoon') btn = `<button class="primary" onclick="beginTyphoon()">方向を選んで使う</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     else if (c.type === 'blow5' || c.type === 'blow10') btn = `<button class="primary" onclick="beginBlowDir()">方向を選んで使う</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     else btn = `<button class="primary" onclick="useCard(${c.id})">使う！</button>`;
   }
-  el.innerHTML = `<div class="detail ${d.cat}"><b>${cardIcon(c.type)} ${d.name}</b><p>${d.desc}</p><div class="dbtns">${btn}</div></div>`;
+  el.innerHTML = `<div class="detail ${d.cat}"><b>${cardIcon(c.type)} ${d.name}</b><p>${formatCardDesc(d.desc)}</p><div class="dbtns">${btn}</div></div>`;
 }
 function pendingLogTexts(v) {
   const pending = [];
@@ -5590,7 +5684,6 @@ function beginSelect(c) {
     else if (G.phase === 'main' && (c.type === 'dog' || c.type === 'mole')) { ui.mode = c.type; ui.dogStep = 1; ui.dogTarget = null; ui.picks = []; }
     else if (G.phase === 'main' && c.type === 'wing') { ui.mode = 'wing'; ui.picks = []; }
     else if (G.phase === 'main' && needsTargetCard(c) && targetOthers(viewer()).length > 1) ui.mode = 'target';
-    else if (G.phase === 'main' && c.type === 'typhoon') beginTyphoon();
     else if (G.phase === 'main' && (c.type === 'blow5' || c.type === 'blow10')) beginBlowDir();
   }
 }
@@ -5798,94 +5891,17 @@ async function confirmBlow() {
   const r = await act(() => call('playCard', id, arg));
   if (r && !r.ok) toast(r.msg, 'bad');
 }
-function typhoonTargets() {
-  if (!G) return [];
-  const base = (ui.typhoonQueue && ui.typhoonQueue.length) ? ui.typhoonQueue.slice() : targetOthers(viewer());
-  return base.filter(i => G.players[i] && !G.players[i].out);
-}
+function typhoonTargets() { return G ? (typeof livingOthers === 'function' ? livingOthers(G, viewer()) : []) : []; }
 function typhoonRange() { return (typeof TYPHOON_RANGE === 'number' ? TYPHOON_RANGE : 10); }
-function typhoonPreviews() {
-  if (!G) return [];
-  const n = typhoonRange();
-  return typhoonTargets().map(i => {
-    const t = G.players[i];
-    const dir = (ui.typhoonDirs || {})[i] || null;
-    const cells = (dir && t && typeof flyCells === 'function') ? flyCells(t.pos, dir, n) : [];
-    return { who: i, dir, path: cells, land: cells.length ? cells[cells.length - 1] : null, start: t ? t.pos : null };
-  });
-}
-function typhoonAllSet() {
-  const list = typhoonPreviews();
-  return list.length > 0 && list.every(x => x.dir && x.path.length);
-}
-function typhoonPanelHtml() {
-  const n = typhoonRange();
-  const dirs = [
-    ['up', '▲', '上'],
-    ['left', '◀', '左'],
-    ['right', '▶', '右'],
-    ['down', '▼', '下']
-  ];
-  const rows = typhoonTargets().map(i => {
-    const t = G.players[i];
-    const sk = typeof seatKind === 'function' ? seatKind(i) : 'p1';
-    const dir = (ui.typhoonDirs || {})[i] || null;
-    const cells = (dir && t && typeof flyCells === 'function') ? flyCells(t.pos, dir, n) : [];
-    const land = cells.length ? cellName(cells[cells.length - 1]) : '';
-    const pos = t ? cellName(t.pos) : '';
-    const who = t ? esc(t.name) : '相手';
-    const btns = dirs.map(([key, icon, lab]) => {
-      const fly = t && typeof flyCells === 'function' ? flyCells(t.pos, key, n) : [];
-      const off = !fly.length;
-      const on = dir === key;
-      const land2 = fly.length ? cellName(fly[fly.length - 1]) : '';
-      const title = off ? `${lab}は盤の端なので選べません` : `${lab}へ${fly.length}マス（着地 ${land2}）`;
-      return `<button type="button" class="bparr${on ? ' on' : ''}${off ? ' off' : ''}" ${off ? 'disabled' : ''} title="${title}" onclick="chooseTyphoonDir(${i},'${key}')">${icon}<span>${lab}${off ? '（端）' : ''}</span></button>`;
-    }).join('');
-    const landBit = dir && land ? `<span class="ty-land">→ ${DIR_LABEL[dir]}へ 着地 ${land}</span>` : '<span class="ty-land">方向未選択</span>';
-    return `<div class="ty-row ${sk}${dir ? ' ready' : ''}" data-ty="${i}"><div class="ty-who"><span class="ty-dot ${sk}" aria-hidden="true"></span><span class="ty-name">${who}</span><span class="ty-pos">${pos}</span>${landBit}</div><div class="ty-dirs">${btns}</div></div>`;
-  }).join('');
-  return `<div class="typanel" id="typanel"><div class="ty-head">🌪️ 全員の飛ばす方向を選ぶ</div>${rows}</div>`;
-}
-function beginTyphoon() {
-  if (!G || !myTurn()) return;
-  const others = targetOthers(viewer());
-  if (!others.length) return;
-  ui.typhoon = true;
-  ui.typhoonQueue = others.slice();
-  ui.typhoonDirs = {};
-  ui.blowTarget = null;
-  ui.blowDir = null;
-  ui.mode = 'typhoon';
-}
-function typhoonStep() {
-  const q = typhoonTargets();
-  const set = typhoonPreviews().filter(x => x.dir).length;
-  return { i: Math.max(0, set - 1), n: q.length, last: set >= q.length, prev: set > 0 };
-}
-function chooseTyphoonDir(target, dir) {
-  if (!G || !myTurn() || busy || ui.mode !== 'typhoon') return;
-  const t = G.players[target];
-  const cells = t && typeof flyCells === 'function' ? flyCells(t.pos, dir, typhoonRange()) : [];
-  if (!cells.length) return;
-  ui.typhoonDirs = ui.typhoonDirs || {};
-  ui.typhoonDirs[target] = dir;
-  beep(700, .05, 'triangle', .06);
-  render();
-}
-async function confirmTyphoon() {
-  if (!G || ui.mode !== 'typhoon' || !myTurn() || busy || ui.sel == null || !typhoonAllSet()) return;
-  const q = typhoonPreviews().map(x => x.who);
-  const dirs = q.map(t => ({ target: t, dir: ui.typhoonDirs[t] }));
-  if (dirs.some(d => !d.dir || !flyCells(G.players[d.target].pos, d.dir, typhoonRange()).length)) {
-    toast('その方向は盤の端なので飛ばせません', 'bad'); return;
-  }
-  const id = ui.sel;
-  ui.sel = null; ui.mode = null; ui.blowDir = null; ui.blowTarget = null; ui.typhoon = false; ui.typhoonQueue = null; ui.typhoonDirs = null;
-  const r = await act(() => call('playCard', id, { dirs }));
-  if (r && !r.ok) toast(r.msg, 'bad');
-}
+function typhoonPreviews() { return []; }
+function typhoonAllSet() { return false; }
+function typhoonPanelHtml() { return ''; }
+function beginTyphoon() { /* 方向選択は廃止。カード詳細の「使う！」から即解決する */ }
+function typhoonStep() { return { i: 0, n: 0, last: true, prev: false }; }
+function chooseTyphoonDir() { }
+async function confirmTyphoon() { }
 function typhoonPrev() { }
+
 
 function syncTackleUi() {
   if (!G) return;
@@ -6042,7 +6058,7 @@ function showTip(btn) {
   const c = G.players[v].hand.find(x => x.id === id); if (!c) return;
   const d = CARD_DEFS[c.type], t = $('tip');
   const bl = cardBlock(c);
-  t.innerHTML = `<b>${cardIcon(c.type)} ${esc(d.name)}</b><div>${esc(d.desc)}</div>` + (bl ? `<div class="tipng">🚫 ${esc(bl)}</div>` : ''); t.className = 'show ' + d.cat;
+  t.innerHTML = `<b>${cardIcon(c.type)} ${esc(d.name)}</b><div class="tipdesc">${formatCardDesc(d.desc)}</div>` + (bl ? `<div class="tipng">🚫 ${esc(bl)}</div>` : ''); t.className = 'show ' + d.cat;
   const r = btn.getBoundingClientRect(); const w = Math.min(280, window.innerWidth - 16);
   t.style.width = w + 'px'; t.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
   const th = t.offsetHeight; t.style.top = (r.top - th - 8 > 4 ? r.top - th - 8 : r.bottom + 8) + 'px';
@@ -6173,7 +6189,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bisect: '宝が盤の上下・左右のどちら側か、自分だけにわかる。使うと捨て札にも山札にも戻らない。',
     double: '今いるマスを2回掘ってターン終了。',
     dash: 'このターンの移動が+5。合計8マス。',
-    wing: '残り移動+5マス以内へ、途中を踏まずに飛ぶ。非公開。',
+    wing: '残り移動+5マス以内へ、途中を踏まずに飛ぶ。公開。',
     nine: '自分と周囲8マスを同時に掘ってターン終了。',
     metal: '周囲8マスの罠のマスがわかる。種類はわからない。',
     kit: '周囲8マスの罠をすべて捨て札へ。手札には入らない。',
@@ -6184,7 +6200,7 @@ document.addEventListener('DOMContentLoaded', () => {
     blow5: '相手1人を上下左右へ5マス飛ばす。自分は動かない。',
     blow10: '相手1人を上下左右へ10マス飛ばす。自分は動かない。',
     tackle: '入ったマスの相手を5マス飛ばす。ダッシュ・翼とは同ターン不可。',
-    typhoon: '自分以外の全員を、選んだ方向へ10マス飛ばす。',
+    typhoon: '自分以外の全員を、ランダムな方向へ10マス飛ばす。',
     dog: '選んだマスまで歩いて1回掘る。公開。',
     mole: '選んだマスまで掘り進んで1回掘る。公開。',
     sneak: 'このターンのふつうの掘りを隠す。非公開。',
@@ -6204,7 +6220,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const head = `<li class="clcat">${CAT_LABEL[cat] || cat}</li>`;
     const items = rows.map(([t, n, d]) => {
       const ico = t === 'mole' ? '<span class="js-mole-icon cl-ico"></span>' : `<span class="cl-ico">${cardIcon(t)}</span>`;
-      const line = HELP_LINE[t] || d.desc;
+      const line = formatCardDesc(HELP_LINE[t] || d.desc);
       const extra = (d.cat === 'trap' && typeof trigOf === 'function' && trigOf(t) === 'dig') ? ' digtrap' : '';
       return `<li class="${d.cat}${extra}">${ico}<span class="cl-txt"><b>${d.name}</b> <span class="cl-n">×${n}</span><span class="cl-one">${line}</span></span></li>`;
     });
@@ -6259,8 +6275,23 @@ function showOnline(msg) {
 }
 function genCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 function waitBox(html) { showOverlay(html + `<div class="ovbtns"><button class="cancel" onclick="netClose();showStart()">✖ やめる</button></div>`); }
-function onlineNames(n) { return (typeof defaultNames === 'function' ? defaultNames('online', n) : ['ホスト', 'ゲスト', 'ゲスト2', 'ゲスト3'].slice(0, n)); }
-function cpuSeatName(i, n) { return n === 2 ? 'CPU' : 'CPU' + (i + 1); }
+function onlineNames(n) { return (typeof defaultNames === 'function' ? defaultNames('online', n) : ['User1', 'User2', 'User3', 'User4'].slice(0, n)); }
+function hostPlayerName() { return (typeof currentPlayerName === 'function') ? currentPlayerName() : (typeof sanitizePlayerName === 'function' ? sanitizePlayerName((typeof playName !== 'undefined' && playName) || '', 'User1') : 'User1'); }
+function seatDefaultName(i) { return onlineNames(Math.max(2, (NET && NET.n) || 4))[i] || ('User' + (i + 1)); }
+function cpuSeatName(i, n, names) {
+  if (typeof nextCpuName === 'function') return nextCpuName(names || (NET && NET.seats && [hostPlayerName()].concat(NET.seats.map(s => s.name))) || []);
+  return 'CPU' + (i + 1);
+}
+function sendLobbyName(name) {
+  if (!NET || NET.started) return;
+  name = (typeof sanitizePlayerName === 'function') ? sanitizePlayerName(name, hostPlayerName()) : String(name || '').trim() || 'User1';
+  if (NET.role === 'host') {
+    showHostLobby();
+    if (typeof hostBroadcastLobby === 'function') hostBroadcastLobby();
+    return;
+  }
+  if (NET.role === 'guest' && NET.conn && NET.conn.open) netSend({ t: 'name', name });
+}
 
 // ---------- ホスト ----------
 async function netHost() {
@@ -6290,7 +6321,8 @@ function liveSeats() { return NET.seats.filter(s => s.conn && s.conn.open); }
 function showHostLobby() {
   if (NET.started && G && G.mode === 'online') return;
   const names = onlineNames(NET.n);
-  const rows = [`<div class="seat p1">席1：${esc(names[0])}（あなた）</div>`];
+  const mine = hostPlayerName();
+  const rows = [`<div class="seat p1">席1：<input class="namein" id="lobbyName" type="text" spellcheck="false" autocomplete="nickname" value="${esc(mine)}" oninput="onPlayNameInput(this)" onchange="onPlayNameCommit(this)" onblur="onPlayNameCommit(this)" aria-label="名前">（あなた）</div>`];
   for (const s of NET.seats) {
     const live = s.conn && s.conn.open;
     rows.push(`<div class="seat ${typeof seatKind === 'function' ? seatKind(s.seat) : 'p2'}">席${s.seat + 1}：${live ? '🟢 ' + esc(s.name || names[s.seat]) + ' 参加中' : '🟡 空き'}</div>`);
@@ -6313,11 +6345,17 @@ function setNetHideMode(on) {
 }
 function hostBroadcastLobby() {
   const names = onlineNames(NET.n);
-  const seats = [{ seat: 0, name: names[0], ready: true }].concat(NET.seats.map(s => ({ seat: s.seat, name: s.name || names[s.seat], ready: !!(s.conn && s.conn.open) })));
+  const seats = [{ seat: 0, name: hostPlayerName(), ready: true }].concat(NET.seats.map(s => ({ seat: s.seat, name: s.name || names[s.seat], ready: !!(s.conn && s.conn.open) })));
   for (const s of NET.seats) if (s.conn && s.conn.open) netSendTo(s.conn, { t: 'lobby', n: NET.n, boardN: netBoardN(NET.boardN), hideMode: !!NET.hideMode, code: NET.code, me: s.seat, seats });
 }
 function showGuestLobby(d) {
-  const rows = (d.seats || []).map(s => `<div class="seat ${typeof seatKind === 'function' ? seatKind(s.seat) : ''}">席${s.seat + 1}：${s.ready ? '🟢 ' : '🟡 '}${esc(s.name || '')}${s.seat === d.me ? '（あなた）' : ''}${s.ready ? ' 参加中' : ' 空き'}</div>`);
+  const rows = (d.seats || []).map(s => {
+    const mine = s.seat === d.me;
+    const label = mine
+      ? `<input class="namein" id="lobbyName" type="text" spellcheck="false" autocomplete="nickname" value="${esc(s.name || hostPlayerName())}" oninput="onPlayNameInput(this)" onchange="onPlayNameCommit(this)" onblur="onPlayNameCommit(this)" aria-label="名前">（あなた）`
+      : esc(s.name || '');
+    return `<div class="seat ${typeof seatKind === 'function' ? seatKind(s.seat) : ''}">席${s.seat + 1}：${s.ready ? '🟢 ' : '🟡 '}${label}${s.ready && !mine ? ' 参加中' : (mine ? ' 参加中' : ' 空き')}</div>`;
+  });
   const bn = netBoardN(d.boardN != null ? d.boardN : NET.boardN);
   if (d.hideMode != null) NET.hideMode = !!d.hideMode;
   waitBox(`<h2>🚪 部屋 ${esc(d.code || NET.code)}</h2><p class="small">${d.n || NET.n}人対戦　盤 ${bn}×${bn}　モード ${NET.hideMode ? 'お宝隠し' : '通常（宝を探す）'}　ホストが始めるのを待っています…</p><div class="lobby">${rows.join('')}</div>`);
@@ -6329,6 +6367,7 @@ function hostAccept(conn) {
     const seat = NET.seats.find(s => s.conn === conn);
     if (!seat) return;
     seat.lastSeen = Date.now();
+    if (d.t === 'name') { hostSetSeatName(seat, d.name); return; }
     if (d.t === 'act') hostHandle(d, seat);
   });
   conn.on('close', () => hostConnClosed(conn));
@@ -6350,7 +6389,9 @@ function hostHello(conn, d) {
   if (seat.conn && seat.conn !== conn) try { seat.conn.close(); } catch (e) { }
   seat.conn = conn; seat.token = token || seat.token || Math.random().toString(36).slice(2);
   seat.lastSeen = Date.now();
-  seat.name = onlineNames(NET.n)[seat.seat];
+  const fallback = seatDefaultName(seat.seat);
+  if (d && d.name != null) seat.name = (typeof sanitizePlayerName === 'function') ? sanitizePlayerName(d.name, fallback) : (String(d.name).trim() || fallback);
+  else if (!seat.name) seat.name = fallback;
   NET.conn = NET.seats[0] && NET.seats[0].conn; // 2人互換（先頭ゲスト）
   conn.send({ t: 'welcome', seat: seat.seat, n: NET.n, boardN: netBoardN(NET.boardN), hideMode: !!NET.hideMode, token: seat.token });
   if (!NET.started) {
@@ -6381,25 +6422,33 @@ function hostConnClosed(conn) {
   if (!p || p.cpu) { setNet('bad', '🔴 席' + (seat.seat + 1) + 'との接続が切れました'); return; }
   const old = p.name;
   setPlayerCpu(G, seat.seat, true);
-  p.name = cpuSeatName(seat.seat, NET.n);
+  // 名前は残す（席の色と🤖でCPUだと分かる）。CPU3などに変えると誰が落ちたか分かりにくい
   toast('🔴 ' + old + 'が切断したので、CPUが代わりに続けます', 'warn');
   setNet('ok', '🟢 オンライン対戦中（切断した席はCPU）');
   netSync(true);
   afterAction();
+}
+function hostSetSeatName(seat, raw) {
+  if (!seat || NET.started) return;
+  const fallback = seatDefaultName(seat.seat);
+  seat.name = (typeof sanitizePlayerName === 'function') ? sanitizePlayerName(raw, fallback) : (String(raw || '').trim() || fallback);
+  showHostLobby();
+  hostBroadcastLobby();
 }
 function hostStartGame(fillCpu) {
   if (NET.started && G && G.mode === 'online' && G.phase !== 'over') return;
   const n = NET.n;
   const cpu = Array(n).fill(false);
   const names = onlineNames(n).slice();
+  names[0] = hostPlayerName();
   for (let i = 1; i < n; i++) {
     const s = NET.seats.find(x => x.seat === i);
     const live = s && s.conn && s.conn.open;
     if (!live) {
       if (!fillCpu && n > 2 && liveSeats().length < n - 1) { toast('まだ空きがあります。CPUで埋めるか、全員が揃うまで待ってください', 'bad'); return; }
       cpu[i] = true;
-      names[i] = cpuSeatName(i, n);
-    } else names[i] = s.name || names[i];
+      names[i] = (typeof nextCpuName === 'function') ? nextCpuName(names) : cpuSeatName(i, n, names);
+    } else names[i] = (typeof sanitizePlayerName === 'function') ? sanitizePlayerName(s.name, names[i]) : (s.name || names[i]);
   }
   NET.started = true;
   G = newGame({ mode: 'online', n, cpu, names, boardN: netBoardN(NET.boardN), hideMode: !!NET.hideMode });
@@ -6517,7 +6566,7 @@ async function netJoin(code) {
 function guestConnect() {
   if (!NET.peer || NET.role !== 'guest') return;
   const conn = NET.peer.connect(PEER_PREFIX + NET.code, { reliable: true, serialization: 'json' });
-  conn.on('open', () => { NET.conn = conn; NET.lastSeen = Date.now(); conn.send({ t: 'hello', token: NET.token }); setNet('ok', '🟢 オンライン対戦中（部屋 ' + NET.code + '）'); startHeartbeat(); });
+  conn.on('open', () => { NET.conn = conn; NET.lastSeen = Date.now(); conn.send({ t: 'hello', token: NET.token, name: hostPlayerName() }); setNet('ok', '🟢 オンライン対戦中（部屋 ' + NET.code + '）'); startHeartbeat(); });
   conn.on('data', d => { if (conn !== NET.conn || !d) return; NET.lastSeen = Date.now(); guestData(d); });
   conn.on('close', () => { if (conn === NET.conn && !NET.closing && NET.role === 'guest') { setNet('bad', '🔴 接続が切れました…再接続中'); toast('🔴 接続が切れました。再接続しています…', 'warn'); guestRetry(); } });
 }
