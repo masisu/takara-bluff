@@ -85,6 +85,9 @@ main{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12
 .pinfo.turnnow{background:#ffffff14}
 .badge{display:inline-block;font-size:12px;padding:1px 6px;border-radius:10px;margin-left:4px}.badge.sh{background:#0e7490}.badge.sk{background:#7f1d1d}.badge.dg{background:#b45309}
 .status{margin:6px 0 2px}.meta{font-size:13px;color:var(--muted)}.thinking{color:var(--gold);animation:pulse 1s infinite}
+
+#side.hassel #actionPanel{margin-top:16px}
+#actions.hassel .digbtn:not(:disabled){background:#3a4560;color:var(--ink);font-weight:600;filter:none;opacity:.85}
 #actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hint{width:100%;font-size:13px;color:var(--muted)}
 h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 #hand{display:flex;flex-wrap:wrap;gap:6px}
@@ -610,9 +613,9 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <main>
  <section id="boardWrap"><div id="board"></div><div id="fx"></div></section>
  <section id="side">
-  <div class="panel"><div id="info"></div></div>
-  <div class="panel"><div id="actions"></div></div>
-  <div class="panel"><h3 id="handTitle">手札</h3><div id="hand"></div><div id="cardDetail"></div><div id="oppHand"></div></div>
+  <div class="panel" id="infoPanel"><div id="info"></div></div>
+  <div class="panel" id="handPanel"><h3 id="handTitle">手札</h3><div id="hand"></div><div id="cardDetail"></div><div id="oppHand"></div></div>
+  <div class="panel" id="actionPanel"><div id="actions"></div></div>
  </section>
  <section id="logCol" class="panel logpanel"><h3>ログ（🔒は自分だけに見える情報）</h3><div id="log"></div></section>
 </main></div>
@@ -5059,6 +5062,10 @@ function render() {
   syncTackleUi();
   const v = V();
   renderBoard(v); renderInfo(v); renderActions(v); renderHand(v); renderLog(v); syncChars(); renderTreasureHud(); renderGuide(v); if (typeof bgmUpdate === 'function') bgmUpdate(); if (typeof refreshDiscardPile === 'function') refreshDiscardPile();
+  const hasSel = !!(ui.sel && G.phase !== 'discard' && G.phase !== 'over');
+  const side = $('side'); const act = $('actions');
+  if (side) side.classList.toggle('hassel', hasSel);
+  if (act) act.classList.toggle('hassel', hasSel);
   if (busy || (typeof winRevealPending === 'function' && winRevealPending())) return;
   if (G.phase === 'over' && !revealBoard) {
     const ov = $('overlay');
@@ -5364,7 +5371,7 @@ function renderActions(v) {
     if (mine) h += `<button class="primary" onclick="doSetupDone()">準備完了 ▶</button>`;
   } else if (mine) {
     const pending = !!(G && G.tackleWait);
-    h += `<button class="primary" ${G.digsLeft > 0 && !pending ? '' : 'disabled'} onclick="onDigBtn()">⛏️ ここを掘る${G.digsLeft > 1 ? `（残り${G.digsLeft}回）` : ''}</button>`;
+    h += `<button class="primary digbtn" ${G.digsLeft > 0 && !pending ? '' : 'disabled'} onclick="onDigBtn()">⛏️ ここを掘る${G.digsLeft > 1 ? `（残り${G.digsLeft}回）` : ''}</button>`;
     h += `<button ${pending ? 'disabled' : ''} onclick="onEndBtn()">${G.phase === 'afterDig' ? 'ターン終了' : '掘らずにターン終了'}</button>`;
   }
   if (ui.mode === 'place' && placeNeed() === 2) h += `<button class="primary" ${ui.picks.length === 2 ? '' : 'disabled'} onclick="confirmPlace()">🤫 2マスにセット（${ui.picks.length}/2）</button>`;
