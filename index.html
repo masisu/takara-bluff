@@ -5944,13 +5944,14 @@ async function runFx(e) {
         { transform: 'translate(-50%,-80%) scale(1)', opacity: 1, offset: .15 },
         { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy - 28 - (from.y - 16)}px)) scale(1)`, opacity: 1, offset: .75 },
         { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy - 8 - (from.y - 16)}px)) scale(.85)`, opacity: .9 }
-      ], 700, { easing: 'cubic-bezier(.2,.7,.3,1)' });
-      ring(r.cx, r.cy, r.w * 2.2, '#22d3ee', 600);
+      ], 1800, { easing: 'cubic-bezier(.25,.6,.35,1)' });
+      ring(r.cx, r.cy, r.w * 2.2, '#22d3ee', 1000);
       pop(r.cx, r.y - r.h * .2, '探知', 'cyan');
+      await sleep(T(450));
       await anim(el, [
         { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy - 8 - (from.y - 16)}px)) scale(.85)`, opacity: .9 },
         { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy + 10 - (from.y - 16)}px)) scale(.4)`, opacity: 0 }
-      ], 280);
+      ], 650);
       el.remove();
       break;
     }
