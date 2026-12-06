@@ -3831,6 +3831,66 @@ function pickBlowDir(G, me, target, n) { useGame(G);
   }
   return best;
 }
+// ===== 宝を2/3にしてしまう掘りの安全確認（CPU） =====
+// 2/3の宝は次に掘った人が取る。自分の番までに誰かが掘れそうなら、2/3にする掘りはしない。
+// 見ていい情報（手札の枚数・公開の捨て札・自分の手札・暴露で見た相手の手札）だけで、相手が掘れる確率を見積もる。
+const CPU_PUSH_THETA = 0.08; // この確率までなら2/3にしてよい（ほぼ安全）
+const CPU_PUSH_GROW = 0.07;  // にらみ合いが続いたとき、見送った自分の番ごとに許す確率を増やす（ゲームが止まらないように）
+function cpuHolds(G, i, j, types) { useGame(G);
+  const me = G.players[i], o = G.players[j];
+  const ai = G.ai && G.ai[i];
+  let total = 0;
+  for (const t of Object.keys(DECK_COUNTS)) total += DECK_COUNTS[t];
+  let r = 0;
+  for (const t of types) {
+    r += Math.max(0, (DECK_COUNTS[t] || 0) - me.hand.filter(c => c.type === t).length - (G.discard || []).filter(c => c.type === t).length);
+  }
+  const U = Math.max(1, total - me.hand.length - (G.discard || []).length);
+  if (r <= 0) return 0;
+  const typeOf = x => (x && typeof x === 'object') ? x.type : x;
+  if (ai && ai.oppWho === j && Array.isArray(ai.opp) && G.turn - ai.oppTurn <= 4) {
+    if (ai.opp.some(x => types.includes(typeOf(x)))) return 1;
+    const draws = Math.max(0, Math.ceil((G.turn - ai.oppTurn) / G.players.length));
+    return 1 - Math.pow(1 - Math.min(1, r / U), draws);
+  }
+  const h = Math.min(o.hand.length, U);
+  let q = 1;
+  for (let k = 0; k < h; k++) {
+    const num = U - r - k;
+    if (num <= 0) { q = 0; break; }
+    q *= num / (U - k);
+  }
+  return 1 - q;
+}
+// 自分の次の番の前に、宝(G.treasure)を掘って取れる相手がいる確率。移動・ダッシュ・翼・9マス掘り・遠隔掘り(ワンワン／モグラ)・休み・漬物石を見る。
+function cpuFinishThreat(G, i) { useGame(G);
+  const T = G.treasure;
+  const list = []; let q = 1;
+  for (const j of livingOthers(G, i)) {
+    const o = G.players[j];
+    if ((o.skip || 0) > 0) continue; // 次の番は休み
+    const d = man(o.pos, T);
+    const stoneK = knownStoned(G, j);
+    const mv = stoneK ? 1 : BASE_MOVES;
+    let p = 0;
+    if (d <= mv) p = 1;
+    else {
+      const pr = cpuHolds(G, i, j, ['dog', 'mole']);
+      const pd = (!stoneK && d <= mv + DASH_BONUS) ? cpuHolds(G, i, j, ['dash', 'wing']) : 0;
+      const pn = d <= mv + 1 ? cpuHolds(G, i, j, ['nine']) : 0;
+      p = 1 - (1 - pr) * (1 - pd) * (1 - pn);
+    }
+    list.push({ j, p, d }); q *= 1 - p;
+  }
+  return { p: 1 - q, list };
+}
+function cpuPushLimit(ai) { return ((ai && ai.pushTheta != null) ? ai.pushTheta : CPU_PUSH_THETA) + ((ai && ai.pushGrow != null) ? ai.pushGrow : CPU_PUSH_GROW) * ((ai && ai.hold) || 0); } // pushTheta/pushGrow は比較実験用
+function cpuPushOk(G, i) { useGame(G);
+  const ai = G.ai && G.ai[i];
+  if (ai && ai.guard === false) return true; // 旧ロジック（比較用）
+  return cpuFinishThreat(G, i).p <= cpuPushLimit(ai);
+}
+
 async function cpuTurnV46(G, i, wait) {
   wait = wait || (async () => { });
   const myTurn = G.turn;
@@ -4073,9 +4133,23 @@ async function cpuTurn(G, i, wait) {
   aiEnsure(ai, G);
   const revealed = knownRevealed(G, i);
   const tDigs = knownTreasureDigs(G, i);
+  const guardOn = ai.guard !== false; // false は旧ロジック（比較用）
+  if (ai.holdFor !== tDigs) { ai.holdFor = tDigs; ai.hold = 0; }
+  let holdMarked = false;
+  const markHold = () => { if (!holdMarked) { holdMarked = true; ai.hold = (ai.hold || 0) + 1; } };
   const has = t => me.hand.find(c => c.type === t);
-  const left = () => MAX_USE - (G.used || 0); // 1ターン1枚まで
-  const use = (t, arg) => { const c = has(t); if (!c || left() <= 0) return { ok: false }; return playCard(G, c.id, arg); };
+  // 勝ちに使うカードは、先に別のカードで枠を使い切らないよう取っておく
+  const tgt0 = revealed ? G.treasure : -1;
+  let reserveCard = (guardOn && revealed && !G.stunned && (
+    (tDigs >= 2 && man(me.pos, tgt0) > 0 && (has('dog') || has('mole') || (man(me.pos, tgt0) > G.moves && (has('dash') || has('wing'))))) ||
+    (tDigs === 1 && has('double') && man(me.pos, tgt0) <= G.moves)
+  )) ? 1 : 0;
+  // 2/3の宝を今の番で取れる位置・カードがある（取れるなら他のことより優先）
+  const finishPlan = guardOn && revealed && tDigs >= 2 && !G.stunned && (
+    man(me.pos, tgt0) <= G.moves + ((has('dash') || has('wing')) ? DASH_BONUS : 0) || has('dog') || has('mole'));
+  const rawLeft = () => MAX_USE - (G.used || 0); // 1ターン1枚まで
+  const left = () => rawLeft() - reserveCard; // 取っておく枠を引いた残り
+  const use = (t, arg) => { const c = has(t); if (!c || rawLeft() <= 0) return { ok: false }; return playCard(G, c.id, arg); };
   const candList = () => { const a = []; ai.cand.forEach((v, k) => { if (v) a.push(k); }); return a; };
   const density = k => around(k).filter(x => ai.cand[x]).length;
   const danger = k => (ai.risk[k] || 0) + ((ai.avoid && ai.avoid[k]) || 0) * (revealed ? 0.12 : 0.5) + (ownTrapOf(G, i, k, 'step') ? 3 : 0);
@@ -4137,7 +4211,7 @@ async function cpuTurn(G, i, wait) {
       if (!revealed) return man(a.pos, me.pos) - man(b.pos, me.pos);
       return man(a.pos, G.treasure) - man(b.pos, G.treasure);
     })[0] || null;
-    const threat = blowT && (revealed ? man(blowT.pos, G.treasure) <= 5 : G.rng() < 0.25);
+    const threat = blowT && (revealed ? (man(blowT.pos, G.treasure) <= 5 || (guardOn && tDigs >= 2 && man(blowT.pos, G.treasure) <= 8)) : G.rng() < 0.25);
     const bn = blow === 'blow10' ? 10 : 5;
     const dir = blowT ? pickBlowDir(G, i, blowT.i, bn) : null;
     if (threat && dir) { use(blow, { target: blowT.i, dir }); aiUpdate(G, i); await wait(); if (!alive()) return; }
@@ -4145,8 +4219,8 @@ async function cpuTurn(G, i, wait) {
   // ワンワン／モグラ：成功はターン終了なので、自分で届く宝は歩いて掘る。届かないときや、2/3を遠距離で奪うときに使う。
   // 道中に👣が疑わしいときはモグラ、⛏️が疑わしいときはワンワン（隠れ情報は見ない）
   const usePet = async (k) => {
-    const canDog = has('dog') && left() >= 1 && !G.stunned;
-    const canMole = has('mole') && left() >= 1 && !G.stunned;
+    const canDog = has('dog') && rawLeft() >= 1 && !G.stunned;
+    const canMole = has('mole') && rawLeft() >= 1 && !G.stunned;
     if (!canDog && !canMole) return false;
     const dogR = canDog ? aiDogRoute(G, i, k) : null;
     const moleR = canMole ? aiMoleRoute(G, i, k) : null;
@@ -4162,11 +4236,20 @@ async function cpuTurn(G, i, wait) {
     use(typ, route); aiUpdate(G, i); await wait();
     return true;
   };
-  if ((has('dog') || has('mole')) && left() >= 1 && !G.stunned && revealed && tDigs >= 1) {
-    const reach = man(me.pos, G.treasure) <= G.moves + ((has('dash') || has('wing')) && left() >= 1 ? DASH_BONUS : 0);
-    if (!reach && man(me.pos, G.treasure) > 0 && (tDigs === 2 || ai.risk[G.treasure] < 0.3)) {
-      if (await usePet(G.treasure)) { if (!alive()) return; }
+  if ((has('dog') || has('mole')) && rawLeft() >= 1 && !G.stunned && revealed && tDigs >= 1) {
+    const dT = man(me.pos, G.treasure);
+    let reach = dT <= G.moves + ((has('dash') || has('wing')) && left() >= 1 ? DASH_BONUS : 0);
+    if (guardOn && tDigs >= 2 && dT > 0) {
+      // 取れる番：歩く道が危ない・歩いて届かないなら、遠隔で確実に取りにいく
+      const wp = dT <= G.moves ? aiPlan(G, i, G.treasure, G.moves) : [];
+      const walkRisk = dT <= G.moves ? wp.reduce((a, k) => a + danger(k), 0) : 99;
+      reach = dT <= G.moves && walkRisk <= 0.15;
     }
+    // 2/3から3/3にする（勝ち）のはいつでも。1/3から2/3にする遠隔掘りは、次に取られそうなら使わない
+    const petOk = tDigs >= 2 || (ai.risk[G.treasure] < 0.3 && (!guardOn || tDigs !== 1 || cpuPushOk(G, i)));
+    if (!reach && man(me.pos, G.treasure) > 0 && petOk) {
+      if (await usePet(G.treasure)) { if (!alive()) return; }
+    } else if (!reach && man(me.pos, G.treasure) > 0 && guardOn && tDigs === 1 && ai.risk[G.treasure] < 0.3) markHold();
   } else if ((has('dog') || has('mole')) && left() >= 1 && !G.stunned && !revealed) {
     const cl = candList();
     if (cl.length > 0 && cl.length <= 2) {
@@ -4290,11 +4373,12 @@ async function cpuTurn(G, i, wait) {
     if (G.forceEnd && G.phase !== 'over') finishAction(G);
   };
   const startPos = me.pos, startDigs = G.digs[me.pos] || 0; let dugNow = false;
+  reserveCard = 0; // 取っておいた枠は、ここから先（ダッシュ・翼・連続掘り）で使ってよい
   let target = chooseTarget();
   if (left() >= 1 && around(me.pos).includes(target) && danger(target) + ddanger(target) > 0.3) { const typ = kitTypeFor(danger(target), ddanger(target)); if (typ) { await kitHere(typ); if (!alive()) return; } }
   // 体当たり：宝の上や近くにいる相手へ、残りの移動で踏み込めるなら使う（ダッシュとは併用不可）
   let wantTackle = false;
-  if (has('tackle') && left() >= 1 && !G.stunned) {
+  if (has('tackle') && left() >= 1 && !G.stunned && !finishPlan) { // 2/3を取れる番は、体当たりで足元から離れない
     const threats = livingOthers(G, i).map(j => G.players[j]).filter(o => o.pos !== me.pos && !knownStoned(G, o.i) && man(me.pos, o.pos) >= 1 && man(me.pos, o.pos) <= G.moves);
     if (revealed) {
       const pathT = man(me.pos, G.treasure) <= G.moves ? pathTo(me.pos, G.treasure) : [];
@@ -4359,8 +4443,16 @@ async function cpuTurn(G, i, wait) {
     else if (!revealed && (ownTrapOf(G, i, me.pos, 'dig') || ai.drisk[me.pos] > 0.6 / (1 + (ai.stall || 0))) && (ai.stall || 0) < 2 && (ai.noDig || 0) < 3 && candList().length > 3) willDig = false;
   }
   const winningNow = revealed && me.pos === G.treasure && tDigs + G.digsLeft >= 3;
+  // 連続掘りで1/3→3/3にできるなら、それはその場で勝ち
+  const doubleWins = revealed && me.pos === G.treasure && !winningNow && G.digsLeft === 1 && has('double') && left() >= 1 && tDigs + 2 >= 3;
+  // 宝が2/3になる掘り（ふつうの掘り）は、次に相手に取られそうなら見送る
+  let holdPush = false;
+  if (guardOn && willDig && revealed && me.pos === G.treasure && !winningNow && !doubleWins && tDigs + G.digsLeft === 2) {
+    if (!cpuPushOk(G, i)) { willDig = false; holdPush = true; markHold(); }
+  }
   const wantDouble = willDig && G.digsLeft === 1 && has('double') && left() >= 1 && !winningNow &&
-    (revealed ? (tDigs <= 1 || oppHas('dog') || oppHas('mole')) : candList().length <= 3);
+    (revealed ? (guardOn ? doubleWins : (tDigs <= 1 || oppHas('dog') || oppHas('mole')))
+      : (candList().length <= 3 && (!guardOn || cpuPushOk(G, i)))); // 未公開でも、当たりなら2/3になるので安全なときだけ
   const nineCells = around(me.pos);
   const nineCands = nineCells.filter(k => revealed ? k === G.treasure : ai.cand[k]);
   const nineRisk = nineCells.reduce((a, k) => a + ddanger(k), 0);
@@ -4368,7 +4460,7 @@ async function cpuTurn(G, i, wait) {
   const canReachTreasure = revealed && man(me.pos, G.treasure) <= G.moves && G.moves > 0;
   const wantNine = has('nine') && left() >= 1 && !G.stunned && G.phase === 'main' && !winningNow && !canReachTreasure &&
     (revealed
-      ? (nineCells.includes(G.treasure) && me.pos !== G.treasure && ddanger(G.treasure) < 0.85 && nineRisk < 1.2)
+      ? (nineCells.includes(G.treasure) && me.pos !== G.treasure && ddanger(G.treasure) < 0.85 && nineRisk < 1.2 && (!guardOn || tDigs !== 1 || cpuPushOk(G, i)))
       : (nineCands.length >= 3 && nineRisk < 0.9));
   // 罠を仕掛ける：👣踏む罠は相手が通りそうなマス、⛏️掘る罠は相手が掘りそうなマス（宝・宝候補）
   const holdTraps = knownShielded(G, opp.i);
@@ -4382,7 +4474,7 @@ async function cpuTurn(G, i, wait) {
     if (digT.length) {
       if (revealed) {
         const T = G.treasure;
-        if (digArea.includes(T) && !willDig) digSpots = [T];
+        if (digArea.includes(T) && !willDig && !(guardOn && tDigs <= 1)) digSpots = [T]; // 1/3のうちは自分も掘れなくなるので宝のマスには仕掛けない
         digSpots = digSpots.concat(digArea.filter(k => k !== T && man(k, T) <= 1 && !digSpots.includes(k)));
       } else digSpots = digArea.filter(k => k !== me.pos && ai.cand[k] && !(G.digs[k] > 0))
         .sort((a, b) => ((ai.heat[b] || 0) - (ai.heat[a] || 0)));
@@ -4433,7 +4525,7 @@ async function cpuTurn(G, i, wait) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, x2Room, canAddX2Copies, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, x2Room, canAddX2Copies, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
