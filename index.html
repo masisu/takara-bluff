@@ -985,7 +985,7 @@ const CARD_DEFS = {
   tackle:  { name: '体当たり', cat: 'attack', icon: '', desc: '移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ5マス飛ばす。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと飛んだ方向は公開される。' },
   dog:     { name: 'ここ掘れワンワン', cat: 'special', icon: '🐶', desc: '選んだマスまで道をなぞるか、曲がり角をクリックして歩かせ、1回掘らせる。道中の👣踏む罠に足を取られると失敗し、カードは捨て札へ行く。成功するとターン終了。失敗してもターンは終わらず、残りの移動と掘りができる。ルートは歩き始めてから公開される。' },
   mole:    { name: 'モグラ', cat: 'special', icon: '', desc: '選んだマスまで道をなぞって掘り進み、1回掘る。道中（出発マスと終点を除く）の⛏️掘る罠に引っかかると失敗する。道中の👣踏む罠には引っかからず、罠はそのまま残る。成功するとターン終了。ルートは動き始めてから公開される。' },
-  sneak:  { name: 'こっそり掘り', cat: 'special', icon: '🤫', desc: '今いるマスをすぐにふつうの掘りで掘る。未発見の宝を掘って1/3にしたときと、1/3から2/3にしたときは、その進行は自分にだけ見える（すでに公開の1/3でも、相手には1/3のまま）。あとからふつうに掘ると本当の回数が公開される。2/3から3/3の勝ちは全員に公開。宝がないマスは隠さない。使ったことは相手に見えない。' },
+  sneak:  { name: 'こっそり掘り', cat: 'special', icon: '🤫', desc: '今いるマスをすぐにふつうの掘りで掘る。掘ったことも結果も相手には見えない（罠を仕掛けたときと同じ見え方）。2/3から3/3の勝ちは全員に公開。あとからふつうに掘ると本当の回数が公開される。' },
   beigoma:{ name: '人間独楽', cat: 'special', icon: '', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。1回弾き返すと消える。使ったことは非公開で、弾き返したとき初めて公開される。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。' },
   typhoon: { name: '台風', cat: 'attack', icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
@@ -1171,6 +1171,7 @@ function restoreGame(data) {
   normalizeStone(G);
   if (G.publicDigs == null) G.publicDigs = G.revealed ? (G.treasureDigs || 0) : 0;
   if (G.sneakDigsWho == null) G.sneakDigsWho = -1;
+  if (!G.sneakCellDigs) G.sneakCellDigs = {};
   G.rng = mulberry32(data.rngState | 0);
   G.fx = [];
   if (!Array.isArray(G.log)) G.log = [];
@@ -1373,6 +1374,30 @@ function knownTreasureDigs(G, i) { useGame(G);
   return n;
 }
 function knownTreasure(G, i) { useGame(G); return knownRevealed(G, i) ? G.treasure : -1; }
+// 盤の掘り回数のうち、視聴者 i に見えてよい数。こっそり掘り分は本人以外には足さない。公開の掘り、またはゲーム終了で本当の回数が見える
+function sneakHiddenAt(G, k) {
+  const m = (G.sneakCellDigs && G.sneakCellDigs[k]) || {};
+  let n = 0;
+  for (const key of Object.keys(m)) n += m[key] | 0;
+  return n;
+}
+function visibleDigs(G, k, i) { useGame(G);
+  const total = (G.digs && G.digs[k]) || 0;
+  if (!G || G.phase === 'over') return total;
+  const hid = sneakHiddenAt(G, k);
+  if (!hid) return total;
+  const mine = (i != null && G.sneakCellDigs && G.sneakCellDigs[k] && (G.sneakCellDigs[k][i] || G.sneakCellDigs[k][String(i)])) || 0;
+  return total - hid + (mine | 0);
+}
+function noteSneakCellDig(G, k, who) {
+  if (!G.sneakCellDigs) G.sneakCellDigs = {};
+  const m = G.sneakCellDigs[k] || (G.sneakCellDigs[k] = {});
+  m[who] = (m[who] || 0) + 1;
+}
+function revealCellDigs(G, k) {
+  if (G.sneakCellDigs) delete G.sneakCellDigs[k];
+}
+
 function startCells(n, bn) {
   const m = clampBoardN(bn != null ? bn : N);
   const k = (r, c) => r * m + c, L = m - 1;
@@ -1482,7 +1507,7 @@ function newGame(opts = {}) {
   const G = {
     rng, mode, n, boardN: bn,
     players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), avatar: normalizeAvatar(opts.avatars && opts.avatars[i]), hand: [], pos: 0, skip: 0, stepShieldOn: false, digShieldOn: false, stepShieldLayers: 0, digShieldLayers: 0, stepShieldRevealed: false, digShieldRevealed: false, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneOn: false, stoneRevealed: false, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false })),
-    traps: {}, digs: {}, treasure: -1, treasureDigs: 0, publicDigs: 0, revealed: false, secretFinder: -1, sneakDigsWho: -1, sneakOn: false,
+    traps: {}, digs: {}, sneakCellDigs: {}, treasure: -1, treasureDigs: 0, publicDigs: 0, revealed: false, secretFinder: -1, sneakDigsWho: -1, sneakOn: false,
     deck: [], discard: [], discardHist: [], heldHidden: [], cur: 0, turn: 0, phase: 'setup', setupPlayer: 0, setupCount: Array(n).fill(0),
     moves: 0, path: [], digsLeft: 0, doubleDig: false, placedTrap: false, turnPlaced: 0, turnHidden: 0,
     log: [], fx: [], groups: {}, nextGid: 1, removed: [], winner: null, events: [], ai: Array(n).fill(null), nextId: 1, stunned: false,
@@ -1924,8 +1949,9 @@ function applyHideDig(G, k, who, sneakOn, prefix) { useGame(G);
   const hits = G.players.filter(p => p.treasure === k && !p.out && (p.treasureDigs || 0) < 3);
   if (!hits.length) {
     const already = G.players.some(p => p.treasure === k && (p.out || (p.treasureDigs || 0) >= 3) && p.foundPublic);
-    logDigLine(G, prefix, already ? (prefix ? 'すでに3/3になったお宝のマスだ' : `…${cellName(k)}は、すでに3/3になったお宝のマスだ`) : (prefix ? '宝はなかった' : `…${cellName(k)}には宝はなかった`));
-    pubEvent(G, { type: 'hideMiss', k, who });
+    const miss = already ? (prefix ? 'すでに3/3になったお宝のマスだ' : `…${cellName(k)}は、すでに3/3になったお宝のマスだ`) : (prefix ? '宝はなかった' : `…${cellName(k)}には宝はなかった`);
+    logDigLine(G, prefix, miss, sneak ? who : 'all');
+    pubEvent(G, { type: 'hideMiss', k, who, vis: sneak ? who : 'all' });
     return;
   }
   G.hideFoundThis = G.hideFoundThis || [];
@@ -2013,31 +2039,22 @@ function applyHideDig(G, k, who, sneakOn, prefix) { useGame(G);
     }
     pubEvent(G, ev);
   } else if (sneakHidden) {
-    // こっそり 1/3：発見者と持ち主。こっそり 1→2/3：進行は掘った人だけ。他の人には「宝はなかった」か、公開マスなら変化なしに見える
-    const locPublic = hits.some(p => p.foundPublic);
+    // こっそり掘りは、勝ち以外は罠と同じく相手には何も見えない（偽の「宝はなかった」も出さない）
     if (maxN === 1) {
       const remain = 'あと2回掘られたら負け';
       fx(G, 'hideFound', { k, who, owners: owners.slice(), n: 1, sneak: true, publicCell: false, out: false }, know);
       logDigLine(G, prefix, `💎 ${ownersOf(hits)}のお宝を見つけた！（1/3）${remain} ほかの人にはまだ見えていません` + (prefix ? '' : `（${cellName(k)}）`), know);
-      const others = G.players.map((_, i) => i).filter(i => !know.includes(i));
-      if (others.length) logDigLine(G, prefix, '宝はなかった', others);
     } else {
       fx(G, 'hideFound', { k, who, owners: owners.slice(), n: maxN, sneak: true, publicCell: false, out: false }, who);
+      const locPublic = hits.some(p => p.foundPublic);
       if (locPublic) {
         logDigLine(G, prefix, `💎 ${ownersOf(hits)}のお宝を掘り進めた！（2/3）ほかの人にはまだ1/3のままです` + (prefix ? '' : `（${cellName(k)}）`), who);
-        const others = G.players.map((_, i) => i).filter(i => i !== who);
-        if (others.length) logDigLine(G, prefix, '', others);
       } else {
         logDigLine(G, prefix, `💎 ${ownersOf(hits)}のお宝を掘り進めた！（2/3）ほかの人にはまだ見えていません` + (prefix ? '' : `（${cellName(k)}）`), who);
-        const knowLoc = [...new Set(know.concat(hits.flatMap(p => p.knownBy || [])))];
-        const others = G.players.map((_, i) => i).filter(i => !knowLoc.includes(i));
-        const insiders = knowLoc.filter(i => i !== who);
-        if (others.length) logDigLine(G, prefix, '宝はなかった', others);
-        if (insiders.length) logDigLine(G, prefix, '', insiders);
       }
     }
+    ev.vis = (maxN === 1) ? know : who;
     pubEvent(G, ev);
-    if (!locPublic) pubEvent(G, { type: 'hideMiss', k, who, sneakBluff: true });
   } else {
     pubEvent(G, ev);
   }
@@ -2072,6 +2089,7 @@ function aiUpdateHide(G, i) { useGame(G);
   if (own >= 0 && hideSharedRaceCell(G) < 0) ai.cand[own] = false;
   for (; ai.ev < G.events.length; ai.ev++) {
     const e = G.events[ai.ev];
+    if (!visOk(e.vis, i)) continue;
     if (e.type === 'dig' || e.type === 'hideMiss') {
       ai.drisk[e.k] = 0;
       const learned = e.type === 'hideMiss' || e.who === i;
@@ -2157,7 +2175,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
     if ((r === 0 || r === N - 1) && (c === 0 || c === N - 1)) sc += 4;
     sc -= danger(k) * 12 + ddanger(k) * 14;
     sc -= man(me.pos, k) * 0.6;
-    if (G.digs[k]) sc -= 8;
+    if (visibleDigs(G, k, i)) sc -= 8;
     return sc;
   };
   const chooseTarget = () => {
@@ -2976,10 +2994,11 @@ function playSneak(G, ctx) {
   const { card, me, p, arg, t } = ctx;
       const k = p.pos;
       if (!canDigAt(G, k)) { p.hand.push(card); G.used--; return { ok: false, msg: '今いるマスを掘れないときは、こっそり掘りは使えません' }; }
-      discardPush(G, card, { who: me, reason: 'play' });
+      // 罠と同じく、使ったカードは捨て札の一覧に出さない（枚数は heldHidden として公開の合計に含める）
+      holdHiddenPlay(G, card, { who: me, reason: 'play' });
       G.sneakOn = true;
       fx(G, 'sneak', { who: me }, me);
-      log(G, `🤫 ${p.name}がこっそり掘りを使った。今いるマスを掘ります（1/3と、1/3から2/3は自分にだけ見えます）`, me);
+      log(G, `🤫 ${p.name}がこっそり掘りを使った。今いるマスを掘ります（掘ったことも結果も相手には見えません）`, me);
       const r = dig(G, k);
       return { ok: true, dug: !!(r && r.ok), msg: '今いるマスをこっそり掘った' };
 }
@@ -3407,14 +3426,21 @@ function logDigLine(G, prefix, result, vis) {
 }
 function doDig(G, k, who, byDog, opt) { useGame(G);
   const byMole = !!(opt && opt.byMole);
-  G.digs[k] = (G.digs[k] || 0) + 1;
-  pubEvent(G, { type: 'dig', k, who, byDog: !!byDog, byMole, nine: !!(opt && opt.nine) });
-  if (!(opt && opt.silent)) fx(G, 'dig', { who, k, byDog: !!byDog, byMole, nine: !!(opt && opt.nine) });
-  const p = G.players[who];
   const sneakOn = !!G.sneakOn;
   if (G.sneakOn) G.sneakOn = false;
+  G.digs[k] = (G.digs[k] || 0) + 1;
+  if (sneakOn) noteSneakCellDig(G, k, who);
+  else revealCellDigs(G, k);
+  const sneakVis = sneakOn ? who : 'all';
+  pubEvent(G, { type: 'dig', k, who, byDog: !!byDog, byMole, nine: !!(opt && opt.nine), vis: sneakVis });
+  if (!(opt && opt.silent)) fx(G, 'dig', { who, k, byDog: !!byDog, byMole, nine: !!(opt && opt.nine) }, sneakVis);
+  const p = G.players[who];
   const prefix = (opt && opt.logPrefix) || '';
-  if (G.hideMode) { applyHideDig(G, k, who, sneakOn, prefix); return; }
+  if (G.hideMode) {
+    applyHideDig(G, k, who, sneakOn, prefix);
+    if (G.phase === 'over') revealCellDigs(G, k);
+    return;
+  }
   if (k === G.treasure) {
     const wasPublic = !!G.revealed;
     const prev = G.treasureDigs || 0;
@@ -3425,6 +3451,7 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
       G.revealed = true;
       G.publicDigs = n;
       G.sneakDigsWho = -1;
+      revealCellDigs(G, k);
       if (!wasPublic) {
         fx(G, 'treasure', { k, n, late: true });
         logDigLine(G, prefix, `宝が見つかった！（${n}/3）`);
@@ -3440,7 +3467,6 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
       G.sneakDigsWho = who;
       fx(G, 'treasure', { k, sneak: true, n: 1 }, who);
       logDigLine(G, prefix, `宝を見つけた！（1/3）ほかの人にはまだ見えていません`, who);
-      if (others.length) logDigLine(G, prefix, '宝はなかった', others);
     } else if (sneakOn && n === 2) {
       G.sneakDigsWho = who;
       if (!wasPublic && (G.secretFinder == null || G.secretFinder < 0)) G.secretFinder = who;
@@ -3448,13 +3474,8 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
       fx(G, 'treasureDig', { k, n: 2, sneak: true }, who);
       if (wasPublic) {
         logDigLine(G, prefix, `宝を掘り進めた（2/3）ほかの人にはまだ1/3のままです`, who);
-        if (others.length) logDigLine(G, prefix, '', others);
       } else {
         logDigLine(G, prefix, `宝を掘り進めた（2/3）ほかの人にはまだ見えていません`, who);
-        const bluff = others.filter(i => i !== G.secretFinder);
-        const insiders = others.filter(i => i === G.secretFinder);
-        if (bluff.length) logDigLine(G, prefix, '宝はなかった', bluff);
-        if (insiders.length) logDigLine(G, prefix, '', insiders);
       }
     } else if (!wasPublic) {
       G.revealed = true;
@@ -3474,7 +3495,7 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
       if (n < 3) fx(G, 'treasureDig', { k, n });
       logDigLine(G, prefix, `宝を掘り進めた（${n}/3）`);
     }
-  } else logDigLine(G, prefix, '宝はなかった');
+  } else logDigLine(G, prefix, '宝はなかった', sneakOn ? who : 'all');
 }
 function triggerTraps(G, k, victim, depth = 0, mode = 'step', info) { useGame(G);
   const all = G.traps[k]; if (!all || !all.length) return false;
@@ -3546,6 +3567,7 @@ function dig(G, k) { useGame(G);
   if (!canDigAt(G, k)) return { ok: false, msg: '今いるマスしか掘れません' };
   G.digsLeft--;
   G.dugThisTurn = true;
+  const sneakNow = !!G.sneakOn;
   const k0 = k;
   const prefix = `⛏️ ${p.name}が${cellName(k0)}を掘った`;
   if (trapsOf(G, k0, 'dig').length) fx(G, 'dig', { who: G.cur, k: k0, byDog: false }); // 掘る動作 → 罠が作動
@@ -3561,6 +3583,7 @@ function dig(G, k) { useGame(G);
   }
   doDig(G, k0, G.cur, false, { logPrefix: prefix });
   if (G.phase === 'over') return { ok: true };
+  if (sneakNow) G.dugThisTurn = false; // 隠しの掘りは、相手から見ると罠と同じく「掘らなかった」
   G.phase = 'afterDig';
   if (G.digsLeft <= 0) endTurn(G);
   return { ok: true };
@@ -3641,6 +3664,7 @@ function aiUpdateV46(G, i) { useGame(G);
   const ai = G.ai[i];
   for (; ai.ev < G.events.length; ai.ev++) {
     const e = G.events[ai.ev];
+    if (!visOk(e.vis, i)) continue;
     if (e.type === 'dig') {
       if (!(knownRevealed(G, i) && e.k === G.treasure)) ai.cand[e.k] = false; // 公開の宝、またはこっそり掘りで自分が知っているマス以外は「宝なし」
       ai.drisk[e.k] = 0; // 掘れた＝掘る罠はもう無い
@@ -3684,6 +3708,7 @@ function aiUpdate(G, i) { useGame(G);
   const ev0 = ai.ev || 0;
   for (let ei = ev0; ei < G.events.length; ei++) {
     const e = G.events[ei];
+    if (!visOk(e.vis, i)) continue;
     if (e.type === 'dig') {
       if (!(knownRevealed(G, i) && e.k === G.treasure)) ai.cand[e.k] = false; // 公開の宝、またはこっそり掘りで自分が知っているマス以外は「宝なし」
       ai.drisk[e.k] = 0; // 掘れた＝掘る罠はもう無い
@@ -3712,7 +3737,7 @@ function aiUpdate(G, i) { useGame(G);
       for (let j = ei - 1; j >= ev0; j--) {
         const p = G.events[j];
         if (p.type === 'turn') break;
-        if (p.type === 'dig' && p.who === e.player) { dug++; dugAt.push(p.k); }
+        if (p.type === 'dig' && p.who === e.player && visOk(p.vis, i)) { dug++; dugAt.push(p.k); }
         else if (p.type === 'digTrap') { dug++; dugAt.push(p.k); }
       }
       if (e.hidden > 0) {
@@ -4118,7 +4143,7 @@ async function cpuTurnV46(G, i, wait) {
     if (risky > 0.4 && left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2) { use('stepShield'); await wait(); }
     for (const k of path) { if (!alive() || !canMove(G)) break; stepTo(G, k); await resolveTackles(); if (!alive()) return; aiUpdateV46(G, i); await wait(); }
   };
-  const startPos = me.pos, startDigs = G.digs[me.pos] || 0; let dugNow = false;
+  const startPos = me.pos, startDigs = visibleDigs(G, me.pos, i); let dugNow = false;
   let target = chooseTarget();
   if (left() >= 1 && around(me.pos).includes(target) && danger(target) + ddanger(target) > 0.3) { const typ = kitTypeFor(danger(target), ddanger(target)); if (typ) { await kitHere(typ); if (!alive()) return; } }
   // 体当たり：宝の上や近くにいる相手へ、残りの移動で踏み込めるなら使う（ダッシュとは併用不可）
@@ -4192,7 +4217,7 @@ async function cpuTurnV46(G, i, wait) {
       if (G.revealed) {
         const T = G.treasure;
         if (digArea.includes(T) && !willDig && man(opp.pos, T) <= man(me.pos, T) + 1) digSpots = [T];
-      } else digSpots = digArea.filter(k => k !== me.pos && ai.cand[k] && !(G.digs[k] > 0));
+      } else digSpots = digArea.filter(k => k !== me.pos && ai.cand[k] && !(visibleDigs(G, k, i) > 0));
     }
     const stepSpots = stepT.length ? stepArea.filter(k => G.revealed ? man(k, G.treasure) === 1 : ai.cand[k]) : [];
     let list = [], spots = [];
@@ -4218,7 +4243,7 @@ async function cpuTurnV46(G, i, wait) {
     else if (alive() && canDigAt(G, me.pos)) { dugNow = true; dig(G, me.pos); await wait(); }
   }
   ai.noDig = dugNow ? 0 : (ai.noDig || 0) + 1;
-  ai.stall = (me.pos === startPos && (G.digs[me.pos] || 0) === startDigs) ? (ai.stall || 0) + 1 : 0;
+  ai.stall = (me.pos === startPos && visibleDigs(G, me.pos, i) === startDigs) ? (ai.stall || 0) + 1 : 0;
   if (alive()) endTurn(G);
 }
 async function cpuTurn(G, i, wait) {
@@ -4472,7 +4497,7 @@ async function cpuTurn(G, i, wait) {
     if (!G.tackleWait && alive()) settleBeigoma(G, i, lastFrom);
     if (G.forceEnd && G.phase !== 'over') finishAction(G);
   };
-  const startPos = me.pos, startDigs = G.digs[me.pos] || 0; let dugNow = false;
+  const startPos = me.pos, startDigs = visibleDigs(G, me.pos, i); let dugNow = false;
   reserveCard = 0; // 取っておいた枠は、ここから先（ダッシュ・翼・連続掘り）で使ってよい
   let target = chooseTarget();
   if (left() >= 1 && around(me.pos).includes(target) && danger(target) + ddanger(target) > 0.3) { const typ = kitTypeFor(danger(target), ddanger(target)); if (typ) { await kitHere(typ); if (!alive()) return; } }
@@ -4592,7 +4617,7 @@ async function cpuTurn(G, i, wait) {
         const T = G.treasure;
         if (digArea.includes(T) && !willDig && !(guardOn && tDigs <= 1)) digSpots = [T]; // 1/3のうちは自分も掘れなくなるので宝のマスには仕掛けない
         digSpots = digSpots.concat(digArea.filter(k => k !== T && man(k, T) <= 1 && !digSpots.includes(k)));
-      } else digSpots = digArea.filter(k => k !== me.pos && ai.cand[k] && !(G.digs[k] > 0))
+      } else digSpots = digArea.filter(k => k !== me.pos && ai.cand[k] && !(visibleDigs(G, k, i) > 0))
         .sort((a, b) => ((ai.heat[b] || 0) - (ai.heat[a] || 0)));
     }
     const stepSpots = stepT.length ? stepArea.filter(k => {
@@ -4634,14 +4659,14 @@ async function cpuTurn(G, i, wait) {
     }
   }
   ai.noDig = dugNow ? 0 : (ai.noDig || 0) + 1;
-  ai.stall = (me.pos === startPos && (G.digs[me.pos] || 0) === startDigs) ? (ai.stall || 0) + 1 : 0;
+  ai.stall = (me.pos === startPos && visibleDigs(G, me.pos, i) === startDigs) ? (ai.stall || 0) + 1 : 0;
   if (alive()) endTurn(G);
 }
 
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, x2Room, canAddX2Copies, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, x2Room, canAddX2Copies, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -5978,12 +6003,14 @@ function shownTreasure() {
 function displayedDig(k) {
   if (!G) return 0;
   if (revealBoard) return G.digs[k] || 0;
-  let n = G.digs[k] || 0;
+  const v = typeof viewer === 'function' ? viewer() : G.cur;
+  let n = (typeof visibleDigs === 'function') ? visibleDigs(G, k, v) : (G.digs[k] || 0);
   const hide = ui && ui.hideNineDigs;
   if (hide && (hide.cells || []).includes(k) && !(hide.cancelled || []).includes(k) && !(hide.shown || []).includes(k)) n = Math.max(0, n - 1);
   if (G.fx) {
     for (let i = fxIdx; i < G.fx.length; i++) {
       const e = G.fx[i]; if (!e) continue;
+      if (typeof visSee === 'function' && !visSee(e.vis, v)) continue;
       if ((e.kind === 'dig' || e.kind === 'digFail') && e.k === k) n = Math.max(0, n - 1);
       if (e.kind === 'nineDig') {
         const cells = e.cells || [], cancelled = e.cancelled || [];
@@ -7643,7 +7670,7 @@ function renderActions(v) {
   const stepSel = !!(selC && trigOf(selC.type) === 'step');
   const hint = { wing: `👉 光っているマス（縦横で最大${typeof wingRange === 'function' ? wingRange(G) : 8}マス）をクリックして飛びます。途中のマスは踏みません。キャンセル可`, move: ui.moveTarget == null ? '行き先のマスを選んでください。' : '行き先をもう一度タップで移動。<br>道は曲がり角タップで変えられます。', place: placeNeed() === 2 ? `👉 光っている周囲8マスを2か所クリック（${ui.picks.length}/2、今いるマスと相手がいるマスには置けません）` : (stepSel ? '👉 光っている周囲8マスをクリックでセット（今いるマスと、相手がいるマスには👣踏む罠を置けません）。セット後も移動できます' : '👉 光っているマス（自分のマスと周囲8マス。相手がいるマスは除く）をクリックでセット。セット後も移動できます'), kit: '👉 解除キットを使うマスをクリック', dog: (ui.dogStep !== 2 || ui.dogTarget == null) ? '👉 ① ワンちゃんに掘らせるマスを選んでください。' : '👉 ② 行き先をもう一度タップで決定。<br>道はなぞるか、曲がり角タップで変えられます。', mole: (ui.dogStep !== 2 || ui.dogTarget == null) ? '👉 ① モグラに掘らせるマスを選んでください。' : '👉 ② 行き先をもう一度タップで決定。<br>道はなぞるか、曲がり角タップで変えられます。', setup: placeNeed() === 2 ? `👉 好きなマスを2か所クリック（${ui.picks.length}/2。👣踏む罠はスタート地点には置けません）` : (stepSel ? '👉 セットするマスをクリック（どこでもOK。ただしスタート地点には👣踏む罠を置けません）' : '👉 罠をセットするマスをクリック（どこでもOK。⛏️掘る罠はスタート地点にも置けます）') }[ui.mode];
   if (hint) h += `<div class="hint">${hint}</div>`;
-  else if (mine && G.phase === 'main') h += `<div class="hint">光るマスをクリックで移動（隣はすぐ1歩。2マス以上先は道が出ます。行き先をもう一度タップで移動。道は曲がり角タップで変えられます。${(typeof stoned === 'function' && stoned(G, v)) ? '漬物石中は1マスまで（ダッシュや翼を使っても1マス）。' : 'ダッシュ中は最大8マス、体当たりも同じです。'}）。罠カードはクリック → マスをクリックでセット（👣踏む罠は今いるマスには置けません。相手がいるマスにはどの罠も置けません）。連続掘りは使うと今いるマスを2回掘ってターン終了。</div>`;
+  else if (mine && G.phase === 'main') h += `<div class="hint">光るマスをクリックで移動（隣はすぐ1歩。2マス以上先は道が出ます。行き先をもう一度タップで移動。道は曲がり角タップで変えられます。${(typeof stoned === 'function' && stoned(G, v)) ? '漬物石中は1マスまで（ダッシュや翼を使っても1マス）。' : 'ダッシュ中は最大8マス、体当たりも同じです。'}）。罠カードはクリック → マスをクリックでセット（👣踏む罠は今いるマスには置けません。相手がいるマスにはどの罠も置けません）。連続掘りは使うと今いるマスを2回掘ってターン終了。こっそり掘りは、掘ったことも結果も相手には見えません（罠を仕掛けたときと同じ見え方）。</div>`;
   else if (mine && G.phase === 'setup') h += `<div class="hint">罠カードをクリック → 好きなマスをクリックでセット（×2は2マス。👣踏む罠はスタート地点には置けません）。終わったら「準備完了」。</div>`;
   if (ui.sel != null && G.phase !== 'discard' && h.indexOf('cancelMode()') < 0) {
     h += `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
@@ -8583,7 +8610,7 @@ document.addEventListener('DOMContentLoaded', () => {
     typhoon: '自分以外の全員を、同時にランダムな方向へ10マス飛ばす。',
     dog: '選んだマスまで歩いて1回掘る。公開。',
     mole: '選んだマスまで掘り進んで1回掘る。公開。',
-    sneak: '今いるマスをすぐに掘る。1/3と、1/3から2/3は自分にだけ見える。3/3の勝ちは公開。非公開。',
+    sneak: '今いるマスをすぐに掘る。掘ったことも結果も相手には見えない（罠と同じ見え方）。3/3の勝ちは公開。あとからふつうに掘ると本当の回数が公開される。',
     beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。非公開。',
     swap: '手札を捨て、山札から5枚引き直す。公開。'
   };
@@ -9168,7 +9195,7 @@ function tryEng(name, args) {
 function viewFor(i) {
   const over = G.phase === 'over';
   const S = {};
-  const hide = new Set(['rng', 'ai', 'events', 'fx', 'deck', 'discard', 'discardHist', 'heldHidden', 'removed', 'groups', 'traps', 'players', 'log', 'nextGid', 'nextId', 'metalKnow', 'droneKnow', 'secretFinder', 'sneakDigsWho', 'publicDigs', 'lastHidden', 'lastHiddenBy', 'hiddenAt', 'hideSneak']);
+  const hide = new Set(['rng', 'ai', 'events', 'fx', 'deck', 'discard', 'discardHist', 'heldHidden', 'removed', 'groups', 'traps', 'players', 'log', 'nextGid', 'nextId', 'metalKnow', 'droneKnow', 'secretFinder', 'sneakDigsWho', 'publicDigs', 'lastHidden', 'lastHiddenBy', 'hiddenAt', 'hideSneak', 'sneakCellDigs', 'digs']);
   for (const k in G) if (!hide.has(k)) S[k] = G[k];
   const hid = (arr, base) => arr.map((c, n) => ({ id: base - n, type: 'hidden' }));
   S.players = G.players.map((p, j) => {
@@ -9194,6 +9221,12 @@ function viewFor(i) {
   // 捨て札の中身（カード名と、誰が・どうして捨てたか）は全員に公開。盤上の罠の場所は見せない。二分探知などの除外カードは捨て札ではないので内訳は隠す
   S.discard = (G.discard || []).map(c => ({ id: c.id, type: c.type }));
   S.discardHist = (G.discardHist || []).map(h => ({ id: h.id, type: h.type, who: h.who, reason: h.reason, turn: h.turn }));
+  S.digs = {};
+  for (const key in (G.digs || {})) {
+    const k = +key;
+    const n = (typeof visibleDigs === 'function') ? visibleDigs(G, k, i) : (over ? (G.digs[k] || 0) : 0);
+    if (n) S.digs[k] = n;
+  }
   S.removed = hid(G.removed || [], -3000);
   const secret = typeof knownRevealed === 'function' ? knownRevealed(G, i) && !G.revealed : (!G.revealed && (G.secretFinder === i || G.sneakDigsWho === i) && (G.treasureDigs || 0) >= 1);
   S.revealed = !!(G.revealed || over || secret);
