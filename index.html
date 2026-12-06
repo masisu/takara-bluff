@@ -57,7 +57,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12
 .tc{display:none}
 #tprogHud{position:absolute;z-index:55;pointer-events:none;transform:translate(calc(-50% + var(--prog-dx,0px)),calc(-100% - 2px));visibility:hidden}
 #tprogHud.show{visibility:visible}
-.tprog{display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:auto;filter:drop-shadow(0 2px 4px #000c)}
+.tprog{display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;filter:drop-shadow(0 2px 4px #000c)}
 .tprog .tfrac{font-size:clamp(13px,3.7vw,18px);font-weight:900;line-height:1;color:#fff;background:linear-gradient(#f59e0b,#9a3412);border:2px solid #fffef0;border-radius:999px;padding:2px 7px 3px;text-shadow:0 1px 0 #431407,0 0 4px #000a,-1px -1px 0 #7c2d12,1px 1px 0 #7c2d12;box-shadow:0 0 0 2px #431407,0 0 0 4px #fde68acc,0 3px 8px #000c;letter-spacing:.02em;white-space:nowrap}
 .tprog .tpips{display:flex;gap:3px}
 .tprog .tpip{width:8px;height:8px;border-radius:50%;background:#1a1008;border:2px solid #fffef0;box-shadow:0 0 0 1px #431407,0 1px 2px #0008}
@@ -328,7 +328,7 @@ a:hover,a:focus-visible{color:#fff8d6}
 .hidegem{position:absolute;left:50%;top:8%;transform:translateX(-50%);font-size:clamp(11px,2.4vw,16px);z-index:3;pointer-events:none;text-shadow:0 1px 2px #000a;opacity:.9}
 .hidegem.mine{opacity:.72;filter:saturate(.7) brightness(.95)}
 .hidegem.found{opacity:1;filter:none}
-.hidecount{position:absolute;left:50%;top:0;bottom:auto;transform:translate(calc(-50% + var(--prog-dx,0px)),calc(-100% - 2px));font-size:clamp(10px,2.8vw,13px);font-weight:900;line-height:1.05;color:#fff;background:linear-gradient(#1e293b,#0f172a);border:2px solid #fde68a;border-radius:999px;padding:2px 6px 3px;text-shadow:0 1px 0 #000,0 0 3px #000a;box-shadow:0 0 0 2px #1a1400,0 3px 8px #000c;z-index:55;pointer-events:auto;letter-spacing:.01em;text-align:center;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:3px;width:auto;max-width:min(120px,70vw);white-space:nowrap}
+.hidecount{position:absolute;left:50%;top:0;bottom:auto;transform:translate(calc(-50% + var(--prog-dx,0px)),calc(-100% - 2px));font-size:clamp(10px,2.8vw,13px);font-weight:900;line-height:1.05;color:#fff;background:linear-gradient(#1e293b,#0f172a);border:2px solid #fde68a;border-radius:999px;padding:2px 6px 3px;text-shadow:0 1px 0 #000,0 0 3px #000a;box-shadow:0 0 0 2px #1a1400,0 3px 8px #000c;z-index:55;pointer-events:none;letter-spacing:.01em;text-align:center;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:3px;width:auto;max-width:min(120px,70vw);white-space:nowrap}
 .hidecount .hidewho{display:block;font-size:.92em;font-weight:900;line-height:1;max-width:3.2em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hidecount .hiden{display:block;line-height:1;color:#fff}
 .hidecount .tpips{display:flex;gap:2px;flex:0 0 auto}
@@ -867,7 +867,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>👣踏む罠</b>（🧨地雷・<span class="js-spring-icon"></span>スプリング）：マスに入ったときだけ発動します。</li>
 <li><b>⛏️掘る罠</b>（💣爆弾・<span class="js-jack-icon"></span>びっくり箱）：掘ったときだけ発動し、その掘りは無効です。</li>
 <li>同じマスにいくつでも重ねられ、発動する罠はまとめて発動します。</li>
-<li>本編では、👣踏む罠は今いるマスには置けず周囲8マスだけ。<br>⛏️掘る罠は自分のマスにも、宝のマスにも置けます。<br>相手が立っているマスには仕掛けられません。<br>準備ではスタート地点に👣は置けませんが、⛏️は置けます。</li>
+<li>本編では、👣踏む罠は今いるマスには置けず周囲8マスだけ。<br>相手が立っているマスには👣踏む罠は仕掛けられません。<br>⛏️掘る罠は自分のマスにも、宝のマスにも、相手がいるマスにも置けます。<br>準備ではスタート地点に👣は置けませんが、⛏️は置けます。</li>
 <li><b><span class="js-greave-icon"></span>踏みシールド</b>は踏む罠だけ、<b><span class="js-digsh-icon"></span>掘りシールド</b>は掘る罠だけ防ぎます。<br>使うと、防ぐまでずっと張り続けます。<br>同じ種類は重ねて張れます。重ねた分だけ防げます（2枚なら罠2回分）。<br>1回食らうと1枚弾けて減ります。<br>踏みと掘りは同時に張れます。<br>飛ばしとワンワンは防げません。<br>使ったことは相手に見えません。防いだとき初めて公開されます。<br>山札に各2枚あります。</li>
 <li id="stonenote"><span class="js-stone-icon"></span><b>漬物石</b>は、飛ばしを1回防ぐまで有効です。<br>そのあいだ移動は1マスまで（ダッシュを使っても1マス）。<br>重ねては使えません。<br>使ったことが相手に見えません。飛ばなかったときに公開されます。<br>飛ばしでは動きませんが、罠の効果自体は残ります。<br>山札に4枚あります。</li>
 </ul>
@@ -968,8 +968,8 @@ const CARD_DEFS = {
   bomb:    { name: '地雷', cat: 'trap', trig: 'step', icon: '🧨', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。食らうと次のターンは1回休み。自分のターン中ならその場で終了。' },
   spring:  { name: 'スプリング', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。踏んだ人は斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。飛ばされた後も、着地したマスで掘れる。まだカードを使っていなければカードも使える（歩いての移動は不可）。' },
   pit:     { name: '落とし穴', cat: 'trap', trig: 'dig', icon: '🕳️', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも仕掛けられる。掘りが無効になる。そのターンはもう掘れない。踏んでも発動しない。' },
-  mine:    { name: '爆弾', cat: 'trap', trig: 'dig', icon: '💣', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。掘りが無効になる。食らうと次のターンは1回休み。そのターンは終了する。踏んでも発動しない。' },
-  jack:    { name: 'びっくり箱', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。掘りが無効になる。斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。踏んでも発動しない。' },
+  mine:    { name: '爆弾', cat: 'trap', trig: 'dig', icon: '💣', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも、相手がいるマスにも仕掛けられる。掘りが無効になる。食らうと次のターンは1回休み。そのターンは終了する。踏んでも発動しない。' },
+  jack:    { name: 'びっくり箱', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。相手がいるマスにも仕掛けられる。掘りが無効になる。斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。踏んでも発動しない。' },
   radar:   { name: 'お宝探知', cat: 'search', icon: '📡', desc: '自分のマスと周囲8マスに宝があるかが、自分だけにわかる。' },
   drone:   { name: 'ドローンお宝探知', cat: 'search', icon: '', desc: '盤の好きな1マスを指定して、そこにお宝があるかないかが自分だけにわかる。誰のお宝か、何個あるかはわからない。自分のお宝も反応する。飛ばしたマスは全員に公開されるが、結果は自分だけ。山札に2枚。' },
   bisect:  { name: '二分探知', cat: 'search', icon: '🧭', desc: '盤を上下か左右に分け、宝がどちら側か自分だけにわかる。山札に2枚。使うと捨て札にも山札にも戻らず、その場でなくなる。' },
@@ -991,9 +991,9 @@ const CARD_DEFS = {
 
   spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。飛ばされた後も、着地したマスで掘れる。まだカードを使っていなければカードも使える（歩いての移動は不可）。' },
   bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '🧨×2', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、地雷を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。食らうと次のターンは1回休み。' },
-  mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。食らうと次のターンは1回休み。' },
+  mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。公開された宝のマスにも、相手がいるマスにも仕掛けられる。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。食らうと次のターンは1回休み。' },
   pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、落とし穴を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
-  jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
+  jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。相手がいるマスにも仕掛けられる。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
   blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   tackle:  { name: '体当たり', cat: 'attack', icon: '', desc: '移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ5マス飛ばす。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと飛んだ方向は公開される。' },
@@ -1235,15 +1235,15 @@ function canPlaceAt(G, i, type, k) { useGame(G);
     return true;
   }
   if (!placeCells(G.players[i].pos, type).includes(k)) return false;
-  // 本編：相手が立っているマスにはどの罠も置けない。自分のマスの⛏️掘る罠は可。👣踏む罠は従来どおり自分のマス不可
-  if (occupiedByOther(G, i, k)) return false;
+  // 本編：👣踏む罠は相手が立っているマスと自分のマスに置けない。⛏️掘る罠は相手がいるマスにも、自分のマスにも置ける
+  if (trigOf(type) === 'step' && occupiedByOther(G, i, k)) return false;
   return true;
 }
 function placeDenyMsg(G, type, k) {
   if (typeof G === 'string') { k = type; type = G; G = null; }
   if (G && k != null && isX2Type(type) && x2Room(G, k) <= 0) return '×2の罠は同じマスに2つまでです';
-  if (G && k != null && G.phase !== 'setup' && occupiedByOther(G, G.cur, k)) return '相手がいるマスには罠を仕掛けられません';
-  return trigOf(type) === 'step' ? '👣踏む罠は周囲8マスにだけ仕掛けられます（今いるマスと、相手がいるマスには置けません）' : '自分のマスと周囲8マスにしか置けません（相手がいるマスには置けません）';
+  if (G && k != null && G.phase !== 'setup' && occupiedByOther(G, G.cur, k) && trigOf(type) === 'step') return '相手がいるマスには👣踏む罠を仕掛けられません';
+  return trigOf(type) === 'step' ? '👣踏む罠は周囲8マスにだけ仕掛けられます（今いるマスと、相手がいるマスには置けません）' : '自分のマスと周囲8マスにしか置けません';
 }
 const cp = G => G.players[G.cur];
 const cheb = (a, b) => Math.max(Math.abs(R(a) - R(b)), Math.abs(C(a) - C(b)));
@@ -4312,6 +4312,10 @@ async function cpuTurnV46(G, i, wait) {
     else if (stepSpots.length) { list = stepT; spots = stepSpots; }
     if (list.length) {
       shuffle(spots, G.rng);
+      if (list === digT) {
+        const occ = spots.filter(k => occupiedByOther(G, i, k));
+        if (occ.length) spots = occ.concat(spots.filter(k => !occ.includes(k)));
+      }
       const singles = list.filter(c => trapCopies(c.type) === 1);
       const multis = list.filter(c => trapCopies(c.type) === 2);
       let card = null, cells = null;
@@ -4732,6 +4736,10 @@ async function cpuTurn(G, i, wait) {
     else if (stepSpots.length) { list = stepT; spots = stepSpots; }
     if (list.length) {
       shuffle(spots, G.rng);
+      if (list === digT) {
+        const occ = spots.filter(k => occupiedByOther(G, i, k));
+        if (occ.length) spots = occ.concat(spots.filter(k => !occ.includes(k)));
+      }
       const singles = list.filter(c => trapCopies(c.type) === 1);
       const multis = list.filter(c => trapCopies(c.type) === 2);
       let card = null, cells = null;
@@ -7428,7 +7436,7 @@ function renderGuide(v) {
   const placing = G && (ui.mode === 'place' || ui.mode === 'setup') && need === 2 && v >= 0 && !G.players[v].cpu;
   if (!placing) { el.className = ''; el.innerHTML = ''; return; }
   el.className = 'show';
-  const where = ui.mode === 'setup' ? '好きなマス' : '光っているマス（自分のマスと周囲8マス。相手がいるマスは除く）';
+  const where = ui.mode === 'setup' ? '好きなマス' : (c && typeof trigOf === 'function' && trigOf(c.type) === 'step' ? '光っている周囲8マス（今いるマスと相手がいるマスは除く）' : '光っているマス（自分のマスと周囲8マス。相手がいるマスにも置けます）');
   el.innerHTML = `${cardIcon(c.type)} ${CARD_DEFS[c.type].name}：${where}を<b>2か所</b>クリック。同じマスを2回選ぶとそこに2つ置けます（<b>${ui.picks.length}/2</b>）`;
 }
 function abandonMovePicker() {
@@ -7899,9 +7907,9 @@ function renderActions(v) {
   } else if (ui.mode) h += `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
   const selC = ui.sel != null && v >= 0 && G.players[v].hand.find(c => c.id === ui.sel);
   const stepSel = !!(selC && trigOf(selC.type) === 'step');
-  const hint = { wing: `👉 光っているマス（縦横で最大${typeof wingRange === 'function' ? wingRange(G) : 8}マス）をクリックして飛びます。途中のマスは踏みません。キャンセル可`, move: ui.moveTarget == null ? '行き先のマスを選んでください。' : '行き先をもう一度タップで移動。<br>道は曲がり角タップで変えられます。', place: placeNeed() === 2 ? `👉 光っている周囲8マスを2か所クリック（${ui.picks.length}/2、今いるマスと相手がいるマスには置けません）` : (stepSel ? '👉 光っている周囲8マスをクリックでセット（今いるマスと、相手がいるマスには👣踏む罠を置けません）。セット後も移動できます' : '👉 光っているマス（自分のマスと周囲8マス。相手がいるマスは除く）をクリックでセット。セット後も移動できます'), kit: '👉 解除キットを使うマスをクリック', dog: (ui.dogStep !== 2 || ui.dogTarget == null) ? '👉 ① ワンちゃんに掘らせるマスを選んでください。' : '👉 ② 行き先をもう一度タップで決定。<br>道はなぞるか、曲がり角タップで変えられます。', mole: (ui.dogStep !== 2 || ui.dogTarget == null) ? '👉 ① モグラに掘らせるマスを選んでください。' : '👉 ② 行き先をもう一度タップで決定。<br>道はなぞるか、曲がり角タップで変えられます。', setup: placeNeed() === 2 ? `👉 好きなマスを2か所クリック（${ui.picks.length}/2。👣踏む罠はスタート地点には置けません）` : (stepSel ? '👉 セットするマスをクリック（どこでもOK。ただしスタート地点には👣踏む罠を置けません）' : '👉 罠をセットするマスをクリック（どこでもOK。⛏️掘る罠はスタート地点にも置けます）') }[ui.mode];
+  const hint = { wing: `👉 光っているマス（縦横で最大${typeof wingRange === 'function' ? wingRange(G) : 8}マス）をクリックして飛びます。途中のマスは踏みません。キャンセル可`, move: ui.moveTarget == null ? '行き先のマスを選んでください。' : '行き先をもう一度タップで移動。<br>道は曲がり角タップで変えられます。', place: placeNeed() === 2 ? (stepSel ? `👉 光っている周囲8マスを2か所クリック（${ui.picks.length}/2、今いるマスと相手がいるマスには置けません）` : `👉 光っているマス（自分のマスと周囲8マス。相手がいるマスにも置けます）を2か所クリック（${ui.picks.length}/2）`) : (stepSel ? '👉 光っている周囲8マスをクリックでセット（今いるマスと、相手がいるマスには👣踏む罠を置けません）。セット後も移動できます' : '👉 光っているマス（自分のマスと周囲8マス。相手がいるマスにも置けます）をクリックでセット。セット後も移動できます'), kit: '👉 解除キットを使うマスをクリック', dog: (ui.dogStep !== 2 || ui.dogTarget == null) ? '👉 ① ワンちゃんに掘らせるマスを選んでください。' : '👉 ② 行き先をもう一度タップで決定。<br>道はなぞるか、曲がり角タップで変えられます。', mole: (ui.dogStep !== 2 || ui.dogTarget == null) ? '👉 ① モグラに掘らせるマスを選んでください。' : '👉 ② 行き先をもう一度タップで決定。<br>道はなぞるか、曲がり角タップで変えられます。', setup: placeNeed() === 2 ? `👉 好きなマスを2か所クリック（${ui.picks.length}/2。👣踏む罠はスタート地点には置けません）` : (stepSel ? '👉 セットするマスをクリック（どこでもOK。ただしスタート地点には👣踏む罠を置けません）' : '👉 罠をセットするマスをクリック（どこでもOK。⛏️掘る罠はスタート地点にも置けます）') }[ui.mode];
   if (hint) h += `<div class="hint">${hint}</div>`;
-  else if (mine && G.phase === 'main') h += `<div class="hint">光るマスをクリックで移動（隣はすぐ1歩。2マス以上先は道が出ます。行き先をもう一度タップで移動。道は曲がり角タップで変えられます。${(typeof stoned === 'function' && stoned(G, v)) ? '漬物石中は1マスまで（ダッシュや翼を使っても1マス）。' : 'ダッシュ中は最大8マス、体当たりも同じです。'}）。罠カードはクリック → マスをクリックでセット（👣踏む罠は今いるマスには置けません。相手がいるマスにはどの罠も置けません）。連続掘りは使うと今いるマスを2回掘ってターン終了。こっそり掘りは、掘ったことも結果も相手には見えません（罠を仕掛けたときと同じ見え方）。強奪は相手を選ぶとその人の手札がすべて見え、好きな1枚を奪えます（何を奪ったかは奪った人と奪われた人だけに見えます）。</div>`;
+  else if (mine && G.phase === 'main') h += `<div class="hint">光るマスをクリックで移動（隣はすぐ1歩。2マス以上先は道が出ます。行き先をもう一度タップで移動。道は曲がり角タップで変えられます。${(typeof stoned === 'function' && stoned(G, v)) ? '漬物石中は1マスまで（ダッシュや翼を使っても1マス）。' : 'ダッシュ中は最大8マス、体当たりも同じです。'}）。罠カードはクリック → マスをクリックでセット（👣踏む罠は今いるマスと相手がいるマスには置けません。⛏️掘る罠は相手がいるマスにも置けます）。連続掘りは使うと今いるマスを2回掘ってターン終了。こっそり掘りは、掘ったことも結果も相手には見えません（罠を仕掛けたときと同じ見え方）。強奪は相手を選ぶとその人の手札がすべて見え、好きな1枚を奪えます（何を奪ったかは奪った人と奪われた人だけに見えます）。</div>`;
   else if (mine && G.phase === 'setup') h += `<div class="hint">罠カードをクリック → 好きなマスをクリックでセット（×2は2マス。👣踏む罠はスタート地点には置けません）。終わったら「準備完了」。</div>`;
   if (ui.sel != null && G.phase !== 'discard' && h.indexOf('cancelMode()') < 0) {
     h += `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
@@ -8814,12 +8822,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const HELP_LINE = {
     bomb: '周囲8マスに仕掛ける👣踏む罠。食らうと次のターンは1回休み。',
     spring: '周囲8マスに仕掛ける👣踏む罠。踏むと5マス飛ぶ。飛ばされた後も着地したマスで掘れる。まだカードを使っていなければカードも使える（歩いての移動は不可）。',
-    mine: '自分か周囲8マスに仕掛ける⛏️掘る罠。掘りが無効になる。食らうと次のターンは1回休み。',
-    jack: '自分か周囲8マスに仕掛ける⛏️掘る罠。掘りが無効になる。',
+    mine: '自分か周囲8マスに仕掛ける⛏️掘る罠。相手がいるマスにも置ける。掘りが無効になる。食らうと次のターンは1回休み。',
+    jack: '自分か周囲8マスに仕掛ける⛏️掘る罠。相手がいるマスにも置ける。掘りが無効になる。',
     bomb2: '違うマス2か所、または同じマスに2つ、地雷を仕掛ける。1枚扱い。食らうと次のターンは1回休み。',
     spring2: '違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。1枚扱い。飛ばされた後も着地したマスで掘れる。まだカードを使っていなければカードも使える（歩いての移動は不可）。',
-    mine2: '違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。1枚扱い。掘りが無効になる。食らうと次のターンは1回休み。',
-    jack2: '違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。1枚扱い。掘りが無効になる。',
+    mine2: '違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。相手がいるマスにも置ける。1枚扱い。掘りが無効になる。食らうと次のターンは1回休み。',
+    jack2: '違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。相手がいるマスにも置ける。1枚扱い。掘りが無効になる。',
     radar: '自分と周囲8マスに宝があるか、自分だけにわかる。',
     drone: '好きな1マスにお宝があるか、自分だけにわかる。飛ばしたマスは公開。結果は非公開。',
     bisect: '宝が盤の上下・左右のどちら側か、自分だけにわかる。使うと捨て札にも山札にも戻らない。',
