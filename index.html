@@ -895,7 +895,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b><span class="js-tornado-icon"></span><span class="js-blow10-icon"></span>吹き飛ばし</b>は、どこにいる相手でも上下左右へ5マスまたは10マス飛ばします。<br>10マスは水色の竜巻です。<br>飛ばされるのは選んだ相手だけが飛ぶ。<br>自分は動かない。</li>
 <li><b><span class="js-tackle-icon"></span>体当たり</b>は、移動で入ったマスの相手を上下左右のランダムな方向へ5マス飛ばします。<br>方向は選べません。<br>このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ飛ばします。<br>移動していないときは、今いるマスの相手は飛びません。<br>飛んだ方向は公開されます。</li>
 <li><b><span class="js-typhoon-icon"></span>台風</b>は、自分以外の全員を同時に、ランダムな方向（上下左右）へ10マス飛ばします。<br>自分は動きません。<br>各自の方向と着地は公開されます。</li>
-<li><b>9マス掘り</b>は、自分と周囲8マスを掘ってターン終了します。<br>盤の外は掘れません。<br>⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れます。</li>
+<li><b>9マス掘り</b>は、自分と周囲8マスを掘ってターン終了します。<br>盤の外は掘れません。<br>⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れます。<br>範囲に宝があり、掘る罠に当たらなければ、宝のマスへ移動します。<br>着地したマスの👣踏む罠だけが発動します。</li>
 <li><b><span class="js-stepkit-icon"></span>踏み解除キット</b>は周囲8マスの踏む罠だけ、<b><span class="js-digkit-icon"></span>掘り解除キット</b>は掘る罠だけ外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
 <li><b>罠探知</b>は周囲8マスの罠のマスがわかります。<br>種類はわかりません。<br>分かったマスには🔍⚠が付きます。</li>
 <li><b><span class="js-drone-icon"></span>ドローンお宝探知</b>は、盤の好きな1マスを指定して、そこにお宝があるかないかが自分だけにわかります。<br>誰のお宝か・何個あるかはわかりません。<br>自分のお宝も反応します。<br>飛ばしたマスは全員にわかりますが、結果は自分だけです。<br>分かったマスには○／×の印が付きます。<br>山札に2枚あります。</li>
@@ -1001,7 +1001,7 @@ const CARD_DEFS = {
   mole:    { name: 'モグラ', cat: 'special', icon: '', desc: '選んだマスまで道をなぞって掘り進み、1回掘る。道中（出発マスと終点を除く）の⛏️掘る罠に引っかかると失敗する。道中の👣踏む罠には引っかからず、罠はそのまま残る。成功するとターン終了。ルートは動き始めてから公開される。' },
   sneak:  { name: 'こっそり掘り', cat: 'action', icon: '🤫', desc: '今いるマスをすぐにふつうの掘りで掘る。掘ったことも結果も相手には見えない（罠を仕掛けたときと同じ見え方）。2/3から3/3の勝ちは全員に公開。あとからふつうに掘ると本当の回数が公開される。' },
   beigoma:{ name: '人間独楽', cat: 'defense', icon: '', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。使ったことは非公開で、弾き返したとき初めて公開される。' },
-  nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。' },
+  nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。範囲に宝があり、掘る罠に当たらなければ宝のマスへ移動する。着地したマスの👣踏む罠だけが発動する。' },
   typhoon: { name: '台風', cat: 'attack', icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
 
   steal:   { name: '強奪', cat: 'special', icon: '', desc: '相手を1人選ぶと、その人の手札がすべて見える。その中から好きなカードを1枚奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人にだけ見える。山札に2枚。' },
@@ -3439,6 +3439,7 @@ function playMole(G, ctx) {
 function playNine(G, ctx) {
   const { card, me, p, arg, t } = ctx;
       discardPush(G, card, { who: me, reason: 'play' }); G.moves = 0; G.digsLeft = 0;
+      const startPos = p.pos;
       const cells = around(p.pos);
       const cancelled = planNineCancelled(G, me, cells);
       fx(G, 'nineDig', { who: me, k: p.pos, cells: cells.slice(), cancelled: [...cancelled] });
@@ -3453,8 +3454,10 @@ function playNine(G, ctx) {
       }
       if (G.hideMode) { G.hideSneak = false; endHideBatch(G); }
       G.digging = true;
+      let hitDigTrap = false;
       for (const k of cells) {
         if (trapsOf(G, k, 'dig').length) {
+          hitDigTrap = true;
           if (cancelled.has(k)) fx(G, 'digFail', { who: me, k, nine: true });
           triggerTraps(G, k, me, 0, 'dig');
         }
@@ -3470,10 +3473,38 @@ function playNine(G, ctx) {
         : (failN === cells.length ? '⛏️9 罠のマスしかなく、どれも掘れなかった'
           : (failN ? `⛏️9 ${dugN}マスを掘った（罠の${failN}マスは無効）` : `⛏️9 ${cells.length}マスを掘った`));
       if (G.phase === 'over') return { ok: true, cells, cancelled: [...cancelled], msg };
+      if (!hitDigTrap) nineMoveToFoundTreasure(G, me, startPos, cells, cancelled);
       G.phase = 'afterDig';
       if (G.forceEnd) return { ok: true, cells, cancelled: [...cancelled], msg }; // playCard の finishAction がターン終了
       endTurn(G);
       return { ok: true, cells, cancelled: [...cancelled], msg };
+}
+function nineFoundTreasureCell(G, me, cells, cancelled) {
+  const dug = cells.filter(k => !cancelled.has(k));
+  if (!G.hideMode) {
+    if (G.treasure >= 0 && dug.includes(G.treasure) && (G.treasureDigs || 0) > 0) return G.treasure;
+    return -1;
+  }
+  const hits = [];
+  for (const pl of G.players) {
+    if (pl.treasure >= 0 && dug.includes(pl.treasure) && (pl.treasureDigs || 0) > 0) {
+      if (!hits.includes(pl.treasure)) hits.push(pl.treasure);
+    }
+  }
+  return hits.length === 1 ? hits[0] : -1;
+}
+function nineMoveToFoundTreasure(G, me, from, cells, cancelled) {
+  const dest = nineFoundTreasureCell(G, me, cells, cancelled);
+  const p = G.players[me];
+  if (dest < 0 || !p || p.out || p.pos === dest || G.phase === 'over') return false;
+  const path = (typeof pathTo === 'function') ? pathTo(from, dest) : [dest];
+  log(G, `⛏️9 ${p.name}は見つかった宝のマス（${cellName(dest)}）へ移動した`);
+  p.pos = dest;
+  if (G.cur === me) G.path = [dest];
+  fx(G, 'fly', { who: me, from, to: dest, style: 'nine', first: true, path: path.length ? path : [dest] });
+  enterCell(G, me, dest, 0);
+  if (p.pos === dest) settleBeigoma(G, me, from);
+  return true;
 }
 
 if (!CARD_DEFS.radar) throw new Error('missing CARD_DEFS.radar'); CARD_DEFS.radar.play = playRadar;
@@ -6777,6 +6808,12 @@ async function runFx(e) {
         clearInterval(trail);
         dirt(e.to, 6); pop(b.cx, b.y, '🪶 着地', 'gold'); await sleep(T(200)); break;
       }
+      if (e.style === 'nine') {
+        const dur = T(Math.min(700, 280 + dist * 90));
+        pop(a.cx, a.y - 10, '⛏️ 宝のマスへ！', 'gold');
+        await moveChar(e.who, e.to, dur, null);
+        pop(b.cx, b.y, '着地', 'gold'); await sleep(T(150)); break;
+      }
       if (e.style === 'beigoma') {
         const dur = T(Math.min(1200, 420 + dist * 130));
         if (el) el.classList.add('tumbling');
@@ -7964,7 +8001,7 @@ function renderActions(v) {
   const stepSel = !!(selC && trigOf(selC.type) === 'step');
   const hint = { wing: `👉 光っているマス（縦横で最大${typeof wingRange === 'function' ? wingRange(G) : 8}マス）をクリックして飛びます。途中のマスは踏みません。キャンセル可`, move: ui.moveTarget == null ? '行き先のマスを選んでください。' : '行き先をもう一度タップで移動。<br>道は曲がり角タップで変えられます。', place: placeNeed() === 2 ? (stepSel ? `👉 光っている周囲8マスを2か所クリック（${ui.picks.length}/2、今いるマスと相手がいるマスには置けません）` : `👉 光っているマス（自分のマスと周囲8マス。相手がいるマスにも置けます）を2か所クリック（${ui.picks.length}/2）`) : (stepSel ? '👉 光っている周囲8マスをクリックでセット（今いるマスと、相手がいるマスには👣踏む罠を置けません）。セット後も移動できます' : '👉 光っているマス（自分のマスと周囲8マス。相手がいるマスにも置けます）をクリックでセット。セット後も移動できます'), kit: '👉 解除キットを使うマスをクリック', dog: (ui.dogStep !== 2 || ui.dogTarget == null) ? '👉 ① ワンちゃんに掘らせるマスを選んでください。' : '👉 ② 行き先をもう一度タップで決定。<br>道はなぞるか、曲がり角タップで変えられます。', mole: (ui.dogStep !== 2 || ui.dogTarget == null) ? '👉 ① モグラに掘らせるマスを選んでください。' : '👉 ② 行き先をもう一度タップで決定。<br>道はなぞるか、曲がり角タップで変えられます。', setup: placeNeed() === 2 ? `👉 好きなマスを2か所クリック（${ui.picks.length}/2。👣踏む罠はスタート地点には置けません）` : (stepSel ? '👉 セットするマスをクリック（どこでもOK。ただしスタート地点には👣踏む罠を置けません）' : '👉 罠をセットするマスをクリック（どこでもOK。⛏️掘る罠はスタート地点にも置けます）') }[ui.mode];
   if (hint) h += `<div class="hint">${hint}</div>`;
-  else if (mine && G.phase === 'main') h += `<div class="hint">光るマスをクリックで移動（隣はすぐ1歩。2マス以上先は道が出ます。行き先をもう一度タップで移動。道は曲がり角タップで変えられます。${(typeof stoned === 'function' && stoned(G, v)) ? '漬物石中は1マスまで（ダッシュや翼を使っても1マス）。' : 'ダッシュ中は最大8マス、体当たりも同じです。'}）。罠カードはクリック → マスをクリックでセット（👣踏む罠は今いるマスと相手がいるマスには置けません。⛏️掘る罠は相手がいるマスにも置けます）。連続掘りは使うと今いるマスを2回掘ってターン終了。こっそり掘りは、掘ったことも結果も相手には見えません（罠を仕掛けたときと同じ見え方）。漬物石は自分のほか、同じマスにいる相手にも使えます（移動中に同じマスになった相手にも可。相手に使ったことは公開）。強奪は相手を選ぶとその人の手札がすべて見え、好きな1枚を奪えます（何を奪ったかは奪った人と奪われた人だけに見えます）。</div>`;
+  else if (mine && G.phase === 'main') h += `<div class="hint">光るマスをクリックで移動（隣はすぐ1歩。2マス以上先は道が出ます。行き先をもう一度タップで移動。道は曲がり角タップで変えられます。${(typeof stoned === 'function' && stoned(G, v)) ? '漬物石中は1マスまで（ダッシュや翼を使っても1マス）。' : 'ダッシュ中は最大8マス、体当たりも同じです。'}）。罠カードはクリック → マスをクリックでセット（👣踏む罠は今いるマスと相手がいるマスには置けません。⛏️掘る罠は相手がいるマスにも置けます）。連続掘りは使うと今いるマスを2回掘ってターン終了。9マス掘りで宝が見つかり、掘る罠に当たらなければ宝のマスへ移動します。こっそり掘りは、掘ったことも結果も相手には見えません（罠を仕掛けたときと同じ見え方）。漬物石は自分のほか、同じマスにいる相手にも使えます（移動中に同じマスになった相手にも可。相手に使ったことは公開）。強奪は相手を選ぶとその人の手札がすべて見え、好きな1枚を奪えます（何を奪ったかは奪った人と奪われた人だけに見えます）。</div>`;
   else if (mine && G.phase === 'setup') h += `<div class="hint">罠カードをクリック → 好きなマスをクリックでセット（×2は2マス。👣踏む罠はスタート地点には置けません）。終わったら「準備完了」。</div>`;
   if (ui.sel != null && G.phase !== 'discard' && h.indexOf('cancelMode()') < 0) {
     h += `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
@@ -8892,7 +8929,7 @@ document.addEventListener('DOMContentLoaded', () => {
     double: '今いるマスを2回掘ってターン終了。',
     dash: 'このターンの移動が+5。合計8マス。',
     wing: '残り移動+5マス以内へ、途中を踏まずに飛ぶ。公開。',
-    nine: '自分と周囲8マスを同時に掘ってターン終了。',
+    nine: '自分と周囲8マスを同時に掘ってターン終了。範囲に宝があり、掘る罠に当たらなければ宝のマスへ移動する。',
     metal: '周囲8マスの罠のマスがわかる。種類はわからない。',
     stepKit: '周囲8マスの👣踏む罠だけを捨て札へ。掘る罠はそのまま。手札には入らない。',
     digKit: '周囲8マスの⛏️掘る罠だけを捨て札へ。踏む罠はそのまま。手札には入らない。',
