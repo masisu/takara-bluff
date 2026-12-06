@@ -532,7 +532,7 @@ table.trapsheet{width:100%;max-width:100%;border-collapse:collapse;table-layout:
 table.trapsheet th,table.trapsheet td{border:1px solid #475569;padding:6px 3px;word-break:normal;overflow-wrap:normal}
 table.trapsheet thead th{background:#1e293b;color:#fde68a;font-weight:800;font-size:11px;white-space:nowrap}
 table.trapsheet tbody th{background:#2a2410;color:#fde68a;text-align:left;padding-left:6px;font-size:12px;font-weight:800;white-space:nowrap}
-table.trapsheet th:first-child,table.trapsheet td:first-child{width:26%}
+table.trapsheet th:first-child,table.trapsheet td:first-child{width:30%}table.trapsheet th:not(:first-child),table.trapsheet td:not(:first-child){width:17.5%}
 table.trapsheet td{background:#1a2230;color:#e2e8f0}
 .trapnote{font-size:12px;margin:4px 0 0;color:#cbd5e1;line-height:1.45}
 @media (max-width:700px){table.trapsheet{font-size:12px}table.trapsheet th,table.trapsheet td{padding:4px 2px}table.trapsheet thead th{font-size:12px}table.trapsheet tbody th{font-size:12px;padding-left:3px}.trapnote{font-size:13px}}
@@ -861,13 +861,13 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <div class="trapwrap">
 <table class="trapsheet">
 <thead>
-<tr><th>罠</th><th>発動</th><th>無効</th><th>終了</th><th>次休</th><th>飛ぶ</th></tr>
+<tr><th>罠</th><th>発動</th><th>終了</th><th>次休</th><th>飛ぶ</th></tr>
 </thead>
 <tbody>
-<tr><th>🧨地雷</th><td>👣踏む</td><td>―</td><td>○自番</td><td>○</td><td>―</td></tr>
-<tr><th><span class="js-spring-icon"></span>スプリング</th><td>👣踏む</td><td>―</td><td>―※</td><td>―</td><td>○乱5</td></tr>
-<tr><th>💣爆弾</th><td>⛏️掘る</td><td>○</td><td>○</td><td>○</td><td>―</td></tr>
-<tr><th><span class="js-jack-icon"></span>びっくり箱</th><td>⛏️掘る</td><td>○</td><td>○</td><td>―</td><td>○乱5</td></tr>
+<tr><th>🧨地雷</th><td>👣踏む</td><td>○自番</td><td>○</td><td>―</td></tr>
+<tr><th><span class="js-spring-icon"></span>スプリング</th><td>👣踏む</td><td>―※</td><td>―</td><td>○乱5</td></tr>
+<tr><th>💣爆弾</th><td>⛏️掘る</td><td>○</td><td>○</td><td>―</td></tr>
+<tr><th><span class="js-jack-icon"></span>びっくり箱</th><td>⛏️掘る</td><td>○</td><td>―</td><td>○乱5</td></tr>
 </tbody>
 </table>
 </div>
@@ -950,11 +950,11 @@ function setBoardN(v) { N = clampBoardN(v); return N; }
 function boardNOf(g) { return clampBoardN(g && g.boardN); }
 function useGame(G) { if (G && G.boardN) setBoardN(G.boardN); return N; }
 const CARD_DEFS = {
-  bomb:    { name: '地雷', cat: 'trap', trig: 'step', icon: '🧨', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。踏んだ人は次のターンが1回休み。自分のターン中ならその場で終了。' },
+  bomb:    { name: '地雷', cat: 'trap', trig: 'step', icon: '🧨', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。食らうと次のターンは1回休み。自分のターン中ならその場で終了。' },
   spring:  { name: 'スプリング', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。踏んだ人は斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。そのターンはもう移動も掘れない。' },
-  pit:     { name: '落とし穴', cat: 'trap', trig: 'dig', icon: '🕳️', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも仕掛けられる。掘った人の掘りは無効になり、そのターンはもう掘れない。踏んでも発動しない。' },
-  mine:    { name: '爆弾', cat: 'trap', trig: 'dig', icon: '💣', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。掘った人は掘りが無効になり、そのターンは終了＋次のターンが1回休み。踏んでも発動しない。' },
-  jack:    { name: 'びっくり箱', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。掘りは無効になり、斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。踏んでも発動しない。' },
+  pit:     { name: '落とし穴', cat: 'trap', trig: 'dig', icon: '🕳️', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも仕掛けられる。掘りが無効になる。そのターンはもう掘れない。踏んでも発動しない。' },
+  mine:    { name: '爆弾', cat: 'trap', trig: 'dig', icon: '💣', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。掘りが無効になる。食らうと次のターンは1回休み。そのターンは終了する。踏んでも発動しない。' },
+  jack:    { name: 'びっくり箱', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。掘りが無効になる。斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。踏んでも発動しない。' },
   expose:  { name: '暴露', cat: 'search', icon: '👁️', desc: '相手1人の今の手札が、自分だけにすべて見える。3人以上のときは相手を選ぶ。使ったことは公開される。' },
   radar:   { name: 'お宝探知', cat: 'search', icon: '📡', desc: '自分のマスと周囲8マスに宝があるかが、自分だけにわかる。' },
   drone:   { name: 'ドローンお宝探知', cat: 'search', icon: '', desc: '盤の好きな1マスを指定して、そこにお宝があるかないかが自分だけにわかる。誰のお宝か、何個あるかはわからない。自分のお宝も反応する。飛ばしたマスは全員に公開されるが、結果は自分だけ。山札に2枚。' },
@@ -976,10 +976,10 @@ const CARD_DEFS = {
   stone2:  { name: '漬物石', cat: 'defense', icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュを使っても1マス）。重ねては使えない。使ったことは相手に見えず、飛ばなかったとき初めて公開される。' },
 
   spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
-  bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '🧨×2', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、地雷を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
-  mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
-  pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、落とし穴を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
-  jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。' },
+  bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '🧨×2', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、地雷を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。食らうと次のターンは1回休み。' },
+  mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。公開された宝のマスにも仕掛けられる。本編では相手が立っているマスには仕掛けられない。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。食らうと次のターンは1回休み。' },
+  pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、落とし穴を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
+  jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
   blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   tackle:  { name: '体当たり', cat: 'attack', icon: '', desc: '移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ5マス飛ばす。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと飛んだ方向は公開される。' },
@@ -8338,14 +8338,14 @@ document.addEventListener('DOMContentLoaded', () => {
   wrapEl.addEventListener('touchmove', e => { if (routeDrawLive()) e.preventDefault(); }, { passive: false });
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => wrapEl.addEventListener(t, e => { if (routeDrawLive()) e.preventDefault(); }, { passive: false }));
   const HELP_LINE = {
-    bomb: '周囲8マスに仕掛ける👣踏む罠。',
+    bomb: '周囲8マスに仕掛ける👣踏む罠。食らうと次のターンは1回休み。',
     spring: '周囲8マスに仕掛ける👣踏む罠。',
-    mine: '自分か周囲8マスに仕掛ける⛏️掘る罠。',
-    jack: '自分か周囲8マスに仕掛ける⛏️掘る罠。',
-    bomb2: '違うマス2か所、または同じマスに2つ、地雷を仕掛ける。1枚扱い。',
+    mine: '自分か周囲8マスに仕掛ける⛏️掘る罠。掘りが無効になる。食らうと次のターンは1回休み。',
+    jack: '自分か周囲8マスに仕掛ける⛏️掘る罠。掘りが無効になる。',
+    bomb2: '違うマス2か所、または同じマスに2つ、地雷を仕掛ける。1枚扱い。食らうと次のターンは1回休み。',
     spring2: '違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。1枚扱い。',
-    mine2: '違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。1枚扱い。',
-    jack2: '違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。1枚扱い。',
+    mine2: '違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。1枚扱い。掘りが無効になる。食らうと次のターンは1回休み。',
+    jack2: '違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。1枚扱い。掘りが無効になる。',
     expose: '相手1人の手札が、自分だけに見える。公開。',
     radar: '自分と周囲8マスに宝があるか、自分だけにわかる。',
     drone: '好きな1マスにお宝があるか、自分だけにわかる。飛ばしたマスは公開。結果は非公開。',
