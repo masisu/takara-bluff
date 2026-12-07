@@ -989,11 +989,11 @@ const CARD_DEFS = {
   stone1:  { name: '漬物石', cat: 'special', icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねては使えない。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも使え、移動中に同じマスになった相手にも使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
   stone2:  { name: '漬物石', cat: 'special', icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねては使えない。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも使え、移動中に同じマスになった相手にも使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
 
-  spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。飛ばされた後も、着地したマスで掘れる。まだカードを使っていなければカードも使える（歩いての移動は不可）。' },
-  bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '🧨×2', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、地雷を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。食らうと次のターンは1回休み。' },
-  mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。公開された宝のマスにも、相手がいるマスにも仕掛けられる。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。食らうと次のターンは1回休み。' },
-  pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、落とし穴を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
-  jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。同じマスの×2の罠は持ち主を問わず2つまで。相手がいるマスにも仕掛けられる。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
+  spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。飛ばされた後も、着地したマスで掘れる。まだカードを使っていなければカードも使える（歩いての移動は不可）。' },
+  bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '🧨×2', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、地雷を仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。食らうと次のターンは1回休み。' },
+  mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。公開された宝のマスにも、相手がいるマスにも仕掛けられる。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。食らうと次のターンは1回休み。' },
+  pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、落とし穴を仕掛ける。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
+  jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。相手がいるマスにも仕掛けられる。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
   blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   tackle:  { name: '体当たり', cat: 'attack', icon: '', desc: '移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ5マス飛ばす。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと飛んだ方向は公開される。' },
@@ -1203,21 +1203,11 @@ function effectType(t) { return X2_EFFECT[t] || t; }
 function trapCopies(t) { return X2_EFFECT[t] ? 2 : 1; }
 function isX2Type(t) { return !!X2_EFFECT[t]; }
 function x2TrapCount(G, k) { useGame(G); return (G.traps[k] || []).filter(tr => tr && tr.card && isX2Type(tr.card.type)).length; }
-function x2Room(G, k) { return Math.max(0, 2 - x2TrapCount(G, k)); }
 function placeCellList(type, cells) {
   if (!Array.isArray(cells)) cells = [cells];
   cells = cells.filter(k => Number.isInteger(k));
   if (trapCopies(type) === 2) return cells;
   return [...new Set(cells)];
-}
-function canAddX2Copies(G, type, cells) {
-  if (!isX2Type(type)) return true;
-  const add = {};
-  for (const k of cells) add[k] = (add[k] || 0) + 1;
-  for (const key of Object.keys(add)) {
-    if (x2TrapCount(G, +key) + add[key] > 2) return false;
-  }
-  return true;
 }
 const trigOf = t => CARD_DEFS[effectType(t)].trig || 'step'; // 'step'=踏む罠 / 'dig'=掘る罠
 const isDigTrap = c => isTrap(c) && trigOf(c.type) === 'dig';
@@ -1241,7 +1231,6 @@ function canPlaceAt(G, i, type, k) { useGame(G);
 }
 function placeDenyMsg(G, type, k) {
   if (typeof G === 'string') { k = type; type = G; G = null; }
-  if (G && k != null && isX2Type(type) && x2Room(G, k) <= 0) return '×2の罠は同じマスに2つまでです';
   if (G && k != null && G.phase !== 'setup' && occupiedByOther(G, G.cur, k) && trigOf(type) === 'step') return '相手がいるマスには👣踏む罠を仕掛けられません';
   return trigOf(type) === 'step' ? '👣踏む罠は周囲8マスにだけ仕掛けられます（今いるマスと、相手がいるマスには置けません）' : '自分のマスと周囲8マスにしか置けません';
 }
@@ -1786,7 +1775,6 @@ function setupPlace(G, i, cardId, cells) { useGame(G);
   const need = trapCopies(card.type);
   if (cells.length !== need) return { ok: false, msg: need === 2 ? 'マスを2つ選んでください（同じマスに2つでも可）' : '1マスを選んでください' };
   if (!cells.every(k => canPlaceAt(G, i, card.type, k))) return { ok: false, msg: trigOf(card.type) === 'step' ? '👣踏む罠はスタート地点のマスには仕掛けられません' : 'マスが不正です' };
-  if (!canAddX2Copies(G, card.type, cells)) return { ok: false, msg: '×2の罠は同じマスに2つまでです' };
   p.hand.splice(idx, 1); addTrapGroup(G, cells, card, i); G.setupCount[i]++;
   fx(G, 'place', { who: i, cells, k: cells[0], type: card.type }, i);
   const stacked = need === 2 && cells[0] === cells[1];
@@ -2267,7 +2255,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
       else {
         const extra = digArea.filter(k => k !== own);
         if (extra.length) { placeTrap(G, card.id, [own, extra[0]]); placed = true; }
-        else if (x2Room(G, own) >= 2) { placeTrap(G, card.id, [own, own]); placed = true; }
+        else { placeTrap(G, card.id, [own, own]); placed = true; }
       }
     }
     if (!placed && stepT.length && (ownThreatened || ownPublic)) {
@@ -2276,7 +2264,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
         const card = stepT[0], need = trapCopies(card.type);
         if (need === 1) { placeTrap(G, card.id, [near[0]]); placed = true; }
         else if (near.length >= 2) { placeTrap(G, card.id, near.slice(0, 2)); placed = true; }
-        else if (near.length === 1 && x2Room(G, near[0]) >= 2) { placeTrap(G, card.id, [near[0], near[0]]); placed = true; }
+        else if (near.length === 1) { placeTrap(G, card.id, [near[0], near[0]]); placed = true; }
       }
     }
     if (placed) { await wait(); if (!alive()) return; }
@@ -2629,7 +2617,6 @@ function placeTrap(G, cardId, cells) { useGame(G);
   if (cells.length !== need) return { ok: false, msg: need === 2 ? 'マスを2つ選んでください（同じマスに2つでも可）' : '罠1枚で置けるのは1マスです' };
   const bad = cells.find(k => !canPlaceAt(G, G.cur, card.type, k));
   if (bad != null) return { ok: false, msg: placeDenyMsg(G, card.type, bad) };
-  if (!canAddX2Copies(G, card.type, cells)) return { ok: false, msg: '×2の罠は同じマスに2つまでです' };
   if (G.used >= MAX_USE) return { ok: false, msg: LIMIT_MSG };
   p.hand.splice(idx, 1); G.used++;
   addTrapGroup(G, cells, card, G.cur); G.placedTrap = true; G.turnPlaced++;
@@ -2684,7 +2671,7 @@ function turnHasNoAction(G) { useGame(G);
   if (hasLegalCardAction(G)) return false;
   return true;
 }
-const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal']);
+const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'double']);
 
 // Sync registry fields onto CARD_DEFS so a new card can be described in one place.
 const CARD_TARGET = { blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', drone: 'cell', dog: 'route', mole: 'route', steal: 'player' };
@@ -3029,8 +3016,8 @@ function playBisect(G, ctx) {
 function playDouble(G, ctx) {
   const { card, me, p, arg, t } = ctx;
       discardPush(G, card, { who: me, reason: 'play' }); G.moves = 0; G.digsLeft = 2; G.doubleDig = false;
-      fx(G, 'double', { who: me }, me);
-      log(G, `⛏️ ${p.name}が連続掘りを使った（${cellName(p.pos)}を2回掘る）`, me);
+      fx(G, 'double', { who: me });
+      log(G, `⛏️ ${p.name}が連続掘りを使った（${cellName(p.pos)}を2回掘る）`);
       const k = p.pos, turn0 = G.turn;
       dig(G, k);
       // 1回目が⛏️掘る罠で無効／ターンが終わっていたら2回目はやらない（endTurn で次の自分の番が始まっても継続しない）
@@ -3677,7 +3664,7 @@ function triggerTraps(G, k, victim, depth = 0, mode = 'step', info) { useGame(G)
   if (mode === 'dig') pubEvent(G, { type: 'digTrap', k });
   const x2n = list.filter(tr => isX2Type(tr.card.type)).length;
   if (x2n >= 2) {
-    log(G, `⚠️ ${cellName(k)}で×2の罠が2つ！`);
+    log(G, `⚠️ ${cellName(k)}で×2の罠が${x2n}つ！`);
     fx(G, 'x2stack', { k, n: x2n, who: victim, mode });
   }
   let stop = false;
@@ -3825,13 +3812,13 @@ function cpuPickDroneCell(G, i, candList) {
 }
 
 function pickX2Cells(G, i, type, spots) {
-  const can = k => canPlaceAt(G, i, type, k) && x2Room(G, k) >= 1;
+  const can = k => canPlaceAt(G, i, type, k);
   const pool = [];
   for (const k of spots) if (can(k) && !pool.includes(k)) pool.push(k);
   const extra = placeCells(G.players[i].pos, type).filter(k => can(k) && !pool.includes(k));
   shuffle(extra, G.rng);
   for (const k of extra) pool.push(k);
-  const stackable = pool.filter(k => x2Room(G, k) >= 2);
+  const stackable = pool.slice();
   const prefer = spots.find(k => stackable.includes(k));
   if (prefer != null && (pool.length < 2 || G.rng() < 0.55)) return [prefer, prefer];
   if (pool.length >= 2) return [pool[0], pool[1]];
@@ -3976,9 +3963,9 @@ function cpuSetup(G, i) { useGame(G);
   const n = Math.min(traps.length, 1 + Math.floor(G.rng() * 2));
   let used = new Set();
   const takeCell = (type, allowStack) => {
-    for (const k of cl) if (!used.has(k) && canPlaceAt(G, i, type, k) && (!isX2Type(type) || x2Room(G, k) >= 1)) { used.add(k); return k; }
-    for (let k = 0; k < N * N; k++) if (!used.has(k) && canPlaceAt(G, i, type, k) && (!isX2Type(type) || x2Room(G, k) >= 1)) { used.add(k); return k; }
-    if (allowStack != null && canPlaceAt(G, i, type, allowStack) && x2Room(G, allowStack) >= 1) return allowStack;
+    for (const k of cl) if (!used.has(k) && canPlaceAt(G, i, type, k)) { used.add(k); return k; }
+    for (let k = 0; k < N * N; k++) if (!used.has(k) && canPlaceAt(G, i, type, k)) { used.add(k); return k; }
+    if (allowStack != null && canPlaceAt(G, i, type, allowStack)) return allowStack;
     return placeCells(p.pos, type)[0] || 0;
   };
   for (let j = 0; j < n; j++) {
@@ -4859,7 +4846,7 @@ async function cpuTurn(G, i, wait) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, x2Room, canAddX2Copies, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, discardNeed, overHand, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -6201,22 +6188,32 @@ function winRevealPending() {
   return false;
 }
 // 盤面・HUD 用の表示側カウント。G の treasureDigs / revealed は操作の解決時点ですでに進んでいるので、
-// 未再生の掘り演出がある間は古い値のままにし、掘り（ワンワンの掘り・9マス掘りを含む）のアニメが終わった直後に合わせる。
+// 未再生の掘り・発見演出の件数だけ差し引き、連続掘りで 2/3 を経て 3/3 になるときも段階的に見せる。
+function pendingTreasureProgressCount(viewer) {
+  if (!G || typeof fxIdx !== 'number' || !G.fx) return 0;
+  let n = 0;
+  for (let i = fxIdx; i < G.fx.length; i++) {
+    const e = G.fx[i]; if (!e) continue;
+    if (typeof visSee === 'function' && !visSee(e.vis, viewer)) continue;
+    if (e.kind === 'treasureDig') n++;
+    else if (e.kind === 'treasure' && !e.late) n++;
+  }
+  return n;
+}
 function shownTreasure() {
   if (!G) return { revealed: false, n: 0, k: -1, secret: false };
   const viewer = typeof V === 'function' ? V() : (typeof shownPlayer === 'number' ? shownPlayer : 0);
   const known = typeof knownRevealed === 'function' ? knownRevealed(G, viewer) : !!(G.revealed || (G.phase === 'over' && (G.treasureDigs || 0) > 0));
   const kn = typeof knownTreasureDigs === 'function' ? knownTreasureDigs(G, viewer) : (known ? (G.treasureDigs || 0) : 0);
-  const secretNow = known && !G.revealed && G.phase !== 'over';
-  if (revealBoard || !treasureRevealPending()) {
-    const n = revealBoard ? (G.treasureDigs || 0) : kn;
-    const revealed = revealBoard ? !!(G.revealed || (G.phase === 'over' && (G.treasureDigs || 0) > 0)) : known;
-    const k = revealed ? G.treasure : -1;
-    const secret = revealed && !G.revealed && G.phase !== 'over';
-    if (ui) { ui.tShowRevealed = revealed; ui.tShowDigs = n; ui.tShowCell = k; ui.tShowSecret = secret; }
-    return { revealed, n, k, secret };
-  }
-  return { revealed: !!(ui && ui.tShowRevealed), n: (ui && ui.tShowDigs) || 0, k: (ui && ui.tShowCell) != null ? ui.tShowCell : -1, secret: !!(ui && ui.tShowSecret) };
+  const raw = revealBoard ? (G.treasureDigs || 0) : kn;
+  const pending = (!revealBoard && treasureRevealPending()) ? pendingTreasureProgressCount(viewer) : 0;
+  const n = Math.max(0, raw - pending);
+  const knownNow = revealBoard ? !!(G.revealed || (G.phase === 'over' && (G.treasureDigs || 0) > 0)) : known;
+  const revealed = n > 0 && knownNow;
+  const k = revealed ? G.treasure : -1;
+  const secret = revealed && !G.revealed && G.phase !== 'over';
+  if (ui) { ui.tShowRevealed = revealed; ui.tShowDigs = n; ui.tShowCell = k; ui.tShowSecret = secret; }
+  return { revealed, n, k, secret };
 }
 function displayedDig(k) {
   if (!G) return 0;
@@ -6291,6 +6288,7 @@ async function runFx(e) {
       const turn = e.text.startsWith('――');
       const generic = e.text.startsWith('❓'), priv = e.vis !== 'all' && !generic;
       toast(turn ? e.text.replace(/―/g, '').trim() : (priv ? '🔒 ' : '') + e.text, turn ? 'turn' : priv ? 'priv' : generic ? 'opp' : e.text.startsWith('⚠️') ? 'warn' : '');
+      if (typeof renderLog === 'function') renderLog(V());
       if (turn) { renderInfo(V()); syncChars(); await sleep(T(450)); } else await sleep(T(110));
       break;
     }
@@ -6601,7 +6599,11 @@ async function runFx(e) {
       await sleep(T(200)); break;
     }
     case 'treasure': {
-      markDug(e.k); if (typeof renderTreasureHud === 'function') renderTreasureHud(); const r = cellRect(e.k); fanfare();
+      markDug(e.k);
+      if (typeof renderInfo === 'function') renderInfo(V());
+      if (typeof renderLog === 'function') renderLog(V());
+      if (typeof renderTreasureHud === 'function') renderTreasureHud();
+      const r = cellRect(e.k); fanfare();
       flash('#fde68aaa', 700); ring(r.cx, r.cy, r.w * 6, '#facc15', 900); ring(r.cx, r.cy, r.w * 4, '#fff', 700);
       burst(r.cx, r.cy, 30, [], { emoji: ['✨', '💎', '⭐', '✨'], spread: r.w * 3, up: r.h * 3.5, esize: 18, dur: 1200 });
       const rays = spawn(fxLayer(), 'rays', '', r.cx, r.cy, { width: r.w * 5 + 'px', height: r.w * 5 + 'px' });
@@ -6609,7 +6611,11 @@ async function runFx(e) {
       await bigText(e.n > 1 ? `💎 宝発見！！（${e.n}/3）` : (e.sneak ? '💎 宝発見！！（自分だけ 1/3）' : '💎 宝発見！！'), 'gold', 1500); break;
     }
     case 'treasureDig': {
-      markDug(e.k); if (typeof renderTreasureHud === 'function') renderTreasureHud(); const r = cellRect(e.k); ring(r.cx, r.cy, r.w * 3, '#facc15', 700);
+      markDug(e.k);
+      if (typeof renderInfo === 'function') renderInfo(V());
+      if (typeof renderLog === 'function') renderLog(V());
+      if (typeof renderTreasureHud === 'function') renderTreasureHud();
+      const r = cellRect(e.k); ring(r.cx, r.cy, r.w * 3, '#facc15', 700);
       burst(r.cx, r.cy, 14, [], { emoji: ['✨', '⭐'], spread: r.w * 1.6, up: r.h * 2, esize: 14 });
       pop(r.cx, r.y - 6, `💎 ${e.n}/3！`, 'gold'); await sleep(T(700)); break;
     }
@@ -8497,14 +8503,12 @@ function pickTrapCell(k, type) {
   const need = placeNeed();
   if (need === 1) { ui.picks = [k]; return 'done'; }
   const nHere = ui.picks.filter(x => x === k).length;
-  const room = (typeof isX2Type === 'function' && isX2Type(type) && typeof x2Room === 'function') ? x2Room(G, k) : 99;
   if (ui.picks.length >= need) {
     if (nHere) { ui.picks.splice(ui.picks.lastIndexOf(k), 1); return 'edit'; }
     toast('2マスまでです', 'bad');
     return 'no';
   }
   if (nHere === 1 && ui.picks.length === 1) {
-    if (room < 2) { toast('×2の罠は同じマスに2つまでです', 'bad'); return 'no'; }
     ui.picks.push(k);
     return 'add';
   }
@@ -8512,7 +8516,6 @@ function pickTrapCell(k, type) {
     ui.picks.splice(ui.picks.indexOf(k), 1);
     return 'edit';
   }
-  if (room < 1) { toast('×2の罠は同じマスに2つまでです', 'bad'); return 'no'; }
   ui.picks.push(k);
   return 'add';
 }
