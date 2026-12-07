@@ -2946,22 +2946,34 @@ function settleBeigoma(G, who, from, opt) { useGame(G);
   if (!p || p.out) return false;
   const here = p.pos;
   if (here === from) return false;
+  const depth = (opt && opt.depth) || 0;
   const owners = G.players.filter(o => o.i !== who && !o.out && o.pos === here && beigomaActive(G, o.i));
-  if (!owners.length) return false;
-  const owner = owners[0];
-  const dr = -Math.sign(R(here) - R(from)), dc = -Math.sign(C(here) - C(from));
-  consumeBeigoma(G, owner);
-  fx(G, 'beigoma', { who: owner.i, target: who, from, to: here, dr, dc, n: BEIGOMA_RANGE });
-  log(G, `🌀 ${owner.name}の人間独楽が高速回転！${p.name}をやってきた方向へ${BEIGOMA_RANGE}マス弾き飛ばす`);
-  launchBeigomaVictim(G, owner, who, dr, dc, (opt && opt.depth) || 0, 'arrive');
-  return true;
+  const tried = [];
+  let hit = false;
+  if (owners.length) {
+    const owner = owners[0];
+    const dr = -Math.sign(R(here) - R(from)), dc = -Math.sign(C(here) - C(from));
+    consumeBeigoma(G, owner);
+    fx(G, 'beigoma', { who: owner.i, target: who, from, to: here, dr, dc, n: BEIGOMA_RANGE });
+    log(G, `🌀 ${owner.name}の人間独楽が高速回転！${p.name}をやってきた方向へ${BEIGOMA_RANGE}マス弾き飛ばす`);
+    launchBeigomaVictim(G, owner, who, dr, dc, depth, 'arrive');
+    tried.push(who);
+    hit = true;
+  }
+  // 着地した人以外に、すでに同じマスに残っている相手も弾く（主が踏み込んだとき、先にいた同居人も）
+  const ownersHere = G.players.filter(o => !o.out && o.pos === here && beigomaActive(G, o.i));
+  for (const owner of ownersHere) {
+    if (settleBeigomaSameCell(G, owner.i, depth, tried)) hit = true;
+  }
+  return hit;
 }
-function settleBeigomaSameCell(G, me, depth) { useGame(G);
+function settleBeigomaSameCell(G, me, depth, skip) { useGame(G);
   if (G.phase === 'over') return false;
   const owner = G.players[me];
   if (!owner || owner.out || !beigomaActive(G, me)) return false;
   const here = owner.pos;
-  const victims = beigomaOccupants(G, me, here);
+  const skipSet = skip && skip.length ? new Set(skip) : null;
+  const victims = beigomaOccupants(G, me, here).filter(v => !skipSet || !skipSet.has(v.i));
   if (!victims.length) return false;
   const ids = victims.map(v => v.i);
   consumeBeigoma(G, owner);
