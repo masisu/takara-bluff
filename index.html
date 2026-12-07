@@ -850,7 +850,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>見た目（アバター）</b>はタイトルで選べます（13種。最後に選んだものを覚えます）。<br>CPUの見た目はランダム（なるべく重複なし）。ゲームの強さや動きは変わりません。</li>
 <li>800ターンを超えると引き分けです。</li>
 </ul>
-<p>開始時にカードが3枚配られます。<br>お宝隠しでは、お宝を隠したあとで配られます。<br>そのあと、手札の罠を好きなだけ仕掛けられます。</p>
+<p>最初の手札は合計ちょうど5枠になるように配ります。<br>お宝隠しでは、お宝を隠したあとで配られます。<br>そのあと、手札の罠を好きなだけ仕掛けられます。</p>
 
 <h3 id="help-turn">1ターンの流れ</h3>
 <ol>
@@ -1017,7 +1017,7 @@ const CARD_DEFS = {
 const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2, steal: 2 };
 const HAND_LIMIT = 5; // 手札の枠の上限（5枠）。カードごとに CARD_DEFS[type].slot 枠を使い（未指定は1）、合計が超えたぶんは選んで捨て札へ
 const HAND_SLOTS = HAND_LIMIT;
-const START_HAND = 3; // 最初に配る枚数（以前は5枚）
+const START_HAND = 3; // 旧：最初に配る枚数。現行は dealStartHands が HAND_SLOTS ちょうどまで配る
 const SWAP_DRAW = 5; // カード全取っ替えで引き直す枚数
 const BASE_MOVES = 3;
 const DASH_BONUS = 5; // ダッシュ後はそのターン合計 BASE_MOVES+DASH_BONUS=8 マス。翼の飛距離も同じ（残り移動+DASH_BONUS）
@@ -1508,6 +1508,43 @@ function setPlayerCpu(G, i, on) { useGame(G);
   if (on && !G.ai[i]) G.ai[i] = aiInit(G, i);
 }
 
+function putDeckRandom(G, c) {
+  const rng = G.rng || Math.random;
+  const i = Math.floor(rng() * (G.deck.length + 1));
+  G.deck.splice(i, 0, c);
+}
+// 開始時の手札を合計ちょうど HAND_SLOTS 枠になるまで配る。あふれるカードは山のランダムな位置に戻して引き直す
+function dealOneStartCard(G, i) {
+  const room = HAND_SLOTS - handSlots(G, i);
+  if (room <= 0) return null;
+  const tries = Math.max(24, (G.deck.length || 0) * 2 + 8);
+  for (let t = 0; t < tries; t++) {
+    if (!G.deck.length) break;
+    const c = G.deck.pop();
+    if (cardSlot(c.type) <= room) { G.players[i].hand.push(c); return c; }
+    putDeckRandom(G, c);
+  }
+  const fits = [];
+  for (let j = 0; j < G.deck.length; j++) if (cardSlot(G.deck[j].type) <= room) fits.push(j);
+  if (!fits.length) return null;
+  const j = fits[Math.floor((G.rng || Math.random)() * fits.length)];
+  const c = G.deck.splice(j, 1)[0];
+  G.players[i].hand.push(c);
+  return c;
+}
+function dealStartHands(G) { useGame(G);
+  const n = G.players.length;
+  const cap = n * HAND_SLOTS + 16;
+  for (let guard = 0; guard < cap; guard++) {
+    if (G.players.every(p => handSlots(G, p.i) >= HAND_SLOTS)) return;
+    let progress = false;
+    for (let p = 0; p < n; p++) {
+      if (handSlots(G, p) >= HAND_SLOTS) continue;
+      if (dealOneStartCard(G, p)) progress = true;
+    }
+    if (!progress) break;
+  }
+}
 function newGame(opts = {}) {
   const rng = opts.rng || Math.random;
   const mode = opts.mode || 'cpu';
@@ -1550,7 +1587,7 @@ function newGame(opts = {}) {
   } else {
     const cands = candidateCells(G);
     G.treasure = cands[Math.floor(rng() * cands.length)];
-    for (let i = 0; i < START_HAND; i++) for (let p = 0; p < n; p++) draw(G, p);
+    dealStartHands(G);
     for (let i = 0; i < n; i++) if (G.players[i].cpu) G.ai[i] = aiInit(G, i);
     log(G, 'ゲーム開始！準備フェーズ：手札の罠を好きなマスに仕掛けて置けます。');
   }
@@ -1887,7 +1924,7 @@ function endHideBatch(G) {
 }
 function finishHideToSetup(G) { useGame(G);
   const n = G.players.length;
-  for (let i = 0; i < START_HAND; i++) for (let p = 0; p < n; p++) draw(G, p);
+  dealStartHands(G);
   for (let i = 0; i < n; i++) if (G.players[i].cpu) G.ai[i] = aiInit(G, i);
   for (let i = 0; i < n; i++) {
     const ai = G.ai[i], own = G.players[i].treasure;
@@ -4887,7 +4924,7 @@ async function cpuTurn(G, i, wait) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
