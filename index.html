@@ -119,6 +119,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 
 .card .ci{position:relative}
 .card .ci svg.stepkitsvg,.card .ci svg.digkitsvg,.card .ci svg.tornadosvg,.card .ci svg.springsvg,.card .ci svg.jacksvg{width:30px;height:36px;display:block;overflow:visible}
+.card .ci svg.bombsvg{width:36px;height:24px;display:block;overflow:visible}
 .card .ci svg.stonesvg{width:40px;height:22px;display:block;overflow:visible}
 .card .ci svg.wingsvg{width:48px;height:36px;display:block;overflow:visible}
 .card .ci svg.typhoonsvg{width:40px;height:32px;display:block;overflow:visible}
@@ -154,20 +155,21 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card .ci svg.tacklesvg{width:38px;height:32px;display:block;overflow:visible}
 .card .ci .x2ico{position:absolute;right:1px;bottom:1px;font-size:11px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 1px #000;line-height:1;pointer-events:none}
 .bc-icon{position:relative}
-.bc-icon svg.stepkitsvg,.bc-icon svg.digkitsvg,.bc-icon svg.tornadosvg,.bc-icon svg.springsvg,.bc-icon svg.jacksvg,.bc-icon svg.beigomasvg,
+.bc-icon svg.stepkitsvg,.bc-icon svg.digkitsvg,.bc-icon svg.tornadosvg,.bc-icon svg.springsvg,.bc-icon svg.bombsvg,.bc-icon svg.jacksvg,.bc-icon svg.beigomasvg,
 .bc-icon svg.stonesvg,.bc-icon svg.wingsvg,.bc-icon svg.typhoonsvg,.bc-icon svg.tacklesvg,.bc-icon svg.dronesvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
-.flycard svg.stepkitsvg,.flycard svg.digkitsvg,.flycard svg.tornadosvg,.flycard svg.springsvg,.flycard svg.jacksvg,.flycard svg.beigomasvg,
+.flycard svg.stepkitsvg,.flycard svg.digkitsvg,.flycard svg.tornadosvg,.flycard svg.springsvg,.flycard svg.bombsvg,.flycard svg.jacksvg,.flycard svg.beigomasvg,
 .flycard svg.stonesvg,.flycard svg.wingsvg,.flycard svg.typhoonsvg,.flycard svg.tacklesvg,.flycard svg.dronesvg{width:28px;height:auto;display:block;overflow:visible}
 #cardList svg.stepkitsvg,#cardList svg.digkitsvg,#cardList svg.tornadosvg,#cardList svg.springsvg,#cardList svg.jacksvg,#cardList svg.beigomasvg,#cardList svg.tacklesvg,
 #discards svg.stepkitsvg,#discards svg.digkitsvg,#discards svg.tornadosvg,#discards svg.springsvg,#discards svg.jacksvg,#discards svg.beigomasvg,#discards svg.tacklesvg,
 .detail b svg.stepkitsvg,.detail b svg.digkitsvg,.detail b svg.tornadosvg,.detail b svg.springsvg,.detail b svg.jacksvg,.detail b svg.beigomasvg,.detail b svg.tacklesvg,
 #tip b svg.stepkitsvg,#tip b svg.digkitsvg,#tip b svg.tornadosvg,#tip b svg.springsvg,#tip b svg.jacksvg,#tip b svg.beigomasvg,#tip b svg.tacklesvg,
 .js-stepkit-icon svg,.js-digkit-icon svg,.js-tornado-icon svg,.js-spring-icon svg,.js-jack-icon svg,.js-beigoma-icon svg,.js-tackle-icon svg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
+#cardList svg.bombsvg,#discards svg.bombsvg,.detail b svg.bombsvg,#tip b svg.bombsvg,.js-bomb-icon svg{width:1.25em;height:.85em;display:inline-block;vertical-align:-0.16em;overflow:visible}
 #cardList svg.stonesvg,#discards svg.stonesvg,.detail b svg.stonesvg,#tip b svg.stonesvg,.js-stone-icon svg{width:1.45em;height:.8em;display:inline-block;vertical-align:-0.12em;overflow:visible}
 #cardList svg.wingsvg,#discards svg.wingsvg,.detail b svg.wingsvg,#tip b svg.wingsvg,.js-wing-icon svg{width:1.35em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #cardList svg.dronesvg,#discards svg.dronesvg,.detail b svg.dronesvg,#tip b svg.dronesvg,.js-drone-icon svg.dronesvg,.js-steal-icon svg.dronesvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #cardList svg.typhoonsvg,#discards svg.typhoonsvg,.detail b svg.typhoonsvg,#tip b svg.typhoonsvg,.js-typhoon-icon svg{width:1.5em;height:1.2em;display:inline-block;vertical-align:-0.22em;overflow:visible}
-#guide svg.stepkitsvg,#guide svg.digkitsvg,#guide svg.tornadosvg,#guide svg.springsvg,#guide svg.jacksvg,#guide svg.beigomasvg,#guide svg.tacklesvg,#guide svg.stonesvg,#guide svg.wingsvg,#guide svg.typhoonsvg,
+#guide svg.stepkitsvg,#guide svg.digkitsvg,#guide svg.tornadosvg,#guide svg.springsvg,#guide svg.bombsvg,#guide svg.jacksvg,#guide svg.beigomasvg,#guide svg.tacklesvg,#guide svg.stonesvg,#guide svg.wingsvg,#guide svg.typhoonsvg,
 #confirmBtn svg,#prompt svg,button svg.tacklesvg,button svg.tornadosvg,button svg.typhoonsvg{width:1.15em;height:1.3em;display:inline-block;vertical-align:-0.25em;overflow:visible}
 .badge svg,.le svg,#log svg,.pop svg,.toast svg{width:1.1em;height:1.25em;display:inline-block;vertical-align:-0.28em;margin-right:1px;overflow:visible}
 .badge svg.stonesvg,#log svg.stonesvg,.pop svg.stonesvg{width:1.35em;height:.75em;vertical-align:-0.1em}
@@ -870,7 +872,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 
 <h3 id="help-traps">罠</h3>
 <ul>
-<li><b>👣踏む罠</b>（🧨地雷・<span class="js-spring-icon"></span>スプリング）：マスに入ったときだけ発動します。</li>
+<li><b>👣踏む罠</b>（<span class="js-bomb-icon"></span>地雷・<span class="js-spring-icon"></span>スプリング）：マスに入ったときだけ発動します。</li>
 <li><b>⛏️掘る罠</b>（💣爆弾・<span class="js-jack-icon"></span>びっくり箱）：掘ったときだけ発動し、その掘りは無効です。</li>
 <li>同じマスにいくつでも重ねられ、発動する罠はまとめて発動します。</li>
 <li>本編では、👣踏む罠は今いるマスには置けず周囲8マスだけ。<br>相手が立っているマスには👣踏む罠は仕掛けられません。<br>⛏️掘る罠は自分のマスにも、宝のマスにも、相手がいるマスにも置けます。<br>準備ではスタート地点に👣は置けませんが、⛏️は置けます。</li>
@@ -884,7 +886,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <tr><th>罠</th><th>発動</th><th>終了</th><th>次休</th><th>飛ぶ</th></tr>
 </thead>
 <tbody>
-<tr><th>🧨地雷</th><td>👣踏む</td><td>○自番</td><td>○</td><td>―</td></tr>
+<tr><th><span class="js-bomb-icon"></span>地雷</th><td>👣踏む</td><td>○自番</td><td>○</td><td>―</td></tr>
 <tr><th><span class="js-spring-icon"></span>スプリング</th><td>👣踏む</td><td>―※</td><td>―</td><td>○乱5</td></tr>
 <tr><th>💣爆弾</th><td>⛏️掘る</td><td>○</td><td>○</td><td>―</td></tr>
 <tr><th><span class="js-jack-icon"></span>びっくり箱</th><td>⛏️掘る</td><td>○</td><td>―</td><td>○乱5</td></tr>
@@ -971,7 +973,7 @@ function setBoardN(v) { N = clampBoardN(v); return N; }
 function boardNOf(g) { return clampBoardN(g && g.boardN); }
 function useGame(G) { if (G && G.boardN) setBoardN(G.boardN); return N; }
 const CARD_DEFS = {
-  bomb:    { name: '地雷', cat: 'trap', trig: 'step', icon: '🧨', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。食らうと次のターンは1回休み。自分のターン中ならその場で終了。' },
+  bomb:    { name: '地雷', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。食らうと次のターンは1回休み。自分のターン中ならその場で終了。' },
   spring:  { name: 'スプリング', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。周囲8マスの1マスに仕掛ける。今いるマスには仕掛けられない。踏んだ人は斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。飛ばされた後も、着地したマスで掘れる。まだカードを使っていなければカードも使える（歩いての移動は不可）。' },
   pit:     { name: '落とし穴', cat: 'trap', trig: 'dig', icon: '🕳️', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも仕掛けられる。掘りが無効になる。そのターンはもう掘れない。踏んでも発動しない。' },
   mine:    { name: '爆弾', cat: 'trap', trig: 'dig', icon: '💣', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも、相手がいるマスにも仕掛けられる。掘りが無効になる。食らうと次のターンは1回休み。そのターンは終了する。踏んでも発動しない。' },
@@ -980,7 +982,7 @@ const CARD_DEFS = {
   drone:   { name: 'ドローンお宝探知', cat: 'search', icon: '', desc: '盤の好きな1マスを指定して、そこにお宝があるかないかが自分だけにわかる。誰のお宝か、何個あるかはわからない。自分のお宝も反応する。飛ばしたマスは全員に公開されるが、結果は自分だけ。山札に2枚。' },
   bisect:  { name: '二分探知', cat: 'search', slot: 2, icon: '🧭', desc: '【手札の枠2】盤を上下か左右に分け、宝がどちら側か自分だけにわかる。山札に2枚。使うと捨て札にも山札にも戻らず、その場でなくなる。' },
   double:  { name: '連続掘り', cat: 'action', slot: 3, icon: '⛏️', desc: '【手札の枠3】今いるマスを2回掘ってターン終了。ふつうの掘りとは組み合わせられない。1回目が⛏️掘る罠で無効なら2回目もなくなる。' },
-  dash:    { name: 'ダッシュ', cat: 'action', icon: '👟', desc: 'このターンの移動が+5され、合計8マスになる。すでに歩いたあとに使っても、残りに+5される。' },
+  dash:    { name: 'ダッシュ', cat: 'action', icon: '👟', desc: 'このターンの移動が+5され、合計8マスになる。すでに歩いたあとに使っても、残りに+5される。使ったことは公開される。' },
   wing:    { name: '翼', cat: 'action', slot: 2, icon: '', desc: '【手札の枠2】縦横で、残りの移動＋5マス以内へ、途中のマスを踏まずに飛ぶ。着地したマスの👣踏む罠だけが発動する。使ったことと着地したマスは公開される。' },
   metal:   { name: '罠探知', cat: 'defense', icon: '🔍', desc: '自分と周囲8マスの罠のマスがわかる。種類はわからない。該当マスに🔍⚠の印が付く。結果は自分だけ。' },
   stepKit: { name: '踏み解除キット', cat: 'defense', icon: '', desc: '自分と周囲8マスの👣踏む罠だけを取り除き、捨て札に置く。手札には入らない。⛏️掘る罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
@@ -996,7 +998,7 @@ const CARD_DEFS = {
   stone2:  { name: '漬物石', cat: 'special', icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねては使えない。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも使え、移動中に同じマスになった相手にも使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
 
   spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。飛ばされた後も、着地したマスで掘れる。まだカードを使っていなければカードも使える（歩いての移動は不可）。' },
-  bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '🧨×2', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、地雷を仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。食らうと次のターンは1回休み。' },
+  bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、地雷を仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。食らうと次のターンは1回休み。' },
   mine2:   { name: '爆弾×2', cat: 'trap', trig: 'dig', icon: '💣×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。公開された宝のマスにも、相手がいるマスにも仕掛けられる。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。食らうと次のターンは1回休み。' },
   pit2:    { name: '落とし穴×2', cat: 'trap', trig: 'dig', icon: '🕳️×2', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、落とし穴を仕掛ける。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
   jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。相手がいるマスにも仕掛けられる。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
@@ -2749,7 +2751,7 @@ function turnHasNoAction(G) { useGame(G);
   if (hasLegalCardAction(G)) return false;
   return true;
 }
-const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'double']);
+const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'double', 'dash']);
 
 // Sync registry fields onto CARD_DEFS so a new card can be described in one place.
 const CARD_TARGET = { blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', drone: 'cell', dog: 'route', mole: 'route', steal: 'player' };
@@ -3108,7 +3110,7 @@ function playDouble(G, ctx) {
 
 function playDash(G, ctx) {
   const { card, me, p, arg, t } = ctx;
-      discardPush(G, card, { who: me, reason: 'play' }); G.moves += DASH_BONUS; if (typeof applyStoneMoveCap === 'function') applyStoneMoveCap(G); fx(G, 'dash', { who: me, bonus: DASH_BONUS }, me); const cap = stoned(G, me) ? '（漬物石で上限1）' : ''; log(G, `👟 ${p.name}がダッシュを使った（移動+${DASH_BONUS}、残り${G.moves}マス${cap}）`, me); return { ok: true, msg: `移動残り${G.moves}マス${cap}` };
+      discardPush(G, card, { who: me, reason: 'play' }); G.moves += DASH_BONUS; if (typeof applyStoneMoveCap === 'function') applyStoneMoveCap(G); fx(G, 'dash', { who: me, bonus: DASH_BONUS }); const cap = stoned(G, me) ? '（漬物石で上限1）' : ''; log(G, `👟 ${p.name}がダッシュを使った（移動+${DASH_BONUS}、残り${G.moves}マス${cap}）`); return { ok: true, msg: `移動残り${G.moves}マス${cap}` };
 }
 
 function playSneak(G, ctx) {
@@ -5472,6 +5474,23 @@ function wingSVG() {
   <path d="M50 21.2 C47.4 21.2 45.4 22.4 44.4 24.4 C46.6 23.2 48.2 22.8 50 22.8 C51.8 22.8 53.4 23.2 55.6 24.4 C54.6 22.4 52.6 21.2 50 21.2 Z" fill="#5a3d28"/>
 </svg>`;
 }
+function bombSVG() {
+  // 古典的な対戦車地雷：低くて丸い円盤、中央に小さな圧力板。
+  return `<svg viewBox="0 0 40 26" class="bombsvg" aria-hidden="true">
+  <ellipse cx="20" cy="23.6" rx="13.5" ry="1.5" fill="#0003"/>
+  <ellipse cx="20" cy="16.4" rx="15.2" ry="6.4" fill="#1c1f1a"/>
+  <ellipse cx="20" cy="14.2" rx="15.2" ry="6.6" fill="#2c3228"/>
+  <ellipse cx="20" cy="13.2" rx="14.2" ry="5.6" fill="#3a4034"/>
+  <ellipse cx="20" cy="13.2" rx="14.2" ry="5.6" fill="none" stroke="#1a1d18" stroke-width="1.1"/>
+  <ellipse cx="20" cy="12.6" rx="12.2" ry="4.5" fill="none" stroke="#4a5244" stroke-width=".6"/>
+  <ellipse cx="16.5" cy="11.2" rx="7" ry="2.2" fill="#6a7360" opacity=".55"/>
+  <ellipse cx="20" cy="12.6" rx="5.2" ry="2.15" fill="#252820" stroke="#141610" stroke-width=".6"/>
+  <ellipse cx="20" cy="12.15" rx="4.2" ry="1.55" fill="#4d5546"/>
+  <ellipse cx="19.2" cy="11.55" rx="2.1" ry=".7" fill="#7a846c" opacity=".7"/>
+  <ellipse cx="20" cy="11.7" rx="1.15" ry=".55" fill="#2a2e26" stroke="#0e100c" stroke-width=".35"/>
+  <ellipse cx="20" cy="11.45" rx=".7" ry=".28" fill="#8a927c"/>
+</svg>`;
+}
 function springSVG() {
   // 横から見たコイルばね。端のプレート付き。
   return `<svg viewBox="0 0 24 36" class="springsvg" aria-hidden="true">
@@ -5716,6 +5735,10 @@ function cardIcon(type) {
   if (type === 'blow10') return typeof tornadoBlueSVG === 'function' ? tornadoBlueSVG() : (typeof tornadoSVG === 'function' ? tornadoSVG() : '');
   if (type === 'typhoon') return typeof typhoonSVG === 'function' ? typhoonSVG() : '';
   if (type === 'wing') return typeof wingSVG === 'function' ? wingSVG() : '';
+  if (type === 'bomb' || type === 'bomb2') {
+    const ico = typeof bombSVG === 'function' ? bombSVG() : '';
+    return type === 'bomb2' ? ico + '<span class="x2ico">×2</span>' : ico;
+  }
   if (type === 'spring' || type === 'spring2') {
     const ico = typeof springSVG === 'function' ? springSVG() : '';
     return type === 'spring2' ? ico + '<span class="x2ico">×2</span>' : ico;
@@ -5748,6 +5771,7 @@ function decorateIcons(s) {
     .replace(/🪽/g, () => wrap(wingSVG))
     .replace(/🚁/g, () => wrap(droneSVG))
     .replace(/🪝/g, () => wrap(stealSVG))
+    .replace(/🧨/g, () => wrap(bombSVG))
     .replace(/🎁/g, () => wrap(jackSVG))
     .replace(/🤜/g, () => wrap(tackleSVG));
 }
@@ -9031,7 +9055,7 @@ document.addEventListener('DOMContentLoaded', () => {
     drone: '好きな1マスにお宝があるか、自分だけにわかる。飛ばしたマスは公開。結果は非公開。',
     bisect: '宝が盤の上下・左右のどちら側か、自分だけにわかる。使うと捨て札にも山札にも戻らない。',
     double: '今いるマスを2回掘ってターン終了。',
-    dash: 'このターンの移動が+5。合計8マス。',
+    dash: 'このターンの移動が+5。合計8マス。公開。',
     wing: '残り移動+5マス以内へ、途中を踏まずに飛ぶ。公開。',
     nine: '自分と周囲8マスを同時に掘ってターン終了。範囲に宝があれば宝のマスへ移動する。掘った中で罠を食らったときは移動しない。',
     metal: '周囲8マスの罠のマスがわかる。種類はわからない。',
@@ -9084,6 +9108,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fillIco('.js-blow10-icon', tornadoBlueSVG);
   fillIco('.js-typhoon-icon', typhoonSVG);
   fillIco('.js-wing-icon', wingSVG);
+  fillIco('.js-bomb-icon', bombSVG);
   fillIco('.js-spring-icon', springSVG);
   fillIco('.js-jack-icon', jackSVG);
   fillIco('.js-drone-icon', droneSVG);
