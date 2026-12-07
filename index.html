@@ -568,6 +568,7 @@ table.trapsheet td{background:#1a2230;color:#e2e8f0}
 .dmark.hit{color:#14532d;background:#fde68a;border:1px solid #facc15;box-shadow:0 0 7px #facc15}
 .dmark.miss{color:#e2e8f0;background:#334155;border:1px solid #94a3b8;box-shadow:0 0 5px #64748b}
 .cell.target.dronedest{box-shadow:inset 0 0 0 2px #22d3ee,0 0 8px #22d3ee88}
+.cell.target.dronedest.picked{box-shadow:inset 0 0 0 3px #facc15,0 0 10px #22d3eeaa;background:#164e6388}
 .dronefly{position:absolute;z-index:70;pointer-events:none;filter:drop-shadow(0 2px 3px #0008)}
 .dronenoticewrap{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:90;width:min(340px,92vw);pointer-events:auto}
 .dronenoticewrap.hidden{display:none!important}
@@ -906,7 +907,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>9マス掘り</b>は、自分と周囲8マスを掘ってターン終了します。<br>盤の外は掘れません。<br>⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れます。<br>範囲に宝があれば宝のマスへ移動します。掘った中で罠を食らったときは移動しません。<br>シールドで防いだ場合は移動します。着地したマスの👣踏む罠だけが発動します。</li>
 <li><b><span class="js-stepkit-icon"></span>踏み解除キット</b>は周囲8マスの踏む罠だけ、<b><span class="js-digkit-icon"></span>掘り解除キット</b>は掘る罠だけ外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
 <li><b>罠探知</b>は周囲8マスの罠のマスがわかります。<br>種類はわかりません。<br>分かったマスには🔍⚠が付きます。</li>
-<li><b><span class="js-drone-icon"></span>ドローンお宝探知</b>は、盤の好きな1マスを指定して、そこにお宝があるかないかが自分だけにわかります。<br>誰のお宝か・何個あるかはわかりません。<br>自分のお宝も反応します。<br>飛ばしたマスは全員にわかりますが、結果は自分だけです。<br>分かったマスには○／×の印が付きます。<br>山札に2枚あります。</li>
+<li><b><span class="js-drone-icon"></span>ドローンお宝探知</b>は、盤の好きな3マスを指定して、それぞれにお宝があるかないかが自分だけにわかります。<br>マスは離れていてもかまいません。<br>誰のお宝か・何個あるかはわかりません。<br>自分のお宝も反応します。<br>飛ばしたマスは全員にわかりますが、結果は自分だけです。<br>分かったマスには○／×の印が付きます。<br>山札に2枚あります。</li>
 <li><b><span class="js-steal-icon"></span>強奪</b>は、相手を1人選ぶと、その人の手札がすべて見えます。<br>その中から好きなカードを1枚奪って、自分の手札にします。<br>使ったことは全員に見えますが、何を奪ったかは奪った人と奪われた人にだけ見えます。<br>相手が誰も手札を持っていないときは使えません。</li>
 <li><b>二分探知</b>は山札に2枚。<br>使うと捨て札にも山札にも戻らず、その場でなくなります。</li>
 </ul>
@@ -979,7 +980,7 @@ const CARD_DEFS = {
   mine:    { name: '爆弾', cat: 'trap', trig: 'dig', icon: '💣', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。公開された宝のマスにも、相手がいるマスにも仕掛けられる。掘りが無効になる。食らうと次のターンは1回休み。そのターンは終了する。踏んでも発動しない。' },
   jack:    { name: 'びっくり箱', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。自分のマスか周囲8マスに仕掛ける。相手がいるマスにも仕掛けられる。掘りが無効になる。斜めも含むランダムな方向へ5マス飛ばされる。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。踏んでも発動しない。' },
   radar:   { name: 'お宝探知', cat: 'search', icon: '📡', desc: '自分のマスと周囲8マスに宝があるかが、自分だけにわかる。' },
-  drone:   { name: 'ドローンお宝探知', cat: 'search', icon: '', desc: '盤の好きな1マスを指定して、そこにお宝があるかないかが自分だけにわかる。誰のお宝か、何個あるかはわからない。自分のお宝も反応する。飛ばしたマスは全員に公開されるが、結果は自分だけ。山札に2枚。' },
+  drone:   { name: 'ドローンお宝探知', cat: 'search', icon: '', desc: '盤の好きな3マスを指定して、それぞれにお宝があるかないかが自分だけにわかる。マスは離れていてもよい。誰のお宝か、何個あるかはわからない。自分のお宝も反応する。飛ばしたマスは全員に公開されるが、結果は自分だけ。山札に2枚。' },
   bisect:  { name: '二分探知', cat: 'search', slot: 2, icon: '🧭', desc: '【手札の枠2】盤を上下か左右に分け、宝がどちら側か自分だけにわかる。山札に2枚。使うと捨て札にも山札にも戻らず、その場でなくなる。' },
   double:  { name: '連続掘り', cat: 'action', slot: 3, icon: '⛏️', desc: '【手札の枠3】今いるマスを2回掘ってターン終了。ふつうの掘りとは組み合わせられない。1回目が⛏️掘る罠で無効なら2回目もなくなる。' },
   dash:    { name: 'ダッシュ', cat: 'action', icon: '👟', desc: 'このターンの移動が+5され、合計8マスになる。すでに歩いたあとに使っても、残りに+5される。使ったことは公開される。' },
@@ -1021,6 +1022,7 @@ const HAND_LIMIT = 5; // 手札の枠の上限（5枠）。カードごとに CA
 const HAND_SLOTS = HAND_LIMIT;
 const START_HAND = 3; // 旧：最初に配る枚数。現行は dealStartHands が HAND_SLOTS ちょうどまで配る
 const SWAP_DRAW = 5; // カード全取っ替えで引き直す枚数
+const DRONE_SCAN = 3; // ドローンお宝探知で調べるマス数
 const BASE_MOVES = 3;
 const DASH_BONUS = 5; // ダッシュ後はそのターン合計 BASE_MOVES+DASH_BONUS=8 マス。翼の飛距離も同じ（残り移動+DASH_BONUS）
 const TACKLE_RANGE = 5;
@@ -1631,9 +1633,20 @@ function droneMaps(G) {
   return G.droneKnow;
 }
 function parseDroneDest(G, arg) { useGame(G);
-  const k = (arg && typeof arg === 'object' && !Array.isArray(arg) && arg.k != null) ? +arg.k : +arg;
-  if (!Number.isInteger(k) || k < 0 || k >= N * N) return { ok: false, msg: '探知するマスを選んでください' };
-  return { ok: true, k };
+  const need = (typeof DRONE_SCAN === 'number') ? DRONE_SCAN : 3;
+  let raw;
+  if (Array.isArray(arg)) raw = arg;
+  else if (arg && typeof arg === 'object') raw = arg.ks || arg.cells || (arg.k != null ? [arg.k] : null);
+  else raw = arg != null ? [arg] : null;
+  if (!Array.isArray(raw) || raw.length !== need) return { ok: false, msg: `探知するマスを${need}つ選んでください` };
+  const ks = [], seen = new Set();
+  for (const a of raw) {
+    const k = +a;
+    if (!Number.isInteger(k) || k < 0 || k >= N * N) return { ok: false, msg: '探知するマスを選んでください' };
+    if (seen.has(k)) return { ok: false, msg: '同じマスは2回選べません' };
+    seen.add(k); ks.push(k);
+  }
+  return { ok: true, ks, k: ks[0] };
 }
 // そのマスに、まだ生き残っている誰かのお宝があるか（自分のお宝も含む）。誰のか・何個かは返さない。
 function droneTreasureHit(G, k) { useGame(G);
@@ -2315,10 +2328,10 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
     }
   }
   if (has('drone') && left() >= 1 && !finishList().length) {
-    const k = (typeof cpuPickDroneCell === 'function') ? cpuPickDroneCell(G, i, candList) : null;
-    if (k != null) {
-      const r = use('drone', k);
-      if (typeof cpuApplyDrone === 'function') cpuApplyDrone(G, i, r, k, candList);
+    const ks = (typeof cpuPickDroneCells === 'function') ? cpuPickDroneCells(G, i, candList) : null;
+    if (ks) {
+      const r = use('drone', ks);
+      if (typeof cpuApplyDrone === 'function') cpuApplyDrone(G, i, r, ks, candList);
       await wait(); if (!alive()) return;
     }
   }
@@ -3056,17 +3069,22 @@ function playDrone(G, ctx) {
       const dr = parseDroneDest(G, arg);
       if (!dr.ok) { p.hand.push(card); G.used--; return dr; }
       discardPush(G, card, { who: me, reason: 'play' });
-      const k = dr.k;
-      const hit = !!droneTreasureHit(G, k);
+      const ks = dr.ks;
       const map = droneMaps(G)[me] || (droneMaps(G)[me] = {});
-      map[k] = hit;
-      log(G, `${p.name}がドローンで${cellName(k)}を探知した`);
-      fx(G, 'drone', { who: me, k });
-      pubEvent(G, { type: 'droneScan', who: me, k });
-      const msg = `ドローン探知：${cellName(k)}に、お宝は${hit ? '【ある】！' : '【ない】'}`;
+      const results = [], hits = {};
+      for (const k of ks) {
+        const hit = !!droneTreasureHit(G, k);
+        map[k] = hit; hits[k] = hit; results.push({ k, hit });
+      }
+      log(G, `${p.name}がドローンで${ks.map(cellName).join('、')}を探知した`);
+      fx(G, 'drone', { who: me, ks, k: ks[0] });
+      pubEvent(G, { type: 'droneScan', who: me, ks, k: ks[0] });
+      const msg = 'ドローン探知：' + results.map(({ k, hit }) => `${cellName(k)}に、お宝は${hit ? '【ある】！' : '【ない】'}`).join(' ');
       log(G, msg, me);
-      fx(G, 'droneResult', { who: me, k, hit }, me);
-      return { ok: true, result: hit, k, msg };
+      const any = results.some(x => x.hit);
+      const hitK = (results.find(x => x.hit) || results[0]).k;
+      fx(G, 'droneResult', { who: me, ks, results, k: hitK, hit: any, msg }, me);
+      return { ok: true, result: any, k: hitK, ks, results, hits, msg };
 }
 
 function playRadar(G, ctx) {
@@ -3856,39 +3874,69 @@ function aiInit(G, i) { useGame(G);
 }
 const ownTrap = (G, i, k) => (G.traps[k] || []).some(t => t.owner === i);
 const ownTrapOf = (G, i, k, mode) => trapsOf(G, k, mode).some(t => t.owner === i);
-// ドローンお宝探知：まだ知らない怪しいマスを1つ調べ、結果を記憶する。本編では「ある」なら宝の位置が確定。
-function cpuApplyDrone(G, i, r, k, candList) {
+// ドローンお宝探知：まだ知らない怪しいマスを3つ調べ、結果を記憶する。本編では「ある」なら宝の位置が確定。
+function cpuDroneHitOf(r, k) {
+  if (!r) return false;
+  if (r.hits && Object.prototype.hasOwnProperty.call(r.hits, k)) return !!r.hits[k];
+  if (r.hits && r.hits[String(k)] != null) return !!r.hits[String(k)];
+  if (Array.isArray(r.results)) { const row = r.results.find(x => x && x.k === k); if (row) return !!row.hit; }
+  if (r.k === k) return !!r.result;
+  return false;
+}
+function cpuApplyDrone(G, i, r, ks, candList) {
   const ai = G.ai[i]; if (!ai || !r || !r.ok) return;
+  const list = Array.isArray(ks) ? ks : (ks != null ? [ks] : (r.ks || (r.k != null ? [r.k] : [])));
   const map = (typeof droneMaps === 'function' ? droneMaps(G) : (G.droneKnow || []))[i] || {};
-  map[k] = !!r.result;
-  if (r.result) {
-    ai.droneHit = k;
-    ai.heat = ai.heat || [];
-    ai.heat[k] = (ai.heat[k] || 0) + 6;
-    if (!G.hideMode) {
-      for (const c of candList()) if (c !== k) ai.cand[c] = false;
-      ai.cand[k] = true;
+  const found = [];
+  for (const k of list) {
+    const hit = cpuDroneHitOf(r, k);
+    map[k] = hit;
+    if (hit) {
+      found.push(k);
+      ai.heat = ai.heat || [];
+      ai.heat[k] = (ai.heat[k] || 0) + 6;
+    } else {
+      ai.cand[k] = false;
+      if (ai.droneHit === k) ai.droneHit = null;
     }
-  } else {
-    ai.cand[k] = false;
-    if (ai.droneHit === k) ai.droneHit = null;
+  }
+  if (found.length) {
+    ai.droneHit = found[0];
+    if (!G.hideMode) {
+      const keep = new Set(found);
+      for (const c of candList()) if (!keep.has(c)) ai.cand[c] = false;
+      for (const k of found) ai.cand[k] = true;
+    }
   }
 }
-function cpuPickDroneCell(G, i, candList) {
+function cpuPickDroneCells(G, i, candList) {
   const me = G.players[i], ai = G.ai[i];
+  const need = (typeof DRONE_SCAN === 'number') ? DRONE_SCAN : 3;
   const map = (typeof droneMaps === 'function' ? droneMaps(G) : (G.droneKnow || []))[i] || {};
   const own = (G.hideMode && me && me.treasure >= 0) ? me.treasure : -1;
   if (ai && ai.droneHit != null && ai.cand[ai.droneHit] && map[ai.droneHit] === true) return null; // もう位置が分かっている
-  const cl = candList().filter(k => k !== own && map[k] !== true && map[k] !== false);
-  if (cl.length < 2) return null;
   const oppPos = new Set((G.players || []).filter(p => p && p.i !== i && !p.out).map(p => p.pos));
-  cl.sort((a, b) => {
+  const rank = (a, b) => {
     const ha = (ai && ai.heat && ai.heat[a]) || 0, hb = (ai && ai.heat && ai.heat[b]) || 0;
     const oa = oppPos.has(a) ? 1 : 0, ob = oppPos.has(b) ? 1 : 0;
     const da = man(me.pos, a), db = man(me.pos, b);
     return (hb + ob * 2 + db * 0.15) - (ha + oa * 2 + da * 0.15) || (db - da);
-  });
-  return cl[0];
+  };
+  const unknown = k => k !== own && map[k] !== true && map[k] !== false;
+  const cl = candList().filter(unknown);
+  cl.sort(rank);
+  const picks = cl.slice(0, need);
+  if (picks.length < need) {
+    const extra = [];
+    for (let k = 0; k < N * N; k++) if (unknown(k) && !picks.includes(k)) extra.push(k);
+    extra.sort(rank);
+    for (const k of extra) { if (picks.length >= need) break; picks.push(k); }
+  }
+  return picks.length === need ? picks : null;
+}
+function cpuPickDroneCell(G, i, candList) {
+  const ks = cpuPickDroneCells(G, i, candList);
+  return ks ? ks[0] : null;
 }
 
 function pickX2Cells(G, i, type, spots) {
@@ -4664,10 +4712,10 @@ async function cpuTurn(G, i, wait) {
   }
   // ドローンお宝探知：遠い／怪しいマスをピンポイントで調べてから動く
   if (!revealed && has('drone') && left() >= 1) {
-    const k = cpuPickDroneCell(G, i, candList);
-    if (k != null) {
-      const r = use('drone', k);
-      cpuApplyDrone(G, i, r, k, candList);
+    const ks = cpuPickDroneCells(G, i, candList);
+    if (ks) {
+      const r = use('drone', ks);
+      cpuApplyDrone(G, i, r, ks, candList);
       await wait(); if (!alive()) return;
     }
   }
@@ -4926,7 +4974,7 @@ async function cpuTurn(G, i, wait) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -6487,27 +6535,34 @@ async function runFx(e) {
       hl.remove(); break;
     }
     case 'drone': {
-      const r = cellRect(e.k);
+      const ks = Array.isArray(e.ks) && e.ks.length ? e.ks : (e.k != null ? [e.k] : []);
       const ico = typeof droneSVG === 'function' ? droneSVG() : '🚁';
-      const from = (typeof charCenter === 'function' && e.who != null) ? charCenter(e.who) : { x: r.cx, y: r.cy - 80 };
+      const first = ks.length ? cellRect(ks[0]) : { cx: 0, cy: 0, w: 20, h: 20, y: 0 };
+      const from = (typeof charCenter === 'function' && e.who != null) ? charCenter(e.who) : { x: first.cx, y: first.cy - 80 };
       const el = spawn(fxLayer(), 'dronefly', ico, from.x, from.y - 16);
       const svg = el.querySelector('svg');
       if (svg) { svg.style.width = '36px'; svg.style.height = '32px'; }
-      beep(880, .08, 'triangle', .06, 1200);
-      setTimeout(() => beep(1320, .1, 'triangle', .05, 1600), T(200));
+      let ox = 0, oy = 0;
+      for (let i = 0; i < ks.length; i++) {
+        const r = cellRect(ks[i]);
+        const dx = r.cx - from.x, dy = r.cy - 8 - (from.y - 16);
+        const midY = r.cy - 28 - (from.y - 16);
+        beep(880 + i * 80, .07, 'triangle', .06, 1200);
+        await anim(el, [
+          { transform: `translate(calc(-50% + ${ox}px), calc(-50% + ${oy}px)) scale(${i ? 1 : .6})`, opacity: i ? .9 : 0 },
+          { transform: `translate(calc(-50% + ${i ? (ox + dx) / 2 : 0}px), calc(-50% + ${i ? (oy + midY) / 2 : -30}px)) scale(1)`, opacity: 1, offset: .15 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${midY}px)) scale(1)`, opacity: 1, offset: .75 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.85)`, opacity: .9 }
+        ], ks.length > 1 ? 900 : 1800, { easing: 'cubic-bezier(.25,.6,.35,1)' });
+        ring(r.cx, r.cy, r.w * 2.2, '#22d3ee', 700);
+        pop(r.cx, r.y - r.h * .2, '探知', 'cyan');
+        await sleep(T(ks.length > 1 ? 180 : 450));
+        ox = dx; oy = dy;
+      }
       await anim(el, [
-        { transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 },
-        { transform: 'translate(-50%,-80%) scale(1)', opacity: 1, offset: .15 },
-        { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy - 28 - (from.y - 16)}px)) scale(1)`, opacity: 1, offset: .75 },
-        { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy - 8 - (from.y - 16)}px)) scale(.85)`, opacity: .9 }
-      ], 1800, { easing: 'cubic-bezier(.25,.6,.35,1)' });
-      ring(r.cx, r.cy, r.w * 2.2, '#22d3ee', 1000);
-      pop(r.cx, r.y - r.h * .2, '探知', 'cyan');
-      await sleep(T(450));
-      await anim(el, [
-        { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy - 8 - (from.y - 16)}px)) scale(.85)`, opacity: .9 },
-        { transform: `translate(calc(-50% + ${r.cx - from.x}px), calc(-50% + ${r.cy + 10 - (from.y - 16)}px)) scale(.4)`, opacity: 0 }
-      ], 650);
+        { transform: `translate(calc(-50% + ${ox}px), calc(-50% + ${oy}px)) scale(.85)`, opacity: .9 },
+        { transform: `translate(calc(-50% + ${ox}px), calc(-50% + ${oy + 18}px)) scale(.4)`, opacity: 0 }
+      ], 500);
       el.remove();
       break;
     }
@@ -6568,19 +6623,24 @@ async function runFx(e) {
       break;
     }
     case 'droneResult': {
-      const r = cellRect(e.k), hit = !!e.hit;
-      const col = hit ? '#facc15' : '#94a3b8';
-      const box = spawn(fxLayer(), 'area' + (hit ? ' hitarea' : ''), '', r.cx, r.cy, { width: r.w * 1.15 + 'px', height: r.h * 1.15 + 'px', borderColor: col });
-      if (hit) {
-        fanfare(); flash('#fde047aa', 500);
-        burst(r.cx, r.cy, 16, [], { emoji: ['✨', '💎'], spread: r.w * 1.6, up: r.h * 1.8, esize: 16, dur: 900 });
-        pop(r.cx, r.y - 6, '○ お宝あり', 'gold');
-      } else {
-        beep(440, .14, 'triangle', .1, 330); await sleep(T(120)); beep(330, .18, 'triangle', .08, 220);
-        pop(r.cx, r.y - 6, '× お宝なし', 'gray');
+      const rows = Array.isArray(e.results) ? e.results : (e.k != null ? [{ k: e.k, hit: !!e.hit }] : []);
+      let any = false;
+      for (const row of rows) {
+        const r = cellRect(row.k), hit = !!row.hit;
+        if (hit) any = true;
+        const col = hit ? '#facc15' : '#94a3b8';
+        const box = spawn(fxLayer(), 'area' + (hit ? ' hitarea' : ''), '', r.cx, r.cy, { width: r.w * 1.15 + 'px', height: r.h * 1.15 + 'px', borderColor: col });
+        if (hit) {
+          burst(r.cx, r.cy, 12, [], { emoji: ['✨', '💎'], spread: r.w * 1.6, up: r.h * 1.8, esize: 16, dur: 900 });
+          pop(r.cx, r.y - 6, '○ お宝あり', 'gold');
+        } else {
+          pop(r.cx, r.y - 6, '× お宝なし', 'gray');
+        }
+        anim(box, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .7 }, { opacity: 0 }], 900).then(() => box.remove());
       }
-      anim(box, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .7 }, { opacity: 0 }], 900).then(() => box.remove());
-      if (typeof showDroneNotice === 'function') showDroneNotice({ k: e.k, result: hit, hit, msg: e.msg });
+      if (any) { fanfare(); flash('#fde047aa', 500); }
+      else { beep(440, .14, 'triangle', .1, 330); await sleep(T(120)); beep(330, .18, 'triangle', .08, 220); }
+      if (typeof showDroneNotice === 'function') showDroneNotice(e);
       if (typeof renderBoard === 'function') renderBoard(typeof V === 'function' ? V() : shownPlayer);
       await sleep(T(500));
       break;
@@ -7551,9 +7611,12 @@ function showStealNotice(e) {
 function dismissStealNotice() { const el = $('stealNotice'); if (el) { el.className = 'hidden'; el.innerHTML = ''; } }
 function showDroneNotice(r) {
   if (!r) return;
-  const k = (r.k != null) ? r.k : r.cell;
-  const hit = !!(r.result || r.hit);
-  const name = (typeof cellName === 'function' && k != null) ? cellName(k) : String(k);
+  const rows = Array.isArray(r.results) ? r.results : ((r.k != null || r.cell != null) ? [{ k: (r.k != null ? r.k : r.cell), hit: !!(r.result || r.hit) }] : []);
+  const hit = rows.some(x => x && x.hit) || !!(r.result || r.hit);
+  const fmt = row => {
+    const name = (typeof cellName === 'function' && row.k != null) ? cellName(row.k) : String(row.k);
+    return `${name}に、お宝は${row.hit ? '【ある】！' : '【ない】'}`;
+  };
   let el = $('droneNotice');
   if (!el) {
     el = document.createElement('div');
@@ -7561,12 +7624,13 @@ function showDroneNotice(r) {
     document.body.appendChild(el);
   }
   const ico = typeof droneSVG === 'function' ? droneSVG() : '';
-  const msg = r.msg || (`ドローン探知：${name}に、お宝は${hit ? '【ある】！' : '【ない】'}`);
+  const msg = r.msg || ('ドローン探知：' + rows.map(fmt).join(' '));
+  const body = rows.length ? rows.map(fmt).map(s => (typeof esc === 'function' ? esc(s) : s)).join('<br>') : (typeof esc === 'function' ? esc(msg) : msg);
   el.className = 'dronenoticewrap';
   el.innerHTML = `<div class="dronenotice ${hit ? 'hit' : 'miss'}" role="dialog" aria-label="ドローンお宝探知の結果">
     <div class="droneico">${ico}</div>
     <h3>ドローンお宝探知</h3>
-    <p class="dronemsg">${typeof esc === 'function' ? esc(msg) : msg}</p>
+    <p class="dronemsg">${body}</p>
     <p class="dronesub">この結果は自分だけに見えます。飛ばしたマスは全員にわかっています。</p>
     <div class="ovbtns"><button type="button" class="big" onclick="dismissDroneNotice()">わかった</button></div>
   </div>`;
@@ -7761,7 +7825,7 @@ function renderBoard(v) {
       if (pathSet.has(k)) cls.push('path');
       if (mine && G.phase === 'main' && !ui.mode && canMove(G) && k !== p.pos && man(p.pos, k) <= G.moves) cls.push('reach');
       if (mine && ui.mode === 'wing' && G.phase === 'main' && k !== p.pos && typeof wingRange === 'function' && man(p.pos, k) <= wingRange(G)) cls.push('target', 'wingdest');
-      if (mine && ui.mode === 'drone' && G.phase === 'main') cls.push('target', 'dronedest');
+      if (mine && ui.mode === 'drone' && G.phase === 'main') { cls.push('target', 'dronedest'); if (ui.picks.includes(k)) cls.push('picked'); }
       const placeCard = (ui.mode === 'place' || ui.mode === 'setup') && ui.sel != null && (v >= 0 ? G.players[v].hand.find(c => c.id === ui.sel) : null);
       if (mine && ui.mode === 'place' && G.phase === 'main' && placeCard && canPlaceAt(G, G.cur, placeCard.type, k)) cls.push('target');
       if (mine && (ui.mode === 'place' || ui.mode === 'setup') && ui.picks.includes(k)) cls.push('picked');
@@ -8178,7 +8242,12 @@ function renderDetail() {
       btn = `<span class="hintb">👉 光っているマス（最大${n}マス）をクリックして飛ぶ。途中のマスは踏みません</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
     else if (c.type === 'drone' || ui.mode === 'drone') {
-      btn = `<span class="hintb">👉 盤の好きな1マスをクリックして探知（どこでも可）。結果は自分だけに見え、飛ばしたマスは全員にわかります</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+      const need = (typeof DRONE_SCAN === 'number') ? DRONE_SCAN : 3;
+      const n = (ui.picks || []).length;
+      const names = (ui.picks || []).map(cellName).join('、') || 'まだ選んでいません';
+      btn = `<span class="hintb">👉 盤の好きな${need}マスをクリックして選ぶ（離れていても可。もう一度タップで外す）。${n}/${need}：${names}。結果は自分だけに見え、飛ばしたマスは全員にわかります</span>`
+        + `<button class="primary" ${n === need ? '' : 'disabled'} onclick="confirmDronePlay()">この${need}マスを探知</button>`
+        + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
     else if (c.type === 'steal' && !(targetOthers(v).length > 1)) btn = `<span class="hintb">👉 使うと相手の手札がすべて見えます。その中から1枚奪えます</span><button class="primary" onclick="useCard(${c.id})">使う！</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     else if (c.type === 'bisect') btn = `<button class="primary" onclick="useCard(${c.id},'ud')">上下で判定</button><button class="primary" onclick="useCard(${c.id},'lr')">左右で判定</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
@@ -8653,15 +8722,29 @@ async function confirmSetupPlace() {
   const r = await act(() => call('setupPlace', viewer(), id, cells));
   if (r && !r.ok) toast(r.msg, 'bad');
 }
-async function confirmDrone(k) {
+function toggleDroneCell(k) {
   if (!G || ui.mode !== 'drone' || !myTurn() || busy || ui.sel == null) return;
-  const dr = typeof parseDroneDest === 'function' ? parseDroneDest(G, k) : { ok: Number.isInteger(k) && k >= 0 };
-  if (!dr.ok) { toast((dr && dr.msg) || '探知するマスを選んでください', 'bad'); return; }
+  if (!Number.isInteger(k) || k < 0 || k >= N * N) { toast('探知するマスを選んでください', 'bad'); return; }
+  const i = ui.picks.indexOf(k);
+  if (i >= 0) ui.picks.splice(i, 1);
+  else {
+    const need = (typeof DRONE_SCAN === 'number') ? DRONE_SCAN : 3;
+    if (ui.picks.length >= need) { toast(`${need}マスまでです。選んだマスをもう一度タップで外せます`, 'bad'); return; }
+    ui.picks.push(k);
+  }
+  render();
+}
+async function confirmDronePlay() {
+  if (!G || ui.mode !== 'drone' || !myTurn() || busy || ui.sel == null) return;
+  const ks = (ui.picks || []).slice();
+  const dr = typeof parseDroneDest === 'function' ? parseDroneDest(G, ks) : { ok: ks.length === 3 };
+  if (!dr.ok) { toast((dr && dr.msg) || '探知するマスを3つ選んでください', 'bad'); return; }
   const id = ui.sel;
   ui.sel = null; ui.mode = null; ui.picks = []; clearPendingSelect();
-  const r = await act(() => call('playCard', id, dr.k != null ? dr.k : k));
+  const r = await act(() => call('playCard', id, dr.ks || ks));
   if (r && !r.ok) toast(r.msg, 'bad');
 }
+async function confirmDrone(k) { toggleDroneCell(k); }
 async function confirmWing(k) {
   if (!G || ui.mode !== 'wing' || !myTurn() || busy || ui.sel == null) return;
   const wr = typeof parseWingDest === 'function' ? parseWingDest(G, k) : { ok: false, msg: '飛ぶ行き先のマスを選んでください' };
@@ -9052,7 +9135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mine2: '違うマス2か所、または同じマスに2つ、爆弾を仕掛ける。相手がいるマスにも置ける。1枚扱い。掘りが無効になる。食らうと次のターンは1回休み。',
     jack2: '違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。相手がいるマスにも置ける。1枚扱い。掘りが無効になる。',
     radar: '自分と周囲8マスに宝があるか、自分だけにわかる。',
-    drone: '好きな1マスにお宝があるか、自分だけにわかる。飛ばしたマスは公開。結果は非公開。',
+    drone: '好きな3マスにお宝があるか、自分だけにわかる。離れていても可。飛ばしたマスは公開。結果は非公開。',
     bisect: '宝が盤の上下・左右のどちら側か、自分だけにわかる。使うと捨て札にも山札にも戻らない。',
     double: '今いるマスを2回掘ってターン終了。',
     dash: 'このターンの移動が+5。合計8マス。公開。',
@@ -9305,10 +9388,14 @@ function safeNetData(d) {
     const s = JSON.stringify(d);
     if (!s || s.length > NET_MAX_MSG) return null;
     const out = JSON.parse(s, (k, v) => (k === '__proto__' || k === 'constructor' || k === 'prototype') ? undefined : v);
-    // playCard のマス指定（ドローンお宝探知など）は整数の盤インデックスだけ通す
-    if (out && (out.t === 'act' || out.name === 'playCard') && Array.isArray(out.args) && out.args.length >= 2 && typeof out.args[1] === 'number') {
-      const k = out.args[1];
-      if (!Number.isInteger(k) || k < 0 || k > 99) return null;
+    // playCard のマス指定（ドローンお宝探知は3マス、ほかは1マス）は整数の盤インデックスだけ通す
+    if (out && (out.t === 'act' || out.name === 'playCard') && Array.isArray(out.args) && out.args.length >= 2) {
+      const a = out.args[1];
+      const okCell = k => Number.isInteger(k) && k >= 0 && k <= 99;
+      if (typeof a === 'number') { if (!okCell(a)) return null; }
+      else if (Array.isArray(a) && a.length && a.every(x => typeof x === 'number')) {
+        if (a.length !== 3 || !a.every(okCell) || new Set(a).size !== a.length) return null;
+      }
     }
     return out;
   } catch (e) { return null; }
