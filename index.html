@@ -823,7 +823,13 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .stoneslam svg{width:100%;height:100%;display:block;overflow:visible}
 .shielddome{position:absolute;pointer-events:none;z-index:6;border-radius:50%;border:3px solid #67e8f9;background:radial-gradient(circle at 50% 40%, #ffffffaa 0%, #67e8f966 35%, #0891b244 70%, #0e749000 100%);box-shadow:0 0 22px #22d3ee, inset 0 0 18px #a5f3fc}
 .shielddome.dig{border-color:#fcd34d;background:radial-gradient(circle at 50% 40%, #ffffffaa 0%, #fde68a77 35%, #f59e0b44 70%, #b4530900 100%);box-shadow:0 0 22px #fbbf24, inset 0 0 18px #fef3c7}
-.stoneslam.stoneonto{filter:drop-shadow(0 6px 4px #000c)}
+.stoneonto-dim{position:absolute;inset:0;background:#000000b8;pointer-events:none;animation:stoneonto-dimin .25s ease-out both}
+@keyframes stoneonto-dimin{from{opacity:0}to{opacity:1}}
+.char.stone-hit{z-index:60 !important;filter:drop-shadow(0 0 10px #fde68a) drop-shadow(0 0 4px #fff)}
+.char.stoned .ch-stone{width:40px;height:26px;bottom:58%;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 2px 3px #000c)}
+.char.stoned .ch-stone::after{content:'漬物石';position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;font-size:10px;font-weight:900;line-height:1;white-space:nowrap;color:#1c1917;background:#fde68a;border:1.5px solid #78350f;border-radius:6px;padding:1px 3px;box-shadow:0 1px 3px #000a}
+.bigtext.stoneontofx.hold{z-index:5}
+.stoneslam.stoneonto{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px #fde68a) drop-shadow(0 8px 5px #000)}
 .bigtext.stoneontofx{color:#fff;font-size:clamp(22px,6.4vw,52px);line-height:1.25;padding:.2em .5em;border-radius:18px;background:#1c1917ee;border:4px solid #f5f5f4;box-shadow:0 0 34px #000,0 7px 0 #57534e;text-shadow:0 3px 0 #000,0 0 14px #d6d3d1;max-width:92vw;text-align:center}
 .bigtext.stoneontofx .bt-sub{color:#fde68a;font-size:.72em}
 .bigtext.stoneblockfx{color:#fff;font-size:clamp(26px,7.5vw,60px);padding:.18em .45em;border-radius:18px;background:#1c1917dd;border:3px solid #e7e5e4;box-shadow:0 0 30px #000,0 6px 0 #44403c;text-shadow:0 3px 0 #000,0 0 14px #a8a29e;max-width:92vw}
@@ -6354,6 +6360,13 @@ function bigText(text, cls = '', dur = 1300, opt = {}) {
   fitBigText(d, 1.25);
   return anim(d, [{ transform: 'translate(-50%,-50%) scale(.2) rotate(-12deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.25) rotate(3deg)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-50%) scale(1) rotate(0)', opacity: 1, offset: .75 }, { transform: 'translate(-50%,-50%) scale(1.6)', opacity: 0 }], dur).then(() => d.remove());
 }
+// T-109b: 大きく出したまま保持し、最後だけ素早く消すバナー（キューを止めて待つ）
+async function bigTextHold(html, cls, hold = 1700) {
+  const d = spawn($('bigfx'), 'bigtext ' + cls + ' hold', html, null, null);
+  fitBigText(d, 1.25);
+  await anim(d, [{ transform: 'translate(-50%,-50%) scale(.2) rotate(-12deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.25) rotate(3deg)', opacity: 1, offset: .18 }, { transform: 'translate(-50%,-50%) scale(1) rotate(0)', opacity: 1, offset: .3 }, { transform: 'translate(-50%,-50%) scale(1) rotate(0)', opacity: 1, offset: .92 }, { transform: 'translate(-50%,-50%) scale(1.15)', opacity: 0 }], hold);
+  d.remove();
+}
 async function bigCard(type, who) {
   const d = CARD_DEFS[type];
   const el = spawn($('bigfx'), 'bigcard ' + d.cat, `<div class="bc-who">${esc(G.players[who].name)}が使用！</div><div class="bc-icon">${cardIcon(type)}</div><div class="bc-name">${esc(d.name)}</div><div class="bc-desc">${formatCardDesc(d.desc)}</div>`, null, null);
@@ -6365,6 +6378,7 @@ async function bigCard(type, who) {
     { transform: 'translate(-50%,-120%) perspective(800px) rotateX(40deg) scale(.4)', opacity: 0 }], 1350);
   burst(window.innerWidth / 2, window.innerHeight * .45, 18, ['#fde68a', '#fff', '#f59e0b'], { layer: $('bigfx'), spread: 160, up: 160, size: 7, dur: 900 });
   await sleep(T(1000)); a.then(() => el.remove());
+  await sleep(T(380)); // T-109b: カードが消えきるまで次の演出を待たせ、石が落ちる様子が隠れないようにする
 }
 function dirt(k, n = 10, scale = 1) { const r = cellRect(k); burst(r.cx, r.y + r.h * .75, n, ['#8b5a2b', '#6b4423', '#a0703a', '#c9a26a', '#5a3a1a'], { spread: r.w * .9 * scale, up: r.h * 1.3 * scale, size: Math.max(4, r.w * .14) }); }
 function treasureRevealPending() {
@@ -6501,7 +6515,16 @@ async function runFx(e) {
       if (e.turn != null) fxShownTurn = e.turn;
       if (/引き分け/.test(e.text)) fxShownOver = true;
       renderInfo(V()); syncChars();
-      if (turn) await sleep(T(450)); else await sleep(T(110));
+      if (turn) {
+        await sleep(T(450));
+        // T-109b: 相手に漬物石を乗せられたまま自分の番が始まったら、はっきり知らせる
+        const tv = (typeof fxViewer === 'function') ? fxViewer() : -1;
+        if (G && tv >= 0 && G.phase !== 'over' && G.cur === tv && G.players[tv] && !G.players[tv].out && typeof stoned === 'function' && stoned(G, tv)) { // 自分の画面だけなので、自分で使った漬物石でも知らせてよい
+          const tc = charCenter(tv);
+          pop(tc.x, tc.r.y - 6, '🪨 漬物石！', 'stone');
+          await bigTextHold('🪨 漬物石が乗っている！<br><span class="bt-sub">この番の移動は1マスまで</span>', 'stoneontofx stoneturn', 1500);
+        }
+      } else await sleep(T(110));
       break;
     }
     case 'step': await moveChar(e.who, e.to, T(260)); break;
@@ -6773,32 +6796,44 @@ async function runFx(e) {
     case 'stone': {
       // T-109: 相手に漬物石を乗せたときは、大きな石が乗せた人から飛んで相手の駒にドスンと落ちる（公開）
       if (e.onOther) {
+        // T-109b: カード表示などが残っていれば消えるのを待ってから始める
+        for (let w = 0; w < 12 && document.querySelector('#bigfx .bigcard'); w++) await sleep(T(60));
+        document.querySelectorAll('#bigfx .bigcard').forEach(x => x.remove());
         const c = charCenter(e.who), r = c.r;
         const from = e.by != null && G.players[e.by] ? charCenter(e.by) : { x: c.x, y: c.y - r.h * 3 };
         const stone = typeof stoneSVG === 'function' ? stoneSVG() : '🪨';
-        const drop = spawn(fxLayer(), 'stoneslam stoneonto', stone, from.x, from.y - r.h * .3, { width: r.w * 1.6 + 'px', height: r.h * 1.35 + 'px' });
-        drop.style.zIndex = 45;
-        const dx = c.x - from.x, dy = (c.y - r.h * .15) - (from.y - r.h * .3);
-        const arc = Math.max(r.h * 1.6, Math.hypot(dx, dy) * .35);
-        beep(220, .18, 'triangle', .08, 420);
+        const meV = (typeof fxViewer === 'function') ? fxViewer() : -1;
+        const dim = spawn(fxLayer(), 'stoneonto-dim', '', null, null); dim.style.zIndex = 0; // 盤と駒の後ろを暗くして、石と駒を目立たせる
+        const drop = spawn(fxLayer(), 'stoneslam stoneonto', stone, from.x, from.y - r.h * 2.2, { width: r.w * 2.1 + 'px', height: r.h * 1.8 + 'px' });
+        drop.style.zIndex = 70;
+        const dx = c.x - from.x, landY = c.y - r.h * .35, dy = landY - (from.y - r.h * 2.2);
+        // 大きく持ち上げてから、相手の駒の上へドスンと落とす
+        beep(200, .25, 'triangle', .09, 520);
         await anim(drop, [
-          { transform: 'translate(-50%,-50%) scale(.6) rotate(-20deg)', opacity: .9 },
-          { transform: `translate(calc(-50% + ${dx * .5}px), calc(-50% + ${dy * .5 - arc}px)) scale(1.25) rotate(160deg)`, opacity: 1, offset: .55 },
-          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.15, .85) rotate(360deg)`, opacity: 1 }
-        ], 620, { easing: 'cubic-bezier(.4,.1,.8,.6)' });
+          { transform: 'translate(-50%,-50%) scale(.5) rotate(-25deg)', opacity: 0 },
+          { transform: 'translate(-50%,-50%) scale(1.35) rotate(0deg)', opacity: 1, offset: .35 },
+          { transform: 'translate(-50%,-50%) scale(1.2) rotate(12deg)', opacity: 1, offset: .6 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.15, .85) rotate(0deg)`, opacity: 1 }
+        ], 900, { easing: 'cubic-bezier(.45,0,.85,.5)' });
         // 重い石が落ちるドスッ
-        beep(70, .35, 'sine', .28, 32); beep(140, .14, 'square', .1, 60); setTimeout(() => beep(48, .4, 'sine', .2, 28), T(70)); setTimeout(() => beep(110, .1, 'sawtooth', .06, 55), T(40));
+        beep(70, .4, 'sine', .32, 30); beep(140, .16, 'square', .12, 60); setTimeout(() => beep(46, .45, 'sine', .24, 26), T(70)); setTimeout(() => beep(110, .12, 'sawtooth', .08, 50), T(40));
         shake(true); flash('#78716c99', 380);
-        for (let i = 0; i < 3; i++) setTimeout(() => ring(c.x, r.cy + r.h * .25, r.w * (3.2 + i * 1.5), i === 1 ? '#f5f5f4' : '#a8a29e', 800), T(i * 110));
-        burst(c.x, r.cy + r.h * .3, 22, ['#a8a29e', '#d6d3d1', '#78716c', '#e7e5e4', '#8b5a2b'], { spread: r.w * 2.4, up: r.h * 1.0, size: 8, dur: 850 });
+        for (let i = 0; i < 3; i++) setTimeout(() => ring(c.x, r.cy + r.h * .25, r.w * (3.4 + i * 1.6), i === 1 ? '#f5f5f4' : '#a8a29e', 850), T(i * 110));
+        burst(c.x, r.cy + r.h * .3, 26, ['#a8a29e', '#d6d3d1', '#78716c', '#e7e5e4', '#8b5a2b'], { spread: r.w * 2.6, up: r.h * 1.1, size: 8, dur: 900 });
         const cel = $('char' + e.who);
-        if (cel && cel.querySelector('.ch-body')) cel.querySelector('.ch-body').animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(12%) scale(1.14,.8)', offset: .3 }, { transform: 'translateY(-2%) scale(.97,1.04)', offset: .65 }, { transform: 'translateY(0) scale(1)' }], { duration: T(520) });
+        if (cel) cel.classList.add('stone-hit');
+        if (cel && cel.querySelector('.ch-body')) cel.querySelector('.ch-body').animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(14%) scale(1.16,.78)', offset: .3 }, { transform: 'translateY(-2%) scale(.97,1.04)', offset: .65 }, { transform: 'translateY(0) scale(1)' }], { duration: T(560) });
         syncChars();
-        pop(c.x, c.y - 10, '🪨 ドスン！', 'stone');
-        anim(drop, [{ transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.15, .85)`, opacity: 1 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 1, offset: .3 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 0 }], 1500).then(() => drop.remove());
+        pop(c.x, r.y - 6, '🪨 ドスン！', 'stone');
         const byName = e.by != null && G.players[e.by] ? esc(G.players[e.by].name) : '相手';
         const tgtName = esc(G.players[e.who].name);
-        await bigText(`🪨 ${byName}が${tgtName}に漬物石を乗せた！<br><span class="bt-sub">移動1マス＆1回飛ばない</span>`, 'stoneontofx', 1150, { html: true });
+        const head = e.who === meV ? `🪨 ${tgtName}に漬物石を乗せられた！` : `🪨 ${byName}が${tgtName}に漬物石を乗せた！`;
+        const sub = e.who === meV ? `${byName}が乗せた・移動1マスまで＆1回飛ばない` : '移動1マスまで＆1回飛ばない';
+        // バナーは約1.7秒しっかり見せ、キューを止めて次の CPU の行動に上書きされないようにする
+        await bigTextHold(`${head}<br><span class="bt-sub">${sub}</span>`, 'stoneontofx', 1700);
+        anim(drop, [{ transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 1 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 0 }], 400).then(() => drop.remove());
+        anim(dim, [{ opacity: 1 }, { opacity: 0 }], 400).then(() => dim.remove());
+        if (cel) setTimeout(() => cel.classList.remove('stone-hit'), T(600));
         break;
       }
       const c = charCenter(e.who), r = c.r;
