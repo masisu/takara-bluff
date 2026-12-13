@@ -823,6 +823,9 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .stoneslam svg{width:100%;height:100%;display:block;overflow:visible}
 .shielddome{position:absolute;pointer-events:none;z-index:6;border-radius:50%;border:3px solid #67e8f9;background:radial-gradient(circle at 50% 40%, #ffffffaa 0%, #67e8f966 35%, #0891b244 70%, #0e749000 100%);box-shadow:0 0 22px #22d3ee, inset 0 0 18px #a5f3fc}
 .shielddome.dig{border-color:#fcd34d;background:radial-gradient(circle at 50% 40%, #ffffffaa 0%, #fde68a77 35%, #f59e0b44 70%, #b4530900 100%);box-shadow:0 0 22px #fbbf24, inset 0 0 18px #fef3c7}
+.stoneslam.stoneonto{filter:drop-shadow(0 6px 4px #000c)}
+.bigtext.stoneontofx{color:#fff;font-size:clamp(22px,6.4vw,52px);line-height:1.25;padding:.2em .5em;border-radius:18px;background:#1c1917ee;border:4px solid #f5f5f4;box-shadow:0 0 34px #000,0 7px 0 #57534e;text-shadow:0 3px 0 #000,0 0 14px #d6d3d1;max-width:92vw;text-align:center}
+.bigtext.stoneontofx .bt-sub{color:#fde68a;font-size:.72em}
 .bigtext.stoneblockfx{color:#fff;font-size:clamp(26px,7.5vw,60px);padding:.18em .45em;border-radius:18px;background:#1c1917dd;border:3px solid #e7e5e4;box-shadow:0 0 30px #000,0 6px 0 #44403c;text-shadow:0 3px 0 #000,0 0 14px #a8a29e;max-width:92vw}
 .bigtext.shieldblockfx{color:#fff;font-size:clamp(26px,7.5vw,60px);padding:.18em .45em;border-radius:18px;background:#083344dd;border:3px solid #a5f3fc;box-shadow:0 0 34px #22d3ee,0 6px 0 #155e75;text-shadow:0 3px 0 #083344,0 0 16px #67e8f9;max-width:92vw}
 .bigtext .bt-sub{display:inline-block;font-size:.62em;margin-top:.1em;color:#fef08a}
@@ -1611,7 +1614,7 @@ function newGame(opts = {}) {
   G.firstPlayer = Number.isInteger(opts.firstPlayer) && opts.firstPlayer >= 0 && opts.firstPlayer < n ? opts.firstPlayer : Math.floor(rng() * n) % n;
   return G;
 }
-function log(G, text, vis = 'all') { useGame(G); G.log.push({ turn: G.turn, text, vis }); if (G.fx) G.fx.push({ kind: 'log', text, vis }); }
+function log(G, text, vis = 'all') { useGame(G); G.log.push({ turn: G.turn, text, vis }); if (G.fx) G.fx.push({ kind: 'log', text, vis, turn: G.turn }); } // T-108
 function fx(G, kind, data = {}, vis = 'all') { useGame(G); G.fx.push(Object.assign({ kind, vis }, data)); }
 function pubEvent(G, e) { useGame(G); e.turn = G.turn; G.events.push(e); }
 function draw(G, i) { useGame(G);
@@ -2475,8 +2478,8 @@ function beginTurn(G) { useGame(G);
   }
   if (p.skip > 0) {
     p.skip--; G.phase = 'skip';
-    const left = p.skip > 0 ? `（残り${p.skip}回）` : '';
-    log(G, `💣 ${p.name}は1回休み` + left); fx(G, 'skip', { who: G.cur });
+    const left = p.skip > 0 ? `（あと${p.skip}回休み）` : '';
+    log(G, (p.skip > 0 ? `💤 ${p.name}は休み` : `💣 ${p.name}は1回休み`) + left); fx(G, 'skip', { who: G.cur, left: p.skip });
     pubEvent(G, { type: 'turn', player: G.cur, path: [p.pos], hidden: 0 });
     G.cur = nextIndex(G, G.cur); return beginTurn(G);
   }
@@ -3824,14 +3827,14 @@ function bombStop(G, t, kind) { useGame(G);
 function finishAction(G) { useGame(G);
   if (!G.forceEnd || G.phase === 'over') { G.forceEnd = null; return; }
   const kind = G.forceEnd; G.forceEnd = null;
-  fx(G, 'bombEnd', { who: G.cur, trap: kind });
-  log(G, `${kind === 'mine' ? '💣 爆弾' : '🧨 地雷'}！${G.players[G.cur].name}のこのターンは終了＋次のターン休み`);
+  fx(G, 'bombEnd', { who: G.cur, trap: kind, skip: G.players[G.cur].skip || 0 });
+  log(G, `${kind === 'mine' ? '💣 爆弾' : '🧨 地雷'}！${G.players[G.cur].name}のこのターンは終了＋次のターン${Math.max(1, G.players[G.cur].skip || 0)}回休み`);
   G.phase = 'afterDig'; endTurn(G);
 }
 function applyTrap(G, type, t, depth = 0) { useGame(G);
   const p = G.players[t];
   if (type === 'bomb') {
-    p.skip = (p.skip || 0) + 1; fx(G, 'bomb', { who: t }); log(G, `🧨 ドカン！${p.name}は次のターン${p.skip}回休み`);
+    p.skip = (p.skip || 0) + 1; fx(G, 'bomb', { who: t, skip: p.skip }); log(G, `🧨 ドカン！${p.name}は次のターン${p.skip}回休み`);
     bombStop(G, t, 'bomb');
     return true;
   } else if (type === 'spring') {
@@ -3844,7 +3847,7 @@ function applyTrap(G, type, t, depth = 0) { useGame(G);
     log(G, `🕳️ 落とし穴は${p.name}には効果がなかった`);
     return false;
   } else if (type === 'mine') {
-    p.skip = (p.skip || 0) + 1; fx(G, 'bomb', { who: t, mine: true }); log(G, `💣 ドドーン！爆弾が爆発！${p.name}は次のターン${p.skip}回休み`);
+    p.skip = (p.skip || 0) + 1; fx(G, 'bomb', { who: t, mine: true, skip: p.skip }); log(G, `💣 ドドーン！爆弾が爆発！${p.name}は次のターン${p.skip}回休み`);
     bombStop(G, t, 'mine');
     return true;
   } else if (type === 'jack') {
@@ -5021,6 +5024,7 @@ if (typeof module !== 'undefined') {
 /* ---- src/ui/01-core.js ---- */
 /* ui: shared state, escaping, names, icons */
 // ===== UI =====
+let fxPlaying = false, fxShownTurn = null, fxShownOver = false, fxShownBaseTurn = null; // T-108: 演出再生中に表示している手番
 let G = null, shownPlayer = -1, busy = false, ui = { sel: null, mode: null, picks: [] }, revealBoard = false, fxIdx = 0, dispPos = [0, 0], dogEl = null, playN = 2, playBoardN = 10, playHideMode = false, winFxDone = false;
 try { const _bn = localStorage.getItem('tdBoardN'); if (_bn === '6' || _bn === '8' || _bn === '10') playBoardN = +_bn; } catch (e) {}
 try { playHideMode = localStorage.getItem('tdHideMode') === '1'; } catch (e) {}
@@ -6229,13 +6233,26 @@ function syncChars() {
     const digMul = el.querySelector('.ch-digsh .ch-shmul');
     if (digMul) { digMul.textContent = digN >= 2 ? ('×' + digN) : ''; digMul.hidden = digN < 2; }
     el.classList.toggle('stoned', (typeof stoned === 'function' ? stoned(G, i) : !!(G.players[i].stoneOn || (G.players[i].stoneUntil || -1) >= G.turn)) && G.phase !== 'over' && ((typeof viewer === 'function' ? viewer() === i : false) || (typeof knownStoned === 'function' && knownStoned(G, i))));
-    el.classList.toggle('spinning', (typeof beigomaActive === 'function' ? beigomaActive(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn)) && G.phase !== 'over'); // T-97: 発動中はずっと回る
-    el.classList.toggle('beigoma', (typeof beigomaActive === 'function' ? beigomaActive(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn)) && G.phase !== 'over'); // T-97: 発動中は全員に見える
+    el.classList.toggle('spinning', (typeof beigomaSpinShown === 'function' ? beigomaSpinShown(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn && G.phase !== 'over'))); // T-97: 発動中はずっと回る
+    el.classList.toggle('beigoma', (typeof beigomaSpinShown === 'function' ? beigomaSpinShown(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn && G.phase !== 'over'))); // T-97: 発動中は全員に見える
 
   }
   updateQBadges();
 }
 const walkTimers = [0, 0];
+
+// T-108: 演出の再生中はエンジンが先に進んでいることがあるので、表示中の手番で人間独楽の回転を判定する
+function beigomaSpinShown(G, i) {
+  if (!G || !G.players[i]) return false;
+  const until = G.players[i].beigomaUntil || -1;
+  if (typeof fxPlaying !== 'undefined' && fxPlaying) {
+    if (fxShownOver) return false;
+    const t = fxShownTurn != null ? fxShownTurn : (fxShownBaseTurn != null ? fxShownBaseTurn : G.turn);
+    return until >= t;
+  }
+  return until >= G.turn && G.phase !== 'over';
+}
+function beigomaShownTurn(G) { return (typeof fxPlaying !== 'undefined' && fxPlaying && fxShownTurn != null) ? fxShownTurn : G.turn; }
 
 /* ---- src/ui/03-fx.js ---- */
 /* ui: animations, FX, sound stings */
@@ -6457,12 +6474,17 @@ let stealDroneEl = null; // 強奪のドローン（カードを選ぶ間、相�
 // ---------- 演出の再生 ----------
 async function playFx() {
   const v = fxViewer();
+  fxPlaying = true; fxShownTurn = fxShownBaseTurn; fxShownOver = false; // T-108: 前回の表示の手番から始める
+  try { await playFxQueue(v); } finally { fxPlaying = false; fxShownTurn = null; fxShownOver = false; }
+}
+async function playFxQueue(v) {
   while (G && fxIdx < G.fx.length) {
     const e = G.fx[fxIdx++];
     if (!visSee(e.vis, v)) continue;
     try { await runFx(e); } catch (err) { console.error(err); }
+    if (fxShownTurn != null) fxShownBaseTurn = fxShownTurn;
   }
-  if (G) { dispPos = G.players.map(p => p.pos); syncChars(); }
+  if (G) { dispPos = G.players.map(p => p.pos); fxShownTurn = G.turn; fxShownBaseTurn = G.turn; syncChars(); }
   // 勝利用に moleDone/dogDone が省略されても、ルート予告とスプライトを残さない
   if (typeof clearRoutePreview === 'function') clearRoutePreview(true);
   else if (ui) ui.dogTrail = null;
@@ -6475,7 +6497,11 @@ async function runFx(e) {
       const generic = e.text.startsWith('❓'), priv = e.vis !== 'all' && !generic;
       toast(turn ? e.text.replace(/―/g, '').trim() : (priv ? '🔒 ' : '') + e.text, turn ? 'turn' : priv ? 'priv' : generic ? 'opp' : e.text.startsWith('⚠️') ? 'warn' : '');
       if (typeof renderLog === 'function') renderLog(V());
-      if (turn) { renderInfo(V()); syncChars(); await sleep(T(450)); } else await sleep(T(110));
+      // T-108: 再生中の手番を覚えて、人間独楽の回転を「表示上の」手番で止める
+      if (e.turn != null) fxShownTurn = e.turn;
+      if (/引き分け/.test(e.text)) fxShownOver = true;
+      renderInfo(V()); syncChars();
+      if (turn) await sleep(T(450)); else await sleep(T(110));
       break;
     }
     case 'step': await moveChar(e.who, e.to, T(260)); break;
@@ -6510,7 +6536,7 @@ async function runFx(e) {
       pop(oc.x, oc.y - 10, e.sameCell ? '🌀 人間独楽！同じマス' : '🌀 人間独楽！', 'gold');
       flash('#fde68a88', 400);
       await sleep(T(700));
-      if (owner && !((typeof beigomaActive === 'function' ? beigomaActive(G, e.who) : ((G.players[e.who].beigomaUntil || -1) >= G.turn)) && G.phase !== 'over')) owner.classList.remove('spinning'); // T-97: 発動中は回し続ける
+      if (owner && !(typeof beigomaSpinShown === 'function' ? beigomaSpinShown(G, e.who) : ((typeof beigomaActive === 'function' ? beigomaActive(G, e.who) : ((G.players[e.who].beigomaUntil || -1) >= G.turn)) && G.phase !== 'over'))) owner.classList.remove('spinning'); // T-108 // T-97: 発動中は回し続ける
       for (const victim of victims) victim.classList.add('tumbling');
       await sleep(T(80));
       break;
@@ -6745,6 +6771,36 @@ async function runFx(e) {
       break;
     }
     case 'stone': {
+      // T-109: 相手に漬物石を乗せたときは、大きな石が乗せた人から飛んで相手の駒にドスンと落ちる（公開）
+      if (e.onOther) {
+        const c = charCenter(e.who), r = c.r;
+        const from = e.by != null && G.players[e.by] ? charCenter(e.by) : { x: c.x, y: c.y - r.h * 3 };
+        const stone = typeof stoneSVG === 'function' ? stoneSVG() : '🪨';
+        const drop = spawn(fxLayer(), 'stoneslam stoneonto', stone, from.x, from.y - r.h * .3, { width: r.w * 1.6 + 'px', height: r.h * 1.35 + 'px' });
+        drop.style.zIndex = 45;
+        const dx = c.x - from.x, dy = (c.y - r.h * .15) - (from.y - r.h * .3);
+        const arc = Math.max(r.h * 1.6, Math.hypot(dx, dy) * .35);
+        beep(220, .18, 'triangle', .08, 420);
+        await anim(drop, [
+          { transform: 'translate(-50%,-50%) scale(.6) rotate(-20deg)', opacity: .9 },
+          { transform: `translate(calc(-50% + ${dx * .5}px), calc(-50% + ${dy * .5 - arc}px)) scale(1.25) rotate(160deg)`, opacity: 1, offset: .55 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.15, .85) rotate(360deg)`, opacity: 1 }
+        ], 620, { easing: 'cubic-bezier(.4,.1,.8,.6)' });
+        // 重い石が落ちるドスッ
+        beep(70, .35, 'sine', .28, 32); beep(140, .14, 'square', .1, 60); setTimeout(() => beep(48, .4, 'sine', .2, 28), T(70)); setTimeout(() => beep(110, .1, 'sawtooth', .06, 55), T(40));
+        shake(true); flash('#78716c99', 380);
+        for (let i = 0; i < 3; i++) setTimeout(() => ring(c.x, r.cy + r.h * .25, r.w * (3.2 + i * 1.5), i === 1 ? '#f5f5f4' : '#a8a29e', 800), T(i * 110));
+        burst(c.x, r.cy + r.h * .3, 22, ['#a8a29e', '#d6d3d1', '#78716c', '#e7e5e4', '#8b5a2b'], { spread: r.w * 2.4, up: r.h * 1.0, size: 8, dur: 850 });
+        const cel = $('char' + e.who);
+        if (cel && cel.querySelector('.ch-body')) cel.querySelector('.ch-body').animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(12%) scale(1.14,.8)', offset: .3 }, { transform: 'translateY(-2%) scale(.97,1.04)', offset: .65 }, { transform: 'translateY(0) scale(1)' }], { duration: T(520) });
+        syncChars();
+        pop(c.x, c.y - 10, '🪨 ドスン！', 'stone');
+        anim(drop, [{ transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.15, .85)`, opacity: 1 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 1, offset: .3 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 0 }], 1500).then(() => drop.remove());
+        const byName = e.by != null && G.players[e.by] ? esc(G.players[e.by].name) : '相手';
+        const tgtName = esc(G.players[e.who].name);
+        await bigText(`🪨 ${byName}が${tgtName}に漬物石を乗せた！<br><span class="bt-sub">移動1マス＆1回飛ばない</span>`, 'stoneontofx', 1150, { html: true });
+        break;
+      }
       const c = charCenter(e.who), r = c.r;
       flash('#78716c88', 500);
       ring(r.cx, r.y + r.h * .2, r.w * 3.2, '#a8a29e', 700);
@@ -6846,6 +6902,7 @@ async function runFx(e) {
       pop(r.cx, r.y - 6, `💎 ${e.n}/3！`, 'gold'); await sleep(T(700)); break;
     }
     case 'win': {
+      fxShownOver = true; syncChars(); // T-108
       if (e.k != null && e.k >= 0) markDug(e.k);
       const r = (e.k != null && e.k >= 0) ? cellRect(e.k) : { cx: window.innerWidth / 2, cy: window.innerHeight * 0.3, w: 48, h: 48, y: window.innerHeight * 0.25 };
       fanfare(); setTimeout(fanfare, 500);
@@ -6923,7 +6980,7 @@ async function runFx(e) {
       ring(r.cx, r.cy, r.w * 7, '#f97316', 800); ring(r.cx, r.cy, r.w * 4, '#fde047', 600);
       burst(r.cx, r.cy, 36, ['#f97316', '#ef4444', '#facc15', '#78716c', '#1c1917'], { spread: r.w * 3, up: r.h * 3, size: 9, dur: 1000 });
       const el = $('char' + e.who); el.classList.add('charred'); setTimeout(() => el.classList.remove('charred'), T(1600));
-      await sleep(T(700)); pop(c.x, c.y - 10, '💫 1回休み！', 'red'); await sleep(T(500)); break;
+      await sleep(T(700)); pop(c.x, c.y - 10, `💫 ${Math.max(1, e.skip || 1)}回休み！`, 'red'); await sleep(T(500)); break;
     }
     case 'pit': {
       const c = charCenter(e.who), r = c.r, el = $('char' + e.who);
@@ -7072,10 +7129,10 @@ async function runFx(e) {
     }
     case 'bombEnd': {
       const mine = fxViewer() === e.who;
-      toast(`${e.trap === 'mine' ? '💣 爆弾' : '🧨 地雷'}！${mine ? 'このターンは終了＋次のターン休み' : G.players[e.who].name + 'のターンは終了＋次のターン休み'}`, 'warn');
-      await bigText(mine ? '💥 ターン終了＋次は休み' : `💥 ${G.players[e.who].name}のターン終了`, 'red', 1300); break;
+      toast(`${e.trap === 'mine' ? '💣 爆弾' : '🧨 地雷'}！${mine ? 'このターンは終了＋次のターン' + Math.max(1, e.skip || 1) + '回休み' : G.players[e.who].name + 'のターンは終了＋次のターン' + Math.max(1, e.skip || 1) + '回休み'}`, 'warn');
+      await bigText(mine ? `💥 ターン終了＋次は${Math.max(1, e.skip || 1)}回休み` : `💥 ${G.players[e.who].name}のターン終了`, 'red', 1300); break;
     }
-    case 'skip': { const c = charCenter(e.who); pop(c.x, c.y - 10, '💤 1回休み…', 'gray'); await sleep(T(900)); break; }
+    case 'skip': { const c = charCenter(e.who); pop(c.x, c.y - 10, e.left > 0 ? `💤 休み…（あと${e.left}回休み）` : '💤 1回休み…', 'gray'); await sleep(T(900)); break; }
     case 'dogRun': {
       const path = (e.path && e.path.length) ? e.path : [dispPos[e.who], e.k];
       // 罠マスは到着するまで dogstop で色を付けない（ルート全体は予定どおり見せる）
@@ -8008,7 +8065,7 @@ function renderInfo(v) {
     const stn = stOn ? `<span class="badge stn">${decorateIcons('🪨')}漬物石中（${stLab}）</span>` : '';
     const bgl = typeof buffLabel === 'function' ? buffLabel(G, p.beigomaUntil) : '次の自分の番の前まで';
     const bgm = bgOn ? `<span class="badge bgm">${decorateIcons('🌀人間独楽')}中（${bgl}）</span>` : '';
-    const sk = p.skip > 0 ? `<span class="badge sk">💥次ターン休み${p.skip > 1 ? '×' + p.skip : ''}</span>` : '';
+    const sk = p.skip > 0 ? `<span class="badge sk">💥次ターン${p.skip}回休み</span>` : '';
     const turn = G.phase !== 'setup' && G.phase !== 'hide' && G.phase !== 'over' && G.cur === i && !p.out ? ' turnnow' : '';
     const qn = qCount(i); const qb = qn ? `<span class="badge qb">❓×${qn} このターンのアイテム</span>` : '';
     let hideb = '';
