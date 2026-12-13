@@ -57,6 +57,10 @@ main{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12
 .tc{display:none}
 #tprogHud{position:absolute;z-index:55;pointer-events:none;transform:translate(calc(-50% + var(--prog-dx,0px)),calc(-100% - 2px));visibility:hidden}
 #tprogHud.show{visibility:visible}
+/* T-111: 最上段では n/3 バッジをマスの上ではなく下側に出す */
+#tprogHud.below{transform:translate(calc(-50% + var(--prog-dx,0px)),2px)}
+.cell.toprow > .hidecount,.cell.toprow .hidestack{transform:translate(calc(-50% + var(--prog-dx,0px)),2px);top:100%}
+.pop.below{ }
 .tprog{display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;filter:drop-shadow(0 2px 4px #000c)}
 .tprog .tfrac{font-size:clamp(13px,3.7vw,18px);font-weight:900;line-height:1;color:#fff;background:linear-gradient(#f59e0b,#9a3412);border:2px solid #fffef0;border-radius:999px;padding:2px 7px 3px;text-shadow:0 1px 0 #431407,0 0 4px #000a,-1px -1px 0 #7c2d12,1px 1px 0 #7c2d12;box-shadow:0 0 0 2px #431407,0 0 0 4px #fde68acc,0 3px 8px #000c;letter-spacing:.02em;white-space:nowrap}
 .tprog .tpips{display:flex;gap:3px}
@@ -1030,7 +1034,7 @@ const CARD_DEFS = {
   dog:     { name: 'ここ掘れワンワン', cat: 'special', slot: 2, icon: '🐶', desc: '【手札の枠2】選んだマスまで道をなぞるか、曲がり角をクリックして歩かせ、1回掘らせる。道中の👣踏む罠に足を取られると失敗し、カードは捨て札へ行く。成功するとターン終了。失敗してもターンは終わらず、残りの移動と掘りができる。ルートは歩き始めてから公開される。' },
   mole:    { name: 'モグラ', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】選んだマスまで道をなぞって掘り進み、1回掘る。道中（出発マスと終点を除く）の⛏️掘る罠に引っかかると失敗する。道中の👣踏む罠には引っかからず、罠はそのまま残る。成功するとターン終了。ルートは動き始めてから公開される。' },
   sneak:  { name: 'こっそり掘り', cat: 'action', slot: 2, icon: '🤫', desc: '【手札の枠2】今いるマスをすぐにふつうの掘りで掘る。掘ったことも結果も相手には見えない（罠を仕掛けたときと同じ見え方）。2/3から3/3の勝ちは全員に公開。あとからふつうに掘ると本当の回数が公開される。' },
-  beigoma:{ name: '人間独楽', cat: 'defense', slot: 2, icon: '', desc: '【手札の枠2】次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。弾き飛ばされた相手は次のターン1回休み。ワンワン・モグラは弾き飛ばさない。使ったことは公開され、発動中は駒がずっと回り続けて全員にわかる。捨て札へ行く。' },
+  beigoma:{ name: '人間独楽', cat: 'defense', slot: 2, icon: '', desc: '【手札の枠2】次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。弾き飛ばされた相手は次のターン1回休み。ワンワン・モグラは弾き飛ばさない。体当たりで入ってきた相手は、体当たりで飛ばされれば体当たりが勝つ。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。使ったことは公開され、発動中は駒がずっと回り続けて全員にわかる。捨て札へ行く。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。範囲に宝があれば宝のマスへ移動する。掘った中で罠を食らったときは移動しない（シールドで防いだ場合は移動する）。着地したマスの👣踏む罠だけが発動する。' },
   typhoon: { name: '台風', cat: 'attack', icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
 
@@ -2393,7 +2397,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
     if (path.length > G.moves) path = path.slice(0, G.moves);
     // 自分のお宝のマスで止まって掘らないよう、終点が自分の宝なら一つ手前
     if (path.length && path[path.length - 1] === own && path.length > 1) path = path.slice(0, -1);
-    if (maybeBeigomaCell(G, i, path[path.length - 1]) && path.length > 1) path = path.slice(0, -1);
+    if (!G.tackleOn && maybeBeigomaCell(G, i, path[path.length - 1]) && path.length > 1) path = path.slice(0, -1);
     let lastFrom = me.pos;
     G.inPathMove = true;
     try {
@@ -4834,7 +4838,7 @@ async function cpuTurn(G, i, wait) {
     if (!path.length || (path.length >= 2 && path[path.length - 1] === me.pos)) return;
     const end = path[path.length - 1];
     const must = revealed && end === G.treasure;
-    if (!must && maybeBeigomaCell(G, i, end) && path.length > 1) path = path.slice(0, -1);
+    if (!G.tackleOn && !must && maybeBeigomaCell(G, i, end) && path.length > 1) path = path.slice(0, -1);
     const risky = path.reduce((a, k) => a + danger(k), 0);
     if (risky > 0.4 && left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2) { use('stepShield'); await wait(); }
     let lastFrom = me.pos;
@@ -6289,6 +6293,25 @@ function burst(x, y, n, colors, o = {}) {
 }
 function pop(x, y, text, cls = '', layer, asHtml) {
   const d = spawn(layer || fxLayer(), 'pop ' + cls, asHtml ? text : decorateIcons(esc(text)), x, y);
+  // T-111: 上に抜けると隠れる位置（最上段など）では、下向きに動かす
+  try {
+    const par = d.offsetParent || d.parentElement;
+    const pt = par ? par.getBoundingClientRect().top : 0;
+    const need = d.offsetHeight * 1.6 + 8;
+    // 左右の端では横にはみ出さないように寄せる
+    { const b = d.getBoundingClientRect(); const half = Math.max(b.width, d.offsetWidth, d.scrollWidth) * 1.35 / 2 + 6; // 出現アニメの縮小中でも本来の幅で判定
+      const pr0 = par ? par.getBoundingClientRect() : { left: 0 };
+      const vwRight = document.documentElement.clientWidth || innerWidth; // はみ出しで innerWidth が広がることがあるので表示幅を使う
+      const cx = pr0.left + (parseFloat(d.style.left) || 0); // left は中心位置（translate -50%）
+      let ddx = 0; if (cx - half < 2) ddx = 2 - (cx - half);
+      if (cx + half + ddx > vwRight - 2) ddx -= (cx + half + ddx) - (vwRight - 2);
+      if (ddx) { x += ddx; d.style.left = x + 'px'; } }
+    if (d.getBoundingClientRect().top - need < Math.max(0, pt) ) {
+      d.classList.add('below');
+      anim(d, [{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.35)', opacity: 1, offset: .2 }, { transform: 'translate(-50%,-20%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,60%) scale(1)', opacity: 0 }], 1300, { easing: 'ease-out' }).then(() => d.remove());
+      return d;
+    }
+  } catch (e) {}
   anim(d, [{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.35)', opacity: 1, offset: .2 }, { transform: 'translate(-50%,-80%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-160%) scale(1)', opacity: 0 }], 1300, { easing: 'ease-out' }).then(() => d.remove());
 }
 function charCenter(i) { const r = cellRect(dispPos[i]); return { x: r.cx, y: r.y + r.h * .1, r }; }
@@ -8170,8 +8193,13 @@ function placeTreasureGoldAura(wrap, cell, n) {
   aura.style.height = cr.height + 'px';
 }
 // 宝の進捗バッジが盤や画面の左右からはみ出さないようにする（10×10の端マス・狭いスマホ対策）
+function markTopRowCells() { // T-111
+  const bn = (G && G.boardN) || 10;
+  document.querySelectorAll('#board .cell[data-k]').forEach(c => c.classList.toggle('toprow', Math.floor(+c.dataset.k / bn) === 0));
+}
 function clampProgBadges(wrap) {
   if (!wrap) return;
+  markTopRowCells();
   const wr = wrap.getBoundingClientRect();
   const pad = 2;
   const els = [...wrap.querySelectorAll('#tprogHud.show, .cell .hidestack, .cell > .hidecount')];
@@ -8228,6 +8256,7 @@ function renderTreasureHud() {
   el.style.visibility = 'visible';
   el.style.left = (cr.left - wr.left + cr.width / 2) + 'px';
   el.style.top = (cr.top - wr.top) + 'px';
+  el.classList.toggle('below', cr.top - wr.top < el.offsetHeight + 4); // T-111
   el.setAttribute('aria-label', '宝 ' + n + '/3');
   el.style.setProperty('--prog-dx', '0px');
   placeTreasureGoldAura(wrap, cell, n);
@@ -9314,12 +9343,12 @@ document.addEventListener('DOMContentLoaded', () => {
     stone2: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。重ね不可。非公開。',
     blow5: '相手1人を上下左右へ5マス飛ばす。自分は動かない。',
     blow10: '相手1人を上下左右へ10マス飛ばす。自分は動かない。',
-    tackle: '入ったマスの相手を、ランダムな方向へ5マス飛ばす。1マス以上歩いたあとなら、今いるマスの相手も歩いてきた方向へ飛ばす。飛ばされた相手は次のターン1回休み。',
+    tackle: '入ったマスの相手を、ランダムな方向へ5マス飛ばす。相手の人間独楽が発動中でも、体当たりで相手を飛ばせば体当たりが勝つ（相手が漬物石で飛ばなければ、体当たりした側が弾き飛ばされる）。1マス以上歩いたあとなら、今いるマスの相手も歩いてきた方向へ飛ばす。飛ばされた相手は次のターン1回休み。',
     typhoon: '自分以外の全員を、同時にランダムな方向へ10マス飛ばす。',
     dog: '選んだマスまで歩いて1回掘る。公開。',
     mole: '選んだマスまで掘り進んで1回掘る。公開。',
     sneak: '今いるマスをすぐに掘る。掘ったことも結果も相手には見えない（罠と同じ見え方）。3/3の勝ちは公開。あとからふつうに掘ると本当の回数が公開される。',
-    beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。弾き飛ばされた相手は次のターン1回休み。ワンワン・モグラは弾き飛ばさない。次の自分の番の前まで何度でも弾き返す。公開。発動中は駒が回り続ける。',
+    beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。弾き飛ばされた相手は次のターン1回休み。ワンワン・モグラは弾き飛ばさない。体当たりで入ってきた相手は、体当たりで飛ばされれば体当たりが勝つ。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。次の自分の番の前まで何度でも弾き返す。公開。発動中は駒が回り続ける。',
     swap: '手札を捨て、山札から5枚引き直す。公開。',
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。'
   };
