@@ -902,7 +902,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>🐶 ここ掘れワンワン</b>：①まずワンちゃんに掘らせるマスを選び、ルートをなぞるか曲がり角をクリックします。<br>同じ行・列にないときはまず横です。<br>行き先をもう一度タップで決定します。<br>キャンセルできます。<br>道中の👣踏む罠か終点の罠で失敗すると、カードは捨て札へ入り、ターンは終わらず続きます。<br>成功したらターン終了です。<br>描いている途中の道は見えず、歩き始めてから見えます。</li>
 <li><b><span class="js-mole-icon"></span> モグラ</b>：選んだマスまで掘り進みます。<br>行き先をもう一度タップで決定します。<br>道中（出発マスと終点を除く）の⛏️掘る罠で失敗します。</li>
 <li><b><span class="js-tornado-icon"></span><span class="js-blow10-icon"></span>吹き飛ばし</b>は、どこにいる相手でも上下左右へ5マスまたは10マス飛ばします。<br>10マスは水色の竜巻です。<br>飛ばされるのは選んだ相手だけが飛ぶ。<br>自分は動かない。</li>
-<li><b><span class="js-tackle-icon"></span>体当たり</b>は、移動で入ったマスの相手を上下左右のランダムな方向へ5マス飛ばします。<br>方向は選べません。<br>このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ飛ばします。<br>移動していないときは、今いるマスの相手は飛びません。<br>飛んだ方向は公開されます。</li>
+<li><b><span class="js-tackle-icon"></span>体当たり</b>は、移動で入ったマスの相手を上下左右のランダムな方向へ5マス飛ばします。<br>方向は選べません。<br>このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ飛ばします。<br>移動していないときは、今いるマスの相手は飛びません。<br>吹き飛ばされた相手は次のターン1回休みです。<br>飛んだ方向は公開されます。</li>
 <li><b><span class="js-typhoon-icon"></span>台風</b>は、自分以外の全員を同時に、ランダムな方向（上下左右）へ10マス飛ばします。<br>自分は動きません。<br>各自の方向と着地は公開されます。</li>
 <li><b>9マス掘り</b>は、自分と周囲8マスを掘ってターン終了します。<br>盤の外は掘れません。<br>⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れます。<br>範囲に宝があれば宝のマスへ移動します。掘った中で罠を食らったときは移動しません。<br>シールドで防いだ場合は移動します。着地したマスの👣踏む罠だけが発動します。</li>
 <li><b><span class="js-stepkit-icon"></span>踏み解除キット</b>は周囲8マスの踏む罠だけ、<b><span class="js-digkit-icon"></span>掘り解除キット</b>は掘る罠だけ外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
@@ -1005,11 +1005,11 @@ const CARD_DEFS = {
   jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。相手がいるマスにも仕掛けられる。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
   blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
-  tackle:  { name: '体当たり', cat: 'attack', icon: '', desc: '移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ5マス飛ばす。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。使ったことと飛んだ方向は公開される。' },
+  tackle:  { name: '体当たり', cat: 'attack', icon: '', desc: '移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ5マス飛ばす。ダッシュ・翼とは同じターンに組み合わせられない。着地したマスの👣踏む罠だけが発動する。吹き飛ばされた相手は次のターン1回休み。使ったことと飛んだ方向は公開される。' },
   dog:     { name: 'ここ掘れワンワン', cat: 'special', slot: 2, icon: '🐶', desc: '【手札の枠2】選んだマスまで道をなぞるか、曲がり角をクリックして歩かせ、1回掘らせる。道中の👣踏む罠に足を取られると失敗し、カードは捨て札へ行く。成功するとターン終了。失敗してもターンは終わらず、残りの移動と掘りができる。ルートは歩き始めてから公開される。' },
   mole:    { name: 'モグラ', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】選んだマスまで道をなぞって掘り進み、1回掘る。道中（出発マスと終点を除く）の⛏️掘る罠に引っかかると失敗する。道中の👣踏む罠には引っかからず、罠はそのまま残る。成功するとターン終了。ルートは動き始めてから公開される。' },
   sneak:  { name: 'こっそり掘り', cat: 'action', slot: 2, icon: '🤫', desc: '【手札の枠2】今いるマスをすぐにふつうの掘りで掘る。掘ったことも結果も相手には見えない（罠を仕掛けたときと同じ見え方）。2/3から3/3の勝ちは全員に公開。あとからふつうに掘ると本当の回数が公開される。' },
-  beigoma:{ name: '人間独楽', cat: 'defense', icon: '', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。使ったことは非公開で、弾き返したとき初めて公開される。' },
+  beigoma:{ name: '人間独楽', cat: 'defense', icon: '', desc: '次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。弾き飛ばされた相手は次のターン1回休み。使ったことは非公開で、弾き返したとき初めて公開される。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。範囲に宝があれば宝のマスへ移動する。掘った中で罠を食らったときは移動しない（シールドで防いだ場合は移動する）。着地したマスの👣踏む罠だけが発動する。' },
   typhoon: { name: '台風', cat: 'attack', icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
 
@@ -2589,7 +2589,7 @@ function tackleDir(G, dir) { useGame(G);
   if (!cells.length) return { ok: false, msg: 'その方向は盤の端なので飛ばせません' };
   log(G, `🤜 ${p.name}が${o.name}に体当たり（${TACKLE_RANGE}マス・${DIR_LABEL[pd.dir]}）！`);
   fx(G, 'blow', { who: me, target, n: TACKLE_RANGE, dir: pd.dir, tackle: true });
-  forcedMove(G, target, TACKLE_RANGE, 'blow', 0, DIR4, pd.dir);
+  if (forcedMove(G, target, TACKLE_RANGE, 'blow', 0, DIR4, pd.dir)) addKnockSkip(G, target);
   G.tackleQueue.shift();
   if (G.tackleQueue.length) return { ok: true, more: true, target: G.tackleQueue[0], dir: pd.dir, msg: `${o.name}を${DIR_LABEL[pd.dir]}へ吹き飛ばした！` };
   G.tackleWait = false; G.tackleQueue = [];
@@ -2607,19 +2607,26 @@ function enterCell(G, who, k, depth) { useGame(G);
   return triggerTraps(G, k, who, depth);
 }
 // 強制移動（スプリング・びっくり箱・吹き飛ばし・体当たり・台風）：まっすぐ n マス。👣踏む罠は着地マスだけ発動（道中は踏まない）
-function forcedMove(G, who, n, style, depth, dirs, chosen) { useGame(G);
+function addKnockSkip(G, who) { useGame(G);
   const p = G.players[who];
   if (!p || p.out) return;
-  if (depth > 6) return;
-  if (blockFlight(G, who)) return;
+  p.skip = (p.skip || 0) + 1;
+  log(G, `💤 ${p.name}は吹き飛ばされて、次のターン${p.skip}回休み`);
+}
+// 戻り値：実際に1マス以上飛ばしたか（漬物石で止まった／盤の端で動けないときは false）
+function forcedMove(G, who, n, style, depth, dirs, chosen) { useGame(G);
+  const p = G.players[who];
+  if (!p || p.out) return false;
+  if (depth > 6) return false;
+  if (blockFlight(G, who)) return false;
   let dr, dc;
   if (chosen) {
     const d = (chosen && chosen.dr != null) ? [chosen.dr, chosen.dc] : dirDelta(chosen);
-    if (!d || !inB(R(p.pos) + d[0], C(p.pos) + d[1])) return;
+    if (!d || !inB(R(p.pos) + d[0], C(p.pos) + d[1])) return false;
     [dr, dc] = d;
   } else {
     const ok = (dirs || DIR8).filter(([a, b]) => inB(R(p.pos) + a, C(p.pos) + b));
-    if (!ok.length) return;
+    if (!ok.length) return false;
     [dr, dc] = ok[Math.floor(G.rng() * ok.length)];
   }
   const from = p.pos;
@@ -2629,7 +2636,7 @@ function forcedMove(G, who, n, style, depth, dirs, chosen) { useGame(G);
     r += dr; c += dc; if (!inB(r, c)) break;
     cells.push(K(r, c));
   }
-  if (!cells.length) return;
+  if (!cells.length) return false;
   const land = cells[cells.length - 1];
   log(G, `${style === 'spring' ? '🌀 ビヨーン！' : style === 'beigoma' ? '🌀 ブーン！' : '💨 ビューン！'}${p.name}は${dirName(dr, dc)}へ${n}マス飛ばされた`);
   p.pos = land;
@@ -2637,6 +2644,7 @@ function forcedMove(G, who, n, style, depth, dirs, chosen) { useGame(G);
   log(G, `…${p.name}は${cellName(land)}に着地`);
   enterCell(G, who, land, depth + 1);
   if (p.pos === land) settleBeigoma(G, who, from, { depth: depth + 1 });
+  return true;
 }
 function pathTo(from, to) { // 縦→横のL字ルート（プレイヤー移動の初期ルート。選択後に変更可）
   const steps = []; let r = R(from), c = C(from);
@@ -2938,7 +2946,7 @@ function launchBeigomaVictim(G, owner, who, dr, dc, depth, reason) {
     cells.push(K(r, c));
   }
   if (!cells.length) { log(G, `…しかしその方向は盤の端で、${p.name}を弾き飛ばせなかった`); return; }
-  forcedMove(G, who, BEIGOMA_RANGE, 'beigoma', depth || 0, null, { dr, dc });
+  if (forcedMove(G, who, BEIGOMA_RANGE, 'beigoma', depth || 0, null, { dr, dc }) && typeof addKnockSkip === 'function') addKnockSkip(G, who);
 }
 function settleBeigoma(G, who, from, opt) { useGame(G);
   if (who == null || from == null || G.phase === 'over') return false;
@@ -9163,12 +9171,12 @@ document.addEventListener('DOMContentLoaded', () => {
     stone2: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。重ね不可。非公開。',
     blow5: '相手1人を上下左右へ5マス飛ばす。自分は動かない。',
     blow10: '相手1人を上下左右へ10マス飛ばす。自分は動かない。',
-    tackle: '入ったマスの相手を、ランダムな方向へ5マス飛ばす。1マス以上歩いたあとなら、今いるマスの相手も歩いてきた方向へ飛ばす。ダッシュ・翼とは同ターン不可。',
+    tackle: '入ったマスの相手を、ランダムな方向へ5マス飛ばす。1マス以上歩いたあとなら、今いるマスの相手も歩いてきた方向へ飛ばす。飛ばされた相手は次のターン1回休み。ダッシュ・翼とは同ターン不可。',
     typhoon: '自分以外の全員を、同時にランダムな方向へ10マス飛ばす。',
     dog: '選んだマスまで歩いて1回掘る。公開。',
     mole: '選んだマスまで掘り進んで1回掘る。公開。',
     sneak: '今いるマスをすぐに掘る。掘ったことも結果も相手には見えない（罠と同じ見え方）。3/3の勝ちは公開。あとからふつうに掘ると本当の回数が公開される。',
-    beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。次の自分の番の前まで何度でも弾き返す。非公開。',
+    beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。弾き飛ばされた相手は次のターン1回休み。次の自分の番の前まで何度でも弾き返す。非公開。',
     swap: '手札を捨て、山札から5枚引き直す。公開。',
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。'
   };
