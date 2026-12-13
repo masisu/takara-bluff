@@ -6672,6 +6672,7 @@ async function runFx(e) {
     }
         case 'radarResult': case 'metalResult': {
       const trap = e.kind === 'metalResult';
+      await detectSuspense(e.k, trap); // T-102: 結果が出るまでは当たり外れで演出・音を変えない
       if (e.hit) await detectHit(e.who, e.k, trap, e.cells); else await detectMiss(e.who, e.k, trap);
       if (trap && typeof renderBoard === 'function') renderBoard(typeof V === 'function' ? V() : shownPlayer);
       break;
@@ -7181,6 +7182,15 @@ function jumpChar(i, text) {
   const c = charCenter(i); const b = spawn(fxLayer(), 'pop bubble2', esc(text), c.x + c.r.w * .4, c.r.y - c.r.h * .45);
   anim(b, [{ transform: 'translate(-50%,-50%) scale(0) rotate(-20deg)' }, { transform: 'translate(-50%,-50%) scale(1.6) rotate(8deg)', offset: .2 }, { transform: 'translate(-50%,-50%) scale(1.2) rotate(0)', offset: .4 }, { transform: 'translate(-50%,-50%) scale(1.2)', offset: .85 }, { transform: 'translate(-50%,-50%) scale(0)', opacity: 0 }], 1800).then(() => b.remove());
 }
+async function detectSuspense(k, trap) {
+  // T-102: 当たりでも外れでも同じ走査演出・同じ音
+  const r = cellRect(k), col = trap ? '#22d3ee' : '#22c55e';
+  const box = spawn(fxLayer(), 'area', '', r.cx, r.cy, { width: r.w * 3.15 + 'px', height: r.h * 3.15 + 'px', borderColor: col, boxShadow: `0 0 16px ${col}, inset 0 0 18px ${col}88` });
+  const pulse = box.animate([{ opacity: .25 }, { opacity: 1 }], { duration: T(260), iterations: Infinity, direction: 'alternate' });
+  for (let i = 0; i < 3; i++) setTimeout(() => ring(r.cx, r.cy, r.w * 5, col, 700), T(i * 300));
+  await accelBeeps(9, 1300, trap ? 520 : 880, trap ? 1040 : 1900);
+  pulse.cancel(); box.remove();
+}
 async function detectHit(who, k, trap, cells) {
   const r = cellRect(k), col = trap ? '#ef4444' : '#facc15';
   const box = spawn(fxLayer(), 'area hitarea' + (trap ? ' trap' : ''), '', r.cx, r.cy, { width: r.w * 3.15 + 'px', height: r.h * 3.15 + 'px' });
@@ -7191,11 +7201,7 @@ async function detectHit(who, k, trap, cells) {
     anim(hl, [{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: .4, offset: .5 }, { opacity: 1, offset: .75 }, { opacity: 0 }], 1600).then(() => hl.remove());
     pop(cr.cx, cr.y - 4, '🔍⚠', 'gold');
   }
-  // 加速するビープとパルス
-  const pulse = box.animate([{ opacity: .25 }, { opacity: 1 }], { duration: T(260), iterations: Infinity, direction: 'alternate' });
-  for (let i = 0; i < 3; i++) setTimeout(() => ring(r.cx, r.cy, r.w * 5, col, 700), T(i * 300));
-  await accelBeeps(9, 1300, trap ? 520 : 880, trap ? 1040 : 1900);
-  pulse.playbackRate = 3;
+  const pulse = box.animate([{ opacity: .25 }, { opacity: 1 }], { duration: T(90), iterations: Infinity, direction: 'alternate' });
   jumpChar(who, '！！');
   if (trap) {
     siren(); flash('#ef4444cc', 700); shake(true);
