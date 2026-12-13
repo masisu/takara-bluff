@@ -817,6 +817,15 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
   #boardWrap{grid-area:board;width:100%;max-width:none;margin:0;justify-self:center}
   #side{grid-area:side;width:auto;max-width:none;margin:0;height:calc(100dvh - 72px);overflow:auto}
 }
+
+/* T-104: 漬物石ブロック・シールド防御の演出 */
+.stoneslam{position:absolute;pointer-events:none;z-index:7;filter:drop-shadow(0 4px 3px #000a)}
+.stoneslam svg{width:100%;height:100%;display:block;overflow:visible}
+.shielddome{position:absolute;pointer-events:none;z-index:6;border-radius:50%;border:3px solid #67e8f9;background:radial-gradient(circle at 50% 40%, #ffffffaa 0%, #67e8f966 35%, #0891b244 70%, #0e749000 100%);box-shadow:0 0 22px #22d3ee, inset 0 0 18px #a5f3fc}
+.shielddome.dig{border-color:#fcd34d;background:radial-gradient(circle at 50% 40%, #ffffffaa 0%, #fde68a77 35%, #f59e0b44 70%, #b4530900 100%);box-shadow:0 0 22px #fbbf24, inset 0 0 18px #fef3c7}
+.bigtext.stoneblockfx{color:#fff;font-size:clamp(26px,7.5vw,60px);padding:.18em .45em;border-radius:18px;background:#1c1917dd;border:3px solid #e7e5e4;box-shadow:0 0 30px #000,0 6px 0 #44403c;text-shadow:0 3px 0 #000,0 0 14px #a8a29e;max-width:92vw}
+.bigtext.shieldblockfx{color:#fff;font-size:clamp(26px,7.5vw,60px);padding:.18em .45em;border-radius:18px;background:#083344dd;border:3px solid #a5f3fc;box-shadow:0 0 34px #22d3ee,0 6px 0 #155e75;text-shadow:0 3px 0 #083344,0 0 16px #67e8f9;max-width:92vw}
+.bigtext .bt-sub{display:inline-block;font-size:.62em;margin-top:.1em;color:#fef08a}
 </style></head><body>
 <div id="app"><header><h1>💎 掘り掘りバトル <small>ホリバト</small></h1>
 <div><span id="netStatus" style="display:none"></span> <button id="muteBtn" onclick="toggleMute()">🔊 効果音：オン</button> <span class="bgmbox"><button id="bgmBtn" onclick="toggleBgm()">🎵 BGM：オン</button><input id="bgmVol" type="range" min="0" max="1" step="0.05" title="BGMの音量" aria-label="BGMの音量" oninput="setBgmVol(this.value)"></span> <button id="spdBtn" onclick="toggleSpeed()">🎬 演出：ふつう</button> <button onclick="$('help').classList.remove('hidden')">📖 ルール</button> <button onclick="showStart()">🔄 新しいゲーム</button></div></header>
@@ -6715,9 +6724,23 @@ async function runFx(e) {
       await sleep(T(300)); break;
     }
     case 'shieldBlock': {
-      const c = charCenter(e.who), r = c.r; flash('#38bdf888', 400);
-      ring(r.cx, r.y + r.h * .2, r.w * 3.5, '#38bdf8', 600); burst(r.cx, r.cy, 20, ['#7dd3fc', '#fff', '#38bdf8'], { spread: r.w * 1.6, up: r.h * 1.4 });
-      pop(c.x, c.y - 10, e.mode === 'dig' ? 'カキーン！⛏️🛡️ 弾けた！' : 'カキーン！👣🛡️ 弾けた！', e.mode === 'dig' ? 'gold' : 'cyan'); await sleep(T(800)); break;
+      // T-104: シールドで罠を弾いたことを派手に見せる
+      const c = charCenter(e.who), r = c.r;
+      const dig = e.mode === 'dig';
+      const col = dig ? '#fbbf24' : '#22d3ee', col2 = dig ? '#fde68a' : '#a5f3fc';
+      const cx = r.cx, cy = r.cy;
+      const dome = spawn(fxLayer(), 'shielddome ' + (dig ? 'dig' : 'step'), '', cx, cy, { width: r.w * 2.1 + 'px', height: r.h * 2.1 + 'px' });
+      // 金属的な防御音：高いチャイム＋きらめき
+      beep(1568, .10, 'triangle', .12, 2093); setTimeout(() => beep(2093, .16, 'sine', .10, 2637), T(70)); setTimeout(() => beep(2637, .22, 'triangle', .07, 3136), T(150));
+      flash(dig ? '#fde68a99' : '#67e8f999', 450);
+      anim(dome, [{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.15)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: .95, offset: .4 }, { transform: 'translate(-50%,-50%) scale(1.04)', opacity: .8, offset: .8 }, { transform: 'translate(-50%,-50%) scale(1.3)', opacity: 0 }], 1400).then(() => dome.remove());
+      for (let i = 0; i < 3; i++) setTimeout(() => ring(cx, cy, r.w * (4 + i), i === 1 ? '#fff' : col, 800), T(i * 140));
+      burst(cx, cy, 26, [col, col2, '#fff', '#fef9c3'], { spread: r.w * 2.2, up: r.h * 1.8, size: 7, dur: 900 });
+      burst(cx, cy, 10, [], { emoji: ['✨', '💫', '⭐'], spread: r.w * 2, up: r.h * 1.6, esize: 16, dur: 900 });
+      const shIcon = dig ? '⛏️🛡️' : '👣🛡️';
+      pop(c.x, r.y - 6, `カキーン！${shIcon}`, dig ? 'gold' : 'cyan');
+      await bigText(`🛡️ シールドで防御！<br><span class="bt-sub">${dig ? '掘る罠' : '踏む罠'}を弾いた！</span>`, 'shieldblockfx', 1500, { html: true });
+      break;
     }
     case 'stone': {
       const c = charCenter(e.who), r = c.r;
@@ -6729,10 +6752,23 @@ async function runFx(e) {
       await sleep(T(e.onOther ? 700 : 400)); break;
     }
     case 'stoneBlock': {
-      const c = charCenter(e.who), r = c.r; flash('#57534d99', 400); shake(true);
-      ring(r.cx, r.y + r.h * .25, r.w * 3.2, '#d6d3d1', 600);
-      burst(r.cx, r.cy, 16, [], { emoji: [typeof stoneSVG === 'function' ? stoneSVG() : '🪨', '💥', typeof stoneSVG === 'function' ? stoneSVG() : '🪨'], spread: r.w * 1.5, up: r.h * 1.2, esize: 18 });
-      pop(c.x, c.y - 10, '🪨 動かない！', 'stone'); await sleep(T(700)); break;
+      // T-104: 漬物石で吹き飛ばしをこらえたことを大きく見せる
+      const c = charCenter(e.who), r = c.r;
+      const cx = r.cx, cy = r.cy;
+      const stone = typeof stoneSVG === 'function' ? stoneSVG() : '🪨';
+      const drop = spawn(fxLayer(), 'stoneslam', stone, cx, cy - r.h * 0.1, { width: r.w * 1.3 + 'px', height: r.h * 1.1 + 'px' });
+      await anim(drop, [{ transform: 'translate(-50%,-140%) scale(1.4)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.05, .9)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-50%) scale(1.2, .75)', opacity: 1 }], 380, { easing: 'cubic-bezier(.5,0,.9,.4)' });
+      // 重い石のドスッという音
+      beep(90, .28, 'sine', .22, 40); beep(160, .12, 'square', .08, 70); setTimeout(() => beep(60, .3, 'sine', .16, 35), T(60));
+      shake(true); flash('#78716c88', 350);
+      for (let i = 0; i < 2; i++) setTimeout(() => ring(cx, cy + r.h * .25, r.w * (3.6 + i * 1.6), i ? '#a8a29e' : '#f5f5f4', 750), T(i * 120));
+      burst(cx, cy + r.h * .3, 18, ['#a8a29e', '#d6d3d1', '#78716c', '#e7e5e4'], { spread: r.w * 2.2, up: r.h * .9, size: 7, dur: 800 });
+      const cel = $('char' + e.who);
+      if (cel) cel.querySelector('.ch-body').animate([{ transform: 'translateY(0)' }, { transform: 'translateY(8%) scale(1.08,.9)', offset: .35 }, { transform: 'translateY(0)', offset: 1 }], { duration: T(420) });
+      syncChars();
+      anim(drop, [{ transform: 'translate(-50%,-50%) scale(1.2, .75)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .3 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }], 1100).then(() => drop.remove());
+      await bigText('🪨 漬物石で踏ん張った！<br><span class="bt-sub">吹き飛ばし無効！</span>', 'stoneblockfx', 1600, { html: true });
+      break;
     }
     case 'dig': {
       if (e.byMole) {
