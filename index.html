@@ -860,7 +860,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <p>タイトルで盤・人数・モードを選び、コンピューターかオンライン対戦を選んでください。</p>
 <ul>
 <li>盤は <b>10×10</b>、<b>8×8</b>（64マス）、<b>6×6</b>（36マス）。<br>効果の距離は同じで、盤の端で止まります。</li>
-<li>スタートは角。同じマスに複数人いてOK。<br>手番は左上から時計回りです。</li>
+<li>スタートは角。同じマスに複数人いてOK。<br>最初の手番はランダムに決まります。<br>そのあとの手番は時計回りです。</li>
 <li>オンラインでは、<b>部屋を作った人の選択</b>が全員に適用されます。</li>
 <li><b>見た目（アバター）</b>はタイトルで選べます（13種。最後に選んだものを覚えます）。<br>CPUの見た目はランダム（なるべく重複なし）。ゲームの強さや動きは変わりません。</li>
 <li>800ターンを超えると引き分けです。</li>
@@ -1607,6 +1607,8 @@ function newGame(opts = {}) {
     for (let i = 0; i < n; i++) if (G.players[i].cpu) G.ai[i] = aiInit(G, i);
     log(G, 'ゲーム開始！準備フェーズ：手札の罠を好きなマスに仕掛けて置けます。');
   }
+  // T-105: 最初の手番は G.rng でランダム（配り終えたあとに決める。テスト用に opts.firstPlayer で固定できる）
+  G.firstPlayer = Number.isInteger(opts.firstPlayer) && opts.firstPlayer >= 0 && opts.firstPlayer < n ? opts.firstPlayer : Math.floor(rng() * n) % n;
   return G;
 }
 function log(G, text, vis = 'all') { useGame(G); G.log.push({ turn: G.turn, text, vis }); if (G.fx) G.fx.push({ kind: 'log', text, vis }); }
@@ -1891,7 +1893,7 @@ function setupDone(G, i) { useGame(G);
   if (G.phase !== 'setup' || G.setupPlayer !== i) return;
   log(G, `${G.players[i].name}の準備完了（手札${G.players[i].hand.length}枚）`);
   pubEvent(G, { type: 'setupPlaced', player: i, n: G.setupCount[i] });
-  if (i < G.players.length - 1) G.setupPlayer = i + 1; else { G.cur = 0; beginTurn(G); }
+  if (i < G.players.length - 1) G.setupPlayer = i + 1; else { G.cur = (Number.isInteger(G.firstPlayer) && G.firstPlayer >= 0 && G.firstPlayer < G.players.length) ? G.firstPlayer : 0; log(G, `🎲 最初の手番は${G.players[G.cur].name}！`); beginTurn(G); }
 }
 
 
@@ -9021,13 +9023,15 @@ async function afterAction() {
     }
     render();
     if (G.mode === 'online') netPump();
-    return;
+    if (G.phase === 'hide' || G.phase === 'setup') return;
+    // T-105: 全員 CPU などで準備まで自動で終わったとき、最初の手番が CPU なら続ける
   }
   if (G.phase === 'setup') {
     while (G.phase === 'setup' && G.players[G.setupPlayer] && G.players[G.setupPlayer].cpu) { cpuSetup(G, G.setupPlayer); sync(); }
     render();
     if (G.mode === 'online') netPump();
-    return;
+    if (G.phase === 'setup') return;
+    // T-105: 準備が終わって最初の手番が CPU なら、そのまま CPU の番を始める
   }
   if (G.phase === 'discard' && G.players[G.discardWho] && G.players[G.discardWho].cpu) {
     busy = true; render();
