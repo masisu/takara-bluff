@@ -2005,21 +2005,15 @@ function cpuHideTreasure(G, i) { useGame(G);
   if (!p || p.treasure >= 0) return;
   const starts = startCells(G.players.length, G.boardN);
   const nearStart = k => Math.min.apply(null, starts.map(s => man(k, s)));
-  // 好みの角・辺ゾーンを1つ決め、そのあたりに寄せる（他プレイヤーのお宝は見ない）
-  const corners = startCells(4, G.boardN);
-  const zone = corners[Math.floor(G.rng() * corners.length)];
+  // 探す側（CPU・人間）は角や辺から探しがちなので、盤の中ほどの「外周でも中心でもない」あたりに隠す（他プレイヤーのお宝は見ない）
   const scores = [];
   for (let k = 0; k < N * N; k++) {
     const r = R(k), c = C(k);
-    const edge = (r === 0 || c === 0 || r === N - 1 || c === N - 1) ? 1 : 0;
-    const corn = ((r === 0 || r === N - 1) && (c === 0 || c === N - 1)) ? 1 : 0;
     const ns = nearStart(k);
-    let sc = 0;
-    sc += Math.min(ns, 4) * 18;
+    const dc = Math.abs(r - (N - 1) / 2) + Math.abs(c - (N - 1) / 2); // 中心からの距離
+    let sc = -Math.abs(dc - N / 4) * 10 + Math.min(ns, 3) * 8;
     if (ns <= 0) sc -= 40;
     else if (ns === 1) sc -= 12;
-    sc += edge * 16 + corn * 22;
-    sc += Math.max(0, 6 - man(k, zone)) * 8;
     sc += G.rng() * 14;
     scores.push({ k, sc });
   }
@@ -4357,8 +4351,10 @@ function pickBlowDir(G, me, target, n) { useGame(G);
 // ===== 宝を2/3にしてしまう掘りの安全確認（CPU） =====
 // 2/3の宝は次に掘った人が取る。自分の番までに誰かが掘れそうなら、2/3にする掘りはしない。
 // 見ていい情報（手札の枚数・公開の捨て札・自分の手札・以前見た相手の手札）だけで、相手が掘れる確率を見積もる。
-const CPU_PUSH_THETA = 0.08; // この確率までなら2/3にしてよい（ほぼ安全）
-const CPU_PUSH_GROW = 0.07;  // にらみ合いが続いたとき、見送った自分の番ごとに許す確率を増やす（ゲームが止まらないように）
+// 計測の結果：1/3→2/3にして負ける多くは「見送り続けて我慢できず、取られそうなのに掘った」場合。見積もりはよく当たる（確率0なら98%勝ち、0.7以上なら負け）ので、
+// 確率が小さいときだけ掘り、それ以外は相手が休み・遠のくのを待つ。人数が多いほど待つ価値が下がるので、許す確率を上げる。止まらないよう見送るたびに少しずつ緩める。
+const CPU_PUSH_THETA = { 2: 0.03, 3: 0.35, 4: 0.5 }; // 生きている人数ごと、この確率までなら2/3にしてよい
+const CPU_PUSH_GROW = { 2: 0.03, 3: 0.02, 4: 0.02 }; // 見送った自分の番ごとに許す確率を増やす
 function cpuHolds(G, i, j, types) { useGame(G);
   const me = G.players[i], o = G.players[j];
   const ai = G.ai && G.ai[i];
@@ -4407,11 +4403,17 @@ function cpuFinishThreat(G, i) { useGame(G);
   }
   return { p: 1 - q, list };
 }
-function cpuPushLimit(ai) { return ((ai && ai.pushTheta != null) ? ai.pushTheta : CPU_PUSH_THETA) + ((ai && ai.pushGrow != null) ? ai.pushGrow : CPU_PUSH_GROW) * ((ai && ai.hold) || 0); } // pushTheta/pushGrow は比較実験用
+function cpuPushLimit(ai, G) {
+  const k = Math.min(4, Math.max(2, G ? G.players.filter(p => !p.out).length : 2));
+  const th = (ai && ai.pushTheta != null) ? ai.pushTheta : CPU_PUSH_THETA[k];
+  const gr = (ai && ai.pushGrow != null) ? ai.pushGrow : CPU_PUSH_GROW[k];
+  return th + gr * ((ai && ai.hold) || 0); // pushTheta/pushGrow は比較実験用
+}
 function cpuPushOk(G, i) { useGame(G);
   const ai = G.ai && G.ai[i];
   if (ai && ai.guard === false) return true; // 旧ロジック（比較用）
-  return cpuFinishThreat(G, i).p <= cpuPushLimit(ai);
+  const p = cpuFinishThreat(G, i).p; if (ai) ai.lastPushP = p;
+  return p <= cpuPushLimit(ai, G);
 }
 
 async function cpuTurnV46(G, i, wait) {
