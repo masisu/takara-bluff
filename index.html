@@ -837,6 +837,10 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .char.stoned .ch-stone::after{content:'漬物石';position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;font-size:10px;font-weight:900;line-height:1;white-space:nowrap;color:#1c1917;background:#fde68a;border:1.5px solid #78350f;border-radius:6px;padding:1px 3px;box-shadow:0 1px 3px #000a}
 .bigtext.stoneontofx.hold{z-index:5}
 .bigtext.petfailfx{color:#fff;font-size:clamp(22px,6.2vw,50px);line-height:1.25;padding:.22em .55em;border-radius:18px;background:#450a0aee;border:4px solid #fca5a5;box-shadow:0 0 34px #000,0 7px 0 #7f1d1d;text-shadow:0 3px 0 #000,0 0 14px #f87171;max-width:92vw;text-align:center}
+.bigtext.petfailfx .bt-pet{display:flex;align-items:center;justify-content:center;gap:.15em}
+.bigtext.petfailfx .petfail-ico{display:inline-block;width:1.5em;height:1.1em;flex:0 0 auto}
+.bigtext.petfailfx .petfail-ico svg{width:100%;height:100%;display:block;overflow:visible}
+#fx .mole.petfail-big,#fx .dog.petfail-big{transform:scale(1.45);transform-origin:50% 80%;z-index:60!important} /* placeEl が z-index を戻しても暗幕(50)より前に出す */
 .bigtext.petfailfx .bt-sub{display:block;color:#fde68a;font-size:.62em;margin-top:.2em}
 .stoneslam.stoneonto{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px #fde68a) drop-shadow(0 8px 5px #000)}
 .bigtext.stoneontofx{color:#fff;font-size:clamp(22px,6.4vw,52px);line-height:1.25;padding:.2em .5em;border-radius:18px;background:#1c1917ee;border:4px solid #f5f5f4;box-shadow:0 0 34px #000,0 7px 0 #57534e;text-shadow:0 3px 0 #000,0 0 14px #d6d3d1;max-width:92vw;text-align:center}
@@ -6460,9 +6464,12 @@ async function petTrapFailFx(e, pet) {
   document.querySelectorAll('#bigfx .bigcard').forEach(x => x.remove());
   if (!dogEl) { if (mole) makeMole(dispPos[e.who]); else makeDog(dispPos[e.who]); dogEl.dataset.k = dispPos[e.who]; }
   const sprite = dogEl;
-  sprite.style.zIndex = 60;
+  const keepTop = () => { sprite.style.zIndex = 60; };
+  keepTop();
+  sprite.classList.add('petfail-big');
   // 罠のマスまで進む（途中で止まったときは、もうそこで止まっている）
   if (+sprite.dataset.k !== k) { if (mole) await moleRunTo(k, 150); else await dogRunTo(k, 150); }
+  keepTop();
   sprite.classList.remove('burrowing');
   const inner = sprite.querySelector(mole ? '.mole-inner' : '.dog-inner') || sprite;
   const dim = spawn(fxLayer(), 'stoneonto-dim petfail-dim', '', null, null); dim.style.zIndex = 50;
@@ -6470,7 +6477,10 @@ async function petTrapFailFx(e, pet) {
   if (mole) {
     beep(160, .18, 'triangle', .08, 240);
     await anim(inner, [{ transform: 'translateY(55%) scale(.8)' }, { transform: 'translateY(-12%) scale(1.08)', offset: .7 }, { transform: 'translateY(0) scale(1)' }], 380);
-  } else await sleep(T(150));
+  } else {
+    beep(520, .12, 'square', .08, 700);
+    await anim(inner, [{ transform: 'translateY(40%) scale(.7)', opacity: .2 }, { transform: 'translateY(-14%) scale(1.12)', opacity: 1, offset: .7 }, { transform: 'translateY(0) scale(1)', opacity: 1 }], 380);
+  }
   pop(r.cx, r.y - 6, '…？', 'gray');
   await sleep(T(220));
   // 2) 罠が現れて爆発（びっくり箱はポンッ）
@@ -6493,19 +6503,24 @@ async function petTrapFailFx(e, pet) {
   const stars = spawn(fxLayer(), 'pop petfail-stars', '💫😵‍💫', r.cx + flyX * .6, r.y - r.h * 1.5, { fontSize: r.w * .8 + 'px' });
   stars.style.zIndex = 63;
   anim(stars, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.1)', offset: .3 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1) rotate(20deg)', offset: .8 }, { opacity: 0 }], 1500).then(() => stars.remove());
+  // T-120: 回しすぎると顔が分からなくなるので、傾きは±35度まで。飛ばされた先でふらふらと目を回す
+  const sg = flyX > 0 ? 1 : -1;
   await anim(inner, [
     { transform: 'translate(0,0) rotate(0) scale(1)' },
-    { transform: `translate(${flyX * .5}px, ${-r.h * 2.1}px) rotate(${flyX > 0 ? 200 : -200}deg) scale(1.25)`, offset: .45 },
-    { transform: `translate(${flyX}px, ${-r.h * .15}px) rotate(${flyX > 0 ? 360 : -360}deg) scale(1)`, offset: .8 },
-    { transform: `translate(${flyX}px, ${-r.h * .45}px) rotate(${flyX > 0 ? 345 : -345}deg) scale(1)`, offset: .9 },
-    { transform: `translate(${flyX}px, ${-r.h * .2}px) rotate(${flyX > 0 ? 360 : -360}deg) scale(1)` }
-  ], 950, { easing: 'ease-out' });
+    { transform: `translate(${flyX * .5}px, ${-r.h * 2.1}px) rotate(${sg * 35}deg) scale(1.3)`, offset: .42 },
+    { transform: `translate(${flyX}px, ${-r.h * .1}px) rotate(${sg * -15}deg) scale(1.1)`, offset: .75 },
+    { transform: `translate(${flyX}px, ${-r.h * .3}px) rotate(${sg * 8}deg) scale(1.1)`, offset: .88 },
+    { transform: `translate(${flyX}px, ${-r.h * .2}px) rotate(0) scale(1.1)` }
+  ], 1000, { easing: 'ease-out' });
+  inner.animate([{ transform: 'translate(0,0) rotate(-7deg)' }, { transform: 'translate(0,0) rotate(7deg)' }], { duration: T(260), iterations: 5, direction: 'alternate', easing: 'ease-in-out' });
+  await sleep(T(700));
   // 4) バナー（約1.6秒。キューを止めて、次の演出に上書きされないようにする）
   const verb = step ? '足を取られた' : 'ひっかかった';
-  const head = e.who === meV ? `${mole ? '🐹' : '🐶'} ${petName}が${trapIco}${esc(tname)}に${verb}！` : `${mole ? '🐹' : '🐶'} ${esc(who ? who.name : '')}の${petName}が${trapIco}${esc(tname)}に${verb}！`;
+  const petIco = `<span class="petfail-ico">${mole ? moleSVG() : dogSVG()}</span>`; // T-120: 🐹はネズミに見えるので、描いたモグラ／ワンワンの絵を使う
+  const head = e.who === meV ? `${petName}が${trapIco}${esc(tname)}に${verb}！` : `${esc(who ? who.name : '')}の${petName}が${trapIco}${esc(tname)}に${verb}！`;
   const cont = e.who === meV ? '自分はそのまま続けられる' : `${esc(who ? who.name : '')}はそのまま続けられる`;
   toast(head, 'bad');
-  await bigTextHold(`<span class="bt-line">${mole ? '🐹' : '🐶'} ${e.who === meV ? petName : esc(who ? who.name : '') + 'の' + petName}が</span><span class="bt-line">${trapIco}${esc(tname)}に${verb}！</span><span class="bt-sub"><span class="bt-line">失敗：罠は消えてカードは捨て札。</span><span class="bt-line">${cont}</span></span>`, 'petfailfx', 1650);
+  await bigTextHold(`<span class="bt-line bt-pet">${petIco}${e.who === meV ? petName : esc(who ? who.name : '') + 'の' + petName}が</span><span class="bt-line">${trapIco}${esc(tname)}に${verb}！</span><span class="bt-sub"><span class="bt-line">失敗：罠は消えてカードは捨て札。</span><span class="bt-line">${cont}</span></span>`, 'petfailfx', 1650);
   anim(dim, [{ opacity: 1 }, { opacity: 0 }], 350).then(() => dim.remove());
   // 5) しょんぼり戻って消える
   if (dogEl === sprite) {
