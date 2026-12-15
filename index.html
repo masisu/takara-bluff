@@ -202,6 +202,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .slotb.s2,.slotb.inline.s2{background:#facc15;border-color:#a16207;color:#1f1600}
 .slotb.s3,.slotb.inline.s3{background:#be123c;border-color:#881337;color:#fff;box-shadow:0 0 0 1.5px #fecdd3}
 .slotb.s4,.slotb.inline.s4{background:#3b0764;border-color:#1e0338;color:#fff;box-shadow:0 0 0 1.5px #c084fc}
+.slotb.s5,.slotb.inline.s5{background:linear-gradient(160deg,#1c1917,#450a0a);border-color:#fbbf24;color:#fde68a;box-shadow:0 0 0 1.5px #b91c1c,0 0 6px #f59e0b88}
 .slotsum{display:block;margin:4px 0}.slotsum .slotrow{display:block;margin:2px 0}.slotsum .slotb{margin-right:4px}
 .slotmeter{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:10px;background:#0005;border:1px solid #fff3;color:#fde68a}
 .slotmeter.over{background:#7f1d1d;border-color:#fecaca;color:#fff}
@@ -209,6 +210,10 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card.dsel{border-color:#fecaca;transform:translateY(-4px);box-shadow:0 0 0 3px #ef4444,0 6px 14px #0008}
 #discardBanner{display:none;margin:0 0 8px;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#7f1d1d,#991b1b);color:#fff;border:2px solid #fca5a5;box-shadow:0 0 16px #ef444466;text-align:center;line-height:1.45}
 #discardBanner.show{display:block}
+#discardBanner.optional{background:linear-gradient(180deg,#1e3a5f,#1e40af);border-color:#93c5fd;box-shadow:0 0 12px #3b82f666;padding:6px 10px}
+#discardBanner.optional .disctitle{font-size:16px}
+#discardBanner.optional .discmsg{font-size:12px}
+#actions button.primary.skipdisc:not([disabled]){background:#475569;border-color:#cbd5e1;color:#fff}
 #discardBanner .disctitle{font-size:18px;font-weight:900}
 #discardBanner .discmsg{font-size:14px;font-weight:700}
 #hand.discardmode .card{position:relative;animation:discpulse 1s ease-in-out infinite;box-shadow:0 0 0 2px #ef4444,0 0 10px #ef444466}
@@ -216,7 +221,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 #hand.discardmode .card.dsel{animation:none;border-color:#fecaca;box-shadow:0 0 0 3px #ef4444,0 8px 14px #0008}
 @keyframes discpulse{0%,100%{box-shadow:0 0 0 2px #ef4444,0 0 8px #ef444455}50%{box-shadow:0 0 0 4px #f87171,0 0 14px #ef4444aa}}
 #boardWrap.discardlock{opacity:.55;filter:grayscale(.25);pointer-events:none}
-#boardWrap.discardlock::after{content:"手札を1枚捨てるまで盤は使えません。";position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:8;background:#7f1d1dee;color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid #fca5a5;white-space:nowrap;pointer-events:none;max-width:94%}
+#boardWrap.discardlock::after{content:"捨てるカードを決めるまで盤は使えません。";position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:8;background:#7f1d1dee;color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid #fca5a5;white-space:nowrap;pointer-events:none;max-width:94%}
 #actionPanel.discardlock .digbtn,#actionPanel.discardlock button:not(.primary){opacity:.45}
 .card.trap,.detail.trap{background:#7f2d2d}.card.search,.detail.search{background:#1e4f86}.card.action,.detail.action{background:#256b3c}.card.defense,.detail.defense{background:#5b3a8a}.card.special,.detail.special{background:#8a6512}
 .detail{margin-top:8px;padding:8px 10px;border-radius:10px}.detail p{margin:4px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.dbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -891,7 +896,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 
 <h3 id="help-turn">1ターンの流れ</h3>
 <ol>
-<li>カードを1枚引く。<br><b>手札の枠は5</b>で、カードごとに枠を使います。<br><span id="slotSummary" class="slotsum"></span><br>枠の合計が5を超えたときは、超えたぶんになるようカードを選んで捨てます。<br>強奪で奪ったカードやカード全取っ替えで引いたカードも、次の自分の番の始めに整えます。<br>捨てたカードの名前は全員に見えます。枠の合計は自分にしか見えません。</li>
+<li>カードを1枚引く。<br><b>手札の枠は5</b>で、カードごとに枠を使います。<br><span id="slotSummary" class="slotsum"></span><br>自分の番が来たら、まず捨てるカードを選べます。何枚でも捨てられ、捨てなくてもOKです。<br>枠の合計が5を超えているときは、5以内になるまで必ず捨てます。<br>連続掘り（枠5）を持っていると手札は必ず1枚なので、ほかのカード1枚だけを持ってブラフすることもできます。<br>捨てたカードの名前は全員に見えます。枠の合計は自分にしか見えません。</li>
 <li>縦横に最大3マス移動できます。<br>隣のマスはすぐ1歩。<br>2マス以上先は縦→横のL字が出ます。<br>行き先をもう一度タップで移動。<br>道はなぞるか曲がり角タップで変えられます。<br>ダッシュ後の8マスは合計8マスで、体当たりの移動も同じです。</li>
 <li>掘る前なら、カードを<b>1ターンに1枚</b>まで使えます（使用 0/1）。<br>スプリング×2／地雷×2を2マスに仕掛けても1枚です。</li>
 <li><b>ターンの流れ</b>の最後は掘る（しなくてもOK）。<br>通常は今いるマスを1回掘ります。<br><b>連続掘り</b>を使うと、今いるマスを2回掘ってターン終了。<br><b>9マス掘り</b>も使ったらターン終了です。<br>ログはターンごとにまとまり、新しいターンが上です。<br>同じターンの中は起きた順です。<br>掘りは「掘った → 宝はなかった」のように1行にまとまります。<br>掘らずに終えると「〇〇は掘らなかった」と残ります。</li>
@@ -1016,7 +1021,7 @@ const CARD_DEFS = {
   radar:   { name: 'お宝探知', cat: 'search', icon: '📡', desc: '自分のマスと周囲8マスに宝があるかが、自分だけにわかる。' },
   drone:   { name: 'ドローンお宝探知', cat: 'search', icon: '', desc: '盤の好きな3マスを指定して、それぞれにお宝があるかないかが自分だけにわかる。マスは離れていてもよい。誰のお宝か、何個あるかはわからない。自分のお宝も反応する。飛ばしたマスは全員に公開されるが、結果は自分だけ。山札に2枚。' },
   bisect:  { name: '二分探知', cat: 'search', slot: 2, icon: '🧭', desc: '【手札の枠2】盤を上下か左右に分け、宝がどちら側か自分だけにわかる。山札に2枚。使うと捨て札にも山札にも戻らず、その場でなくなる。' },
-  double:  { name: '連続掘り', cat: 'action', slot: 4, icon: '⛏️', desc: '【手札の枠4】今いるマスを2回掘ってターン終了。ふつうの掘りとは組み合わせられない。1回目が⛏️掘る罠で無効なら2回目もなくなる。' },
+  double:  { name: '連続掘り', cat: 'action', slot: 5, icon: '⛏️', desc: '【手札の枠5】今いるマスを2回掘ってターン終了。ふつうの掘りとは組み合わせられない。1回目が⛏️掘る罠で無効なら2回目もなくなる。' },
   dash:    { name: 'ダッシュ', cat: 'action', icon: '👟', desc: 'このターンの移動が+5され、合計8マスになる。すでに歩いたあとに使っても、残りに+5される。使ったことは公開される。' },
   wing:    { name: '翼', cat: 'action', slot: 2, icon: '', desc: '【手札の枠2】縦横で、残りの移動＋5マス以内へ、途中のマスを踏まずに飛ぶ。着地したマスの👣踏む罠だけが発動する。使ったことと着地したマスは公開される。' },
   metal:   { name: '罠探知', cat: 'defense', icon: '🔍', desc: '自分と周囲8マスの罠のマスがわかる。種類はわからない。該当マスに🔍⚠の印が付く。結果は自分だけ。' },
@@ -1043,7 +1048,7 @@ const CARD_DEFS = {
   dog:     { name: 'ここ掘れワンワン', cat: 'special', slot: 1, icon: '🐶', desc: '【手札の枠1】掘らせるマスを選び、そこまでの道をなぞるか曲がり角をクリックして決めると、ワンちゃんが歩いて行ってそのマスを1回掘る。公開。自分のマスでも盤のどこでも選べる。道中（出発マスを除く）や終点に👣踏む罠（地雷・スプリング）があると足を取られて失敗する。終点の⛏️掘る罠（爆弾・びっくり箱）でも失敗する。人間独楽が発動中の相手のマスに入ると弾き飛ばされて失敗する。失敗すると、かかった罠は消えてカードは捨て札になる。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。成功するとターン終了。' },
   mole:    { name: 'モグラ', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】掘らせるマスを選び、そこまでの道をなぞって決めると、モグラが地中を掘り進んでそのマスを1回掘る。公開。自分のマスでも盤のどこでも選べる。道中（出発マスを除く）や終点の⛏️掘る罠（爆弾・びっくり箱）に引っかかると失敗する。👣踏む罠（地雷・スプリング）には引っかからず、罠はそのまま残る。人間独楽では弾き飛ばされない。失敗すると、かかった罠は消えてカードは捨て札になる。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。成功するとターン終了。' },
   sneak:  { name: 'こっそり掘り', cat: 'action', slot: 2, icon: '🤫', desc: '【手札の枠2】今いるマスをすぐにふつうの掘りで掘る。掘ったことも結果も相手には見えない（罠を仕掛けたときと同じ見え方）。2/3から3/3の勝ちは全員に公開。あとからふつうに掘ると本当の回数が公開される。' },
-  beigoma:{ name: '人間独楽', cat: 'defense', slot: 2, icon: '', desc: '【手札の枠2】次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりで入ってきた相手は、体当たりで飛ばされれば体当たりが勝つ。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は外れる。使ったことは公開され、発動中は駒がずっと回り続けて全員にわかる。捨て札へ行く。' },
+  beigoma:{ name: '人間独楽', cat: 'defense', slot: 3, icon: '', desc: '【手札の枠3】次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりで入ってきた相手は、体当たりで飛ばされれば体当たりが勝つ。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は外れる。使ったことは公開され、発動中は駒がずっと回り続けて全員にわかる。捨て札へ行く。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。範囲に宝があれば宝のマスへ移動する。掘った中で罠を食らったときは移動しない（シールドで防いだ場合は移動する）。着地したマスの👣踏む罠だけが発動する。' },
   typhoon: { name: '台風', cat: 'attack', icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
 
@@ -1759,14 +1764,13 @@ function handSlots(G, i) { useGame(G); return G.players[i].hand.reduce((s, c) =>
 function overHand(G, i) { useGame(G); return handSlots(G, i) > HAND_LIMIT; }
 // 捨てて空けるべき枠の数（超過分）
 function discardNeed(G, i) { useGame(G); return Math.max(0, handSlots(G, i) - HAND_LIMIT); }
-// 選んだカードで枠が足りるか（空く枠 >= 超過）。無駄に多く捨てない（どれか1枚を外すと足りなくなる最小の組）
+// T-121: 自分の番の始めは毎回、捨てるカードを選べる。何枚でも捨ててよく、捨てなくてもよい。ただし枠が5を超えているときは、5以内になるまで必ず捨てる
 function discardPickOk(G, i, ids) { useGame(G);
   const need = discardNeed(G, i), hand = G.players[i].hand;
   const cards = ids.map(id => hand.find(c => c.id === id));
   if (cards.some(c => !c)) return { ok: false, msg: '手札にないカードです' };
   const freed = cards.reduce((s, c) => s + cardSlot(c.type), 0);
-  if (freed < need) return { ok: false, msg: `あと${need - freed}枠ぶん捨ててください` };
-  if (cards.some(c => freed - cardSlot(c.type) >= need)) return { ok: false, msg: '捨てすぎです。必要な枠だけ捨ててください' };
+  if (freed < need) return { ok: false, msg: `枠オーバー：あと${need - freed}枠分捨ててください` };
   return { ok: true, freed };
 }
 function cardKeepScore(G, i, type) { useGame(G);
@@ -1868,15 +1872,26 @@ function cpuDiscardToLimit(G, i) { useGame(G);
   const r = moveToDiscard(G, i, ids);
   return r.ok ? ids.length : 0;
 }
+// T-121: CPU も番の始めに捨てる。枠オーバーなら必ず枠内まで。そうでなければ、ほとんど役に立たないカードだけ捨てることがある（自分の手札と公開情報だけを使う）
+function cpuTurnStartDiscard(G, i) { useGame(G);
+  if (overHand(G, i)) { cpuDiscardToLimit(G, i); return; }
+  const p = G.players[i];
+  if (p.hand.length < 3) return; // 1〜2枚のときは枚数で読まれやすいので、わざわざ減らさない
+  const ids = p.hand.filter(c => cardKeepScore(G, i, c.type) <= 14).map(c => c.id);
+  if (ids.length && ids.length < p.hand.length) moveToDiscard(G, i, ids);
+}
 function beginDiscardIfNeeded(G, i) { useGame(G);
-  if (!overHand(G, i) || G.phase === 'over') return false;
-  if (G.players[i].cpu) { cpuDiscardToLimit(G, i); return false; }
+  if (G.phase === 'over') return false;
+  const p = G.players[i];
+  if (p.cpu) { cpuTurnStartDiscard(G, i); return false; }
+  // T-121: 人間は毎ターンの始めに捨て札を選ぶ（手札がなければ省略）
+  if (!p.hand.length) return false;
   if (G.phase !== 'discard') {
     G.discardReturn = G.phase;
     G.discardWho = i;
     G.phase = 'discard';
-    fx(G, 'needDiscard', { who: i });
-    log(G, `🗑️ ${G.players[i].name}は手札の枠が${HAND_LIMIT}を超えたので捨てます`);
+    fx(G, 'needDiscard', { who: i }); // 枠オーバーかどうかは公開しない
+    if (overHand(G, i)) log(G, `🗑️ ${p.name}は手札の枠が${HAND_LIMIT}を超えたので捨てます`);
   }
   return true;
 }
@@ -1886,8 +1901,10 @@ function discardCards(G, i, ids) { useGame(G);
   if (new Set(ids).size !== ids.length) return { ok: false, msg: '同じカードを重複して選べません' };
   const chk = discardPickOk(G, i, ids);
   if (!chk.ok) return chk;
-  const r = moveToDiscard(G, i, ids);
-  if (!r.ok) return r;
+  if (ids.length) { // T-121: 0枚（捨てない）も選べる
+    const r = moveToDiscard(G, i, ids);
+    if (!r.ok) return r;
+  }
   G.phase = G.discardReturn || 'main';
   G.discardWho = null;
   G.discardReturn = null;
@@ -5088,7 +5105,7 @@ async function cpuTurn(G, i, wait) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -7422,13 +7439,15 @@ async function runFx(e) {
       break;
     }
     case 'needDiscard': {
+      // T-121: 毎ターンの始めに出る。枠オーバーのときだけ強く知らせる（他の人には何も出さない：枠オーバーかどうかは見せない）
       const self = e.who === fxViewer();
-      toast(self ? `🗑️ 手札の枠がいっぱい！（${handSlots(G, e.who)}/${HAND_LIMIT}枠）捨てるカードを選んでください。` : `🗑️ ${G.players[e.who].name}が手札を捨てます`, self ? 'warn' : '');
-      if (self) {
+      if (self && typeof handSlots === 'function' && handSlots(G, e.who) > HAND_LIMIT) {
+        toast(`🗑️ 枠オーバー！（${handSlots(G, e.who)}/${HAND_LIMIT}枠）捨てるカードを選んでください。`, 'warn');
         if (typeof beep === 'function') beep(520, .12, 'triangle', .1, 380);
         try { if (navigator.vibrate) navigator.vibrate(50); } catch (err) {}
+        await sleep(T(400));
       }
-      await sleep(T(400)); break;
+      break;
     }
     case 'discard': {
       const c = charCenter(e.who);
@@ -8264,7 +8283,7 @@ function renderInfo(v) {
   else if (G.phase === 'over') st = 'ゲーム終了';
   else if (G.phase === 'discard') {
     const d = G.players[G.discardWho];
-    st = v === G.discardWho ? `🗑️ 手札の枠が${HAND_LIMIT}を超えています（${handSlots(G, v)}/${HAND_LIMIT}枠）。捨てるカードを選んでください。` : `🗑️ ${esc(d.name)}が手札を捨てています…`;
+    st = v === G.discardWho ? (handSlots(G, v) > HAND_LIMIT ? `🗑️ 枠オーバー（${handSlots(G, v)}/${HAND_LIMIT}枠）。5以内になるまで捨てるカードを選んでください。` : `🗑️ ターン開始：捨てるカードを選べます（捨てなくてもOK）。`) : `🗑️ ${esc(d.name)}の番の始まり…`;
   }
   else {
     const p = G.players[G.cur];
@@ -8403,8 +8422,10 @@ function renderDiscardBanner(v) {
   el.hidden = false;
   if (typeof myDiscard === 'function' && myDiscard()) {
     el.className = 'show';
-    const need = discardNeed(G, v), freed = discardFreed(v);
-    el.innerHTML = `<div class="disctitle">手札の枠がいっぱい！（${handSlots(G, v) - freed}/${HAND_LIMIT}枠）</div><div class="discmsg">捨てるカードを選んでください。あと${Math.max(0, need - freed)}枠ぶん。</div>`;
+    const need = discardNeed(G, v), freed = discardFreed(v), left = Math.max(0, need - freed);
+    if (need > 0) el.innerHTML = `<div class="disctitle">枠オーバー（${handSlots(G, v) - freed}/${HAND_LIMIT}枠）</div><div class="discmsg">${left > 0 ? `枠オーバー：あと${left}枠分捨ててください` : '枠に収まりました。「決定」を押してください'}</div>`;
+    else el.innerHTML = `<div class="disctitle">捨てるカードを選んでください</div><div class="discmsg">捨てなくてもOK。何枚でも捨てられます（${handSlots(G, v) - freed}/${HAND_LIMIT}枠）</div>`;
+    el.classList.toggle('optional', need <= 0);
   } else {
     const d = G.players[G.discardWho] || { name: '相手' };
     el.className = 'show';
@@ -8434,11 +8455,11 @@ function renderActions(v) {
   if (!G || G.phase === 'over') { a.innerHTML = `<button onclick="showStart()">新しいゲーム</button>`; return; }
   if (G.phase === 'discard') {
     if (myDiscard()) {
-      const need = discardNeed(G, v);
-      const ready = need > 0 && discardPickOk(G, v, ui.picks).ok;
-      const freed = discardFreed(v);
-      h += `<button class="primary" ${ready ? '' : 'disabled'} onclick="confirmDiscard()">🗑️ このカードを捨てる</button>`;
-      h += `<div class="hint">手札の枠 <b>${handSlots(G, v) - freed}/${HAND_LIMIT}</b>（あと${Math.max(0, need - freed)}枠ぶん捨てる）。<br>捨てるカードをタップして選んでください。もう一度タップすると外れます。<br>相手にはカードの名前が見えます。</div>`;
+      const need = discardNeed(G, v), freed = discardFreed(v), left = Math.max(0, need - freed), n = (ui.picks || []).length;
+      const ready = left <= 0 && discardPickOk(G, v, ui.picks).ok;
+      const label = left > 0 ? `🗑️ 枠オーバー：あと${left}枠分捨ててください` : n > 0 ? `🗑️ ${n}枚捨てて決定` : '捨てない／決定';
+      h += `<button class="primary${n === 0 && left <= 0 ? ' skipdisc' : ''}" ${ready ? '' : 'disabled'} onclick="confirmDiscard()">${label}</button>`;
+      h += `<div class="hint">${need > 0 ? `手札の枠 <b>${handSlots(G, v) - freed}/${HAND_LIMIT}</b>。5以内になるまで捨てるカードをタップしてください。` : '捨てたいカードがあればタップ（もう一度タップで外れます）。なければそのまま「捨てない／決定」。'}<br>捨てたカードの名前は相手にも見えます。</div>`;
     } else {
       const d = G.players[G.discardWho] || { name: '相手' };
       h += `<div class="hint">${esc(d.name)}が手札を捨てています…</div>`;
@@ -8501,7 +8522,7 @@ function renderHand(v) {
   if (v < 0) { hd.innerHTML = '<div class="small">（非表示）</div>'; $('cardDetail').innerHTML = ''; $('oppHand').innerHTML = ''; return; }
   const p = G.players[v];
   const slotsNow = handSlots(G, v);
-  const over = slotsNow > HAND_LIMIT || G.phase === 'discard' && G.discardWho === v;
+  const over = slotsNow > HAND_LIMIT;
   const discarding = G.phase === 'discard' && G.discardWho === v;
   $('handTitle').innerHTML = `${esc(p.name)}の手札 <span class="slotmeter${over ? ' over' : ''}" id="slotMeter" title="手札の枠：${slotsNow}／${HAND_LIMIT}">${slotsNow}/${HAND_LIMIT}枠</span>（${p.hand.length}枚）` + (over ? ' <span class="badge sk">枠オーバー</span>' : '') + (G.phase === 'main' && G.cur === v ? ' ' + useBadge() : '');
   if (typeof renderDiscardBanner === 'function') renderDiscardBanner(v);
@@ -8885,20 +8906,7 @@ function selectCard(id) {
     const slotOf = x => { const c = hand0.find(h => h.id === x); return c ? cardSlot(c.type) : 0; };
     const i = ui.picks.indexOf(id);
     if (i >= 0) ui.picks.splice(i, 1); // 選んだカードの再タップは解除
-    else if (need > 0) {
-      let freed = ui.picks.reduce((s, x) => s + slotOf(x), 0);
-      if (freed >= need) {
-        // もう足りている状態で別のカードを選んだら、いちばん新しい選択から順に入れ替えて、足りる最小の組になるものを探す（なければ選び直し）
-        const okSet = s => { const f = s.reduce((a, x) => a + slotOf(x), 0); return f >= need && s.every(x => f - slotOf(x) < need); };
-        let next = [id];
-        for (let r = ui.picks.length - 1; r >= 0; r--) { const cand = ui.picks.filter((_, j) => j !== r).concat(id); if (okSet(cand)) { next = cand; break; } }
-        ui.picks = next;
-      } else {
-        ui.picks.push(id); freed += slotOf(id);
-        // 外しても足りる古い選択は外して最小の組にする（無駄に多く捨てない）
-        for (const x of ui.picks.slice(0, -1)) { if (freed - slotOf(x) >= need) { ui.picks.splice(ui.picks.indexOf(x), 1); freed -= slotOf(x); } }
-      }
-    }
+    else ui.picks.push(id); // T-121: 何枚でも選べる（枠が足りていても多めに捨ててよい）
     ui.mode = 'discard'; ui.sel = id;
     beep(700, .05, 'triangle', .06);
     render();
@@ -9490,13 +9498,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // T-100: 枠ごとのカード一覧を CARD_DEFS から作る
   const ss = document.getElementById('slotSummary');
   if (ss) {
-    const groups = { 4: [], 3: [], 2: [], 1: [] };
+    const groups = { 5: [], 4: [], 3: [], 2: [], 1: [] };
     for (const t of Object.keys(CARD_DEFS)) {
       if (/^stone[12]$/.test(t) || !(DECK_COUNTS[t] > 0)) continue;
       const s = cardSlot(t); const nm = t === 'dog' ? 'ワンワン' : CARD_DEFS[t].name;
       if (groups[s] && !groups[s].includes(nm)) groups[s].push(nm);
     }
-    ss.innerHTML = [4, 3, 2].filter(s => groups[s].length).map(s => `<span class="slotrow"><span class="slotb inline s${s}">枠${s}</span>${groups[s].join('・')}</span>`).join('')
+    ss.innerHTML = [5, 4, 3, 2].filter(s => groups[s].length).map(s => `<span class="slotrow"><span class="slotb inline s${s}">枠${s}</span>${groups[s].join('・')}</span>`).join('')
       + `<span class="slotrow"><span class="slotb inline s1">枠1</span>その他のカードすべて</span>`;
   }
   $('cardList').innerHTML = cards; $('deckTotal').textContent = Object.values(DECK_COUNTS).reduce((a, b) => a + b, 0);
