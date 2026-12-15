@@ -491,6 +491,8 @@ a:hover,a:focus-visible{color:#fff8d6}
 #bigfx{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
 .flash{position:absolute;inset:0}
 .bigtext{position:absolute;left:50%;top:40%;font-size:clamp(28px,8vw,64px);font-weight:900;white-space:normal;text-align:center;line-height:1.15;color:#fff;text-shadow:0 4px 0 #000,0 0 20px #000}
+.bigtext.wolfrevealfx{color:#f1f5f9;font-size:clamp(22px,6.4vw,50px);line-height:1.25;padding:.25em .6em;border-radius:18px;background:#0f172af0;border:4px solid #94a3b8;box-shadow:0 0 34px #000,0 7px 0 #334155;text-shadow:0 3px 0 #000,0 0 14px #94a3b8}
+.bigtext .bt-wolf{font-size:1.8em;display:block;line-height:1.1}
 .bigtext.gold{color:#fde047;text-shadow:0 4px 0 #92400e,0 0 30px #f59e0b}
 .bigtext .bt-line{display:block;white-space:nowrap}.bigtext.purple{color:#e9d5ff;font-size:clamp(20px,6vw,44px);text-shadow:0 3px 0 #581c87,0 0 24px #a855f7}
 .bigcard{position:absolute;left:50%;top:44%;width:min(72vw,260px);padding:14px 12px;border-radius:18px;border:4px solid #fff;text-align:center;box-shadow:0 0 0 4px #0006,0 0 50px #fde68a,0 20px 50px #000a;backface-visibility:hidden}
@@ -853,6 +855,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .bigtext.stoneblockfx{color:#fff;font-size:clamp(26px,7.5vw,60px);padding:.18em .45em;border-radius:18px;background:#1c1917dd;border:3px solid #e7e5e4;box-shadow:0 0 30px #000,0 6px 0 #44403c;text-shadow:0 3px 0 #000,0 0 14px #a8a29e;max-width:92vw}
 .bigtext.shieldblockfx{color:#fff;font-size:clamp(26px,7.5vw,60px);padding:.18em .45em;border-radius:18px;background:#083344dd;border:3px solid #a5f3fc;box-shadow:0 0 34px #22d3ee,0 6px 0 #155e75;text-shadow:0 3px 0 #083344,0 0 16px #67e8f9;max-width:92vw}
 .bigtext .bt-sub{display:inline-block;font-size:.62em;margin-top:.1em;color:#fef08a}
+.wolfmark{position:absolute;right:1px;bottom:0;font-size:10px;font-weight:900;color:#fff;background:#7c2d12cc;border-radius:4px;padding:0 2px;z-index:3;pointer-events:none}
 </style></head><body>
 <div id="app"><header><h1>💎 掘り掘りバトル <small>ホリバト</small></h1>
 <div><span id="netStatus" style="display:none"></span> <button id="muteBtn" onclick="toggleMute()">🔊 効果音：オン</button> <span class="bgmbox"><button id="bgmBtn" onclick="toggleBgm()">🎵 BGM：オン</button><input id="bgmVol" type="range" min="0" max="1" step="0.05" title="BGMの音量" aria-label="BGMの音量" oninput="setBgmVol(this.value)"></span> <button id="spdBtn" onclick="toggleSpeed()">🎬 演出：ふつう</button> <button onclick="$('help').classList.remove('hidden')">📖 ルール</button> <button onclick="showStart()">🔄 新しいゲーム</button></div></header>
@@ -936,7 +939,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <p class="trapnote">※スプリングはターンを強制終了しません。<br>飛ばされた後も、着地したマスで掘れます。<br>まだカードを使っていなければカードも使えます（歩いての移動は不可）。<br>×2は違うマス2か所に仕掛けます。<br>👣踏む罠は自分のマスには置けません。<br>⛏️掘る罠は置けます。<br>スプリングとびっくり箱はランダムに5マス飛ばします。<br>吹き飛ばしなどで飛ばされているときは、道中の👣踏む罠にはかからず、着地したマスの👣踏む罠だけが発動します。</p>
 
 <h3 id="help-cards">カード一覧</h3>
-<p>山札は全<span id="deckTotal">62</span>枚。<br>効果は下の1行と、早見表を見てください。</p>
+<p>山札は全<span id="deckTotal">64</span>枚。<br>効果は下の1行と、早見表を見てください。</p>
 <ul>
 <li><b>🐶 ここ掘れワンワン</b>（手札の枠1）：①まずワンちゃんに掘らせるマスを選び、ルートをなぞるか曲がり角をクリックします。<br>同じ行・列にないときはまず横です。<br>行き先をもう一度タップで決定します。<br>キャンセルできます。<br>自分のマスでも、盤のどこでも掘らせられます。ルートは縦横に隣り合うマスをつなぎます。<br>ワンちゃんが歩いた道（出発マスを除く）や終点に👣踏む罠（<span class="js-bomb-icon"></span>地雷・<span class="js-spring-icon"></span>スプリング）があると、足を取られて失敗します。<br>終点の⛏️掘る罠（💣爆弾・びっくり箱）でも失敗します。道中（終点以外）の⛏️掘る罠は、掘らずに通り過ぎるので失敗しません。<br>人間独楽が発動中の相手のマスに入ると弾き飛ばされて失敗します。<br>失敗すると、かかった罠は消えてカードは捨て札になります。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられます。<br>踏みシールド・掘りシールドでは防げません。<br>成功したら、そのマスを1回掘ってターン終了です。宝を掘り当てれば、ふつうの掘りと同じように進みます（3/3で勝ち）。<br>使ったことは公開され、描いている途中の道は見えず、歩き始めてから見えます。</li>
 <li><b><span class="js-mole-icon"></span> モグラ</b>（手札の枠2）：掘らせるマスを選び、そこまでのルートをなぞります。<br>行き先をもう一度タップで決定します。<br>自分のマスでも、盤のどこでも掘らせられます。<br>モグラは地中を掘り進むので、道中（出発マスを除く）や終点の⛏️掘る罠（💣爆弾・びっくり箱）に引っかかると失敗します。<br>👣踏む罠（<span class="js-bomb-icon"></span>地雷・<span class="js-spring-icon"></span>スプリング）には引っかからず、罠はそのまま残ります。<br>人間独楽では弾き飛ばされません。<br>失敗すると、かかった罠は消えてカードは捨て札になります。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられます。<br>踏みシールド・掘りシールドでは防げません。<br>成功したら、そのマスを1回掘ってターン終了です。宝を掘り当てれば、ふつうの掘りと同じように進みます（3/3で勝ち）。<br>使ったことは公開され、ルートは動き始めてから見えます。</li>
@@ -977,6 +980,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <ul>
 <li>開始前に、各自が好きなマスへお宝を1つ隠します。<br>どこでもOKで、一度隠すと変更できません。</li>
 <li>各お宝も3回掘られます。<br>1/3・2/3ではまだ脱落せず、<b>3/3</b>で負けます。<br>自分のお宝を掘っても数えます。</li>
+<li><b>🐺 狼少年</b>（手札の枠2・山札に2枚）：使ってから掘ると、宝のないマスでも、ほかの人には宝が見つかったときと同じ演出と1/3が出ます。そのマスが3/3になると「宝はなかった。偽情報だった」と明かされ、誰も勝ちません。<br>本当に宝があるマスなら、ふつうに宝が見つかります。<br>使った人には🐺偽が見えます。本物の宝を掘り当てた人にも、ほかの発見が偽だと分かります。<br>使ってから掘るまでに👣踏む罠を踏んだり、⛏️掘る罠にかかると不発になります（カードは消えます）。使ったことは❓としてしか見えません。</li>
 <li>公開の1/3でマスが公開されます。<br>こっそり掘りの1/3と、1/3から2/3は、自分にだけ見えます。<br>あとからふつうに掘ると本当の回数が公開されます。<br>3/3の負けは全員に公開されます。</li>
 <li>最後まで3/3にならなかった1人の勝ち。<br>同時に3/3になったら引き分けです。<br>800ターン超は、まだ3/3でない人の勝ちです。</li>
 <li>残った全員が同じマスに宝を隠しているときは、そのマスを先に3/3まで掘りきった人の勝ちです。<br>その状況になったとき（4人全員が同じマスなら隠し終わった直後）に説明を表示します。<br>持ち主でない人がそのマスを3/3まで掘った場合は、そのマスの持ち主は全員負けです。</li>
@@ -1048,6 +1052,7 @@ const CARD_DEFS = {
   dog:     { name: 'ここ掘れワンワン', cat: 'special', slot: 1, icon: '🐶', desc: '【手札の枠1】掘らせるマスを選び、そこまでの道をなぞるか曲がり角をクリックして決めると、ワンちゃんが歩いて行ってそのマスを1回掘る。公開。自分のマスでも盤のどこでも選べる。道中（出発マスを除く）や終点に👣踏む罠（地雷・スプリング）があると足を取られて失敗する。終点の⛏️掘る罠（爆弾・びっくり箱）でも失敗する。人間独楽が発動中の相手のマスに入ると弾き飛ばされて失敗する。失敗すると、かかった罠は消えてカードは捨て札になる。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。成功するとターン終了。' },
   mole:    { name: 'モグラ', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】掘らせるマスを選び、そこまでの道をなぞって決めると、モグラが地中を掘り進んでそのマスを1回掘る。公開。自分のマスでも盤のどこでも選べる。道中（出発マスを除く）や終点の⛏️掘る罠（爆弾・びっくり箱）に引っかかると失敗する。👣踏む罠（地雷・スプリング）には引っかからず、罠はそのまま残る。人間独楽では弾き飛ばされない。失敗すると、かかった罠は消えてカードは捨て札になる。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。成功するとターン終了。' },
   sneak:  { name: 'こっそり掘り', cat: 'action', slot: 2, icon: '🤫', desc: '【手札の枠2】今いるマスをすぐにふつうの掘りで掘る。掘ったことも結果も相手には見えない（罠を仕掛けたときと同じ見え方）。2/3から3/3の勝ちは全員に公開。あとからふつうに掘ると本当の回数が公開される。' },
+  wolf:   { name: '狼少年', cat: 'action', slot: 2, icon: '🐺', desc: '【手札の枠2】使うと待ちぶせ。このあと最初に自分の掘り（ふつうの掘り・連続掘り・こっそり掘り）が成功したとき、そのマスに宝がなければ、ほかの人には宝が見つかったときと同じ演出と1/3が出る。そのマスは本物と同じように2/3・3/3と進み、3/3になったとき「宝はなかった。偽情報だった」と明かされる（勝ちにはならない）。そのマスに本当に宝があれば、ふつうに宝が見つかる。待ちぶせのあいだに👣踏む罠を踏むか、掘るときに⛏️掘る罠にかかると、狼少年は不発になる（カードは消費）。使ったことは❓でしか見えない。' },
   beigoma:{ name: '人間独楽', cat: 'defense', slot: 4, icon: '', desc: '【手札の枠4】次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりで入ってきた相手は、体当たりで飛ばされれば体当たりが勝つ。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は外れる。使ったことは公開され、発動中は駒がずっと回り続けて全員にわかる。回転中（次の自分の番の前まで）は、自分からは移動できない（歩く・翼）。ほかの人に飛ばされたり弾き飛ばされたりするのは止められない。捨て札へ行く。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。範囲に宝があれば宝のマスへ移動する。掘った中で罠を食らったときは移動しない（シールドで防いだ場合は移動する）。着地したマスの👣踏む罠だけが発動する。' },
   typhoon: { name: '台風', cat: 'attack', icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
@@ -1056,7 +1061,7 @@ const CARD_DEFS = {
   swap:    { name: 'カード全取っ替え', cat: 'special', icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
 };
-const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2, steal: 2 };
+const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, wolf: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2, steal: 2 };
 const HAND_LIMIT = 5; // 手札の枠の上限（5枠）。カードごとに CARD_DEFS[type].slot 枠を使い（未指定は1）、合計が超えたぶんは選んで捨て札へ
 const HAND_SLOTS = HAND_LIMIT;
 const START_HAND = 3; // 旧：最初に配る枚数。現行は dealStartHands が HAND_SLOTS ちょうどまで配る
@@ -1536,10 +1541,10 @@ function parseTarget(G, me, arg) { useGame(G);
 function threatPlayer(G, i) { useGame(G);
   const rs = G.players.filter(p => p.i !== i && !p.out);
   if (!rs.length) return G.players[i];
-  if (G.revealed) {
+  if (cpuWolfView(G, i).revealed) {
     rs.sort((a, b) => {
-      const sa = (a.pos === G.treasure ? 80 : 0) - man(a.pos, G.treasure);
-      const sb = (b.pos === G.treasure ? 80 : 0) - man(b.pos, G.treasure);
+      const sa = (a.pos === cpuWolfView(G, i).k ? 80 : 0) - man(a.pos, cpuWolfView(G, i).k);
+      const sb = (b.pos === cpuWolfView(G, i).k ? 80 : 0) - man(b.pos, cpuWolfView(G, i).k);
       return sb - sa;
     });
   }
@@ -1776,18 +1781,18 @@ function discardPickOk(G, i, ids) { useGame(G);
 function cardKeepScore(G, i, type) { useGame(G);
   const me = G.players[i];
   const revealed = knownRevealed(G, i), digs = knownTreasureDigs(G, i);
-  const nearT = revealed && livingOthers(G, i).some(j => man(G.players[j].pos, G.treasure) <= 6);
+  const nearT = revealed && livingOthers(G, i).some(j => man(G.players[j].pos, cpuWolfView(G, i).k) <= 6);
   switch (type) {
     case 'dog': return revealed ? 100 : 42;
     case 'mole': return revealed ? 100 : 42;
-    case 'beigoma': return revealed && (me.pos === G.treasure || nearT) ? 80 : 52;
+    case 'beigoma': return revealed && (me.pos === cpuWolfView(G, i).k || nearT) ? 80 : 52;
     case 'sneak': {
       if (revealed) return 14;
       const cl = (G.ai[i] && G.ai[i].cand) ? G.ai[i].cand.filter(Boolean).length : 99;
       return cl <= 5 ? 70 : 54;
     }
-    case 'double': return revealed && digs >= 1 ? (man(me.pos, G.treasure) <= 8 ? 95 : 36) : (revealed ? 34 : 30); // 3枠。宝から遠いうちは抱え込まない
-    case 'nine': return revealed && around(me.pos).includes(G.treasure) ? 96 : (revealed ? 40 : 58);
+    case 'double': return revealed && digs >= 1 ? (man(me.pos, cpuWolfView(G, i).k) <= 8 ? 95 : 36) : (revealed ? 34 : 30); // 3枠。宝から遠いうちは抱え込まない
+    case 'nine': return revealed && around(me.pos).includes(cpuWolfView(G, i).k) ? 96 : (revealed ? 40 : 58);
     case 'stepShield': case 'stepShield1': case 'stepShield2': case 'digShield': case 'digShield1': case 'digShield2': return 76;
     case 'stone': case 'stone1': case 'stone2': return nearT ? 82 : 74;
     case 'stepKit': case 'digKit': return 70;
@@ -2082,7 +2087,7 @@ function hideKnownTreasureDigs(p, viewer, G) {
   if (p.announcedDigs != null) return p.announcedDigs;
   return n;
 }
-function applyHideDig(G, k, who, sneakOn, prefix) { useGame(G);
+function applyHideDig(G, k, who, sneakOn, prefix, wolfOwn) { useGame(G);
   // お宝隠しは通常と同じく 0→1→2→3。脱落は 3/3 だけ。
   // こっそり掘り：1/3・2/3 は発見者と持ち主だけに見え、脱落しない。
   // こっそりで 3/3 になったときだけ、負けもマスも全員に公開する。
@@ -2093,8 +2098,12 @@ function applyHideDig(G, k, who, sneakOn, prefix) { useGame(G);
   if (!hits.length) {
     const already = G.players.some(p => p.treasure === k && (p.out || (p.treasureDigs || 0) >= 3) && p.foundPublic);
     const miss = already ? (prefix ? 'すでに3/3になったお宝のマスだ' : `…${cellName(k)}は、すでに3/3になったお宝のマスだ`) : (prefix ? '宝はなかった' : `…${cellName(k)}には宝はなかった`);
-    logDigLine(G, prefix, miss, sneak ? who : 'all');
-    pubEvent(G, { type: 'hideMiss', k, who, vis: sneak ? who : 'all' });
+    const pw = G.players[who];
+    const wolfFakeComing = wolfOwn && pw && pw.wolfArmed && typeof wolfFakeAt === 'function' && !wolfFakeAt(G, k) && !already;
+    if (!wolfFakeComing) {
+      logDigLine(G, prefix, miss, sneak ? who : 'all');
+      pubEvent(G, { type: 'hideMiss', k, who, vis: sneak ? who : 'all' });
+    } else if (sneak) logDigLine(G, prefix, miss, who);
     return;
   }
   G.hideFoundThis = G.hideFoundThis || [];
@@ -2239,6 +2248,7 @@ function aiUpdateHide(G, i) { useGame(G);
       // 自分がこっそり見つけた 1/3・2/3 は finish に残す（他者の未公開 1/3 は見ない）
       if (learned && !ai.finish[e.k]) ai.cand[e.k] = false;
     } else if (e.type === 'hideFound') {
+      if (e.wolf && e.by === i) continue; // T-123: 偽の発見は作った本人には「偽」と分かっている
       const canSee = !!e.publicCell || e.who === i || (e.owners || []).includes(i);
       if (canSee && e.k != null && e.k >= 0) {
         const n = e.n || 0;
@@ -2476,6 +2486,8 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
   let willDig = (me.pos !== own || racing) && !me.out && (racing && me.pos === raceK || !!ai.cand[me.pos] || isFinish(me.pos));
   if (willDig && !isFinish(me.pos) && ddanger(me.pos) > 0.7 && candList().length > 4) willDig = false;
 
+  // T-123: 狼少年 — 掘る前に使って、外れたら偽の宝発見でほかの人を惑わす
+  if (willDig && has('wolf') && left() >= 1 && !me.wolfArmed && !isFinish(me.pos) && !racing && G.rng() < 0.5) { use('wolf'); await wait(); if (!alive()) return; }
   if (wantNine && left() >= 1) { use('nine'); await wait(); }
   else if (willDig && G.digsLeft > 0 && (G.phase === 'main' || G.phase === 'afterDig')) {
     if (isFinish(me.pos) && (ai.finish[me.pos].n || 0) === 1 && has('double') && left() >= 1 && G.phase === 'main') { use('double'); await wait(); }
@@ -2668,6 +2680,7 @@ function tackleDir(G, dir) { useGame(G);
 // マスに入った（通過・着地含む）ときに罠が発動。止まるべきなら true
 function enterCell(G, who, k, depth) { useGame(G);
   pubEvent(G, { type: 'enter', who, k });
+  if (typeof wolfStepTrap === 'function') wolfStepTrap(G, who, k); // T-123: 待ちぶせ中に踏む罠 → 不発
   return triggerTraps(G, k, who, depth);
 }
 // 強制移動（スプリング・びっくり箱・吹き飛ばし・体当たり・台風）：まっすぐ n マス。👣踏む罠は着地マスだけ発動（道中は踏まない）
@@ -2929,7 +2942,7 @@ function cpuStoneTarget(G, i) {
   useGame(G);
   const me = G.players[i];
   if (!me || me.out || !(me.hand || []).some(c => isStoneType(c.type))) return -1;
-  const T = (G.revealed && G.treasure >= 0) ? G.treasure : -1;
+  const T = (cpuWolfView(G, i).revealed && cpuWolfView(G, i).k >= 0) ? cpuWolfView(G, i).k : -1;
   const same = livingOthers(G, i).filter(j => cheb(G.players[j].pos, me.pos) <= 1 && !stoned(G, j));
   const rush = same.filter(j => T < 0 || G.players[j].pos === T || man(G.players[j].pos, T) <= 6);
   if (rush.length) return rush.slice().sort((a, b) => (T < 0 ? 0 : man(G.players[a].pos, T) - man(G.players[b].pos, T)) || a - b)[0];
@@ -2959,10 +2972,10 @@ function cpuShouldPlayStone(G, i) {
     }
     return (ownThreatened && (own < 0 || d(own) <= 1)) || (approached && (own < 0 || d(own) <= 1));
   }
-  if (G.revealed && G.treasure >= 0 && d(G.treasure) > 1) return false;
-  const leading = G.revealed && (me.pos === G.treasure || d(G.treasure) <= 1 || livingOthers(G, i).every(j => d(G.treasure) <= man(G.players[j].pos, G.treasure)));
+  if (cpuWolfView(G, i).revealed && cpuWolfView(G, i).k >= 0 && d(cpuWolfView(G, i).k) > 1) return false;
+  const leading = cpuWolfView(G, i).revealed && (me.pos === cpuWolfView(G, i).k || d(cpuWolfView(G, i).k) <= 1 || livingOthers(G, i).every(j => d(cpuWolfView(G, i).k) <= man(G.players[j].pos, cpuWolfView(G, i).k)));
   const threatened = livingOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 3)
-    || (G.revealed && d(G.treasure) <= 1 && livingOthers(G, i).some(j => man(G.players[j].pos, G.treasure) <= 5));
+    || (cpuWolfView(G, i).revealed && d(cpuWolfView(G, i).k) <= 1 && livingOthers(G, i).some(j => man(G.players[j].pos, cpuWolfView(G, i).k) <= 5));
   return !!(leading || threatened);
 }
 
@@ -3327,7 +3340,7 @@ function cpuStealTarget(G, i) { useGame(G);
   const revealed = knownRevealed(G, i);
   let best = c[0], bs = -1e9;
   for (const j of c) {
-    const d = revealed ? man(G.players[j].pos, G.treasure) : 0;
+    const d = revealed ? man(G.players[j].pos, cpuWolfView(G, i).k) : 0;
     const sc = G.players[j].hand.length * 2 - d * (revealed ? 1 : 0) + (j === threatPlayer(G, i).i ? 5 : 0);
     if (sc > bs) { bs = sc; best = j; }
   }
@@ -3503,6 +3516,15 @@ function playStone(G, ctx) {
   log(G, `🪨 ${p.name}が${o.name}に漬物石を使った！${o.name}は1回飛ばされなくなり、そのあいだ移動は1マスまで`);
   log(G, `🪨 ${p.name}から漬物石を受けた。1回飛ばされなくなり、移動は1マスまで`, tgt);
   return { ok: true, target: tgt, msg: `${o.name}に漬物石を使いました。1回飛ばされなくなり、移動は1マスまで（公開）` };
+}
+function playWolf(G, ctx) {
+  const { card, me, p } = ctx;
+      // T-123: こっそり掘り・シールドと同じく、使ったカードは捨て札の一覧に出さず heldHidden に置く（公開枚数だけ+1）。ほかの人には❓だけ
+      holdHiddenPlay(G, card, { who: me, reason: 'play' });
+      p.wolfArmed = true;
+      fx(G, 'wolf', { who: me }, me);
+      log(G, `🐺 ${p.name}が狼少年を使った（待ちぶせ）。次の自分の掘りが成功したとき、宝のないマスなら偽の「宝発見」になる`, me);
+      return { ok: true, msg: '🐺 待ちぶせ！次の自分の掘りで、宝のないマスなら偽の宝発見になります' };
 }
 function playStone1(G, ctx) { return playStone(G, ctx); }
 function playStone2(G, ctx) { return playStone(G, ctx); }
@@ -3728,6 +3750,7 @@ if (!CARD_DEFS.bisect) throw new Error('missing CARD_DEFS.bisect'); CARD_DEFS.bi
 if (!CARD_DEFS.double) throw new Error('missing CARD_DEFS.double'); CARD_DEFS.double.play = playDouble;
 if (!CARD_DEFS.dash) throw new Error('missing CARD_DEFS.dash'); CARD_DEFS.dash.play = playDash;
 if (!CARD_DEFS.sneak) throw new Error('missing CARD_DEFS.sneak'); CARD_DEFS.sneak.play = playSneak;
+CARD_DEFS.wolf.play = playWolf;
 if (!CARD_DEFS.wing) throw new Error('missing CARD_DEFS.wing'); CARD_DEFS.wing.play = playWing;
 if (!CARD_DEFS.tackle) throw new Error('missing CARD_DEFS.tackle'); CARD_DEFS.tackle.play = playTackle;
 if (!CARD_DEFS.swap) throw new Error('missing CARD_DEFS.swap'); CARD_DEFS.swap.play = playSwap;
@@ -3814,6 +3837,7 @@ function logDigLine(G, prefix, result, vis) {
 }
 function doDig(G, k, who, byDog, opt) { useGame(G);
   const byMole = !!(opt && opt.byMole);
+  const wolfOwnDig = !byDog && !byMole && !(opt && opt.nine); // T-123: 狼少年は自分の掘り（ふつう・連続・こっそり）だけで発動
   const sneakOn = !!G.sneakOn;
   if (G.sneakOn) G.sneakOn = false;
   G.digs[k] = (G.digs[k] || 0) + 1;
@@ -3825,10 +3849,17 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
   const p = G.players[who];
   const prefix = (opt && opt.logPrefix) || '';
   if (G.hideMode) {
-    applyHideDig(G, k, who, sneakOn, prefix);
+    const had = wolfFakeAt(G, k, true);
+    if (wolfFakeDigHide(G, k, who, sneakOn, prefix)) { if (G.phase === 'over') revealCellDigs(G, k); return; }
+    const before = G.players.map(q => q.treasureDigs || 0);
+    applyHideDig(G, k, who, sneakOn, prefix, wolfOwnDig);
+    const real = G.players.some((q, j) => (q.treasureDigs || 0) > before[j]);
+    if (!had && wolfOwnDig) wolfAfterDig(G, k, who, sneakOn, prefix, real);
+    else if (G.players[who] && G.players[who].wolfArmed) G.players[who].wolfArmed = false;
     if (G.phase === 'over') revealCellDigs(G, k);
     return;
   }
+  if (wolfFakeDigClassic(G, k, who, sneakOn, prefix)) return;
   if (k === G.treasure) {
     const wasPublic = !!G.revealed;
     const prev = G.treasureDigs || 0;
@@ -3847,7 +3878,9 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
         fx(G, 'treasureDig', { k, n });
         logDigLine(G, prefix, `宝を掘り進めた（${n}/3）`);
       }
-      G.winner = who; G.phase = 'over'; fx(G, 'win', { who, k }); log(G, `🏆 ${p.name}が宝を手に入れた！`); return;
+      G.winner = who; G.phase = 'over'; fx(G, 'win', { who, k }); log(G, `🏆 ${p.name}が宝を手に入れた！`);
+      if (wolfOwnDig) wolfAfterDig(G, k, who, sneakOn, prefix, true);
+      return;
     }
     if (sneakOn && !wasPublic && n === 1) {
       G.secretFinder = who;
@@ -3883,7 +3916,15 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
       if (n < 3) fx(G, 'treasureDig', { k, n });
       logDigLine(G, prefix, `宝を掘り進めた（${n}/3）`);
     }
-  } else logDigLine(G, prefix, '宝はなかった', sneakOn ? who : 'all');
+    (G.realDiggers = G.realDiggers || []); if (!G.realDiggers.includes(who)) G.realDiggers.push(who);
+    if (wolfOwnDig) wolfAfterDig(G, k, who, sneakOn, prefix, true);
+  } else {
+    const pw = G.players[who];
+    const wolfFakeComing = wolfOwnDig && pw && pw.wolfArmed && !wolfFakeAt(G, k); // T-123: 「宝はなかった」を出さず、見つかった演出にする
+    if (!wolfFakeComing) logDigLine(G, prefix, '宝はなかった', sneakOn ? who : 'all');
+    else if (sneakOn) logDigLine(G, prefix, '宝はなかった', who);
+    if (wolfOwnDig) wolfAfterDig(G, k, who, sneakOn, prefix, false);
+  }
 }
 function triggerTraps(G, k, victim, depth = 0, mode = 'step', info) { useGame(G);
   const all = G.traps[k]; if (!all || !all.length) return false;
@@ -3969,6 +4010,7 @@ function dig(G, k) { useGame(G);
   const trapInfo = { names: [] };
   G.digging = true; const hit = triggerTraps(G, k0, G.cur, 0, 'dig', trapInfo); G.digging = false;
   if (hit || G.forceEnd) { // 掘る罠を食らった（または連鎖で自分が地雷を食らった）：この掘りは無効、このターンはもう掘れない（連続掘りの残りも消える）
+    wolfFizzle(G, G.cur, '⛏️掘る罠'); // T-123
     G.digsLeft = 0; fx(G, 'digFail', { who: G.cur, k: k0 });
     const trapBit = (trapInfo.names && trapInfo.names.length) ? `罠「${trapInfo.names.join('・')}」を掘り当てた（掘りは無効）` : '罠を掘り当てた（掘りは無効）';
     logDigLine(G, prefix, trapBit);
@@ -3985,6 +4027,146 @@ function dig(G, k) { useGame(G);
 }
 
 // ===== CPU =====
+
+// ===== T-123: 狼少年 🐺 =====
+// 使うと待ちぶせ（p.wolfArmed）。最初の自分の掘り（ふつう・連続・こっそり）が成功したとき：
+//  宝のないマスなら偽の「宝発見」を作る（ほかの人には本物と同じに見える）。本当の宝なら、ふつうに見つかる（カードは消費）。
+//  待ちぶせのあいだに 👣踏む罠を踏む／掘りで ⛏️掘る罠にかかる と不発。
+// 偽のマス G.wolfFakes = [{ k, digs, by, exposed, hide }]
+const WOLF_MSG = '宝はなかった。偽情報だった';
+function wolfFakes(G) { return (G.wolfFakes = G.wolfFakes || []); }
+function wolfFakeAt(G, k, all) { return wolfFakes(G).find(f => f.k === k && (all || !f.exposed)) || null; }
+function wolfFizzle(G, who, why) { useGame(G);
+  const p = G.players[who];
+  if (!p || !p.wolfArmed) return;
+  p.wolfArmed = false;
+  log(G, `🐺 狼少年は不発になった（${why}）`, who);
+  fx(G, 'wolfFizzle', { who }, who);
+}
+function wolfStepTrap(G, who, k) { useGame(G);
+  const p = G.players[who];
+  if (p && p.wolfArmed && trapsOf(G, k, 'step').length) wolfFizzle(G, who, '👣踏む罠');
+}
+// 偽のマスを掘った（自分の掘り・ワンワン・モグラ・9マス掘り・こっそり掘り）。処理したら true
+function wolfFakeDig(G, k, who, sneakOn, prefix) { useGame(G);
+  const f = wolfFakeAt(G, k);
+  if (!f) return false;
+  const p = G.players[who];
+  const hide = !!f.hide;
+  f.digs = Math.min(3, (f.digs || 0) + 1);
+  const n = f.digs;
+  // こっそり掘り：本物と同じく、掘った本人にだけ見える（ほかの人には進まない）
+  if (sneakOn && n < 3) {
+    f.sneakWho = who;
+    if (f.publicDigs == null) f.publicDigs = 0;
+    fx(G, 'treasureDig', { k, n, sneak: true }, who);
+    logDigLine(G, prefix, `宝を掘り進めた（${n}/3）ほかの人にはまだ${f.publicDigs || 0}/3のままです`, who);
+    return true;
+  }
+  f.sneakWho = -1;
+  if (n >= 3) {
+    f.exposed = true;
+    f.publicDigs = 3;
+    if (hide) pubEvent(G, { type: 'hideFound', k, who, owners: [], n: 3, publicCell: true, wolf: true, by: f.by, out: true });
+    fx(G, 'wolfReveal', { k, who });
+    logDigLine(G, prefix, `🐺 ${WOLF_MSG}（${cellName(k)}）`);
+    return true;
+  }
+  f.publicDigs = n;
+  if (hide) pubEvent(G, { type: 'hideFound', k, who, owners: [], n, publicCell: true, wolf: true, by: f.by });
+  fx(G, 'treasureDig', { k, n });
+  logDigLine(G, prefix, hide ? `💎 お宝を掘り進めた！（${n}/3）（${cellName(k)}）` : `宝を掘り進めた（${n}/3）`);
+  return true;
+}
+// 掘りが成功したあと（罠なし）。待ちぶせ中なら解決する
+function wolfAfterDig(G, k, who, sneakOn, prefix, foundReal) { useGame(G);
+  const p = G.players[who];
+  if (!p || !p.wolfArmed) return;
+  p.wolfArmed = false;
+  if (foundReal) { log(G, '🐺 狼少年：本当の宝だったので、ふつうに見つかった', who); return; }
+  if (wolfFakeAt(G, k)) return; // すでに偽の発見があるマス
+  if (sneakOn) {
+    // こっそり掘り：本人にだけ偽の発見が見える。ほかの人にはまだ見えない（次にこのマスが公に掘られたとき現れる）
+    wolfFakes(G).push({ k, digs: 1, publicDigs: 0, by: who, exposed: false, hide: !!G.hideMode, sneakWho: who, secret: true });
+    fx(G, 'treasure', { k, sneak: true, n: 1, wolf: true }, who);
+    log(G, `🐺 偽の宝をこっそり作った（1/3・自分だけ）`, who);
+    return;
+  }
+  wolfFakes(G).push({ k, digs: 1, publicDigs: 1, by: who, exposed: false, hide: !!G.hideMode, sneakWho: -1, secret: false });
+  (G.wolfKnow = G.wolfKnow || []).push({ k, who });
+  if (G.hideMode) pubEvent(G, { type: 'hideFound', k, who, owners: [], n: 1, publicCell: true, wolf: true, by: who });
+  fx(G, 'treasure', { k, n: 1 });
+  if (G.hideMode) logDigLine(G, prefix, `💎 お宝が見つかった！（1/3）あと2回掘られると3/3（${cellName(k)}）`);
+  else logDigLine(G, prefix, '宝が見つかった！（1/3）あと2回掘った人のもの');
+}
+// こっそり作った偽の発見が、あとで公の掘りで現れる
+function wolfRevealSecretFake(G, f, prefix) {
+  f.secret = false;
+  f.publicDigs = f.digs;
+  (G.wolfKnow = G.wolfKnow || []).push({ k: f.k, who: f.by });
+  if (f.hide) pubEvent(G, { type: 'hideFound', k: f.k, who: f.by, owners: [], n: f.digs, publicCell: true, wolf: true, by: f.by, out: f.digs >= 3 });
+  if (f.digs >= 3) { f.exposed = true; fx(G, 'wolfReveal', { k: f.k }); logDigLine(G, prefix, `🐺 ${WOLF_MSG}（${cellName(f.k)}）`); return; }
+  fx(G, 'treasure', { k: f.k, n: f.digs, late: f.digs > 1 });
+  logDigLine(G, prefix, f.hide ? `💎 お宝が見つかった！（${f.digs}/3）（${cellName(f.k)}）` : `宝が見つかった！（${f.digs}/3）あと${3 - f.digs}回掘った人のもの`);
+}
+// クラシック：このマスに偽の発見がある（あった）ときの掘り。処理したら true
+function wolfFakeDigClassic(G, k, who, sneakOn, prefix) { useGame(G);
+  const f = wolfFakeAt(G, k, true);
+  if (!f) return false;
+  const p = G.players[who];
+  if (f.exposed) { logDigLine(G, prefix, `🐺 ${WOLF_MSG}のマスだった`, sneakOn ? who : 'all'); if (p && p.wolfArmed) p.wolfArmed = false; return true; }
+  if (f.secret && !sneakOn) {
+    // こっそり作った偽の発見を、公の掘りで進める → ここで初めて全員に「見つかった」ように見える
+    f.digs = Math.min(3, f.digs + 1);
+    if (p && p.wolfArmed) p.wolfArmed = false;
+    wolfRevealSecretFake(G, f, prefix);
+    return true;
+  }
+  if (p && p.wolfArmed) { p.wolfArmed = false; }
+  wolfFakeDig(G, k, who, sneakOn, prefix);
+  return true;
+}
+// お宝隠し：偽のマスの掘り。処理したら true
+function wolfFakeDigHide(G, k, who, sneakOn, prefix) { useGame(G);
+  const f = wolfFakeAt(G, k, true);
+  if (!f) return false;
+  // そのマスに本物のお宝があるなら（あとから重なった等）本物を優先
+  if (G.players.some(q => q.treasure === k && !q.out)) { f.exposed = true; return false; }
+  return wolfFakeDigClassic(G, k, who, sneakOn, prefix);
+}
+// CPU／表示のための「この人から見た宝」：本物が分かっていればそれ。分からなければ、公開されている偽の発見を本物と同じように信じる。
+// 偽だと分かるのは、作った本人と、本物の宝を掘ったことがある人だけ。
+function wolfKnowsFake(G, i, f) { useGame(G);
+  if (!f) return false;
+  if (f.by === i) return true;
+  if ((G.realDiggers || []).includes(i)) return true;
+  if (G.secretFinder === i || G.sneakDigsWho === i) return true;
+  return false;
+}
+function cpuWolfView(G, i) { useGame(G);
+  const fakes = (G.wolfFakes || []).filter(f => !f.exposed && !f.secret && (f.publicDigs == null ? f.digs : f.publicDigs) > 0);
+  const believed = fakes.filter(f => !wolfKnowsFake(G, i, f));
+  const realKnown = knownRevealed(G, i);
+  if (realKnown) {
+    // 本物が分かっている（公開、またはこっそり見つけた）。偽が混ざっていても本物を選ぶ
+    return { revealed: true, k: G.treasure, digs: knownTreasureDigs(G, i), fakes: believed.map(f => f.k) };
+  }
+  if (!believed.length) return { revealed: false, k: -1, digs: 0, fakes: [] };
+  // 2つ以上あれば、進んでいるほう、同じなら近いほう
+  const me = G.players[i];
+  believed.sort((a, b) => ((b.publicDigs || b.digs) - (a.publicDigs || a.digs)) || (man(me.pos, a.k) - man(me.pos, b.k)));
+  const f = believed[0];
+  return { revealed: true, k: f.k, digs: f.publicDigs || f.digs, fakes: believed.map(x => x.k) };
+}
+// この人の画面に出る偽の発見（公開されている分と、自分が作ったこっそり分）。進み具合は、この人から見える数
+function wolfDisplayFakes(G, i) { useGame(G);
+  return (G.wolfFakes || []).filter(f => !f.exposed).map(f => {
+    const mine = f.by === i;
+    if (f.secret && !mine) return null;
+    const digs = (f.sneakWho >= 0 && f.sneakWho !== i) ? (f.publicDigs || 0) : f.digs;
+    return digs > 0 ? { k: f.k, digs, by: f.by, hide: !!f.hide } : null;
+  }).filter(Boolean).sort((a, b) => (b.digs - a.digs) || (a.k - b.k));
+}
 
 /* ---- src/engine/07-cpu.js ---- */
 /* engine: CPU / AI. Decision order is part of game behavior — keep it. */
@@ -4085,13 +4267,24 @@ function pickX2Cells(G, i, type, spots) {
   if (stackable.length) return [stackable[0], stackable[0]];
   return null;
 }
+// T-123: 宝が分かっているときは候補をそのマスだけにする。偽の宝が明かされて「宝なし」に戻ったら、元の候補に戻す
+function aiApplyTreasureView(G, i, ai) { useGame(G);
+  const v = cpuWolfView(G, i);
+  if (v.revealed) {
+    if (!ai.candBak) ai.candBak = ai.cand.slice();
+    ai.cand.fill(false); ai.cand[v.k] = true;
+  } else if (ai.candBak) {
+    ai.cand = ai.candBak; ai.candBak = null;
+    for (let k = 0; k < N * N; k++) if (visibleDigs(G, k, i) > 0) ai.cand[k] = false;
+  }
+}
 function aiUpdateV46(G, i) { useGame(G);
   const ai = G.ai[i];
   for (; ai.ev < G.events.length; ai.ev++) {
     const e = G.events[ai.ev];
     if (!visOk(e.vis, i)) continue;
     if (e.type === 'dig') {
-      if (!(knownRevealed(G, i) && e.k === G.treasure)) ai.cand[e.k] = false; // 公開の宝、またはこっそり掘りで自分が知っているマス以外は「宝なし」
+      if (!(cpuWolfView(G, i).revealed && e.k === cpuWolfView(G, i).k)) ai.cand[e.k] = false; // 公開の宝、またはこっそり掘りで自分が知っているマス以外は「宝なし」
       ai.drisk[e.k] = 0; // 掘れた＝掘る罠はもう無い
     } else if (e.type === 'clear') { ai.risk[e.k] = 0; ai.drisk[e.k] = 0; }
     else if (e.type === 'clearStep') ai.risk[e.k] = 0; // ワンワンが道中の👣罠を踏んで消した（⛏️罠は残っているかも）
@@ -4102,14 +4295,14 @@ function aiUpdateV46(G, i) { useGame(G);
       // どのカードかは分からないので、「アイテム使用回数」から罠の可能性を見積もる（通った道の周囲3x3のどこか）
       const area = new Set(); for (const h of (e.hiddenAt && e.hiddenAt.length ? e.hiddenAt.map(h => h.pos) : e.path)) for (const k of around(h)) area.add(k); // 使った瞬間の位置の周囲3x3
       for (const k of area) ai.risk[k] += e.hidden * 0.35 / area.size; // 使ったカードの一部は罠かもしれない
-      const da = [...area].filter(k => ai.cand[k] || (knownRevealed(G, i) && k === G.treasure));
+      const da = [...area].filter(k => ai.cand[k] || (cpuWolfView(G, i).revealed && k === cpuWolfView(G, i).k));
       for (const k of da) ai.drisk[k] += e.hidden * 0.25 / da.length; // 掘る罠は宝のありそうなマスに置かれがち
     } else if (e.type === 'setupPlaced' && e.player !== i && e.n > 0) {
       const cl = candidateCells(G);
       for (const k of cl) { ai.risk[k] += e.n * 0.6 / cl.length; ai.drisk[k] += e.n * 0.5 / cl.length; }
     }
   }
-  if (knownRevealed(G, i)) { ai.cand.fill(false); ai.cand[G.treasure] = true; }
+  aiApplyTreasureView(G, i, ai);
 }
 
 function paintHeading(ai, from, to, w) {
@@ -4135,7 +4328,7 @@ function aiUpdate(G, i) { useGame(G);
     const e = G.events[ei];
     if (!visOk(e.vis, i)) continue;
     if (e.type === 'dig') {
-      if (!(knownRevealed(G, i) && e.k === G.treasure)) ai.cand[e.k] = false; // 公開の宝、またはこっそり掘りで自分が知っているマス以外は「宝なし」
+      if (!(cpuWolfView(G, i).revealed && e.k === cpuWolfView(G, i).k)) ai.cand[e.k] = false; // 公開の宝、またはこっそり掘りで自分が知っているマス以外は「宝なし」
       ai.drisk[e.k] = 0; // 掘れた＝掘る罠はもう無い
       if (e.who !== i) {
         ai.digTried[e.k] = (ai.digTried[e.k] || 0) + 1;
@@ -4169,7 +4362,7 @@ function aiUpdate(G, i) { useGame(G);
         const area = new Set();
         const src = (e.hiddenAt && e.hiddenAt.length) ? e.hiddenAt.map(h => h.pos) : path;
         for (const h of src) for (const k of around(h)) area.add(k);
-        const da = [...area].filter(k => ai.cand[k] || (knownRevealed(G, i) && k === G.treasure));
+        const da = [...area].filter(k => ai.cand[k] || (cpuWolfView(G, i).revealed && k === cpuWolfView(G, i).k));
         if (walked && !dug) {
           for (const k of area) ai.risk[k] += e.hidden * 0.28 / Math.max(1, area.size);
           paintHeading(ai, start, end, 0.28);
@@ -4212,7 +4405,7 @@ function aiUpdate(G, i) { useGame(G);
     }
   }
   ai.ev = G.events.length;
-  if (knownRevealed(G, i)) { ai.cand.fill(false); ai.cand[G.treasure] = true; }
+  aiApplyTreasureView(G, i, ai);
 }
 
 function cpuSetup(G, i) { useGame(G);
@@ -4261,7 +4454,7 @@ function aiPlan(G, i, target, budget) { useGame(G);
   const ai = G.ai[i], start = G.players[i].pos;
   if (start === target || budget <= 0) return [];
   const brave = 1 + (ai.stall || 0) * 2 + (ai.noDig || 0);
-  const danger = k => ((ai.risk[k] || 0) + ((ai.avoid && ai.avoid[k]) || 0) * (G.revealed ? 0.12 : 0.45) + (ownTrapOf(G, i, k, 'step') ? 3 : 0)) / brave;
+  const danger = k => ((ai.risk[k] || 0) + ((ai.avoid && ai.avoid[k]) || 0) * (cpuWolfView(G, i).revealed ? 0.12 : 0.45) + (ownTrapOf(G, i, k, 'step') ? 3 : 0)) / brave;
   let layer = new Map([[start, { cost: 0, path: [] }]]);
   let best = { score: man(start, target) * 1.5, path: [] };
   for (let s = 1; s <= budget; s++) {
@@ -4368,9 +4561,9 @@ function pickBlowDir(G, me, target, n) { useGame(G);
     if (!cells.length) continue;
     const land = cells[cells.length - 1];
     let sc = cells.length;
-    if (G.revealed) {
-      sc += (man(land, G.treasure) - man(from, G.treasure)) * 20;
-      if (land === G.treasure) sc -= 80;
+    if (cpuWolfView(G, me).revealed) {
+      sc += (man(land, cpuWolfView(G, me).k) - man(from, cpuWolfView(G, me).k)) * 20;
+      if (land === cpuWolfView(G, me).k) sc -= 80;
     }
     const ai = G.ai && G.ai[me];
     // 強制移動は着地の👣踏む罠だけ発動するので、道中の罠は狙わない
@@ -4415,9 +4608,9 @@ function cpuHolds(G, i, j, types) { useGame(G);
   }
   return 1 - q;
 }
-// 自分の次の番の前に、宝(G.treasure)を掘って取れる相手がいる確率。移動・ダッシュ・翼・9マス掘り・遠隔掘り(ワンワン／モグラ)・休み・漬物石を見る。
+// 自分の次の番の前に、宝(cpuWolfView(G, i).k)を掘って取れる相手がいる確率。移動・ダッシュ・翼・9マス掘り・遠隔掘り(ワンワン／モグラ)・休み・漬物石を見る。
 function cpuFinishThreat(G, i) { useGame(G);
-  const T = G.treasure;
+  const T = cpuWolfView(G, i).k;
   const list = []; let q = 1;
   for (const j of livingOthers(G, i)) {
     const o = G.players[j];
@@ -4478,10 +4671,10 @@ async function cpuTurnV46(G, i, wait) {
   if (has('typhoon') && left() >= 1) {
     const others = livingOthers(G, i);
     const movable = others.some(j => !knownStoned(G, j));
-    const threat = G.revealed
+    const threat = cpuWolfView(G, i).revealed
       ? others.some(j => {
-        const d = man(G.players[j].pos, G.treasure);
-        return G.players[j].pos === G.treasure || d <= 6 || (G.treasureDigs >= 1 && d <= 8);
+        const d = man(G.players[j].pos, cpuWolfView(G, i).k);
+        return G.players[j].pos === cpuWolfView(G, i).k || d <= 6 || (cpuWolfView(G, i).digs >= 1 && d <= 8);
       })
       : G.rng() < 0.3;
     if (threat && movable) { use('typhoon'); aiUpdateV46(G, i); await wait(); if (!alive()) return; }
@@ -4490,22 +4683,22 @@ async function cpuTurnV46(G, i, wait) {
   const blow = ['blow10', 'blow5'].find(t => has(t));
   if (blow && left() >= 1) {
     const blowT = livingOthers(G, i).filter(j => !knownStoned(G, j)).map(j => G.players[j]).sort((a, b) => {
-      if (!G.revealed) return man(a.pos, me.pos) - man(b.pos, me.pos);
-      return man(a.pos, G.treasure) - man(b.pos, G.treasure);
+      if (!cpuWolfView(G, i).revealed) return man(a.pos, me.pos) - man(b.pos, me.pos);
+      return man(a.pos, cpuWolfView(G, i).k) - man(b.pos, cpuWolfView(G, i).k);
     })[0] || null;
-    const threat = blowT && (G.revealed ? man(blowT.pos, G.treasure) <= 5 : G.rng() < 0.25);
+    const threat = blowT && (cpuWolfView(G, i).revealed ? man(blowT.pos, cpuWolfView(G, i).k) <= 5 : G.rng() < 0.25);
     const bn = blow === 'blow10' ? 10 : 5;
     const dir = blowT ? pickBlowDir(G, i, blowT.i, bn) : null;
     if (threat && dir) { use(blow, { target: blowT.i, dir }); aiUpdateV46(G, i); await wait(); if (!alive()) return; }
   }
   // ワンワン
   // ワンワン成功はターン終了なので、自分で届く宝は歩いて掘る。届かないときや、2/3を遠距離で奪うときに使う
-  if (has('dog') && left() >= 1 && !G.stunned && G.revealed && G.treasureDigs >= 1) {
-    const reach = man(me.pos, G.treasure) <= G.moves + (has('dash') && left() >= 1 ? DASH_BONUS : 0);
-    if (!reach && man(me.pos, G.treasure) > 0 && (G.treasureDigs === 2 || ai.risk[G.treasure] < 0.3)) {
-      use('dog', aiDogRoute(G, i, G.treasure)); aiUpdateV46(G, i); await wait(); if (!alive()) return;
+  if (has('dog') && left() >= 1 && !G.stunned && cpuWolfView(G, i).revealed && cpuWolfView(G, i).digs >= 1) {
+    const reach = man(me.pos, cpuWolfView(G, i).k) <= G.moves + (has('dash') && left() >= 1 ? DASH_BONUS : 0);
+    if (!reach && man(me.pos, cpuWolfView(G, i).k) > 0 && (cpuWolfView(G, i).digs === 2 || ai.risk[cpuWolfView(G, i).k] < 0.3)) {
+      use('dog', aiDogRoute(G, i, cpuWolfView(G, i).k)); aiUpdateV46(G, i); await wait(); if (!alive()) return;
     }
-  } else if (has('dog') && left() >= 1 && !G.stunned && !G.revealed) {
+  } else if (has('dog') && left() >= 1 && !G.stunned && !cpuWolfView(G, i).revealed) {
     const cl = candList();
     if (cl.length > 0 && cl.length <= 2) {
       const k = cl.sort((a, b) => man(b, me.pos) - man(a, me.pos))[0];
@@ -4513,7 +4706,7 @@ async function cpuTurnV46(G, i, wait) {
     }
   }
   // 二分探知
-  if (!G.revealed && has('bisect') && left() >= 1) {
+  if (!cpuWolfView(G, i).revealed && has('bisect') && left() >= 1) {
     const cl = candList();
     const sc = o => { let a = 0; for (const k of cl) if (o === 'ud' ? R(k) < N / 2 : C(k) < N / 2) a++; return Math.min(a, cl.length - a); };
     const o = sc('ud') >= sc('lr') ? 'ud' : 'lr';
@@ -4540,7 +4733,7 @@ async function cpuTurnV46(G, i, wait) {
     }
     await wait(); return r;
   };
-  if (G.revealed && left() >= 1 && around(me.pos).includes(G.treasure) && danger(G.treasure) + ddanger(G.treasure) > 0.3) { const typ = kitTypeFor(danger(G.treasure), ddanger(G.treasure)); if (typ) { await kitHere(typ); if (!alive()) return; } }
+  if (cpuWolfView(G, i).revealed && left() >= 1 && around(me.pos).includes(cpuWolfView(G, i).k) && danger(cpuWolfView(G, i).k) + ddanger(cpuWolfView(G, i).k) > 0.3) { const typ = kitTypeFor(danger(cpuWolfView(G, i).k), ddanger(cpuWolfView(G, i).k)); if (typ) { await kitHere(typ); if (!alive()) return; } }
   // 罠探知：周りが怪しいなら調べる
   if (has('metal') && left() >= 1 && ai.metalAt !== me.pos && around(me.pos).some(k => (ai.risk[k] > 0.15 && ai.risk[k] < 0.6) || (ai.drisk[k] > 0.15 && ai.drisk[k] < 0.5))) {
     ai.metalAt = me.pos;
@@ -4555,7 +4748,7 @@ async function cpuTurnV46(G, i, wait) {
     await wait();
   }
   const chooseTarget = () => {
-    if (G.revealed) return G.treasure;
+    if (cpuWolfView(G, i).revealed) return cpuWolfView(G, i).k;
     const cl = candList(); if (!cl.length) return me.pos;
     let best = me.pos, bs = 1e9;
     for (const k of cl) {
@@ -4581,17 +4774,17 @@ async function cpuTurnV46(G, i, wait) {
   let wantTackle = false;
   if (has('tackle') && left() >= 1 && !G.stunned) {
     const threats = livingOthers(G, i).map(j => G.players[j]).filter(o => o.pos !== me.pos && tackleStoneOk(G, i, o.i) && man(me.pos, o.pos) >= 1 && man(me.pos, o.pos) <= G.moves);
-    if (G.revealed) {
-      const pathT = man(me.pos, G.treasure) <= G.moves ? pathTo(me.pos, G.treasure) : [];
-      wantTackle = threats.some(o => o.pos === G.treasure || man(o.pos, G.treasure) <= 2 || pathT.includes(o.pos));
+    if (cpuWolfView(G, i).revealed) {
+      const pathT = man(me.pos, cpuWolfView(G, i).k) <= G.moves ? pathTo(me.pos, cpuWolfView(G, i).k) : [];
+      wantTackle = threats.some(o => o.pos === cpuWolfView(G, i).k || man(o.pos, cpuWolfView(G, i).k) <= 2 || pathT.includes(o.pos));
     } else wantTackle = threats.some(o => man(o.pos, me.pos) <= 2) && G.rng() < 0.3;
   }
   if (wantTackle) { use('tackle'); await wait(); }
   else if (man(me.pos, target) > G.moves && has('dash') && left() >= 1) { use('dash'); await wait(); }
   if (G.tackleOn && left() < 1) {
     const hits = livingOthers(G, i).map(j => G.players[j]).filter(o => o.pos !== me.pos && man(me.pos, o.pos) <= G.moves);
-    hits.sort((a, b) => (G.revealed ? man(a.pos, G.treasure) - man(b.pos, G.treasure) : man(a.pos, me.pos) - man(b.pos, me.pos)));
-    if (hits[0] && (G.revealed ? (hits[0].pos === G.treasure || man(hits[0].pos, G.treasure) <= 2 || man(me.pos, hits[0].pos) <= G.moves) : true)) {
+    hits.sort((a, b) => (cpuWolfView(G, i).revealed ? man(a.pos, cpuWolfView(G, i).k) - man(b.pos, cpuWolfView(G, i).k) : man(a.pos, me.pos) - man(b.pos, me.pos)));
+    if (hits[0] && (cpuWolfView(G, i).revealed ? (hits[0].pos === cpuWolfView(G, i).k || man(hits[0].pos, cpuWolfView(G, i).k) <= 2 || man(me.pos, hits[0].pos) <= G.moves) : true)) {
       await moveAlong(hits[0].pos);
       if (!alive()) return;
     }
@@ -4602,12 +4795,12 @@ async function cpuTurnV46(G, i, wait) {
   if (has('tackle') && left() >= 1 && !G.stunned && !G.tackleOn && movedThisTurn(G)) {
     const here = opponentsAt(G, me.pos, i).filter(j => tackleStoneOk(G, i, j));
     if (here.length) {
-      const useful = G.revealed ? here.some(j => me.pos === G.treasure || man(G.players[j].pos, G.treasure) <= 2) : true;
+      const useful = cpuWolfView(G, i).revealed ? here.some(j => me.pos === cpuWolfView(G, i).k || man(G.players[j].pos, cpuWolfView(G, i).k) <= 2) : true;
       if (useful) { use('tackle'); await wait(); if (!alive()) return; }
     }
   }
   // お宝探知
-  if (!G.revealed && has('radar') && left() >= 1) {
+  if (!cpuWolfView(G, i).revealed && has('radar') && left() >= 1) {
     const cl = candList(); const A = new Set(around(me.pos));
     const inA = cl.filter(k => A.has(k));
     if (inA.length >= 2 && cl.length > inA.length) {
@@ -4620,22 +4813,22 @@ async function cpuTurnV46(G, i, wait) {
     }
   }
   if (!alive()) return;
-  let willDig = G.revealed ? me.pos === G.treasure : !!ai.cand[me.pos];
+  let willDig = cpuWolfView(G, i).revealed ? me.pos === cpuWolfView(G, i).k : !!ai.cand[me.pos];
   if (willDig && ddanger(me.pos) > 0.35) {
     if (has('digKit') && left() >= 1) { await kitHere('digKit'); if (!alive()) return; }
     else if (left() >= 1 && (has('digShield')) && digShieldLayers(G, i) < 2) { use('digShield'); await wait(); if (!alive()) return; }
-    else if (!G.revealed && (ownTrapOf(G, i, me.pos, 'dig') || ai.drisk[me.pos] > 0.6 / (1 + (ai.stall || 0))) && (ai.stall || 0) < 2 && (ai.noDig || 0) < 3 && candList().length > 3) willDig = false;
+    else if (!cpuWolfView(G, i).revealed && (ownTrapOf(G, i, me.pos, 'dig') || ai.drisk[me.pos] > 0.6 / (1 + (ai.stall || 0))) && (ai.stall || 0) < 2 && (ai.noDig || 0) < 3 && candList().length > 3) willDig = false;
   }
-  const winningNow = G.revealed && me.pos === G.treasure && G.treasureDigs + G.digsLeft >= 3;
+  const winningNow = cpuWolfView(G, i).revealed && me.pos === cpuWolfView(G, i).k && cpuWolfView(G, i).digs + G.digsLeft >= 3;
   const wantDouble = willDig && G.digsLeft === 1 && has('double') && left() >= 1 && !winningNow &&
-    (G.revealed ? (G.treasureDigs <= 1 || oppHas('dog')) : candList().length <= 3);
+    (cpuWolfView(G, i).revealed ? (cpuWolfView(G, i).digs <= 1 || oppHas('dog')) : candList().length <= 3);
   const nineCells = around(me.pos);
-  const nineCands = nineCells.filter(k => G.revealed ? k === G.treasure : ai.cand[k]);
+  const nineCands = nineCells.filter(k => cpuWolfView(G, i).revealed ? k === cpuWolfView(G, i).k : ai.cand[k]);
   const nineRisk = nineCells.reduce((a, k) => a + ddanger(k), 0);
   // 自分のマスのふつうの掘りで勝てるときは9マス掘りしない（罠を踏むマスを増やさない）。隣接なら9マスで宝を掘れる
   const wantNine = has('nine') && left() >= 1 && !G.stunned && G.phase === 'main' && !winningNow &&
-    (G.revealed
-      ? (nineCells.includes(G.treasure) && me.pos !== G.treasure && !planNineCancelled(G, i, nineCells).has(G.treasure) && nineRisk < 1.4)
+    (cpuWolfView(G, i).revealed
+      ? (nineCells.includes(cpuWolfView(G, i).k) && me.pos !== cpuWolfView(G, i).k && !planNineCancelled(G, i, nineCells).has(cpuWolfView(G, i).k) && nineRisk < 1.4)
       : (nineCands.length >= 3 && nineRisk < 0.9));
   // 罠を仕掛ける：👣踏む罠は相手が通りそうなマス、⛏️掘る罠は相手が掘りそうなマス（宝・宝候補）
   const holdTraps = knownShielded(G, opp.i);
@@ -4645,14 +4838,14 @@ async function cpuTurnV46(G, i, wait) {
     const digArea = placeCells(me.pos, 'mine').filter(k => !ownTrap(G, i, k) && canPlaceAt(G, i, 'mine', k));
     let digSpots = [];
     if (digT.length) {
-      if (G.revealed) {
-        const T = G.treasure;
+      if (cpuWolfView(G, i).revealed) {
+        const T = cpuWolfView(G, i).k;
         if (digArea.includes(T) && !willDig && man(opp.pos, T) <= man(me.pos, T) + 1) digSpots = [T];
       } else digSpots = digArea.filter(k => k !== me.pos && ai.cand[k] && !(visibleDigs(G, k, i) > 0));
     }
-    const stepSpots = stepT.length ? stepArea.filter(k => G.revealed ? man(k, G.treasure) === 1 : ai.cand[k]) : [];
+    const stepSpots = stepT.length ? stepArea.filter(k => cpuWolfView(G, i).revealed ? man(k, cpuWolfView(G, i).k) === 1 : ai.cand[k]) : [];
     let list = [], spots = [];
-    if (digSpots.length && (!stepSpots.length || G.revealed || G.rng() < 0.5)) { list = digT; spots = digSpots; }
+    if (digSpots.length && (!stepSpots.length || cpuWolfView(G, i).revealed || G.rng() < 0.5)) { list = digT; spots = digSpots; }
     else if (stepSpots.length) { list = stepT; spots = stepSpots; }
     if (list.length) {
       shuffle(spots, G.rng);
@@ -4699,7 +4892,7 @@ async function cpuTurn(G, i, wait) {
   const markHold = () => { if (!holdMarked) { holdMarked = true; ai.hold = (ai.hold || 0) + 1; } };
   const has = t => me.hand.find(c => c.type === t);
   // 勝ちに使うカードは、先に別のカードで枠を使い切らないよう取っておく
-  const tgt0 = revealed ? G.treasure : -1;
+  const tgt0 = revealed ? cpuWolfView(G, i).k : -1;
   let reserveCard = (guardOn && revealed && !G.stunned && (
     (tDigs >= 2 && man(me.pos, tgt0) > 0 && (has('dog') || has('mole') || (man(me.pos, tgt0) > G.moves && (has('dash') || has('wing'))))) ||
     (tDigs === 1 && has('double') && man(me.pos, tgt0) <= G.moves)
@@ -4722,7 +4915,7 @@ async function cpuTurn(G, i, wait) {
     const tj = cpuStealTarget(G, i);
     if (tj >= 0) {
       const th = G.players[tj];
-      const near = revealed && man(th.pos, G.treasure) <= 6;
+      const near = revealed && man(th.pos, cpuWolfView(G, i).k) <= 6;
       if (th.hand.length >= 3 || (near && th.hand.length >= 2)) {
         const r = use('steal', tj);
         if (r && r.ok && G.stealWait) { await wait(); cpuStealPick(G, i); }
@@ -4749,7 +4942,7 @@ async function cpuTurn(G, i, wait) {
     if (c && tj >= 0) { use(c.type, tj); await wait(); if (!alive()) return; }
   }
   if (left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2) {
-    const threatened = livingOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 4) || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, G.treasure) <= 5 && man(me.pos, G.treasure) <= 6));
+    const threatened = livingOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 4) || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, cpuWolfView(G, i).k) <= 5 && man(me.pos, cpuWolfView(G, i).k) <= 6));
     // 探査を残しつつ、たまに罠ではなく防御の❓を使って読みにくくする
     if (threatened && !has('bisect') && !has('radar') && G.rng() < 0.35) {
       use('stepShield'); await wait(); if (!alive()) return;
@@ -4757,7 +4950,7 @@ async function cpuTurn(G, i, wait) {
   }
   // T-122: 回転中は自分から動けないので、移動の前には使わない。宝の上にいる・同じマスに相手がいるときだけ、ここで回す
   if (has('beigoma') && left() >= 1 && !beigomaActive(G, i)) {
-    const onT = revealed && me.pos === G.treasure;
+    const onT = revealed && me.pos === cpuWolfView(G, i).k;
     const onSame = livingOthers(G, i).some(j => G.players[j].pos === me.pos);
     if (onT || onSame) { use('beigoma'); await wait(); if (!alive()) return; }
   }
@@ -4767,8 +4960,8 @@ async function cpuTurn(G, i, wait) {
     const movable = others.some(j => !knownStoned(G, j));
     const threat = revealed
       ? others.some(j => {
-        const d = man(G.players[j].pos, G.treasure);
-        return G.players[j].pos === G.treasure || d <= 6 || (tDigs >= 1 && d <= 8);
+        const d = man(G.players[j].pos, cpuWolfView(G, i).k);
+        return G.players[j].pos === cpuWolfView(G, i).k || d <= 6 || (tDigs >= 1 && d <= 8);
       })
       : G.rng() < 0.3;
     if (threat && movable) { use('typhoon'); aiUpdate(G, i); await wait(); if (!alive()) return; }
@@ -4778,9 +4971,9 @@ async function cpuTurn(G, i, wait) {
   if (blow && left() >= 1) {
     const blowT = livingOthers(G, i).filter(j => !knownStoned(G, j)).map(j => G.players[j]).sort((a, b) => {
       if (!revealed) return man(a.pos, me.pos) - man(b.pos, me.pos);
-      return man(a.pos, G.treasure) - man(b.pos, G.treasure);
+      return man(a.pos, cpuWolfView(G, i).k) - man(b.pos, cpuWolfView(G, i).k);
     })[0] || null;
-    const threat = blowT && (revealed ? (man(blowT.pos, G.treasure) <= 5 || (guardOn && tDigs >= 2 && man(blowT.pos, G.treasure) <= 8)) : G.rng() < 0.25);
+    const threat = blowT && (revealed ? (man(blowT.pos, cpuWolfView(G, i).k) <= 5 || (guardOn && tDigs >= 2 && man(blowT.pos, cpuWolfView(G, i).k) <= 8)) : G.rng() < 0.25);
     const bn = blow === 'blow10' ? 10 : 5;
     const dir = blowT ? pickBlowDir(G, i, blowT.i, bn) : null;
     if (threat && dir) { use(blow, { target: blowT.i, dir }); aiUpdate(G, i); await wait(); if (!alive()) return; }
@@ -4806,19 +4999,19 @@ async function cpuTurn(G, i, wait) {
     return true;
   };
   if ((has('dog') || has('mole')) && rawLeft() >= 1 && !G.stunned && revealed && tDigs >= 1) {
-    const dT = man(me.pos, G.treasure);
+    const dT = man(me.pos, cpuWolfView(G, i).k);
     let reach = dT <= G.moves + ((has('dash') || has('wing')) && left() >= 1 ? DASH_BONUS : 0);
     if (guardOn && tDigs >= 2 && dT > 0) {
       // 取れる番：歩く道が危ない・歩いて届かないなら、遠隔で確実に取りにいく
-      const wp = dT <= G.moves ? aiPlan(G, i, G.treasure, G.moves) : [];
+      const wp = dT <= G.moves ? aiPlan(G, i, cpuWolfView(G, i).k, G.moves) : [];
       const walkRisk = dT <= G.moves ? wp.reduce((a, k) => a + danger(k), 0) : 99;
       reach = dT <= G.moves && walkRisk <= 0.15;
     }
     // 2/3から3/3にする（勝ち）のはいつでも。1/3から2/3にする遠隔掘りは、次に取られそうなら使わない
-    const petOk = tDigs >= 2 || (ai.risk[G.treasure] < 0.3 && (!guardOn || tDigs !== 1 || cpuPushOk(G, i)));
-    if (!reach && man(me.pos, G.treasure) > 0 && petOk) {
-      if (await usePet(G.treasure)) { if (!alive()) return; }
-    } else if (!reach && man(me.pos, G.treasure) > 0 && guardOn && tDigs === 1 && ai.risk[G.treasure] < 0.3) markHold();
+    const petOk = tDigs >= 2 || (ai.risk[cpuWolfView(G, i).k] < 0.3 && (!guardOn || tDigs !== 1 || cpuPushOk(G, i)));
+    if (!reach && man(me.pos, cpuWolfView(G, i).k) > 0 && petOk) {
+      if (await usePet(cpuWolfView(G, i).k)) { if (!alive()) return; }
+    } else if (!reach && man(me.pos, cpuWolfView(G, i).k) > 0 && guardOn && tDigs === 1 && ai.risk[cpuWolfView(G, i).k] < 0.3) markHold();
   } else if ((has('dog') || has('mole')) && left() >= 1 && !G.stunned && !revealed) {
     const cl = candList();
     if (cl.length > 0 && cl.length <= 2) {
@@ -4876,7 +5069,7 @@ async function cpuTurn(G, i, wait) {
     }
     await wait(); return r;
   };
-  if (revealed && left() >= 1 && around(me.pos).includes(G.treasure) && danger(G.treasure) + ddanger(G.treasure) > 0.3) { const typ = kitTypeFor(danger(G.treasure), ddanger(G.treasure)); if (typ) { await kitHere(typ); if (!alive()) return; } }
+  if (revealed && left() >= 1 && around(me.pos).includes(cpuWolfView(G, i).k) && danger(cpuWolfView(G, i).k) + ddanger(cpuWolfView(G, i).k) > 0.3) { const typ = kitTypeFor(danger(cpuWolfView(G, i).k), ddanger(cpuWolfView(G, i).k)); if (typ) { await kitHere(typ); if (!alive()) return; } }
   // 罠探知：周りが怪しいなら調べる
   if (has('metal') && left() >= 1 && ai.metalAt !== me.pos && around(me.pos).some(k => (ai.risk[k] > 0.15 && ai.risk[k] < 0.6) || (ai.drisk[k] > 0.15 && ai.drisk[k] < 0.5))) {
     ai.metalAt = me.pos;
@@ -4892,7 +5085,7 @@ async function cpuTurn(G, i, wait) {
   }
   const cluster = k => { let n = 0; const cl = candList(); for (const c of cl) if (cheb(c, k) <= 2) n++; return n; };
   const chooseTarget = () => {
-    if (revealed) return G.treasure;
+    if (revealed) return cpuWolfView(G, i).k;
     if (ai.droneHit != null && ai.cand[ai.droneHit]) return ai.droneHit;
     const cl = candList(); if (!cl.length) return me.pos;
     const bold = 1 + (ai.stall || 0) + (ai.noDig || 0) / 2;
@@ -4929,7 +5122,7 @@ async function cpuTurn(G, i, wait) {
     let path = aiPlan(G, i, target, G.moves);
     if (!path.length || (path.length >= 2 && path[path.length - 1] === me.pos)) return;
     const end = path[path.length - 1];
-    const must = revealed && end === G.treasure;
+    const must = revealed && end === cpuWolfView(G, i).k;
     if (!G.tackleOn && !must && maybeBeigomaCell(G, i, end) && path.length > 1) path = path.slice(0, -1);
     const risky = path.reduce((a, k) => a + danger(k), 0);
     if (risky > 0.4 && left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2) { use('stepShield'); await wait(); }
@@ -4950,8 +5143,8 @@ async function cpuTurn(G, i, wait) {
   if (has('tackle') && left() >= 1 && !G.stunned && !finishPlan) { // 2/3を取れる番は、体当たりで足元から離れない
     const threats = livingOthers(G, i).map(j => G.players[j]).filter(o => o.pos !== me.pos && tackleStoneOk(G, i, o.i) && man(me.pos, o.pos) >= 1 && man(me.pos, o.pos) <= G.moves);
     if (revealed) {
-      const pathT = man(me.pos, G.treasure) <= G.moves ? pathTo(me.pos, G.treasure) : [];
-      wantTackle = threats.some(o => o.pos === G.treasure || man(o.pos, G.treasure) <= 2 || pathT.includes(o.pos));
+      const pathT = man(me.pos, cpuWolfView(G, i).k) <= G.moves ? pathTo(me.pos, cpuWolfView(G, i).k) : [];
+      wantTackle = threats.some(o => o.pos === cpuWolfView(G, i).k || man(o.pos, cpuWolfView(G, i).k) <= 2 || pathT.includes(o.pos));
     } else wantTackle = threats.some(o => man(o.pos, me.pos) <= 2) && G.rng() < 0.3;
   }
   if (wantTackle) { use('tackle'); await wait(); }
@@ -4970,8 +5163,8 @@ async function cpuTurn(G, i, wait) {
   else if (man(me.pos, target) > G.moves && has('dash') && left() >= 1) { use('dash'); await wait(); }
   if (G.tackleOn && left() < 1) {
     const hits = livingOthers(G, i).map(j => G.players[j]).filter(o => o.pos !== me.pos && man(me.pos, o.pos) <= G.moves);
-    hits.sort((a, b) => (revealed ? man(a.pos, G.treasure) - man(b.pos, G.treasure) : man(a.pos, me.pos) - man(b.pos, me.pos)));
-    if (hits[0] && (revealed ? (hits[0].pos === G.treasure || man(hits[0].pos, G.treasure) <= 2 || man(me.pos, hits[0].pos) <= G.moves) : true)) {
+    hits.sort((a, b) => (revealed ? man(a.pos, cpuWolfView(G, i).k) - man(b.pos, cpuWolfView(G, i).k) : man(a.pos, me.pos) - man(b.pos, me.pos)));
+    if (hits[0] && (revealed ? (hits[0].pos === cpuWolfView(G, i).k || man(hits[0].pos, cpuWolfView(G, i).k) <= 2 || man(me.pos, hits[0].pos) <= G.moves) : true)) {
       await moveAlong(hits[0].pos);
       if (!alive()) return;
     }
@@ -4998,7 +5191,7 @@ async function cpuTurn(G, i, wait) {
   if (has('tackle') && left() >= 1 && !G.stunned && !G.tackleOn && movedThisTurn(G)) {
     const here = opponentsAt(G, me.pos, i).filter(j => tackleStoneOk(G, i, j));
     if (here.length) {
-      const useful = revealed ? here.some(j => me.pos === G.treasure || man(G.players[j].pos, G.treasure) <= 2) : true;
+      const useful = revealed ? here.some(j => me.pos === cpuWolfView(G, i).k || man(G.players[j].pos, cpuWolfView(G, i).k) <= 2) : true;
       if (useful) { use('tackle'); await wait(); if (!alive()) return; }
     }
   }
@@ -5023,37 +5216,39 @@ async function cpuTurn(G, i, wait) {
   if (!alive()) return;
   // T-122: 移動を終えたあとに人間独楽を回す（回したあとは動けないので）
   if (has('beigoma') && left() >= 1 && !beigomaActive(G, i)) {
-    const onT2 = revealed && me.pos === G.treasure;
+    const onT2 = revealed && me.pos === cpuWolfView(G, i).k;
     const onSame2 = livingOthers(G, i).some(j => G.players[j].pos === me.pos);
     const approached2 = livingOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 4)
-      || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, G.treasure) <= 5 && man(me.pos, G.treasure) <= 3));
+      || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, cpuWolfView(G, i).k) <= 5 && man(me.pos, cpuWolfView(G, i).k) <= 3));
     if (onT2 || approached2 || onSame2) { use('beigoma'); await wait(); if (!alive()) return; }
   }
-  let willDig = revealed ? me.pos === G.treasure : !!ai.cand[me.pos];
+  let willDig = revealed ? me.pos === cpuWolfView(G, i).k : !!ai.cand[me.pos];
   if (willDig && ddanger(me.pos) > 0.35) {
     if (has('digKit') && left() >= 1) { await kitHere('digKit'); if (!alive()) return; }
     else if (left() >= 1 && (has('digShield')) && digShieldLayers(G, i) < 2) { use('digShield'); await wait(); if (!alive()) return; }
     else if (!revealed && (ownTrapOf(G, i, me.pos, 'dig') || ai.drisk[me.pos] > 0.6 / (1 + (ai.stall || 0))) && (ai.stall || 0) < 2 && (ai.noDig || 0) < 3 && candList().length > 3) willDig = false;
   }
-  const winningNow = revealed && me.pos === G.treasure && tDigs + G.digsLeft >= 3;
+  // T-123: 狼少年 — 候補マスを掘る前に使う。外れなら偽の宝発見で相手を惑わす（当たりならふつうに見つかる）。使うときは他の人を騙す側で、掘りも自分でする
+  if (willDig && !revealed && has('wolf') && left() >= 1 && !me.wolfArmed && G.digsLeft > 0 && G.phase === 'main' && G.rng() < 0.55) { use('wolf'); await wait(); if (!alive()) return; }
+  const winningNow = revealed && me.pos === cpuWolfView(G, i).k && tDigs + G.digsLeft >= 3;
   // 連続掘りで1/3→3/3にできるなら、それはその場で勝ち
-  const doubleWins = revealed && me.pos === G.treasure && !winningNow && G.digsLeft === 1 && has('double') && left() >= 1 && tDigs + 2 >= 3;
+  const doubleWins = revealed && me.pos === cpuWolfView(G, i).k && !winningNow && G.digsLeft === 1 && has('double') && left() >= 1 && tDigs + 2 >= 3;
   // 宝が2/3になる掘り（ふつうの掘り）は、次に相手に取られそうなら見送る
   let holdPush = false;
-  if (guardOn && willDig && revealed && me.pos === G.treasure && !winningNow && !doubleWins && tDigs + G.digsLeft === 2) {
+  if (guardOn && willDig && revealed && me.pos === cpuWolfView(G, i).k && !winningNow && !doubleWins && tDigs + G.digsLeft === 2) {
     if (!cpuPushOk(G, i)) { willDig = false; holdPush = true; markHold(); }
   }
   const wantDouble = willDig && G.digsLeft === 1 && has('double') && left() >= 1 && !winningNow &&
     (revealed ? (guardOn ? doubleWins : (tDigs <= 1 || oppHas('dog') || oppHas('mole')))
       : (candList().length <= 3 && (!guardOn || cpuPushOk(G, i)))); // 未公開でも、当たりなら2/3になるので安全なときだけ
   const nineCells = around(me.pos);
-  const nineCands = nineCells.filter(k => revealed ? k === G.treasure : ai.cand[k]);
+  const nineCands = nineCells.filter(k => revealed ? k === cpuWolfView(G, i).k : ai.cand[k]);
   const nineRisk = nineCells.reduce((a, k) => a + ddanger(k), 0);
   // 自分のマスのふつうの掘りで勝てるときは9マス掘りしない（罠を踏むマスを増やさない）。隣接なら9マスで宝を掘れる
-  const canReachTreasure = revealed && man(me.pos, G.treasure) <= G.moves && G.moves > 0;
+  const canReachTreasure = revealed && man(me.pos, cpuWolfView(G, i).k) <= G.moves && G.moves > 0;
   const wantNine = has('nine') && left() >= 1 && !G.stunned && G.phase === 'main' && !winningNow && !canReachTreasure &&
     (revealed
-      ? (nineCells.includes(G.treasure) && me.pos !== G.treasure && ddanger(G.treasure) < 0.85 && nineRisk < 1.2 && (!guardOn || tDigs !== 1 || cpuPushOk(G, i)))
+      ? (nineCells.includes(cpuWolfView(G, i).k) && me.pos !== cpuWolfView(G, i).k && ddanger(cpuWolfView(G, i).k) < 0.85 && nineRisk < 1.2 && (!guardOn || tDigs !== 1 || cpuPushOk(G, i)))
       : (nineCands.length >= 3 && nineRisk < 0.9));
   // 罠を仕掛ける：👣踏む罠は相手が通りそうなマス、⛏️掘る罠は相手が掘りそうなマス（宝・宝候補）
   const holdTraps = knownShielded(G, opp.i);
@@ -5066,14 +5261,14 @@ async function cpuTurn(G, i, wait) {
     let digSpots = [];
     if (digT.length) {
       if (revealed) {
-        const T = G.treasure;
+        const T = cpuWolfView(G, i).k;
         if (digArea.includes(T) && !willDig && !(guardOn && tDigs <= 1)) digSpots = [T]; // 1/3のうちは自分も掘れなくなるので宝のマスには仕掛けない
         digSpots = digSpots.concat(digArea.filter(k => k !== T && man(k, T) <= 1 && !digSpots.includes(k)));
       } else digSpots = digArea.filter(k => k !== me.pos && ai.cand[k] && !(visibleDigs(G, k, i) > 0))
         .sort((a, b) => ((ai.heat[b] || 0) - (ai.heat[a] || 0)));
     }
     const stepSpots = stepT.length ? stepArea.filter(k => {
-      if (revealed) return oppPos.some(op => between(k, op, G.treasure)) && k !== G.treasure;
+      if (revealed) return oppPos.some(op => between(k, op, cpuWolfView(G, i).k)) && k !== cpuWolfView(G, i).k;
       return ai.cand[k] || oppPos.some(op => digSpots.slice(0, 6).some(t => between(k, op, t)));
     }) : [];
     if (!revealed && G.rng() < 0.1) {
@@ -5122,7 +5317,7 @@ async function cpuTurn(G, i, wait) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -6631,6 +6826,12 @@ function shownTreasure() {
   const n = Math.max(0, raw - pending);
   const knownNow = revealBoard ? !!(G.revealed || (G.phase === 'over' && (G.treasureDigs || 0) > 0)) : known;
   const revealed = n > 0 && knownNow;
+  if (!revealed && !revealBoard && typeof wolfShownFakes === 'function') {
+    // T-123: 偽の宝発見は本物と同じ見た目・同じ1/3表示（本物が分かっている人には本物が優先される）
+    const pend = treasureRevealPending() ? pendingTreasureProgressCount(viewer) : 0;
+    const wf = wolfShownFakes(G, viewer).filter(f => !f.exposed && Math.max(0, f.digs - pend) > 0)[0];
+    if (wf) { const fn = Math.max(0, wf.digs - pend); if (ui) { ui.tShowRevealed = true; ui.tShowDigs = fn; ui.tShowCell = wf.k; ui.tShowSecret = false; } return { revealed: true, n: fn, k: wf.k, secret: false, fake: true }; }
+  }
   const k = revealed ? G.treasure : -1;
   const secret = revealed && !G.revealed && G.phase !== 'over';
   if (ui) { ui.tShowRevealed = revealed; ui.tShowDigs = n; ui.tShowCell = k; ui.tShowSecret = secret; }
@@ -7375,6 +7576,18 @@ async function runFx(e) {
       clearInterval(trail);
       dirt(e.to, 10); shake(false); pop(b.cx, b.y, 'ドスン！', 'brown'); await sleep(T(250)); break;
     }
+    case 'wolfReveal': {
+      // T-123: 偽の宝が3/3 → 明かす
+      markDug(e.k);
+      const r = cellRect(e.k);
+      ring(r.cx, r.cy, r.w * 4, '#94a3b8', 900);
+      burst(r.cx, r.cy, 18, [], { emoji: ['💨', '🐺', '💨'], spread: r.w * 2.4, up: r.h * 2.2, esize: 18, dur: 1100 });
+      if (typeof beep === 'function') { beep(300, .18, 'sawtooth', .12, 120); }
+      await bigTextHold('<span class="bt-line bt-wolf">🐺</span><span class="bt-line">宝はなかった。</span><span class="bt-line">偽情報だった</span>', 'wolfrevealfx', 2200);
+      if (typeof render === 'function') render();
+      break;
+    }
+    case 'wolf': case 'wolfFizzle': break;
     case 'bombEnd': {
       const mine = fxViewer() === e.who;
       toast(`${e.trap === 'mine' ? '💣 爆弾' : '🧨 地雷'}！${mine ? 'このターンは終了＋次のターン' + Math.max(1, e.skip || 1) + '回休み' : G.players[e.who].name + 'のターンは終了＋次のターン' + Math.max(1, e.skip || 1) + '回休み'}`, 'warn');
@@ -7543,6 +7756,17 @@ function confetti(layer) {
 }
 
 // ---------- 画面 ----------
+// T-123 狼少年：この画面の人に見える偽の「宝発見」マス（本物と同じ見た目）
+function wolfShownFakes(G, v) {
+  if (!G || !G.wolfFakes) return [];
+  const over = revealBoard || G.phase === 'over';
+  return G.wolfFakes.filter(f => over || !f.secret || f.by === v || f.sneakWho === v).map(f => ({ k: f.k, digs: (f.sneakWho >= 0 && f.sneakWho !== v && !over) ? (f.publicDigs || 0) : f.digs, exposed: !!f.exposed, by: f.by, mine: f.by === v || !!f.wolfMine }));
+}
+// 作った本人にだけ「偽」マーク。ゲーム終了・盤面公開のときは全員に
+function wolfFakeMark(G, v, f) {
+  const over = revealBoard || G.phase === 'over';
+  return (f.mine || over) ? '<span class="wolfmark" title="偽の宝（狼少年）">🐺偽</span>' : '';
+}
 
 /* ---- src/ui/04-title.js ---- */
 /* ui: title, lobby options, overlays, game-over */
@@ -8217,12 +8441,22 @@ function renderBoard(v) {
         }
         if (d && !here.length) inner += `<span class="hole"></span><span class="digc">${d}</span>`;
         else if (d && here.length) inner += `<span class="digc">${d}</span>`;
+        if (!here.length && typeof wolfShownFakes === 'function') {
+          const wf = wolfShownFakes(G, v).find(f => f.k === k && !f.exposed);
+          if (wf) { cls.push('hidefound'); inner += treasureGoldSVG(wf.digs >= 2 ? 2 : 1) + wolfFakeMark(G, v, wf); }
+        }
       } else {
         const tN = revealBoard ? (G.treasureDigs || 0) : tShow.n;
         const tK = (tShow.k != null && tShow.k >= 0) ? tShow.k : G.treasure;
         const isT = k === tK && (revealBoard || tShow.revealed);
-        if (isT) { cls.push('treasure', 'tstage' + (tN >= 2 ? 2 : 1)); inner += treasureGoldSVG(tN || 1); }
-        else if (d) inner += `<span class="hole"></span><span class="digc">${d}</span>`;
+        const wf = (!isT && typeof wolfShownFakes === 'function') ? wolfShownFakes(G, v).find(f => f.k === k && !f.exposed) : null;
+        if (isT) {
+          cls.push('treasure', 'tstage' + (tN >= 2 ? 2 : 1)); inner += treasureGoldSVG(tN || 1);
+          if (tShow.fake && typeof wolfShownFakes === 'function') { const f0 = wolfShownFakes(G, v).find(f => f.k === k); if (f0) inner += wolfFakeMark(G, v, f0); }
+          else if (G.wolfMineCells && G.wolfMineCells.includes(k)) inner += '<span class="wolfmark" title="偽の宝（狼少年）">🐺偽</span>';
+        }
+        else if (wf) { cls.push('treasure', 'tstage' + (wf.digs >= 2 ? 2 : 1)); inner += treasureGoldSVG(wf.digs || 1) + wolfFakeMark(G, v, wf); }
+        else if (d) inner += `<span class="hole"></span><span class="digc">${d}</span>` + ((typeof wolfShownFakes === 'function' && wolfShownFakes(G, v).some(f => f.k === k && f.exposed)) ? '<span class="wolfmark" title="偽情報（狼少年）">🐺偽</span>' : '');
       }
       const trs = (G.traps[k] || []).filter(t => showAll || t.owner === v);
       const st = trs.filter(t => trigOf(t.card.type) === 'step'), dt = trs.filter(t => trigOf(t.card.type) === 'dig');
@@ -9490,6 +9724,7 @@ document.addEventListener('DOMContentLoaded', () => {
     typhoon: '自分以外の全員を、同時にランダムな方向へ10マス飛ばす。',
     dog: '掘らせるマスまでの道を決めると、ワンちゃんが歩いて行ってそのマスを1回掘る。公開。道や終点の👣踏む罠（地雷・スプリング）、終点の⛏️掘る罠（爆弾・びっくり箱）で失敗し、人間独楽にも弾き飛ばされる。失敗しても自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。',
     mole: '掘らせるマスまでの道を地中で掘り進み、そのマスを1回掘る。公開。道中や終点の⛏️掘る罠（爆弾・びっくり箱）で失敗する。👣踏む罠には引っかからず、人間独楽にも弾き飛ばされない。失敗しても自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。',
+    wolf: '使うと待ちぶせ。次に自分の掘りが成功したとき、そのマスに宝がなければ、ほかの人には本物の宝が見つかったのと同じ演出と1/3が出る（偽の宝）。ほかの人が掘り進めて3/3になると「宝はなかった。偽情報だった」と明かされ、勝者はいない。本当に宝があれば、ふつうに見つかる。あなたの画面だけ🐺偽が付く。本物の宝を掘った人は、ほかの発見が偽だと分かる。👣踏む罠か⛏️掘る罠にかかると不発（カードは消える）。使ったことは❓だけ。',
     sneak: '今いるマスをすぐに掘る。掘ったことも結果も相手には見えない（罠と同じ見え方）。3/3の勝ちは公開。あとからふつうに掘ると本当の回数が公開される。',
     beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりで入ってきた相手は、体当たりで飛ばされれば体当たりが勝つ。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は外れる。次の自分の番の前まで何度でも弾き返す。公開。発動中は駒が回り続ける。回転中（次の自分の番の前まで）は自分からは移動できない（歩く・翼）。ほかの人に飛ばされるのは止められない。',
     swap: '手札を捨て、山札から5枚引き直す。公開。',
@@ -10115,6 +10350,7 @@ function viewFor(i) {
     }
     delete o.announcedDigs;
     delete o.sneakDigsWho;
+    if (j !== i && !over) delete o.wolfArmed; // T-123
     return o;
   });
   S.traps = {};
@@ -10139,6 +10375,22 @@ function viewFor(i) {
   S.stealWait = G.stealWait ? { who: G.stealWait.who, target: G.stealWait.target } : null;
   S.stealHand = (G.stealWait && G.stealWait.who === i && G.players[G.stealWait.target]) ? G.players[G.stealWait.target].hand.map(c => ({ id: c.id, type: c.type })) : undefined; // 奪うカードを選ぶ本人にだけ、相手の手札が見える
   S.sneakOn = (G.cur === i) ? !!G.sneakOn : false;
+  // T-123 狼少年：偽の発見が1つだけで、本物が分からないときは、本物の発見と同じ項目（revealed / treasure / treasureDigs）で渡す（データの形も本物と同じ）。
+  // 偽の発見が2つ以上、または本物と一緒のときだけ、余分なマスを wolfFakes に入れる（作った人にだけ wolfMine が付く）
+  if (!over && typeof wolfDisplayFakes === 'function') {
+    const shown = wolfDisplayFakes(G, i);
+    const realKnown = typeof knownRevealed === 'function' ? knownRevealed(G, i) : false;
+    let extra = shown;
+    if (!realKnown && shown.length) {
+      const f0 = shown[0];
+      S.revealed = true; S.treasure = f0.k; S.treasureDigs = f0.digs;
+      extra = shown.slice(1);
+    }
+    S.wolfFakes = extra.map(f => ({ k: f.k, digs: f.digs, exposed: false, hide: !!f.hide, wolfMine: f.by === i }));
+    S.wolfMineCells = shown.filter(f => f.by === i).map(f => f.k);
+  } else S.wolfFakes = [];
+  S.wolfKnow = undefined;
+  S.realDiggers = undefined;
   S.hideSneak = (G.cur === i) ? !!G.hideSneak : false;
   S.secretFinder = undefined;
   S.sneakDigsWho = undefined;
