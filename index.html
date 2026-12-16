@@ -988,7 +988,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>🐶 ここ掘れワンワン</b>（手札の枠1）：①まずワンちゃんに掘らせるマスを選び、ルートをなぞるか曲がり角をクリックします。<br>同じ行・列にないときはまず横です。<br>行き先をもう一度タップで決定します。<br>キャンセルできます。<br>自分のマスでも、盤のどこでも掘らせられます。ルートは縦横に隣り合うマスをつなぎます。<br>ワンちゃんが歩いた道（出発マスを除く）や終点に👣踏む罠（<span class="js-bomb-icon"></span>地雷・<span class="js-spring-icon"></span>スプリング）があると、足を取られて失敗します。<br>終点の⛏️掘る罠（💣爆弾・びっくり箱）でも失敗します。道中（終点以外）の⛏️掘る罠は、掘らずに通り過ぎるので失敗しません。<br>人間独楽が発動中の相手のマスに入ると弾き飛ばされて失敗します。<br>失敗すると、かかった罠は消えてカードは捨て札になります。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられます。<br>踏みシールド・掘りシールドでは防げません。<br>成功したら、そのマスを1回掘ってターン終了です。宝を掘り当てれば、ふつうの掘りと同じように進みます（3/3で勝ち）。<br>使ったことは公開され、描いている途中の道は見えず、歩き始めてから見えます。</li>
 <li><b><span class="js-mole-icon"></span> モグラ</b>（手札の枠2）：掘らせるマスを選び、そこまでのルートをなぞります。<br>行き先をもう一度タップで決定します。<br>自分のマスでも、盤のどこでも掘らせられます。<br>モグラは地中を掘り進むので、道中（出発マスを除く）や終点の⛏️掘る罠（💣爆弾・びっくり箱）に引っかかると失敗します。<br>👣踏む罠（<span class="js-bomb-icon"></span>地雷・<span class="js-spring-icon"></span>スプリング）には引っかからず、罠はそのまま残ります。<br>人間独楽では弾き飛ばされません。<br>失敗すると、かかった罠は消えてカードは捨て札になります。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられます。<br>踏みシールド・掘りシールドでは防げません。<br>成功したら、そのマスを1回掘ってターン終了です。宝を掘り当てれば、ふつうの掘りと同じように進みます（3/3で勝ち）。<br>使ったことは公開され、ルートは動き始めてから見えます。</li>
 <li><b><span class="js-tornado-icon"></span><span class="js-blow10-icon"></span>吹き飛ばし</b>は、どこにいる相手でも上下左右へ5マスまたは10マス飛ばします。<br>10マスは水色の竜巻です。<br>飛ばされるのは選んだ相手だけが飛ぶ。<br>自分は動かない。</li>
-<li><b><span class="js-tackle-icon"></span>体当たり</b>は、移動で入ったマスの相手を上下左右のランダムな方向へ5マス飛ばします。<br>方向は選べません。<br>このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ飛ばします。<br>移動していないときは、今いるマスの相手は飛びません。<br>吹き飛ばされた相手は次のターン1回休みです。<br>飛んだ方向は公開されます。</li>
+<li><b><span class="js-tackle-icon"></span>体当たり</b>は、移動で入ったマスの相手を上下左右のランダムな方向へ5マス飛ばします。<br>方向は選べません。<br>このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ飛ばします。<br>移動していないときは、今いるマスの相手は飛びません。<br>吹き飛ばされた相手は次のターン1回休みです。<br>飛んだ方向は公開されます。<br>人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。人間独楽が勝つと体当たりは効かず、体当たりした側が人間独楽に弾き飛ばされる。対決すると両者の漬物石の数は公開される。</li>
 <li><b><span class="js-typhoon-icon"></span>台風</b>は、自分以外の全員を同時に、ランダムな方向（上下左右）へ10マス飛ばします。<br>自分は動きません。<br>各自の方向と着地は公開されます。</li>
 <li><b>9マス掘り</b>は、自分と周囲8マスを掘ってターン終了します。<br>盤の外は掘れません。<br>⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れます。<br>範囲に宝があれば宝のマスへ移動します。掘った中で罠を食らったときは移動しません。<br>シールドで防いだ場合は移動します。着地したマスの👣踏む罠だけが発動します。</li>
 <li><b><span class="js-stepkit-icon"></span>踏み解除キット</b>は周囲8マスの踏む罠だけ、<b><span class="js-digkit-icon"></span>掘り解除キット</b>は掘る罠だけ外します。<br>取り除いた罠は捨て札へ入ります。<br>手札には入りません。</li>
@@ -1081,9 +1081,9 @@ const CARD_DEFS = {
   digShield1:  { name: '掘りシールド', cat: 'defense', icon: '', desc: '（旧カード。セーブ互換）' },
   stepShield2: { name: '踏みシールド', cat: 'defense', icon: '', desc: '（旧カード。セーブ互換）' },
   digShield2:  { name: '掘りシールド', cat: 'defense', icon: '', desc: '（旧カード。セーブ互換）' },
-  stone:   { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。自分が漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
-  stone1:  { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。自分が漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
-  stone2:  { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。自分が漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
+  stone:   { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。自分が人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
+  stone1:  { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。自分が人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
+  stone2:  { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。自分が人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
 
   spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。飛ばされた後も、着地したマスで掘れる。まだカードを使っていなければカードも使える（歩いての移動は不可）。' },
   bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、地雷を仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。食らうと次のターンは1回休み。' },
@@ -1092,12 +1092,12 @@ const CARD_DEFS = {
   jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。相手がいるマスにも仕掛けられる。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
   blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', slot: 2, icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', slot: 2, icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
-  tackle:  { name: '体当たり', cat: 'attack', slot: 3, icon: '', desc: '【手札の枠3】移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ5マス飛ばす。着地したマスの👣踏む罠だけが発動する。吹き飛ばされた相手は次のターン1回休み。自分が漬物石を乗せていると、漬物石＋人間独楽の相手にも体当たりが勝つ。使ったことと飛んだ方向は公開される。' },
+  tackle:  { name: '体当たり', cat: 'attack', slot: 3, icon: '', desc: '【手札の枠3】移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ5マス飛ばす。着地したマスの👣踏む罠だけが発動する。吹き飛ばされた相手は次のターン1回休み。人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。人間独楽が勝つと体当たりは効かず、体当たりした側が人間独楽に弾き飛ばされる。対決すると両者の漬物石の数は公開される。使ったことと飛んだ方向は公開される。' },
   dog:     { name: 'ここ掘れワンワン', cat: 'special', slot: 1, icon: '🐶', desc: '【手札の枠1】掘らせるマスを選び、そこまでの道をなぞるか曲がり角をクリックして決めると、ワンちゃんが歩いて行ってそのマスを1回掘る。公開。自分のマスでも盤のどこでも選べる。道中（出発マスを除く）や終点に👣踏む罠（地雷・スプリング）があると足を取られて失敗する。終点の⛏️掘る罠（爆弾・びっくり箱）でも失敗する。人間独楽が発動中の相手のマスに入ると弾き飛ばされて失敗する。失敗すると、かかった罠は消えてカードは捨て札になる。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。成功するとターン終了。' },
   mole:    { name: 'モグラ', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】掘らせるマスを選び、そこまでの道をなぞって決めると、モグラが地中を掘り進んでそのマスを1回掘る。公開。自分のマスでも盤のどこでも選べる。道中（出発マスを除く）や終点の⛏️掘る罠（爆弾・びっくり箱）に引っかかると失敗する。👣踏む罠（地雷・スプリング）には引っかからず、罠はそのまま残る。人間独楽では弾き飛ばされない。失敗すると、かかった罠は消えてカードは捨て札になる。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。成功するとターン終了。' },
   sneak:  { name: 'こっそり掘り', cat: 'action', slot: 2, icon: '🤫', desc: '【手札の枠2】今いるマスをすぐにふつうの掘りで掘る。掘ったことも結果も相手には見えない（罠を仕掛けたときと同じ見え方）。2/3から3/3の勝ちは全員に公開。あとからふつうに掘ると本当の回数が公開される。' },
   wolf:   { name: '狼少年', cat: 'special', slot: 2, icon: '🐺', desc: '【手札の枠2】同じターンで、狼少年を使ってから掘ると、偽の宝発見情報を流せる（そのターンに掘らなければ不発）。このあと最初に自分の掘り（ふつうの掘り・連続掘り・こっそり掘り）が成功したとき、そのマスに宝がなければ、ほかの人には宝が見つかったときと同じ演出と1/3が出る。そのマスは本物と同じように2/3・3/3と進み、3/3になったとき「宝はなかった。偽情報だった」と明かされる（勝ちにはならない）。そのマスに本当に宝があれば、ふつうに宝が見つかる。使ってから掘るまでに👣踏む罠を踏むか、掘るときに⛏️掘る罠にかかると、狼少年は不発になる（カードは消費）。使ったことは❓でしか見えない。' },
-  beigoma:{ name: '人間独楽', cat: 'defense', slot: 4, icon: '', desc: '【手札の枠4】次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は1個外れる。使ったことは公開され、発動中は駒がずっと回り続けて全員にわかる。回転中（次の自分の番の前まで）は、自分からは移動できない（歩く・翼）。ほかの人に飛ばされたり弾き飛ばされたりするのは止められない。捨て札へ行く。' },
+  beigoma:{ name: '人間独楽', cat: 'defense', slot: 4, icon: '', desc: '【手札の枠4】次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。人間独楽が勝つと体当たりは効かず、体当たりした側が人間独楽に弾き飛ばされる。対決すると両者の漬物石の数は公開される。使ったことは公開され、発動中は駒がずっと回り続けて全員にわかる。回転中（次の自分の番の前まで）は、自分からは移動できない（歩く・翼）。ほかの人に飛ばされたり弾き飛ばされたりするのは止められない。捨て札へ行く。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。範囲に宝があれば宝のマスへ移動する。掘った中で罠を食らったときは移動しない（シールドで防いだ場合は移動する）。着地したマスの👣踏む罠だけが発動する。' },
   typhoon: { name: '台風', cat: 'attack', slot: 2, icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
 
@@ -2709,16 +2709,28 @@ function tackleDir(G, dir) { useGame(G);
   if (!cells.length) return { ok: false, msg: 'その方向は盤の端なので飛ばせません' };
   log(G, `🤜 ${p.name}が${o.name}に体当たり（${TACKLE_RANGE}マス・${DIR_LABEL[pd.dir]}）！`);
   fx(G, 'blow', { who: me, target, n: TACKLE_RANGE, dir: pd.dir, tackle: true });
-  // T-112: 漬物石を乗せた体当たりは、漬物石＋人間独楽の相手にも勝つ（相手の漬物石は外れる）
-  const stoneClash = stoned(G, me) && stoned(G, target) && beigomaActive(G, target);
-  if (stoneClash) {
-    const so = G.players[target];
-    removeStoneLayer(G, target, true); // T-127: 外れるのは1個だけ（残りがあれば、この体当たりは通り抜けて飛ぶ）
-    if (typeof revealHeldStone === 'function') revealHeldStone(G, target);
-    fx(G, 'stoneClash', { who: me, target });
-    log(G, `🪨 漬物石同士！${p.name}の体当たりの勝ち！${o.name}の漬物石は1個外れた`);
+  // T-127b: 人間独楽の相手との対決は、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる
+  const b = stoneLayers(G, target), a = stoneLayers(G, me);
+  const beigomaClash = beigomaActive(G, target) && (a > 0 || b > 0);
+  let stoneClash = false, beigomaWin = false;
+  if (beigomaClash) {
+    const m = Math.min(a, b);
+    const setLeft = (who, left) => { const q = G.players[who];
+      q.stoneLayers = left; q.stoneOn = left > 0; q.stoneUntil = -1; q.stoneRevealedUntil = -1;
+      q.stonePub = left; q.stoneRevealed = left > 0; }; // 対決で両者の個数が公開され、残りは公開分になる
+    setLeft(target, b - m); setLeft(me, a - m);
+    if (typeof revealHeldStone === 'function') { if (b > 0) revealHeldStone(G, target); if (a > 0) revealHeldStone(G, me); }
+    fx(G, 'stoneClash', { who: me, target, a, b });
+    if (a >= b) {
+      stoneClash = true; // 体当たりの勝ち：相手を飛ばす（残りの石があっても通り抜ける）
+      log(G, `🪨 漬物石 ${b}対${a}で体当たりの勝ち（残り ${b - m}／${a - m}）`);
+    } else {
+      beigomaWin = true; // 人間独楽の勝ち：体当たりは効かず、あとで人間独楽が体当たりした相手を弾き飛ばす
+      log(G, `🪨 漬物石 ${b}対${a}で人間独楽の勝ち（残り ${b - m}／${a - m}）`);
+    }
   }
-  if (forcedMove(G, target, TACKLE_RANGE, 'blow', 0, DIR4, pd.dir, stoneClash)) addKnockSkip(G, target);
+  // 人間独楽でない相手は今まで通り（漬物石があれば体当たりを防ぐ）
+  if (!beigomaWin && forcedMove(G, target, TACKLE_RANGE, 'blow', 0, DIR4, pd.dir, stoneClash)) addKnockSkip(G, target);
   G.tackleQueue.shift();
   if (G.tackleQueue.length) return { ok: true, more: true, target: G.tackleQueue[0], dir: pd.dir, msg: `${o.name}を${DIR_LABEL[pd.dir]}へ吹き飛ばした！` };
   G.tackleWait = false; G.tackleQueue = [];
@@ -3011,8 +3023,8 @@ function parseStoneTarget(G, me, arg) { useGame(G);
 }
 // T-112: 体当たりの相手として狙えるか。漬物石の相手は避けるが、自分が漬物石を乗せていて相手が人間独楽中なら勝てる
 function tackleStoneOk(G, i, j) { useGame(G);
-  if (!knownStoned(G, j)) return true;
-  return stoned(G, i) && knownBeigoma(G, j);
+  if (knownBeigoma(G, j)) return stoneLayers(G, i) >= stonePublicLayers(G, j); // T-127b: 人間独楽の相手には、公開されている石の数以上なら勝てる（同数なら勝ち）
+  return !knownStoned(G, j);
 }
 function cpuStoneTarget(G, i) {
   useGame(G);
@@ -5399,7 +5411,7 @@ async function cpuTurn(G, i, wait) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -9858,18 +9870,18 @@ document.addEventListener('DOMContentLoaded', () => {
     digKit: '周囲8マスの⛏️掘る罠だけを捨て札へ。踏む罠はそのまま。手札には入らない。',
     stepShield: '踏む罠を防ぐまで有効。重ねて張れ、1回防ぐと1枚弾ける。非公開。',
     digShield: '掘る罠を防ぐまで有効。重ねて張れ、1回防ぐと1枚弾ける。非公開。',
-    stone: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使える（公開）。自分に使ったときは非公開。重ねて使える（1個につき飛ばしを1回防ぐ）。漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。',
+    stone: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使える（公開）。自分に使ったときは非公開。重ねて使える（1個につき飛ばしを1回防ぐ）。人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。',
     stone1: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。非公開。',
     stone2: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。非公開。',
     blow5: '相手1人を上下左右へ5マス飛ばす。自分は動かない。',
     blow10: '相手1人を上下左右へ10マス飛ばす。自分は動かない。',
-    tackle: '入ったマスの相手を、ランダムな方向へ5マス飛ばす。相手の人間独楽が発動中でも、体当たりで相手を飛ばせば体当たりが勝つ（相手が漬物石で飛ばなければ、体当たりした側が弾き飛ばされる。ただし体当たりした側も漬物石を乗せていれば体当たりが勝つ）。1マス以上歩いたあとなら、今いるマスの相手も歩いてきた方向へ飛ばす。飛ばされた相手は次のターン1回休み。',
+    tackle: '入ったマスの相手を、ランダムな方向へ5マス飛ばす。相手の人間独楽が発動中でも、体当たりで相手を飛ばせば体当たりが勝つ（相手が漬物石で飛ばなければ、体当たりした側が弾き飛ばされる。ただし人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる）。1マス以上歩いたあとなら、今いるマスの相手も歩いてきた方向へ飛ばす。飛ばされた相手は次のターン1回休み。',
     typhoon: '自分以外の全員を、同時にランダムな方向へ10マス飛ばす。',
     dog: '掘らせるマスまでの道を決めると、ワンちゃんが歩いて行ってそのマスを1回掘る。公開。道や終点の👣踏む罠（地雷・スプリング）、終点の⛏️掘る罠（爆弾・びっくり箱）で失敗し、人間独楽にも弾き飛ばされる。失敗しても自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。',
     mole: '掘らせるマスまでの道を地中で掘り進み、そのマスを1回掘る。公開。道中や終点の⛏️掘る罠（爆弾・びっくり箱）で失敗する。👣踏む罠には引っかからず、人間独楽にも弾き飛ばされない。失敗しても自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。',
     wolf: '同じターンで、狼少年を使ってから掘ると、偽の宝発見情報を流せる（そのターンに掘らなければ不発）。次に自分の掘りが成功したとき、そのマスに宝がなければ、ほかの人には本物の宝が見つかったのと同じ演出と1/3が出る（偽の宝）。ほかの人が掘り進めて3/3になると「宝はなかった。偽情報だった」と明かされ、勝者はいない。本当に宝があれば、ふつうに見つかる。あなたの画面だけ' + wolfSVG() + '偽が付く。本物の宝を掘った人は、ほかの発見が偽だと分かる。👣踏む罠か⛏️掘る罠にかかると不発（カードは消える）。使ったことは❓だけ。',
     sneak: '今いるマスをすぐに掘る。掘ったことも結果も相手には見えない（罠と同じ見え方）。3/3の勝ちは公開。あとからふつうに掘ると本当の回数が公開される。',
-    beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は1個外れる。次の自分の番の前まで何度でも弾き返す。公開。発動中は駒が回り続ける。回転中（次の自分の番の前まで）は自分からは移動できない（歩く・翼）。ほかの人に飛ばされるのは止められない。',
+    beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。人間独楽が勝つと体当たりは効かず、体当たりした側が人間独楽に弾き飛ばされる。対決すると両者の漬物石の数は公開される。次の自分の番の前まで何度でも弾き返す。公開。発動中は駒が回り続ける。回転中（次の自分の番の前まで）は自分からは移動できない（歩く・翼）。ほかの人に飛ばされるのは止められない。',
     swap: '手札を捨て、山札から5枚引き直す。公開。',
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。'
   };
