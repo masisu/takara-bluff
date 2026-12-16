@@ -900,7 +900,58 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .js-wolf-icon{display:inline-block;vertical-align:-.2em}
 .js-wolf-icon .wolfsvg{width:1.2em;height:1.2em}
 #cardList .cl-ico .wolfsvg{width:22px;height:22px}
-</style></head><body>
+</style><style id="clashcss">
+.clashov{position:fixed;inset:0;z-index:95;background:radial-gradient(circle at 50% 45%,#3b2a6ee6,#0b0f18f5 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;opacity:0;transition:opacity .18s}
+.clashov.in{opacity:1}
+.clashov .cl-rays{position:absolute;left:50%;top:48%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(#ffffff14 0deg 9deg,transparent 9deg 18deg);animation:clspin 9s linear infinite;pointer-events:none}
+@keyframes clspin{to{transform:rotate(360deg)}}
+.clashov .cl-title{position:relative;font-size:clamp(34px,11vw,64px);letter-spacing:.06em;color:#fde047;text-shadow:0 0 14px #f59e0b,3px 3px 0 #7c2d12;animation:clpop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes clpop{from{transform:scale(.2) rotate(-14deg);opacity:0}to{transform:scale(1);opacity:1}}
+.clashov .cl-arena{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px}
+.clashov .cl-side{width:40%;max-width:190px;display:flex;flex-direction:column;align-items:center;padding:8px 4px 10px;border-radius:16px;border:3px solid var(--pc);background:linear-gradient(180deg,#1f2937dd,#111827ee);box-shadow:0 0 18px var(--pc)}
+.clashov .cl-side.tk{animation:clinL .45s ease-out both}
+.clashov .cl-side.bg{animation:clinR .45s ease-out both}
+@keyframes clinL{from{transform:translateX(-120%) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes clinR{from{transform:translateX(120%) rotate(10deg);opacity:0}to{transform:none;opacity:1}}
+.clashov .cl-role{font-size:14px;color:#fff;background:var(--pc);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.clashov .cl-fig{width:64px;height:72px;margin:6px 0 2px;display:flex;align-items:center;justify-content:center}
+.clashov .cl-fig svg{width:100%;height:100%;overflow:visible}
+.clashov .cl-side.bg .cl-fig svg{animation:cltop .35s linear infinite}
+@keyframes cltop{0%{transform:rotateY(0) skewX(0)}25%{transform:rotateY(60deg) skewX(6deg)}50%{transform:rotateY(0) skewX(0)}75%{transform:rotateY(-60deg) skewX(-6deg)}100%{transform:rotateY(0) skewX(0)}}
+.clashov .cl-name{font-size:16px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 8px;border-radius:6px;background:var(--pc)}
+.clashov .cl-count{font-size:26px;margin-top:4px;line-height:1.1}
+.clashov .cl-count .cl-num{display:inline-block;min-width:1em;color:#fde047}
+.clashov .cl-stones{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:22px;margin-top:3px}
+.clashov .cl-stone{width:26px;height:16px;opacity:0;display:inline-block}
+.clashov .cl-stone svg{width:100%;height:100%}
+.clashov .cl-stone.drop{animation:cldrop .28s cubic-bezier(.3,1.5,.5,1) both}
+.clashov.reduced .cl-stone.drop{animation:none;opacity:1}
+@keyframes cldrop{from{transform:translateY(-40px) scale(1.6);opacity:0}70%{transform:translateY(3px) scale(.9);opacity:1}to{transform:none;opacity:1}}
+.clashov .cl-stone.lost{opacity:.3;filter:grayscale(1);position:relative}
+.clashov .cl-stone.lost::after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f87171;font-size:16px}
+.clashov .cl-none{font-size:13px;color:#cbd5e1}
+.clashov .cl-vs{position:relative;font-size:30px;color:#fb7185;text-shadow:2px 2px 0 #000,0 0 10px #f43f5e;animation:clpop .5s .15s both}
+.clashov .cl-mid{position:relative;min-height:34px;margin-top:12px;font-size:24px;color:#fef3c7;text-shadow:2px 2px 0 #000}
+.clashov.tension .cl-arena{animation:clshake .09s linear infinite}
+.clashov.tension .cl-mid{animation:clblink .3s steps(2) infinite;color:#fda4af}
+@keyframes clshake{0%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}100%{transform:translate(-2px,2px)}}
+@keyframes clblink{50%{opacity:.35}}
+.clashov.tick .cl-arena{animation:cltick .12s ease-out}
+@keyframes cltick{0%{transform:scale(1.03)}100%{transform:scale(1)}}
+.clashov .cl-result{position:relative;min-height:70px;text-align:center;margin-top:4px}
+.clashov .cl-win{font-size:clamp(28px,9vw,52px);color:#fde047;text-shadow:0 0 16px #f59e0b,3px 3px 0 #7c2d12;animation:clpop .4s cubic-bezier(.2,1.8,.4,1) both}
+.clashov .cl-calc{font-size:19px;margin-top:6px;color:#fff;text-shadow:1px 1px 0 #000}
+.clashov .cl-calc b{color:#fde047;font-size:24px}
+.clashov .cl-lbl{font-size:12px;color:#cbd5e1}
+.clashov .cl-side.winner{transform:scale(1.08);box-shadow:0 0 30px #fde047,0 0 18px var(--pc)}
+.clashov .cl-side.loser{filter:grayscale(.6) brightness(.75)}
+.clashov .cl-flash{position:absolute;inset:0;background:#fff;pointer-events:none;animation:clflash .45s ease-out both}
+@keyframes clflash{from{opacity:.9}to{opacity:0}}
+.clashov .cl-skip{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:12px;color:#cbd5e1;opacity:.8}
+.clashov.reduced *,.clashov.reduced .cl-rays{animation:none!important}
+.clashov.reduced .cl-stone{opacity:1}
+</style>
+</head><body>
 <div id="app"><header><h1>💎 掘り掘りバトル <small>ホリバト</small></h1>
 <div><span id="netStatus" style="display:none"></span> <button id="muteBtn" onclick="toggleMute()">🔊 効果音：オン</button> <span class="bgmbox"><button id="bgmBtn" onclick="toggleBgm()">🎵 BGM：オン</button><input id="bgmVol" type="range" min="0" max="1" step="0.05" title="BGMの音量" aria-label="BGMの音量" oninput="setBgmVol(this.value)"></span> <button id="spdBtn" onclick="toggleSpeed()">🎬 演出：ふつう</button> <button onclick="$('help').classList.remove('hidden')">📖 ルール</button> <button onclick="showStart()">🔄 新しいゲーム</button></div></header>
 <main>
@@ -2720,7 +2771,7 @@ function tackleDir(G, dir) { useGame(G);
       q.stonePub = left; q.stoneRevealed = left > 0; }; // 対決で両者の個数が公開され、残りは公開分になる
     setLeft(target, b - m); setLeft(me, a - m);
     if (typeof revealHeldStone === 'function') { if (b > 0) revealHeldStone(G, target); if (a > 0) revealHeldStone(G, me); }
-    fx(G, 'stoneClash', { who: me, target, a, b });
+    fx(G, 'stoneClash', { who: me, target, a, b, clash: true }); // T-128: 対決演出
     if (a >= b) {
       stoneClash = true; // 体当たりの勝ち：相手を飛ばす（残りの石があっても通り抜ける）
       log(G, `🪨 漬物石 ${b}対${a}で体当たりの勝ち（残り ${b - m}／${a - m}）`);
@@ -7362,6 +7413,7 @@ async function runFx(e) {
       await sleep(T(e.onOther ? 700 : 400)); break;
     }
     case 'stoneClash': {
+      if (e.clash && typeof clashFx === 'function') { await clashFx(e); break; } // T-128
       // T-112: 漬物石を乗せた体当たりが、漬物石＋人間独楽の相手に勝った
       const c = charCenter(e.target);
       beep(180, .18, 'square', .12, 90); setTimeout(() => beep(520, .16, 'triangle', .1, 900), T(90));
@@ -7878,6 +7930,107 @@ function wolfShownFakes(G, v) {
 function wolfFakeMark(G, v, f) {
   const over = revealBoard || G.phase === 'over';
   return (f.mine || over) ? '<span class="wolfmark" title="偽の宝（狼少年）">' + wolfSVG() + '偽</span>' : '';
+}
+
+/* ---- src/ui/03b-clash.js ---- */
+// T-128: 体当たり vs 人間独楽の対決演出（⚡対決！⚡）。演出キューの中で再生するので、終わるまで盤面や次の演出は進まない
+let clashSkip = false, clashActive = false;
+function clashReduced() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
+async function clashWait(ms) {
+  const end = Date.now() + T(ms);
+  while (!clashSkip && Date.now() < end) await sleep(Math.min(40, Math.max(1, end - Date.now())));
+}
+function clashColor(i) { return ({ p1: '#2563eb', p2: '#dc2626', p3: '#d97706', p4: '#059669', cpu: '#7c3aed' })[typeof charKind === 'function' ? charKind(i) : 'p1'] || '#2563eb'; }
+function clashStonesHTML(n) {
+  const svg = typeof stoneSVG === 'function' ? stoneSVG() : '🪨';
+  let h = '';
+  for (let k = 0; k < n; k++) h += `<span class="cl-stone">${svg}</span>`;
+  return h || '<span class="cl-none">なし</span>';
+}
+async function clashFx(e) {
+  const A = e.who, B = e.target;
+  if (!G || !G.players[A] || !G.players[B]) return;
+  const a = Math.max(0, e.a | 0), b = Math.max(0, e.b | 0);
+  const tackleWins = a >= b;
+  const m = Math.min(a, b);
+  const reduced = clashReduced();
+  document.querySelectorAll('.clashov').forEach(x => x.remove());
+  const ov = document.createElement('div');
+  ov.className = 'clashov' + (reduced ? ' reduced' : '');
+  ov.setAttribute('role', 'dialog');
+  const side = (i, role, n, cls) => `<div class="cl-side ${cls}" style="--pc:${clashColor(i)}">
+      <div class="cl-role">${role}</div>
+      <div class="cl-fig">${cls === 'bg' && typeof beigomaSVG === 'function' ? beigomaSVG() : (typeof charSVGFor === 'function' ? charSVGFor(i) : '')}</div>
+      <div class="cl-name">${esc(G.players[i].name)}</div>
+      <div class="cl-count">🪨<span class="cl-num">?</span></div>
+      <div class="cl-stones" data-n="${n}">${clashStonesHTML(n)}</div>
+    </div>`;
+  ov.innerHTML = `<div class="cl-rays"></div>
+    <div class="cl-title">⚡対決！⚡</div>
+    <div class="cl-arena">${side(A, '🤜 体当たり', a, 'tk')}<div class="cl-vs">VS</div>${side(B, '🌀 人間独楽', b, 'bg')}</div>
+    <div class="cl-mid"></div>
+    <div class="cl-result"></div>
+    <div class="cl-skip">タップでスキップ</div>`;
+  document.body.appendChild(ov);
+  clashSkip = false; clashActive = true;
+  const onTap = ev => { clashSkip = true; ev.preventDefault && ev.preventDefault(); };
+  ov.addEventListener('pointerdown', onTap);
+  const tk = ov.querySelector('.cl-side.tk'), bg = ov.querySelector('.cl-side.bg');
+  const mid = ov.querySelector('.cl-mid'), res = ov.querySelector('.cl-result');
+  try {
+    beep(110, .5, 'sawtooth', .12, 440); beep(660, .12, 'square', .08, 990);
+    ov.classList.add('in');
+    await clashWait(reduced ? 300 : 600);
+    // 漬物石を1個ずつ落として数える（ドドド…）
+    const dropSide = async (el, n) => {
+      const stones = [...el.querySelectorAll('.cl-stone')];
+      const num = el.querySelector('.cl-num');
+      if (!n) { num.textContent = '0'; el.classList.add('counted'); return; }
+      for (let k = 0; k < n; k++) {
+        if (clashSkip || reduced) break;
+        stones[k].classList.add('drop');
+        num.textContent = String(k + 1);
+        beep(220 + k * 60, .08, 'triangle', .1, 140);
+        if (!reduced) ov.classList.remove('tick'); void ov.offsetWidth; ov.classList.add('tick');
+        await clashWait(Math.max(110, 300 - k * 40));
+      }
+      stones.forEach(s => s.classList.add('drop'));
+      num.textContent = String(n);
+      el.classList.add('counted');
+    };
+    mid.textContent = 'ドドド…';
+    await Promise.all([dropSide(tk, a), dropSide(bg, b)]);
+    mid.textContent = `${b} 対 ${a}`;
+    ov.classList.add('counted');
+    beep(90, .35, 'sine', .14, 60);
+    // どっちが勝つか…ため
+    if (!clashSkip) { ov.classList.add('tension'); mid.textContent = 'どっちが勝つ…！？'; }
+    await clashWait(reduced ? 250 : 650);
+    ov.classList.remove('tension');
+    // 結果
+    const showResult = () => {
+      ov.classList.add('done');
+      mid.textContent = '';
+      [[tk, a], [bg, b]].forEach(([el, n]) => {
+        const stones = [...el.querySelectorAll('.cl-stone')];
+        stones.forEach((s, k) => { if (k >= n - m) s.classList.add('lost'); });
+      });
+      (tackleWins ? tk : bg).classList.add('winner');
+      (tackleWins ? bg : tk).classList.add('loser');
+      res.innerHTML = `<div class="cl-win">${tackleWins ? '🤜 体当たりの勝ち！' : '🌀 人間独楽の勝ち！'}</div>
+        <div class="cl-calc">🪨 ${b} − ${a} → 残り <b>${b - m}</b>／<b>${a - m}</b><span class="cl-lbl">（人間独楽／体当たり）</span></div>`;
+      const fl = document.createElement('div'); fl.className = 'cl-flash'; ov.appendChild(fl);
+    };
+    showResult();
+    beep(160, .3, 'sawtooth', .16, 50); setTimeout(() => beep(tackleWins ? 784 : 523, .25, 'square', .1, tackleWins ? 1175 : 392), T(120));
+    if (typeof shake === 'function' && !reduced) shake(true);
+    clashSkip = false; // 結果が出たあとのタップでも閉じられるが、結果は必ず一瞬見せる
+    await clashWait(reduced ? 700 : 1250);
+  } finally {
+    ov.removeEventListener('pointerdown', onTap);
+    ov.remove();
+    clashActive = false; clashSkip = false;
+  }
 }
 
 /* ---- src/ui/04-title.js ---- */
