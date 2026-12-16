@@ -120,6 +120,8 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .char .ch-shmul{display:none;position:absolute;right:-6px;bottom:-7px;min-width:12px;padding:0 3px;border-radius:7px;border:1px solid #fff;font-size:9px;font-weight:900;line-height:1.2;color:#fff;background:#0e7490;box-shadow:0 0 4px #0008;z-index:5}
 .char .ch-digsh .ch-shmul{left:-6px;right:auto;background:#b45309}
 .char.step-shielded .ch-stepsh .ch-shmul:not(:empty),.char.dig-shielded .ch-digsh .ch-shmul:not(:empty){display:block}
+.char .ch-stone .ch-stmul{display:none;position:absolute;right:-10px;top:-8px;min-width:12px;padding:0 3px;border-radius:7px;border:1px solid #fff;font-size:9px;font-weight:900;line-height:1.2;color:#fff;background:#57534e;box-shadow:0 0 4px #0008;z-index:6;white-space:nowrap}
+.char.stoned .ch-stone .ch-stmul:not(:empty){display:block}
 
 .card .ci{position:relative}
 .card .ci svg.stepkitsvg,.card .ci svg.digkitsvg,.card .ci svg.tornadosvg,.card .ci svg.springsvg,.card .ci svg.jacksvg{width:30px;height:36px;display:block;overflow:visible}
@@ -962,7 +964,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li>同じマスにいくつでも重ねられ、発動する罠はまとめて発動します。</li>
 <li>本編では、👣踏む罠は今いるマスには置けず周囲8マスだけ。<br>相手が立っているマスには👣踏む罠は仕掛けられません。<br>⛏️掘る罠は自分のマスにも、宝のマスにも、相手がいるマスにも置けます。<br>準備ではスタート地点に👣は置けませんが、⛏️は置けます。</li>
 <li><b><span class="js-greave-icon"></span>踏みシールド</b>は踏む罠だけ、<b><span class="js-digsh-icon"></span>掘りシールド</b>は掘る罠だけ防ぎます。<br>使うと、防ぐまでずっと張り続けます。<br>同じ種類は重ねて張れます。重ねた分だけ防げます（2枚なら罠2回分）。<br>1回食らうと1枚弾けて減ります。<br>踏みと掘りは同時に張れます。<br>飛ばしとワンワンは防げません。<br>使ったことは相手に見えません。防いだとき初めて公開されます。<br>山札に各2枚あります。</li>
-<li id="stonenote"><span class="js-stone-icon"></span><b>漬物石</b>は、飛ばしを1回防ぐまで有効です。<br>そのあいだ移動は1マスまで（ダッシュを使っても1マス）。<br>重ねては使えません。<br>自分に使ったことが相手に見えません。飛ばなかったときに公開されます。<br>同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使えます。<br>相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになります。<br>飛ばしでは動きませんが、罠の効果自体は残ります。<br>山札に4枚あります。</li>
+<li id="stonenote"><span class="js-stone-icon"></span><b>漬物石</b>は、飛ばしを1回防ぐまで有効です。<br>そのあいだ移動は1マスまで（ダッシュを使っても1マス）。<br>重ねて使えます（1個につき飛ばしを1回防ぎます）。<br>自分に使ったことが相手に見えません。飛ばなかったときに公開されます。<br>同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使えます。<br>相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになります。<br>飛ばしでは動きませんが、罠の効果自体は残ります。<br>山札に4枚あります。</li>
 </ul>
 <h4>罠早見表</h4>
 <div class="trapwrap">
@@ -1079,9 +1081,9 @@ const CARD_DEFS = {
   digShield1:  { name: '掘りシールド', cat: 'defense', icon: '', desc: '（旧カード。セーブ互換）' },
   stepShield2: { name: '踏みシールド', cat: 'defense', icon: '', desc: '（旧カード。セーブ互換）' },
   digShield2:  { name: '掘りシールド', cat: 'defense', icon: '', desc: '（旧カード。セーブ互換）' },
-  stone:   { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねては使えない。自分が漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
-  stone1:  { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねては使えない。自分が漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
-  stone2:  { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねては使えない。自分が漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
+  stone:   { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。自分が漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
+  stone1:  { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。自分が漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
+  stone2:  { name: '漬物石', cat: 'special', slot: 2, icon: '', desc: '吹き飛ばし・台風・体当たり・人間独楽・罠の飛ばしなどを1回防ぐまで有効。そのあいだ自分の移動は1マスまで（ダッシュや翼を使っても1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。自分が漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。自分に使ったことは相手に見えず、飛ばなかったとき初めて公開される。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使え、移動中も同じ範囲の相手に使える。相手に使ったことは公開され、その相手は1回飛ばされなくなり、移動が1マスになる。' },
 
   spring2: { name: 'スプリング×2', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、スプリングを仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。飛ばされた後も、着地したマスで掘れる。まだカードを使っていなければカードも使える（歩いての移動は不可）。' },
   bomb2:   { name: '地雷×2', cat: 'trap', trig: 'step', icon: '', desc: '👣踏む罠。違うマス2か所、または同じマスに2つ、地雷を仕掛ける。今いるマスと相手が立っているマスには仕掛けられない。片方だけでもカードは戻らず、両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。食らうと次のターンは1回休み。' },
@@ -1095,7 +1097,7 @@ const CARD_DEFS = {
   mole:    { name: 'モグラ', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】掘らせるマスを選び、そこまでの道をなぞって決めると、モグラが地中を掘り進んでそのマスを1回掘る。公開。自分のマスでも盤のどこでも選べる。道中（出発マスを除く）や終点の⛏️掘る罠（爆弾・びっくり箱）に引っかかると失敗する。👣踏む罠（地雷・スプリング）には引っかからず、罠はそのまま残る。人間独楽では弾き飛ばされない。失敗すると、かかった罠は消えてカードは捨て札になる。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。成功するとターン終了。' },
   sneak:  { name: 'こっそり掘り', cat: 'action', slot: 2, icon: '🤫', desc: '【手札の枠2】今いるマスをすぐにふつうの掘りで掘る。掘ったことも結果も相手には見えない（罠を仕掛けたときと同じ見え方）。2/3から3/3の勝ちは全員に公開。あとからふつうに掘ると本当の回数が公開される。' },
   wolf:   { name: '狼少年', cat: 'special', slot: 2, icon: '🐺', desc: '【手札の枠2】同じターンで、狼少年を使ってから掘ると、偽の宝発見情報を流せる（そのターンに掘らなければ不発）。このあと最初に自分の掘り（ふつうの掘り・連続掘り・こっそり掘り）が成功したとき、そのマスに宝がなければ、ほかの人には宝が見つかったときと同じ演出と1/3が出る。そのマスは本物と同じように2/3・3/3と進み、3/3になったとき「宝はなかった。偽情報だった」と明かされる（勝ちにはならない）。そのマスに本当に宝があれば、ふつうに宝が見つかる。使ってから掘るまでに👣踏む罠を踏むか、掘るときに⛏️掘る罠にかかると、狼少年は不発になる（カードは消費）。使ったことは❓でしか見えない。' },
-  beigoma:{ name: '人間独楽', cat: 'defense', slot: 4, icon: '', desc: '【手札の枠4】次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は外れる。使ったことは公開され、発動中は駒がずっと回り続けて全員にわかる。回転中（次の自分の番の前まで）は、自分からは移動できない（歩く・翼）。ほかの人に飛ばされたり弾き飛ばされたりするのは止められない。捨て札へ行く。' },
+  beigoma:{ name: '人間独楽', cat: 'defense', slot: 4, icon: '', desc: '【手札の枠4】次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は1個外れる。使ったことは公開され、発動中は駒がずっと回り続けて全員にわかる。回転中（次の自分の番の前まで）は、自分からは移動できない（歩く・翼）。ほかの人に飛ばされたり弾き飛ばされたりするのは止められない。捨て札へ行く。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。範囲に宝があれば宝のマスへ移動する。掘った中で罠を食らったときは移動しない（シールドで防いだ場合は移動する）。着地したマスの👣踏む罠だけが発動する。' },
   typhoon: { name: '台風', cat: 'attack', slot: 2, icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
 
@@ -1258,6 +1260,12 @@ function normalizeStone(G) {
     p.stoneRevealed = !!(p.stoneOn && (p.stoneRevealed || active(p.stoneRevealedUntil)));
     p.stoneUntil = -1;
     p.stoneRevealedUntil = -1;
+    // T-127: 重ねた漬物石の個数
+    if (!p.stoneOn) { p.stoneLayers = 0; p.stonePub = 0; }
+    else {
+      if (!((p.stoneLayers | 0) > 0)) p.stoneLayers = 1;
+      p.stonePub = p.stoneRevealed ? p.stoneLayers : Math.min(Math.max(0, p.stonePub | 0), p.stoneLayers);
+    }
   }
   return G;
 }
@@ -1645,7 +1653,7 @@ function newGame(opts = {}) {
   const names = opts.names || defaultNames(mode, n, cpuFlags);
   const G = {
     rng, mode, n, boardN: bn,
-    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), avatar: normalizeAvatar(opts.avatars && opts.avatars[i]), hand: [], pos: 0, skip: 0, stepShieldOn: false, digShieldOn: false, stepShieldLayers: 0, digShieldLayers: 0, stepShieldRevealed: false, digShieldRevealed: false, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneOn: false, stoneRevealed: false, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false })),
+    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), avatar: normalizeAvatar(opts.avatars && opts.avatars[i]), hand: [], pos: 0, skip: 0, stepShieldOn: false, digShieldOn: false, stepShieldLayers: 0, digShieldLayers: 0, stepShieldRevealed: false, digShieldRevealed: false, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneOn: false, stoneRevealed: false, stoneLayers: 0, stonePub: 0, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false })),
     traps: {}, digs: {}, sneakCellDigs: {}, treasure: -1, treasureDigs: 0, publicDigs: 0, revealed: false, secretFinder: -1, sneakDigsWho: -1, sneakOn: false,
     deck: [], discard: [], discardHist: [], heldHidden: [], cur: 0, turn: 0, phase: 'setup', setupPlayer: 0, setupCount: Array(n).fill(0),
     moves: 0, path: [], digsLeft: 0, doubleDig: false, placedTrap: false, turnPlaced: 0, turnHidden: 0,
@@ -2705,12 +2713,12 @@ function tackleDir(G, dir) { useGame(G);
   const stoneClash = stoned(G, me) && stoned(G, target) && beigomaActive(G, target);
   if (stoneClash) {
     const so = G.players[target];
-    so.stoneOn = false; so.stoneUntil = -1; so.stoneRevealed = false; so.stoneRevealedUntil = -1;
+    removeStoneLayer(G, target, true); // T-127: 外れるのは1個だけ（残りがあれば、この体当たりは通り抜けて飛ぶ）
     if (typeof revealHeldStone === 'function') revealHeldStone(G, target);
     fx(G, 'stoneClash', { who: me, target });
-    log(G, `🪨 漬物石同士！${p.name}の体当たりの勝ち！${o.name}の漬物石は外れた`);
+    log(G, `🪨 漬物石同士！${p.name}の体当たりの勝ち！${o.name}の漬物石は1個外れた`);
   }
-  if (forcedMove(G, target, TACKLE_RANGE, 'blow', 0, DIR4, pd.dir)) addKnockSkip(G, target);
+  if (forcedMove(G, target, TACKLE_RANGE, 'blow', 0, DIR4, pd.dir, stoneClash)) addKnockSkip(G, target);
   G.tackleQueue.shift();
   if (G.tackleQueue.length) return { ok: true, more: true, target: G.tackleQueue[0], dir: pd.dir, msg: `${o.name}を${DIR_LABEL[pd.dir]}へ吹き飛ばした！` };
   G.tackleWait = false; G.tackleQueue = [];
@@ -2736,11 +2744,11 @@ function addKnockSkip(G, who) { useGame(G);
   log(G, `💤 ${p.name}は吹き飛ばされて、次のターン${p.skip}回休み`);
 }
 // 戻り値：実際に1マス以上飛ばしたか（漬物石で止まった／盤の端で動けないときは false）
-function forcedMove(G, who, n, style, depth, dirs, chosen) { useGame(G);
+function forcedMove(G, who, n, style, depth, dirs, chosen, noStone) { useGame(G);
   const p = G.players[who];
   if (!p || p.out) return false;
   if (depth > 6) return false;
-  if (blockFlight(G, who)) return false;
+  if (!noStone && blockFlight(G, who)) return false;
   let dr, dc;
   if (chosen) {
     const d = (chosen && chosen.dr != null) ? [chosen.dr, chosen.dc] : dirDelta(chosen);
@@ -2954,19 +2962,42 @@ const STONE_TYPES = ['stone', 'stone1', 'stone2'];
 function isStoneType(t) { return STONE_TYPES.includes(t); }
 function stoned(G, i) { useGame(G); const p = G.players[i]; return !!(p && (p.stoneOn || buffActive(G, p.stoneUntil))); }
 function knownStoned(G, i) { useGame(G); const p = G.players[i]; return !!(p && stoned(G, i) && (p.stoneRevealed || buffActive(G, p.stoneRevealedUntil))); }
+// T-127: 漬物石は重ねられる（1個につき飛ばしを1回防ぐ）。stoneLayers＝実際の個数、stonePub＝そのうち公開されている個数
+function stoneLayers(G, i) { useGame(G); const p = G.players[i]; if (!p) return 0; const n = p.stoneLayers | 0; if (n > 0) return n; return stoned(G, i) ? 1 : 0; }
+function stonePublicLayers(G, i) { useGame(G); const p = G.players[i]; if (!p) return 0; const n = Math.min(p.stonePub | 0, stoneLayers(G, i)); if (n > 0) return n; return knownStoned(G, i) ? stoneLayers(G, i) : 0; }
+// 見る人 v から見える個数（本人は全部、他人は公開分だけ。ゲーム終了後は全部）
+function shownStoneLayers(G, i, v) { useGame(G); if (i === v || G.phase === 'over') return stoneLayers(G, i); return stonePublicLayers(G, i); }
+// 漬物石を1個外す（isPublic＝みんなに見える形で外れたか）。残りが公開分だけなら公開状態を保つ
+function removeStoneLayer(G, who, isPublic) { useGame(G);
+  const p = G.players[who];
+  const before = stoneLayers(G, who);
+  const pub = stonePublicLayers(G, who);
+  const hid = Math.max(0, before - pub);
+  const left = Math.max(0, before - 1);
+  let pubLeft = isPublic ? Math.max(0, pub - 1) : pub;
+  if (pubLeft > left) pubLeft = left;
+  if (!isPublic && hid <= 0) pubLeft = Math.max(0, pub - 1);
+  p.stoneLayers = left;
+  p.stonePub = left > 0 ? pubLeft : 0;
+  p.stoneOn = left > 0;
+  p.stoneUntil = -1;
+  p.stoneRevealedUntil = -1;
+  p.stoneRevealed = left > 0 && pubLeft > 0;
+  return left;
+}
 function stoneTargets(G, me) { useGame(G);
   const p = G.players[me];
   if (!p || p.out) return [];
   const out = [];
-  if (!stoned(G, me)) out.push(me);
+  out.push(me); // T-127: 重ねて使える
   for (const j of livingOthers(G, me)) {
-    if (cheb(G.players[j].pos, p.pos) <= 1 && !stoned(G, j)) out.push(j); // 同じマス＋隣接8マス（9マス）
+    if (cheb(G.players[j].pos, p.pos) <= 1) out.push(j); // 同じマス＋隣接8マス（9マス）
   }
   return out;
 }
 function parseStoneTarget(G, me, arg) { useGame(G);
   const opts = stoneTargets(G, me);
-  if (!opts.length) return { ok: false, msg: 'すでに漬物石が有効です' };
+  if (!opts.length) return { ok: false, msg: '同じマスか隣接するマス（9マス）にいる相手か、自分だけに使えます' };
   let t = arg;
   if (t && typeof t === 'object' && !Array.isArray(t) && t.target != null) t = t.target;
   if (t === 'self' || t === 'me') t = me;
@@ -2988,15 +3019,16 @@ function cpuStoneTarget(G, i) {
   const me = G.players[i];
   if (!me || me.out || !(me.hand || []).some(c => isStoneType(c.type))) return -1;
   const T = (cpuWolfView(G, i).revealed && cpuWolfView(G, i).k >= 0) ? cpuWolfView(G, i).k : -1;
-  const same = livingOthers(G, i).filter(j => cheb(G.players[j].pos, me.pos) <= 1 && !stoned(G, j));
+  // T-127: 相手の漬物石は公開されている分だけを見る。公開分が2個未満なら重ねて使える
+  const same = livingOthers(G, i).filter(j => cheb(G.players[j].pos, me.pos) <= 1 && stonePublicLayers(G, j) < 2);
   const rush = same.filter(j => T < 0 || G.players[j].pos === T || man(G.players[j].pos, T) <= 6);
   if (rush.length) return rush.slice().sort((a, b) => (T < 0 ? 0 : man(G.players[a].pos, T) - man(G.players[b].pos, T)) || a - b)[0];
-  if (!stoned(G, i) && typeof cpuShouldPlayStone === 'function' && cpuShouldPlayStone(G, i)) return i;
+  if (stoneLayers(G, i) < 2 && typeof cpuShouldPlayStone === 'function' && cpuShouldPlayStone(G, i)) return i;
   return -1;
 }
 function cpuShouldPlayStone(G, i) {
   useGame(G);
-  if (!G || stoned(G, i)) return false;
+  if (!G || stoneLayers(G, i) >= 2) return false; // T-127: 自分の石は2個まで重ねる
   const me = G.players[i];
   if (!me || me.out || !(me.hand || []).some(c => isStoneType(c.type))) return false;
   const d = (k) => (k == null || k < 0) ? Infinity : man(me.pos, k);
@@ -3158,10 +3190,11 @@ function blockFlight(G, who) {
   useGame(G);
   if (!stoned(G, who)) return false;
   const p = G.players[who];
-  p.stoneRevealed = false;
-  p.stoneRevealedUntil = -1;
-  p.stoneOn = false;
-  p.stoneUntil = -1;
+  // T-127: 1回につき1個だけ外れる。非公開の石を先に使い、非公開で防いだら残りは公開される（シールドと同じ）
+  const allHidden = stonePublicLayers(G, who) === 0;
+  const left = removeStoneLayer(G, who, false);
+  // 全部非公開だった石が防いだら、残りは公開される（シールドの「弾けると残りが見える」と同じ）
+  if (left > 0 && allHidden) { p.stonePub = left; p.stoneRevealed = true; }
   revealHeldStone(G, who);
   fx(G, 'stoneBlock', { who });
   log(G, `🪨 ${p.name}は漬物石で動かない！`);
@@ -3545,17 +3578,21 @@ function playStone(G, ctx) {
   const st = parseStoneTarget(G, me, arg);
   if (!st.ok) { p.hand.push(card); G.used--; return st; }
   const tgt = st.target, o = G.players[tgt];
-  if (!o || o.out || stoned(G, tgt)) { p.hand.push(card); G.used--; return { ok: false, msg: 'すでに漬物石が有効です' }; }
+  if (!o || o.out) { p.hand.push(card); G.used--; return { ok: false, msg: 'その相手には使えません' }; }
+  const nBefore = stoneLayers(G, tgt), pubBefore = stonePublicLayers(G, tgt);
   o.stoneOn = true;
   o.stoneUntil = -1;
+  o.stoneLayers = nBefore + 1;
   if (tgt === me) {
     holdHiddenPlay(G, card, { who: me, reason: 'play' });
+    o.stonePub = pubBefore; // 自分に使った石は非公開
     if (typeof applyStoneMoveCap === 'function') applyStoneMoveCap(G);
     fx(G, 'stone', { who: me }, me);
     log(G, `🪨 ${p.name}が漬物石を使った！飛ばされるまで有効。そのあいだ移動は1マスまで`, me);
     return { ok: true, target: me, msg: '飛ばされるまで有効です。そのあいだ移動は1マスまで（ダッシュを使っても1マス。相手には見えません）' };
   }
   discardPush(G, card, { who: me, reason: 'play' });
+  o.stonePub = pubBefore + 1; // 相手に使った石は公開（すでにあった非公開の石は公開されない）
   o.stoneRevealed = true;
   fx(G, 'stone', { who: tgt, by: me, onOther: true });
   log(G, `🪨 ${p.name}が${o.name}に漬物石を使った！${o.name}は1回飛ばされなくなり、そのあいだ移動は1マスまで`);
@@ -5362,7 +5399,7 @@ async function cpuTurn(G, i, wait) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -6514,7 +6551,7 @@ function avatarHeadFor(i) {
 /* ---- src/ui/02-board-chars.js ---- */
 /* ui: character tokens on the board */
 function buildChars() {
-  $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${typeof charSVGFor === 'function' ? charSVGFor(i) : charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div><div class="ch-stepsh">${typeof greaveSVG==='function'?greaveSVG():''}<span class="ch-shmul"></span></div><div class="ch-digsh">${typeof digShieldSVG==='function'?digShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-stone">${typeof stoneSVG==='function'?stoneSVG():''}</div><div class="ch-wing">${typeof wingSVG==='function'?wingSVG():''}</div><div class="ch-beigoma">${typeof beigomaSVG==='function'?beigomaSVG():''}</div></div>`).join('');
+  $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${typeof charSVGFor === 'function' ? charSVGFor(i) : charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div><div class="ch-stepsh">${typeof greaveSVG==='function'?greaveSVG():''}<span class="ch-shmul"></span></div><div class="ch-digsh">${typeof digShieldSVG==='function'?digShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-stone">${typeof stoneSVG==='function'?stoneSVG():''}<span class="ch-stmul"></span></div><div class="ch-wing">${typeof wingSVG==='function'?wingSVG():''}</div><div class="ch-beigoma">${typeof beigomaSVG==='function'?beigomaSVG():''}</div></div>`).join('');
   dogEl = null;
   if (typeof fitCharNames === 'function') fitCharNames();
 }
@@ -6594,6 +6631,12 @@ function syncChars() {
     if (stepMul) { stepMul.textContent = stepN >= 2 ? ('×' + stepN) : ''; stepMul.hidden = stepN < 2; }
     const digMul = el.querySelector('.ch-digsh .ch-shmul');
     if (digMul) { digMul.textContent = digN >= 2 ? ('×' + digN) : ''; digMul.hidden = digN < 2; }
+    { // T-127: 漬物石×N（本人は全部、他人は公開分だけ）
+      const vv = (typeof viewer === 'function') ? viewer() : G.cur;
+      const stN = (typeof shownStoneLayers === 'function') ? shownStoneLayers(G, i, vv) : ((G.players[i].stoneLayers | 0));
+      const m = el.querySelector('.ch-stone .ch-stmul');
+      if (m) { m.textContent = stN >= 2 ? ('×' + stN) : ''; m.hidden = stN < 2; }
+    }
     el.classList.toggle('stoned', (typeof stoned === 'function' ? stoned(G, i) : !!(G.players[i].stoneOn || (G.players[i].stoneUntil || -1) >= G.turn)) && G.phase !== 'over' && ((typeof viewer === 'function' ? viewer() === i : false) || (typeof knownStoned === 'function' && knownStoned(G, i))));
     el.classList.toggle('spinning', (typeof beigomaSpinShown === 'function' ? beigomaSpinShown(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn && G.phase !== 'over'))); // T-97: 発動中はずっと回る
     el.classList.toggle('beigoma', (typeof beigomaSpinShown === 'function' ? beigomaSpinShown(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn && G.phase !== 'over'))); // T-97: 発動中は全員に見える
@@ -8562,7 +8605,8 @@ function renderInfo(v) {
     const digLab = digN >= 2 ? `掘りシールド×${digN}（罠${digN}回分）` : '掘りシールド中（罠1回分）';
     const stOn = (typeof stoned === 'function' ? stoned(G, i) : !!(p.stoneOn || (p.stoneUntil || -1) >= G.turn)) && (i === v || (typeof knownStoned === 'function' && knownStoned(G, i)));
     const bgOn = (typeof beigomaActive === 'function' ? beigomaActive(G, i) : (p.beigomaUntil || -1) >= G.turn);
-    const stLab = '飛ばされるまで／移動1マス';
+    const stN = stOn && typeof shownStoneLayers === 'function' ? shownStoneLayers(G, i, v) : 0;
+    const stLab = stN >= 2 ? `×${stN}・飛ばし${stN}回分／移動1マス` : '飛ばされるまで／移動1マス';
     const sh = (stepOn ? `<span class="badge sh sh-step">${decorateIcons('👣🛡️')}${stepLab}</span>` : '') + (digOn ? `<span class="badge sh sh-dig">${decorateIcons('⛏️🛡️')}${digLab}</span>` : '');
     const stn = stOn ? `<span class="badge stn">${decorateIcons('🪨')}漬物石中（${stLab}）</span>` : '';
     const bgl = typeof buffLabel === 'function' ? buffLabel(G, p.beigomaUntil) : '次の自分の番の前まで';
@@ -9814,9 +9858,9 @@ document.addEventListener('DOMContentLoaded', () => {
     digKit: '周囲8マスの⛏️掘る罠だけを捨て札へ。踏む罠はそのまま。手札には入らない。',
     stepShield: '踏む罠を防ぐまで有効。重ねて張れ、1回防ぐと1枚弾ける。非公開。',
     digShield: '掘る罠を防ぐまで有効。重ねて張れ、1回防ぐと1枚弾ける。非公開。',
-    stone: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使える（公開）。自分に使ったときは非公開。重ね不可。漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。',
-    stone1: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。重ね不可。非公開。',
-    stone2: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。重ね不可。非公開。',
+    stone: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使える（公開）。自分に使ったときは非公開。重ねて使える（1個につき飛ばしを1回防ぐ）。漬物石を乗せたまま体当たりすると、漬物石＋人間独楽の相手にも勝てる。',
+    stone1: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。非公開。',
+    stone2: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。非公開。',
     blow5: '相手1人を上下左右へ5マス飛ばす。自分は動かない。',
     blow10: '相手1人を上下左右へ10マス飛ばす。自分は動かない。',
     tackle: '入ったマスの相手を、ランダムな方向へ5マス飛ばす。相手の人間独楽が発動中でも、体当たりで相手を飛ばせば体当たりが勝つ（相手が漬物石で飛ばなければ、体当たりした側が弾き飛ばされる。ただし体当たりした側も漬物石を乗せていれば体当たりが勝つ）。1マス以上歩いたあとなら、今いるマスの相手も歩いてきた方向へ飛ばす。飛ばされた相手は次のターン1回休み。',
@@ -9825,7 +9869,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mole: '掘らせるマスまでの道を地中で掘り進み、そのマスを1回掘る。公開。道中や終点の⛏️掘る罠（爆弾・びっくり箱）で失敗する。👣踏む罠には引っかからず、人間独楽にも弾き飛ばされない。失敗しても自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。',
     wolf: '同じターンで、狼少年を使ってから掘ると、偽の宝発見情報を流せる（そのターンに掘らなければ不発）。次に自分の掘りが成功したとき、そのマスに宝がなければ、ほかの人には本物の宝が見つかったのと同じ演出と1/3が出る（偽の宝）。ほかの人が掘り進めて3/3になると「宝はなかった。偽情報だった」と明かされ、勝者はいない。本当に宝があれば、ふつうに見つかる。あなたの画面だけ' + wolfSVG() + '偽が付く。本物の宝を掘った人は、ほかの発見が偽だと分かる。👣踏む罠か⛏️掘る罠にかかると不発（カードは消える）。使ったことは❓だけ。',
     sneak: '今いるマスをすぐに掘る。掘ったことも結果も相手には見えない（罠と同じ見え方）。3/3の勝ちは公開。あとからふつうに掘ると本当の回数が公開される。',
-    beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は外れる。次の自分の番の前まで何度でも弾き返す。公開。発動中は駒が回り続ける。回転中（次の自分の番の前まで）は自分からは移動できない（歩く・翼）。ほかの人に飛ばされるのは止められない。',
+    beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は1個外れる。次の自分の番の前まで何度でも弾き返す。公開。発動中は駒が回り続ける。回転中（次の自分の番の前まで）は自分からは移動できない（歩く・翼）。ほかの人に飛ばされるのは止められない。',
     swap: '手札を捨て、山札から5枚引き直す。公開。',
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。'
   };
@@ -10585,7 +10629,11 @@ function viewFor(i) {
     const o = Object.assign({}, p, { hand: (j === i || over) ? p.hand.map(c => ({ id: c.id, type: c.type })) : hid(p.hand, -1 - j * 40) });
     if (j !== i && !over) {
       const stonePub = !!(p.stoneRevealed || (typeof knownStoned === 'function' && knownStoned(G, j)));
-      if (!stonePub) { o.stoneUntil = -1; o.stoneOn = false; o.stoneRevealed = false; o.stoneRevealedUntil = -1; }
+      if (!stonePub) { o.stoneUntil = -1; o.stoneOn = false; o.stoneRevealed = false; o.stoneRevealedUntil = -1; o.stoneLayers = 0; o.stonePub = 0; }
+      else { // T-127: 公開されている個数だけ見せる（非公開で重ねた分は見せない）
+        const pubN = (typeof stonePublicLayers === 'function') ? stonePublicLayers(G, j) : (p.stoneLayers | 0);
+        o.stoneLayers = pubN > 0 ? pubN : 1; o.stonePub = o.stoneLayers;
+      }
       o.shieldUntil = -1; o.stepShieldUntil = -1; o.digShieldUntil = -1; o.stepShieldOn = false; o.digShieldOn = false; o.stepShieldLayers = 0; o.digShieldLayers = 0; o.stepShieldRevealed = false; o.digShieldRevealed = false; /* T-97: 人間独楽は公開 */
     } // 未公開の漬物石・シールド・人間独楽は本人以外に見せない。相手に使った漬物石は公開
     if (G.hideMode) {
