@@ -861,6 +861,43 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .bigtext.shieldblockfx{color:#fff;font-size:clamp(26px,7.5vw,60px);padding:.18em .45em;border-radius:18px;background:#083344dd;border:3px solid #a5f3fc;box-shadow:0 0 34px #22d3ee,0 6px 0 #155e75;text-shadow:0 3px 0 #083344,0 0 16px #67e8f9;max-width:92vw}
 .bigtext .bt-sub{display:inline-block;font-size:.62em;margin-top:.1em;color:#fef08a}
 .wolfmark{position:absolute;right:1px;bottom:0;font-size:10px;font-weight:900;color:#fff;background:#7c2d12cc;border-radius:4px;padding:0 2px;z-index:3;pointer-events:none}
+#playerPop{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#0008;padding:14px}
+#playerPop[hidden]{display:none}
+#playerPop.hover{background:transparent;pointer-events:none}
+.pp-box{position:relative;width:min(360px,100%);max-height:min(78vh,640px);display:flex;flex-direction:column;background:#1f2937;color:#f3f4f6;border:3px solid #94a3b8;border-radius:16px;box-shadow:0 10px 30px #000a;padding:12px 12px 10px;pointer-events:auto}
+.pp-box.p1{border-color:#60a5fa}.pp-box.p2{border-color:#f87171}.pp-box.p3{border-color:#4ade80}.pp-box.p4{border-color:#facc15}.pp-box.cpu{border-color:#c084fc}
+.pp-x{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:2px solid #cbd5e1;background:#334155;color:#fff;font-size:16px;font-weight:900;line-height:1;padding:0}
+.pp-head{display:flex;align-items:center;gap:6px;font-size:20px;padding-right:40px}
+.pp-head .pp-name{font-weight:900}
+.pp-me{font-size:11px;background:#475569;border-radius:6px;padding:1px 6px}
+.pp-hand{margin-top:6px;font-size:16px;font-weight:700}
+.pp-hand b{font-size:22px;color:#fde047}
+.pp-sts{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:8px}
+.pp-st{font-size:12px;background:#334155;border:1px solid #64748b;border-radius:8px;padding:1px 6px}
+.pp-title{margin:8px 0 4px;font-size:12px;color:#cbd5e1;font-weight:700}
+.pp-list{overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid #475569;padding-top:4px;font-size:13px;line-height:1.45}
+.pp-le{padding:3px 2px;border-bottom:1px dashed #374151}
+.pp-le.priv{color:#fde68a}
+.pp-le.tgt{opacity:.92}
+.pp-turn{display:inline-block;min-width:26px;margin-right:5px;font-size:10px;color:#94a3b8;font-weight:700}
+.pp-empty{color:#94a3b8;padding:8px 2px}
+.pinfo[data-pp]{cursor:pointer}
+.pplink{cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px}
+/* T-126: 枠バッジは左下のまま。罠の👣踏む／⛏️掘るラベル（右上）とも名前とも重ならないよう、カードの下に枠バッジの分の余白を取り、アイコンと名前を少し詰める */
+.card{padding-bottom:17px;height:106px}
+.card .ci{height:30px}
+@media (max-width:700px){.card{height:96px}.card .ci{height:28px}}
+.card .cn{line-height:1.12}
+.card .cn .cnb{display:block;white-space:nowrap;font-size:9.5px;letter-spacing:-.3px}
+.card .cn .cnd{display:block;font-weight:900;font-size:1.08em;line-height:1.12}
+.wolfsvg{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em}
+.card .ci .wolfsvg{width:34px;height:34px}
+.bigcard .bc-icon .wolfsvg{width:64px;height:64px}
+.bigtext .bt-wolf .wolfsvg{width:1.3em;height:1.3em}
+.wolfmark .wolfsvg{width:11px;height:11px;vertical-align:-1px}
+.js-wolf-icon{display:inline-block;vertical-align:-.2em}
+.js-wolf-icon .wolfsvg{width:1.2em;height:1.2em}
+#cardList .cl-ico .wolfsvg{width:22px;height:22px}
 </style></head><body>
 <div id="app"><header><h1>💎 掘り掘りバトル <small>ホリバト</small></h1>
 <div><span id="netStatus" style="display:none"></span> <button id="muteBtn" onclick="toggleMute()">🔊 効果音：オン</button> <span class="bgmbox"><button id="bgmBtn" onclick="toggleBgm()">🎵 BGM：オン</button><input id="bgmVol" type="range" min="0" max="1" step="0.05" title="BGMの音量" aria-label="BGMの音量" oninput="setBgmVol(this.value)"></span> <button id="spdBtn" onclick="toggleSpeed()">🎬 演出：ふつう</button> <button onclick="$('help').classList.remove('hidden')">📖 ルール</button> <button onclick="showStart()">🔄 新しいゲーム</button></div></header>
@@ -985,7 +1022,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <ul>
 <li>開始前に、各自が好きなマスへお宝を1つ隠します。<br>どこでもOKで、一度隠すと変更できません。</li>
 <li>各お宝も3回掘られます。<br>1/3・2/3ではまだ脱落せず、<b>3/3</b>で負けます。<br>自分のお宝を掘っても数えます。</li>
-<li><b>🐺 狼少年</b>（手札の枠2・山札に2枚）：使ってから掘ると、宝のないマスでも、ほかの人には宝が見つかったときと同じ演出と1/3が出ます。そのマスが3/3になると「宝はなかった。偽情報だった」と明かされ、誰も勝ちません。<br>本当に宝があるマスなら、ふつうに宝が見つかります。<br>使った人には🐺偽が見えます。本物の宝を掘り当てた人にも、ほかの発見が偽だと分かります。<br>使ってから掘るまでに👣踏む罠を踏んだり、⛏️掘る罠にかかると不発になります（カードは消えます）。使ったことは❓としてしか見えません。</li>
+<li><b><span class="js-wolf-icon"></span> 狼少年</b>（手札の枠2・山札に2枚）：同じターンで、狼少年を使ってから掘ると、偽の宝発見情報を流せる（そのターンに掘らなければ不発）。使ってから掘ると、宝のないマスでも、ほかの人には宝が見つかったときと同じ演出と1/3が出ます。そのマスが3/3になると「宝はなかった。偽情報だった」と明かされ、誰も勝ちません。<br>本当に宝があるマスなら、ふつうに宝が見つかります。<br>使った人には<span class="js-wolf-icon"></span>偽が見えます。本物の宝を掘り当てた人にも、ほかの発見が偽だと分かります。<br>使ってから掘るまでに👣踏む罠を踏んだり、⛏️掘る罠にかかると不発になります（カードは消えます）。使ったことは❓としてしか見えません。</li>
 <li>公開の1/3でマスが公開されます。<br>こっそり掘りの1/3と、1/3から2/3は、自分にだけ見えます。<br>あとからふつうに掘ると本当の回数が公開されます。<br>3/3の負けは全員に公開されます。</li>
 <li>最後まで3/3にならなかった1人の勝ち。<br>同時に3/3になったら引き分けです。<br>800ターン超は、まだ3/3でない人の勝ちです。</li>
 <li>残った全員が同じマスに宝を隠しているときは、そのマスを先に3/3まで掘りきった人の勝ちです。<br>その状況になったとき（4人全員が同じマスなら隠し終わった直後）に説明を表示します。<br>持ち主でない人がそのマスを3/3まで掘った場合は、そのマスの持ち主は全員負けです。</li>
@@ -1057,7 +1094,7 @@ const CARD_DEFS = {
   dog:     { name: 'ここ掘れワンワン', cat: 'special', slot: 1, icon: '🐶', desc: '【手札の枠1】掘らせるマスを選び、そこまでの道をなぞるか曲がり角をクリックして決めると、ワンちゃんが歩いて行ってそのマスを1回掘る。公開。自分のマスでも盤のどこでも選べる。道中（出発マスを除く）や終点に👣踏む罠（地雷・スプリング）があると足を取られて失敗する。終点の⛏️掘る罠（爆弾・びっくり箱）でも失敗する。人間独楽が発動中の相手のマスに入ると弾き飛ばされて失敗する。失敗すると、かかった罠は消えてカードは捨て札になる。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。成功するとターン終了。' },
   mole:    { name: 'モグラ', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】掘らせるマスを選び、そこまでの道をなぞって決めると、モグラが地中を掘り進んでそのマスを1回掘る。公開。自分のマスでも盤のどこでも選べる。道中（出発マスを除く）や終点の⛏️掘る罠（爆弾・びっくり箱）に引っかかると失敗する。👣踏む罠（地雷・スプリング）には引っかからず、罠はそのまま残る。人間独楽では弾き飛ばされない。失敗すると、かかった罠は消えてカードは捨て札になる。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。成功するとターン終了。' },
   sneak:  { name: 'こっそり掘り', cat: 'action', slot: 2, icon: '🤫', desc: '【手札の枠2】今いるマスをすぐにふつうの掘りで掘る。掘ったことも結果も相手には見えない（罠を仕掛けたときと同じ見え方）。2/3から3/3の勝ちは全員に公開。あとからふつうに掘ると本当の回数が公開される。' },
-  wolf:   { name: '狼少年', cat: 'special', slot: 2, icon: '🐺', desc: '【手札の枠2】使うと待ちぶせ。このあと最初に自分の掘り（ふつうの掘り・連続掘り・こっそり掘り）が成功したとき、そのマスに宝がなければ、ほかの人には宝が見つかったときと同じ演出と1/3が出る。そのマスは本物と同じように2/3・3/3と進み、3/3になったとき「宝はなかった。偽情報だった」と明かされる（勝ちにはならない）。そのマスに本当に宝があれば、ふつうに宝が見つかる。待ちぶせのあいだに👣踏む罠を踏むか、掘るときに⛏️掘る罠にかかると、狼少年は不発になる（カードは消費）。使ったことは❓でしか見えない。' },
+  wolf:   { name: '狼少年', cat: 'special', slot: 2, icon: '🐺', desc: '【手札の枠2】同じターンで、狼少年を使ってから掘ると、偽の宝発見情報を流せる（そのターンに掘らなければ不発）。このあと最初に自分の掘り（ふつうの掘り・連続掘り・こっそり掘り）が成功したとき、そのマスに宝がなければ、ほかの人には宝が見つかったときと同じ演出と1/3が出る。そのマスは本物と同じように2/3・3/3と進み、3/3になったとき「宝はなかった。偽情報だった」と明かされる（勝ちにはならない）。そのマスに本当に宝があれば、ふつうに宝が見つかる。使ってから掘るまでに👣踏む罠を踏むか、掘るときに⛏️掘る罠にかかると、狼少年は不発になる（カードは消費）。使ったことは❓でしか見えない。' },
   beigoma:{ name: '人間独楽', cat: 'defense', slot: 4, icon: '', desc: '【手札の枠4】次の自分の番の前まで、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。使ったときに同じマスに既にいる相手も、上下左右のランダムな一方向へ5マス弾き飛ばす。次の自分の番の前まで何度でも弾き返す。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は外れる。使ったことは公開され、発動中は駒がずっと回り続けて全員にわかる。回転中（次の自分の番の前まで）は、自分からは移動できない（歩く・翼）。ほかの人に飛ばされたり弾き飛ばされたりするのは止められない。捨て札へ行く。' },
   nine:    { name: '9マス掘り', cat: 'action', icon: '⛏️9', desc: '自分と周囲8マスを同時に掘ってターン終了。⛏️掘る罠があるマスだけ掘れず、ほかのマスは掘れる。当たった罠の効果は、掘ったあとで受ける。範囲に宝があれば宝のマスへ移動する。掘った中で罠を食らったときは移動しない（シールドで防いだ場合は移動する）。着地したマスの👣踏む罠だけが発動する。' },
   typhoon: { name: '台風', cat: 'attack', slot: 2, icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
@@ -2551,6 +2588,9 @@ function endTurn(G) { useGame(G);
   pubEvent(G, { type: 'turn', player: G.cur, path: [...new Set(G.path)], hidden: G.turnHidden, hiddenAt });
   G.lastHiddenBy = G.lastHiddenBy || Array(G.players.length).fill(null);
   G.lastHiddenBy[G.cur] = hiddenAt;
+  // T-126: 狼少年は使ったターンのあいだだけ有効。ターンが終われば（掘らずに終了・罠・飛ばされ・休みなど）不発になって消える
+  if (actor && actor.wolfArmed && typeof wolfFizzle === 'function') wolfFizzle(G, G.cur, 'このターンは掘らなかった');
+  else if (actor) actor.wolfArmed = false;
   G.cur = nextIndex(G, G.cur); beginTurn(G);
 }
 // T-122: 人間独楽で回転中（次の自分の番の前まで）は、自分からは移動できない
@@ -3528,8 +3568,8 @@ function playWolf(G, ctx) {
       holdHiddenPlay(G, card, { who: me, reason: 'play' });
       p.wolfArmed = true;
       fx(G, 'wolf', { who: me }, me);
-      log(G, `🐺 ${p.name}が狼少年を使った（待ちぶせ）。次の自分の掘りが成功したとき、宝のないマスなら偽の「宝発見」になる`, me);
-      return { ok: true, msg: '🐺 待ちぶせ！次の自分の掘りで、宝のないマスなら偽の宝発見になります' };
+      log(G, `🐺 ${p.name}が狼少年を使った。同じターンで掘ると、偽の宝発見情報を流せる。次の自分の掘りが成功したとき、宝のないマスなら偽の「宝発見」になる`, me);
+      return { ok: true, msg: '🐺 狼少年！同じターンで掘ると、偽の宝発見情報を流せる。次の自分の掘りで、宝のないマスなら偽の宝発見になります' };
 }
 function playStone1(G, ctx) { return playStone(G, ctx); }
 function playStone2(G, ctx) { return playStone(G, ctx); }
@@ -6121,7 +6161,18 @@ function jackSVG() {
 </svg>`;
 }
 function stealSVG(grab) { return droneSVG(grab === false ? 'claw' : 'steal'); }
+function wolfSVG() {
+  return '<svg class="wolfsvg" viewBox="0 0 40 40" aria-hidden="true">'
+    + '<path d="M8 4l7 7h10l7-7-1 12c2 3 3 6 2 9-1 6-6 11-13 11S8 31 7 25c-1-3 0-6 2-9z" fill="#8b5a2b" stroke="#4a2c12" stroke-width="1.6" stroke-linejoin="round"/>'
+    + '<path d="M10.5 7.5l3.5 3.8-4.2 1.2zM29.5 7.5L26 11.3l4.2 1.2z" fill="#c98a55"/>'
+    + '<path d="M12 24c2 4 5 6 8 6s6-2 8-6c-1 6-4 9-8 9s-7-3-8-9z" fill="#c49a6c"/>'
+    + '<ellipse cx="15" cy="19" rx="2.2" ry="2.6" fill="#fff7e6"/><ellipse cx="25" cy="19" rx="2.2" ry="2.6" fill="#fff7e6"/>'
+    + '<circle cx="15.4" cy="19.4" r="1.2" fill="#1c1208"/><circle cx="24.6" cy="19.4" r="1.2" fill="#1c1208"/>'
+    + '<ellipse cx="20" cy="26" rx="3.2" ry="2.3" fill="#2a1a0c"/>'
+    + '</svg>';
+}
 function cardIcon(type) {
+  if (type === 'wolf') return wolfSVG();
   if (type === 'mole') return typeof moleSVG === 'function' ? moleSVG() : '';
   if (type === 'stepShield' || type === 'stepShield1' || type === 'stepShield2') return typeof greaveSVG === 'function' ? greaveSVG() : '';
   if (type === 'digShield' || type === 'digShield1' || type === 'digShield2') return typeof digShieldSVG === 'function' ? digShieldSVG() : '';
@@ -6162,6 +6213,7 @@ function decorateIcons(s) {
     .replace(/🌀 ビヨーン/g, () => wrap(springSVG) + ' ビヨーン');
   if (/人間独楽|ブーン|弾き飛ばし/.test(out)) out = out.replace(/🌀 ?/g, () => wrap(beigomaSVG) + ' ');
   return out
+    .replace(/🐺/g, () => wrap(wolfSVG))
     .replace(/🌪️ 台風/g, () => wrap(typhoonSVG) + ' 台風')
     .replace(/🌪️(?=[^🌪️]*吹き飛ばし(?:\(10マス|\s*10マス))/g, () => wrap(tornadoBlueSVG))
     .replace(/🪨/g, () => wrap(stoneSVG))
@@ -7586,9 +7638,9 @@ async function runFx(e) {
       markDug(e.k);
       const r = cellRect(e.k);
       ring(r.cx, r.cy, r.w * 4, '#94a3b8', 900);
-      burst(r.cx, r.cy, 18, [], { emoji: ['💨', '🐺', '💨'], spread: r.w * 2.4, up: r.h * 2.2, esize: 18, dur: 1100 });
+      burst(r.cx, r.cy, 18, [], { emoji: ['💨', '💨'], spread: r.w * 2.4, up: r.h * 2.2, esize: 18, dur: 1100 });
       if (typeof beep === 'function') { beep(300, .18, 'sawtooth', .12, 120); }
-      await bigTextHold('<span class="bt-line bt-wolf">🐺</span><span class="bt-line">宝はなかった。</span><span class="bt-line">偽情報だった</span>', 'wolfrevealfx', 2200);
+      await bigTextHold('<span class="bt-line bt-wolf">' + wolfSVG() + '</span><span class="bt-line">宝はなかった。</span><span class="bt-line">偽情報だった</span>', 'wolfrevealfx', 2200);
       if (typeof render === 'function') render();
       break;
     }
@@ -7770,7 +7822,7 @@ function wolfShownFakes(G, v) {
 // 作った本人にだけ「偽」マーク。ゲーム終了・盤面公開のときは全員に
 function wolfFakeMark(G, v, f) {
   const over = revealBoard || G.phase === 'over';
-  return (f.mine || over) ? '<span class="wolfmark" title="偽の宝（狼少年）">🐺偽</span>' : '';
+  return (f.mine || over) ? '<span class="wolfmark" title="偽の宝（狼少年）">' + wolfSVG() + '偽</span>' : '';
 }
 
 /* ---- src/ui/04-title.js ---- */
@@ -8458,10 +8510,10 @@ function renderBoard(v) {
         if (isT) {
           cls.push('treasure', 'tstage' + (tN >= 2 ? 2 : 1)); inner += treasureGoldSVG(tN || 1);
           if (tShow.fake && typeof wolfShownFakes === 'function') { const f0 = wolfShownFakes(G, v).find(f => f.k === k); if (f0) inner += wolfFakeMark(G, v, f0); }
-          else if (G.wolfMineCells && G.wolfMineCells.includes(k)) inner += '<span class="wolfmark" title="偽の宝（狼少年）">🐺偽</span>';
+          else if (G.wolfMineCells && G.wolfMineCells.includes(k)) inner += '<span class="wolfmark" title="偽の宝（狼少年）">' + wolfSVG() + '偽</span>';
         }
         else if (wf) { cls.push('treasure', 'tstage' + (wf.digs >= 2 ? 2 : 1)); inner += treasureGoldSVG(wf.digs || 1) + wolfFakeMark(G, v, wf); }
-        else if (d) inner += `<span class="hole"></span><span class="digc">${d}</span>` + ((typeof wolfShownFakes === 'function' && wolfShownFakes(G, v).some(f => f.k === k && f.exposed)) ? '<span class="wolfmark" title="偽情報（狼少年）">🐺偽</span>' : '');
+        else if (d) inner += `<span class="hole"></span><span class="digc">${d}</span>` + ((typeof wolfShownFakes === 'function' && wolfShownFakes(G, v).some(f => f.k === k && f.exposed)) ? '<span class="wolfmark" title="偽情報（狼少年）">' + wolfSVG() + '偽</span>' : '');
       }
       const trs = (G.traps[k] || []).filter(t => showAll || t.owner === v);
       const st = trs.filter(t => trigOf(t.card.type) === 'step'), dt = trs.filter(t => trigOf(t.card.type) === 'dig');
@@ -8532,7 +8584,7 @@ function renderInfo(v) {
       }
     }
     const canPick = ui.mode === 'target' && i !== v && myTurn() && !p.out;
-    return `<div class="pinfo ${charKind(i)}${turn}${hideHit}${((G.hideMode && typeof shownHideProgress === 'function') ? shownHideProgress(p, v).out : p.out) ? ' isout' : ''}${canPick ? ' pickable' : ''}" ${canPick ? `onclick="pickTarget(${i})"` : ''}><b>${typeof avatarHeadFor === 'function' ? avatarHeadFor(i) : ''}${esc(p.name)}${G.mode === 'online' && typeof NET !== 'undefined' && i === NET.me ? '（あなた）' : ''}</b> 手札 <b>${p.hand.length}</b>枚 ${sh}${stn}${bgm}${sk}${hideb}${qb}</div>`;
+    return `<div data-pp="${i}"${canPick ? '' : ` onclick="openPlayerPop(${i}, false)"`} class="pinfo ${charKind(i)}${turn}${hideHit}${((G.hideMode && typeof shownHideProgress === 'function') ? shownHideProgress(p, v).out : p.out) ? ' isout' : ''}${canPick ? ' pickable' : ''}" ${canPick ? `onclick="pickTarget(${i})"` : ''}><b>${typeof avatarHeadFor === 'function' ? avatarHeadFor(i) : ''}${esc(p.name)}${G.mode === 'online' && typeof NET !== 'undefined' && i === NET.me ? '（あなた）' : ''}</b> 手札 <b>${p.hand.length}</b>枚 ${sh}${stn}${bgm}${sk}${hideb}${qb}</div>`;
   }).join('');
   let st;
   if (G.phase === 'hide') st = `お宝隠し（${esc(G.players[G.hidePlayer].name)}）：自分のお宝を隠すマスを選んでください`;
@@ -8796,9 +8848,9 @@ function renderHand(v) {
     const chosen0 = discarding && typeof myDiscard === 'function' && myDiscard() && ui.picks.includes(c.id);
     const mark = chosen0 ? '<span class="discmark" aria-hidden="true">🗑️ 捨てる</span>' : '';
     const chosen = discarding && ui.picks.includes(c.id);
-    return `<button class="card${tw} ${d.cat}${d.cat === 'trap' && trigOf(c.type) === 'dig' ? ' digtrap' : ''}${ui.sel === c.id && !discarding ? ' sel' : ''}${chosen ? ' dsel' : ''}${bl ? ' lim' : ''}" aria-disabled="${bl ? 'true' : 'false'}" onclick="selectCard(${c.id})">${mark}${tg}<span class="slotb s${cardSlot(c.type)}" title="手札の枠${cardSlot(c.type)}" aria-label="枠${cardSlot(c.type)}">${slotPips(c.type)}</span><span class="ci">${cardIcon(c.type)}</span><span class="cn">${d.name}</span></button>`;
+    return `<button class="card${tw} ${d.cat}${d.cat === 'trap' && trigOf(c.type) === 'dig' ? ' digtrap' : ''}${ui.sel === c.id && !discarding ? ' sel' : ''}${chosen ? ' dsel' : ''}${bl ? ' lim' : ''}" aria-disabled="${bl ? 'true' : 'false'}" onclick="selectCard(${c.id})">${mark}${tg}<span class="slotb s${cardSlot(c.type)}" title="手札の枠${cardSlot(c.type)}" aria-label="枠${cardSlot(c.type)}">${slotPips(c.type)}</span><span class="ci">${cardIcon(c.type)}</span><span class="cn">${cardFaceName(c.type)}</span></button>`;
   }).join('') || '<div class="small">手札なし</div>';
-  $('oppHand').innerHTML = G.players.map((o, i) => i === v ? '' : `${esc(o.name)}の手札：` + '<span class="back"></span>'.repeat(o.hand.length) + ` ${o.hand.length}枚`).filter(Boolean).join('<br>');
+  $('oppHand').innerHTML = G.players.map((o, i) => i === v ? '' : `<span class="pplink" onclick="openPlayerPop(${i}, false)">${esc(o.name)}</span>の手札：` + '<span class="back"></span>'.repeat(o.hand.length) + ` ${o.hand.length}枚`).filter(Boolean).join('<br>');
   renderDetail();
 }
 function renderDetail() {
@@ -8853,6 +8905,13 @@ function renderDetail() {
   el.innerHTML = `<div class="detail ${d.cat}"><b>${cardIcon(c.type)} ${d.name}</b> <span class="slotb inline s${cardSlot(c.type)}">枠${cardSlot(c.type)}</span><p>${formatCardDesc(d.desc)}</p><div class="dbtns">${btn}</div></div>`;
 }
 
+// T-126: 手札カードの名前。吹き飛ばしは距離が必ず読めるように、名前と距離を別の行にする
+function cardFaceName(type) {
+  if (type === 'blow5') return '<span class="cnb">吹き飛ばし</span><span class="cnd">5マス</span>';
+  if (type === 'blow10') return '<span class="cnb">吹き飛ばし</span><span class="cnd">10マス</span>';
+  return esc(CARD_DEFS[type].name);
+}
+
 /* ---- src/ui/06-log.js ---- */
 /* ui: action log */
 function pendingLogTexts(v) {
@@ -8864,7 +8923,18 @@ function pendingLogTexts(v) {
   }
   return pending;
 }
+// T-126: ゲーム終了後は、盤の罠と同じく、非公開だったログも全部見せる
+function logRevealedAll() { return !!(G && G.phase === 'over'); }
 function visibleLogs(v) {
+  if (logRevealedAll()) {
+    // 終了後も、まだ再生していない演出のログは、演出が済むまで出さない（今までと同じ順番で出る）
+    const all = (G.log || []).slice();
+    if (!revealBoard) {
+      const pending = pendingLogTextsAll();
+      for (let i = pending.length - 1; i >= 0; i--) for (let j = all.length - 1; j >= 0; j--) if (all[j].text === pending[i]) { all.splice(j, 1); break; }
+    }
+    return all;
+  }
   let items = (G.log || []).filter(l => visSee(l.vis, v));
   const pending = pendingLogTexts(v);
   for (let i = pending.length - 1; i >= 0; i--) {
@@ -8873,6 +8943,12 @@ function visibleLogs(v) {
     }
   }
   return items;
+}
+function pendingLogTextsAll() {
+  const pending = [];
+  if (!G || !G.fx) return pending;
+  for (let i = fxIdx; i < G.fx.length; i++) { const e = G.fx[i]; if (e && e.kind === 'log') pending.push(e.text); }
+  return pending;
 }
 function isTurnSepLog(text) {
   return /^(――|——|──)/.test(String(text || ''));
@@ -8894,7 +8970,8 @@ function formatTurnSepLog(l) {
 }
 function formatLogLine(l) {
   if (isTurnSepLog(l.text)) return formatTurnSepLog(l);
-  const pv = l.vis !== 'all' && !l.text.startsWith('❓');
+  const pv = l.vis !== 'all' && l.vis != null && !l.text.startsWith('❓');
+  if (pv && logRevealedAll()) return `<div class="le revealed"><span class="revtag">🔓 非公開</span>${decorateIcons(esc(l.text))}</div>`;
   return `<div class="le${pv ? ' priv' : ''}">${pv ? '🔒 ' : ''}${decorateIcons(esc(l.text))}</div>`;
 }
 // ターンごとにまとめ、新しいターンを上に。見出しの直後にそのターンの行を時系列で置く（単純な逆順だと次の見出しの下に前の行動が来る）
@@ -8918,6 +8995,7 @@ function renderLog(v) {
     for (const l of items) if (!isTurnSepLog(l.text)) html.push(formatLogLine(l));
   }
   $('log').innerHTML = html.join('');
+  if (typeof refreshPlayerPop === 'function') refreshPlayerPop();
 }
 
 // ---------- ワンワンのルート入力（なぞり／曲がり角クリック） ----------
@@ -9460,7 +9538,19 @@ function doSetupDone() {
   });
 }
 async function onDigBtn() { ui.sel = null; ui.mode = null; const r = await act(() => call('dig', G.players[G.cur].pos)); if (r && !r.ok) toast(r.msg, 'bad'); }
-function onEndBtn() { ui.sel = null; ui.mode = null; act(() => call('endTurn')); }
+function onEndBtn() {
+  ui.sel = null; ui.mode = null;
+  // T-126: 狼少年を使ったターンに掘らずに終わろうとしたら確認する
+  const p = G && G.players[G.cur];
+  if (p && p.wolfArmed && G.phase === 'main' && !G.dugThisTurn && typeof showOverlay === 'function') { showWolfEndConfirm(); return; }
+  act(() => call('endTurn'));
+}
+function showWolfEndConfirm() {
+  showOverlay(`<div class="wolfconfirm" role="dialog" aria-label="狼少年の確認"><h2>🐺 狼少年</h2><p>偽のお宝情報を流せなくなりますがよろしいですか？</p>
+    <div class="ovbtns"><button class="big" onclick="wolfEndOk()">OK</button><button class="big alt" onclick="wolfEndCancel()">キャンセル</button></div></div>`);
+}
+function wolfEndOk() { hideOverlay(); act(() => call('endTurn')); }
+function wolfEndCancel() { hideOverlay(); render(); }
 async function onCell(k) {
   if (!myTurn()) return;
   if (G.phase === 'hide') {
@@ -9733,7 +9823,7 @@ document.addEventListener('DOMContentLoaded', () => {
     typhoon: '自分以外の全員を、同時にランダムな方向へ10マス飛ばす。',
     dog: '掘らせるマスまでの道を決めると、ワンちゃんが歩いて行ってそのマスを1回掘る。公開。道や終点の👣踏む罠（地雷・スプリング）、終点の⛏️掘る罠（爆弾・びっくり箱）で失敗し、人間独楽にも弾き飛ばされる。失敗しても自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。',
     mole: '掘らせるマスまでの道を地中で掘り進み、そのマスを1回掘る。公開。道中や終点の⛏️掘る罠（爆弾・びっくり箱）で失敗する。👣踏む罠には引っかからず、人間独楽にも弾き飛ばされない。失敗しても自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。',
-    wolf: '使うと待ちぶせ。次に自分の掘りが成功したとき、そのマスに宝がなければ、ほかの人には本物の宝が見つかったのと同じ演出と1/3が出る（偽の宝）。ほかの人が掘り進めて3/3になると「宝はなかった。偽情報だった」と明かされ、勝者はいない。本当に宝があれば、ふつうに見つかる。あなたの画面だけ🐺偽が付く。本物の宝を掘った人は、ほかの発見が偽だと分かる。👣踏む罠か⛏️掘る罠にかかると不発（カードは消える）。使ったことは❓だけ。',
+    wolf: '同じターンで、狼少年を使ってから掘ると、偽の宝発見情報を流せる（そのターンに掘らなければ不発）。次に自分の掘りが成功したとき、そのマスに宝がなければ、ほかの人には本物の宝が見つかったのと同じ演出と1/3が出る（偽の宝）。ほかの人が掘り進めて3/3になると「宝はなかった。偽情報だった」と明かされ、勝者はいない。本当に宝があれば、ふつうに見つかる。あなたの画面だけ' + wolfSVG() + '偽が付く。本物の宝を掘った人は、ほかの発見が偽だと分かる。👣踏む罠か⛏️掘る罠にかかると不発（カードは消える）。使ったことは❓だけ。',
     sneak: '今いるマスをすぐに掘る。掘ったことも結果も相手には見えない（罠と同じ見え方）。3/3の勝ちは公開。あとからふつうに掘ると本当の回数が公開される。',
     beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。体当たりした相手も漬物石を乗せているときは、漬物石＋人間独楽でも体当たりが勝ち、飛ばされたほうの漬物石は外れる。次の自分の番の前まで何度でも弾き返す。公開。発動中は駒が回り続ける。回転中（次の自分の番の前まで）は自分からは移動できない（歩く・翼）。ほかの人に飛ばされるのは止められない。',
     swap: '手札を捨て、山札から5枚引き直す。公開。',
@@ -9778,6 +9868,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fillIco('.js-stepkit-icon', stepKitSVG);
   fillIco('.js-digkit-icon', digKitSVG);
   fillIco('.js-stone-icon', stoneSVG);
+  fillIco('.js-wolf-icon', wolfSVG);
   fillIco('.js-tornado-icon', tornadoSVG);
   fillIco('.js-blow10-icon', tornadoBlueSVG);
   fillIco('.js-typhoon-icon', typhoonSVG);
@@ -9946,6 +10037,155 @@ if (!window._tdPersistBound) {
     e.returnValue = '';
   });
 }
+
+/* ---- src/ui/10-playerpop.js ---- */
+/* ui: T-126 プレイヤーのポップアップ（手札の枚数と、そのプレイヤーのログ） */
+let ppWho = null, ppHover = false, ppTimer = null;
+
+// ログパネルと同じ、見る人に見えるログだけを使う（visibleLogs）。行の文字から、行動した人／対象になった人を名前で判定する
+function ppNameHit(text, name) {
+  if (!name) return false;
+  let at = text.indexOf(name);
+  while (at >= 0) {
+    const after = text[at + name.length] || '';
+    // 「CPU1」が「CPU10」に当たらないように、名前の直後が数字なら別人
+    if (!(/\d$/.test(name) && /\d/.test(after))) return true;
+    at = text.indexOf(name, at + 1);
+  }
+  return false;
+}
+function ppStripLead(text) {
+  return String(text || '').replace(/^(?:[\s…・🔒❓🃏🗑️♻️🎲⚠️🧨💣🌀🌪️💨🪨🤫📡🧭⛏️🐶🐺💎📣🏁🎉⏱️🪽🔄🥷🛡️✨💥🚨⏩⏸️🟥🟦🟩🟨]|⛏️9|💣×2)+/u, '');
+}
+function playerLogEntries(i, v) {
+  const names = G.players.map(p => p && p.name);
+  const me = names[i];
+  const items = visibleLogs(v);
+  const out = [];
+  let turnOwner = -1;
+  items.forEach((l, idx) => {
+    const text = String(l.text || '');
+    if (isTurnSepLog(text)) { turnOwner = names.findIndex(n => n && text.includes(n + 'のターン')); return; }
+    const lead = ppStripLead(text);
+    let actor = -1;
+    names.forEach((n, j) => { if (n && lead.startsWith(n) && (actor < 0 || n.length > names[actor].length)) actor = j; });
+    const mentioned = ppNameHit(text, me);
+    let role = null;
+    if (actor === i) role = 'actor';
+    else if (mentioned) role = 'target';
+    else if (actor < 0 && turnOwner === i && l.vis !== 'all' && l.vis != null) role = 'actor'; // 自分のターン中の、名前のない自分だけの行
+    if (role) out.push({ l, idx, role, turn: l.turn });
+  });
+  return out.reverse(); // 新しい順
+}
+function playerPopHtml(i, v) {
+  const p = G.players[i];
+  const kind = charKind(i);
+  const entries = playerLogEntries(i, v);
+  const rows = entries.map(e => {
+    const l = e.l, pv = l.vis !== 'all' && l.vis != null && !String(l.text).startsWith('❓');
+    const rev = pv && typeof logRevealedAll === 'function' && logRevealedAll();
+    return `<div class="pp-le${rev ? ' revealed' : pv ? ' priv' : ''}${e.role === 'target' ? ' tgt' : ''}">${l.turn != null ? `<span class="pp-turn">T${l.turn}</span>` : ''}${rev ? '<span class="revtag">🔓 非公開</span>' : pv ? '🔒 ' : ''}${decorateIcons(esc(l.text))}</div>`;
+  }).join('') || '<div class="pp-empty">まだログはありません</div>';
+  const head = typeof avatarHeadFor === 'function' ? avatarHeadFor(i) : '';
+  return `<div class="pp-box ${esc(kind)}" role="dialog" aria-label="${esc(p.name)}の情報">
+    <button class="pp-x" type="button" aria-label="閉じる" onclick="closePlayerPop()">✕</button>
+    <div class="pp-head">${head}<b class="pp-name">${esc(p.name)}</b>${i === v ? '<span class="pp-me">あなた</span>' : ''}</div>
+    <div class="pp-title">ログ（新しい順）</div>
+    <div class="pp-list">${rows}</div>
+  </div>`;
+}
+function ppEl() {
+  let el = $('playerPop');
+  if (!el) { el = document.createElement('div'); el.id = 'playerPop'; el.hidden = true; document.body.appendChild(el); }
+  return el;
+}
+function openPlayerPop(i, hover) {
+  if (!G || !G.players[i]) return;
+  const v = V(); if (v < 0) return;
+  ppWho = i; ppHover = !!hover;
+  const el = ppEl();
+  el.className = hover ? 'hover' : '';
+  el.innerHTML = playerPopHtml(i, v);
+  el.hidden = false;
+}
+function refreshPlayerPop() {
+  if (ppWho == null) return;
+  const el = $('playerPop'); if (!el || el.hidden || !G || !G.players[ppWho]) return;
+  const v = V(); if (v < 0) { closePlayerPop(); return; }
+  const list = el.querySelector('.pp-list'); const top = list ? list.scrollTop : 0;
+  el.innerHTML = playerPopHtml(ppWho, v);
+  const l2 = el.querySelector('.pp-list'); if (l2) l2.scrollTop = top;
+}
+function closePlayerPop() { ppWho = null; ppHover = false; const el = $('playerPop'); if (el) { el.hidden = true; el.innerHTML = ''; } }
+function playerPopOpen() { const el = $('playerPop'); return !!el && !el.hidden; }
+
+// そのマスに表示されているプレイヤー（表示位置 dispPos で判定）
+function ppPlayersAt(k) {
+  if (!G || !Array.isArray(dispPos)) return [];
+  const r = [];
+  for (let i = 0; i < G.players.length; i++) if (dispPos[i] === k) r.push(i);
+  return r;
+}
+// 盤のタップにほかの意味がないとき（CPUの番・演出中・自分の捨て札中・休みなど）だけ、タップで開く
+function ppTapFree() {
+  if (!G) return false;
+  if (ui && ui.mode) return false;
+  if (typeof petMode === 'function' && petMode()) return false;
+  if (G.tackleWait) return false;
+  return typeof myTurn === 'function' ? !myTurn() : false;
+}
+function ppCellFromEvent(e) {
+  const b = e.target && e.target.closest ? e.target.closest('#board .cell') : null;
+  return b && b.dataset.k != null ? +b.dataset.k : null;
+}
+let ppLp = null, ppLpFired = false, ppDownAt = null;
+document.addEventListener('DOMContentLoaded', () => {
+  const board = $('board'); if (!board) return;
+  // 長押し（タッチ・マウス共通）：プレイヤーのいるマス
+  board.addEventListener('pointerdown', e => {
+    clearTimeout(ppLp); ppLpFired = false;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const k = ppCellFromEvent(e); if (k == null) return;
+    const ps = ppPlayersAt(k); if (!ps.length) return;
+    ppDownAt = { x: e.clientX, y: e.clientY };
+    ppLp = setTimeout(() => { ppLpFired = true; if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) {} openPlayerPop(ps[0], false); }, 480);
+  });
+  const cancelLp = () => { clearTimeout(ppLp); };
+  board.addEventListener('pointermove', e => { if (ppDownAt && Math.hypot(e.clientX - ppDownAt.x, e.clientY - ppDownAt.y) > 10) cancelLp(); });
+  board.addEventListener('pointerup', cancelLp);
+  board.addEventListener('pointercancel', cancelLp);
+  board.addEventListener('pointerleave', cancelLp);
+  board.addEventListener('contextmenu', e => { if (ppLpFired || ppPlayersAt(ppCellFromEvent(e) ?? -1).length) e.preventDefault(); });
+  // 長押しのあとのクリックは盤の操作にしない
+  board.addEventListener('click', e => {
+    if (ppLpFired) { ppLpFired = false; e.stopPropagation(); e.preventDefault(); return; }
+    // タップにほかの意味がないときは、タップでも開く
+    if (ppTapFree()) {
+      const k = ppCellFromEvent(e); if (k == null) return;
+      const ps = ppPlayersAt(k); if (ps.length) { e.stopPropagation(); openPlayerPop(ps[0], false); }
+    }
+  }, true);
+  // デスクトップ：マウスを乗せると表示、離れると閉じる（ほかの意味のないホバーなので操作の邪魔をしない）
+  board.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' || ppWho != null && !ppHover) return;
+    const k = ppCellFromEvent(e); if (k == null) return;
+    const ps = ppPlayersAt(k);
+    clearTimeout(ppTimer);
+    if (ps.length) { if (ppWho !== ps[0] || !playerPopOpen()) openPlayerPop(ps[0], true); }
+    else if (ppHover) closePlayerPop();
+  });
+  board.addEventListener('pointerleave', () => { if (ppHover) closePlayerPop(); });
+  // 外側タップ・Esc で閉じる
+  document.addEventListener('pointerdown', e => {
+    if (!playerPopOpen() || ppHover) return;
+    const el = $('playerPop');
+    if (el.contains(e.target)) return;
+    if (e.target.closest && e.target.closest('.pinfo[data-pp]')) return;
+    closePlayerPop();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePlayerPop(); });
+});
 
 // ===== オンライン対戦（PeerJS / WebRTC、ホストが正、ゲストには見てよい情報だけ送る） =====
 const NET = { role: null, me: 0, peer: null, conn: null, seats: [], n: 2, started: false, code: '', token: '', fxSent: 0, lastSeen: 0, status: '', pend: {}, seq: 0, timer: null, retry: null, closing: false, retries: 0, needPump: false };
@@ -10406,7 +10646,8 @@ function viewFor(i) {
   S.publicDigs = undefined;
   S.setupCount = Array(G.players.length).fill(0);
   if (G.cur !== i && !over) { S.twin = false; S.placedTrap = false; S.turnPlaced = 0; S.moves = 0; S.digsLeft = Math.min(1, G.digsLeft); S.path = []; S.doubleDig = false; S.sneakOn = false; }
-  S.log = G.log.filter(l => (typeof visOk === 'function' ? visOk(l.vis, i) : (l.vis === 'all' || l.vis === i))).slice(-150);
+  // T-126: ゲーム終了後だけ、全員に全部のログ（非公開だった行も）を渡す
+  S.log = (over ? G.log.slice() : G.log.filter(l => (typeof visOk === 'function' ? visOk(l.vis, i) : (l.vis === 'all' || l.vis === i)))).slice(-150);
   S.metalKnow = Array.from({ length: G.n }, (_, j) => (j === i ? Object.assign({}, (G.metalKnow && G.metalKnow[i]) || {}) : {}));
   S.droneKnow = Array.from({ length: G.n }, (_, j) => (j === i ? Object.assign({}, (G.droneKnow && G.droneKnow[i]) || {}) : {}));
   S.cpu = undefined;
