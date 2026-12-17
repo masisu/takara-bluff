@@ -4228,13 +4228,19 @@ function wolfAfterDig(G, k, who, sneakOn, prefix, foundReal) { useGame(G);
   const p = G.players[who];
   if (!p || !p.wolfArmed) return;
   p.wolfArmed = false;
-  if (foundReal) { log(G, '🐺 狼少年：本当の宝だったので、ふつうに見つかった', who); return; }
+  // T-131: 使った本人にだけ、本当の結果を知らせる（ほかの人には見えない。ゲーム終了後のログ公開で全部見える）
+  if (foundReal) {
+    log(G, '🐺 狼少年：本当の宝だったので、ふつうに見つかった', who);
+    log(G, '🐺 （本当は：お宝あり）', who);
+    return;
+  }
   if (wolfFakeAt(G, k)) return; // すでに偽の発見があるマス
   if (sneakOn) {
     // こっそり掘り：本人にだけ偽の発見が見える。ほかの人にはまだ見えない（次にこのマスが公に掘られたとき現れる）
     wolfFakes(G).push({ k, digs: 1, publicDigs: 0, by: who, exposed: false, hide: !!G.hideMode, sneakWho: who, secret: true });
     fx(G, 'treasure', { k, sneak: true, n: 1, wolf: true }, who);
     log(G, `🐺 偽の宝をこっそり作った（1/3・自分だけ）`, who);
+    log(G, '🐺 （本当は：ハズレ）', who); // T-131
     return;
   }
   wolfFakes(G).push({ k, digs: 1, publicDigs: 1, by: who, exposed: false, hide: !!G.hideMode, sneakWho: -1, secret: false });
@@ -4243,6 +4249,7 @@ function wolfAfterDig(G, k, who, sneakOn, prefix, foundReal) { useGame(G);
   fx(G, 'treasure', { k, n: 1 });
   if (G.hideMode) logDigLine(G, prefix, `💎 お宝が見つかった！（1/3）あと2回掘られると3/3（${cellName(k)}）`);
   else logDigLine(G, prefix, '宝が見つかった！（1/3）あと2回掘った人のもの');
+  log(G, '🐺 （本当は：ハズレ）', who); // T-131: 本人だけに本当の結果
 }
 // こっそり作った偽の発見が、あとで公の掘りで現れる
 function wolfRevealSecretFake(G, f, prefix) {
