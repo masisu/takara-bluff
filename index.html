@@ -7085,13 +7085,7 @@ async function runFx(e) {
       renderInfo(V()); syncChars();
       if (turn) {
         await sleep(T(450));
-        // T-109b: 相手に漬物石を乗せられたまま自分の番が始まったら、はっきり知らせる
-        const tv = (typeof fxViewer === 'function') ? fxViewer() : -1;
-        if (G && tv >= 0 && G.phase !== 'over' && G.cur === tv && G.players[tv] && !G.players[tv].out && typeof stoned === 'function' && stoned(G, tv)) { // 自分の画面だけなので、自分で使った漬物石でも知らせてよい
-          const tc = charCenter(tv);
-          pop(tc.x, tc.r.y - 6, '🪨 漬物石！', 'stone');
-          await bigTextHold('🪨 漬物石が乗っている！<br><span class="bt-sub">この番の移動は1マスまで</span>', 'stoneontofx stoneturn', 1500);
-        }
+        // pt370u: 自分の番のたびに出していたターン開始時の漬物石お知らせは削除（バッジ・状態欄・移動上限の表示は残す）
       } else await sleep(T(110));
       break;
     }
