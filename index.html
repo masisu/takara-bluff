@@ -6719,13 +6719,16 @@ const walkTimers = [0, 0];
 // T-108: 演出の再生中はエンジンが先に進んでいることがあるので、表示中の手番で人間独楽の回転を判定する
 function beigomaSpinShown(G, i) {
   if (!G || !G.players[i]) return false;
+  if (G.phase === 'over') return false;
   const until = G.players[i].beigomaUntil || -1;
   if (typeof fxPlaying !== 'undefined' && fxPlaying) {
     if (fxShownOver) return false;
-    const t = fxShownTurn != null ? fxShownTurn : (fxShownBaseTurn != null ? fxShownBaseTurn : G.turn);
+    let t = fxShownTurn != null ? fxShownTurn : (fxShownBaseTurn != null ? fxShownBaseTurn : G.turn);
+    // T-130: 前の試合の表示手番が残っていたら使わない（表示手番は今の手番より先にはならない）
+    if (!(t <= G.turn)) t = G.turn;
     return until >= t;
   }
-  return until >= G.turn && G.phase !== 'over';
+  return until >= G.turn;
 }
 function beigomaShownTurn(G) { return (typeof fxPlaying !== 'undefined' && fxPlaying && fxShownTurn != null) ? fxShownTurn : G.turn; }
 
@@ -7064,6 +7067,7 @@ let stealDroneEl = null; // 強奪のドローン（カードを選ぶ間、相�
 async function playFx() {
   const v = fxViewer();
   fxPlaying = true; fxShownTurn = fxShownBaseTurn; fxShownOver = false; // T-108: 前回の表示の手番から始める
+  if (typeof syncChars === 'function') syncChars(); // T-130: 再生を始める前に、終わった人間独楽の回転をすぐ止める
   try { await playFxQueue(v); } finally { fxPlaying = false; fxShownTurn = null; fxShownOver = false; }
 }
 async function playFxQueue(v) {
@@ -8050,6 +8054,7 @@ function start(mode) {
   const avatars = typeof pickAvatars === 'function' ? pickAvatars(cpuFlags || Array(playN).fill(false), [playAvatar], Math.random) : undefined;
   G = newGame({ mode, n: playN, boardN: playBoardN, hideMode: !!playHideMode, cpu: cpuFlags, names, rng, avatars });
   shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [], hideRaceSeen: false }; revealBoard = false; fxIdx = 0; winFxDone = false;
+  fxShownTurn = null; fxShownBaseTurn = null; fxShownOver = false; // T-130: 前の試合の表示手番を持ち越さない
   dispPos = G.players.map(p => p.pos);
   $('toasts').innerHTML = '';
   hideOverlay(); render(); buildChars(); syncChars();
@@ -9399,6 +9404,7 @@ async function act(fn) {
     r = await fn();
     document.querySelectorAll('#board .cell.target,#board .cell.reach').forEach(c => c.classList.remove('target', 'reach'));
     renderHand(V()); renderActions(V()); renderInfo(V()); if (typeof renderTreasureHud === 'function') renderTreasureHud();
+    if (typeof syncChars === 'function') syncChars(); // T-130
     await playFx();
   } finally { busy = false; }
   render();
@@ -10157,6 +10163,7 @@ function resumeLocalGame() {
   playHideMode = !!G.hideMode;
   shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [], hideRaceSeen: false }; revealBoard = false;
   fxIdx = (G.fx && G.fx.length) || 0; winFxDone = false;
+  fxShownTurn = null; fxShownBaseTurn = null; fxShownOver = false; // T-130
   dispPos = G.players.map(p => p.pos);
   const t = $('toasts'); if (t) t.innerHTML = '';
   hideOverlay();
@@ -10973,7 +10980,7 @@ function guestData(d) {
   const fxIn = Array.isArray(d.fx) ? d.fx.slice(0, 80) : [];
   S.fx = (fresh || d.full) ? [] : ((G && G.fx) || []);
   for (const f of fxIn) if (f && typeof f === 'object') S.fx.push(f);
-  if (S.fx.length > 400) S.fx = S.fx.slice(-200);
+  if (S.fx.length > 400) { const cut = S.fx.length - 200; S.fx = S.fx.slice(-200); if (!(fresh || d.full)) fxIdx = Math.max(0, fxIdx - cut); } // T-130: 切り詰めた分だけ再生位置もずらす
   if (fresh || d.full) { G = S; if (typeof setBoardN === 'function') setBoardN(G.boardN); fxIdx = d.full && !d.fresh ? G.fx.length : 0; resetBoardUI(); if (d.full && !d.fresh) toast('🟢 再接続しました'); }
   else { G = S; if (typeof setBoardN === 'function') setBoardN(G.boardN); }
   netPump();
@@ -11064,6 +11071,7 @@ function resetBoardUI() {
   BGM.menu = false;
   if (G && typeof setBoardN === 'function') setBoardN(G.boardN);
   shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [] }; revealBoard = false;
+  if (typeof fxPlaying === 'undefined' || !fxPlaying) { fxShownTurn = null; fxShownBaseTurn = null; fxShownOver = false; } // T-130
   if (typeof clearRoutePreview === 'function') clearRoutePreview(true);
   dispPos = G.players.map(p => p.pos); $('toasts').innerHTML = '';
   hideOverlay(); render(); buildChars(); syncChars();
