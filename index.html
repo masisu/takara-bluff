@@ -1315,7 +1315,13 @@ function normalizeStone(G) {
     if (!p.stoneOn) { p.stoneLayers = 0; p.stonePub = 0; }
     else {
       if (!((p.stoneLayers | 0) > 0)) p.stoneLayers = 1;
-      p.stonePub = p.stoneRevealed ? p.stoneLayers : Math.min(Math.max(0, p.stonePub | 0), p.stoneLayers);
+      // T-134: stonePub が保存されていれば（0 も含む）そのまま保つ。公開フラグで全部公開に上書きすると、
+      // 非公開で重ねた石＋公開の石（0 < stonePub < stoneLayers）が保存・復元で全部公開になってしまう
+      if (p.stonePub == null) p.stonePub = p.stoneRevealed ? p.stoneLayers : 0; // 旧セーブ（stonePub なし）は従来どおり移行
+      else {
+        const pub = Math.trunc(Number(p.stonePub));
+        p.stonePub = Math.min(Math.max(0, Number.isFinite(pub) ? pub : 0), p.stoneLayers);
+      }
     }
   }
   return G;
