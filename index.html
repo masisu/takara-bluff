@@ -131,6 +131,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card .ci svg.typhoonsvg{width:40px;height:32px;display:block;overflow:visible}
 .card .ci svg.beigomasvg{width:34px;height:36px;display:block;overflow:visible}
 .card .ci svg.dronesvg{width:36px;height:32px;display:block;overflow:visible}
+.card .ci svg.posswapsvg{width:36px;height:32px;display:block;overflow:visible}
 .card .ci .tornadoico{font-size:28px;line-height:1;display:block}
 .card .ci .typhoonico{display:block;position:relative;width:40px;height:32px}
 .card .ci .typhoonico .t-back{position:absolute;top:8px;font-size:16px;line-height:1}
@@ -162,9 +163,9 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card .ci .x2ico{position:absolute;right:1px;bottom:1px;font-size:11px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 1px #000;line-height:1;pointer-events:none}
 .bc-icon{position:relative}
 .bc-icon svg.stepkitsvg,.bc-icon svg.digkitsvg,.bc-icon svg.tornadosvg,.bc-icon svg.springsvg,.bc-icon svg.bombsvg,.bc-icon svg.jacksvg,.bc-icon svg.beigomasvg,
-.bc-icon svg.stonesvg,.bc-icon svg.wingsvg,.bc-icon svg.typhoonsvg,.bc-icon svg.tacklesvg,.bc-icon svg.dronesvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
+.bc-icon svg.stonesvg,.bc-icon svg.wingsvg,.bc-icon svg.typhoonsvg,.bc-icon svg.tacklesvg,.bc-icon svg.dronesvg,.bc-icon svg.posswapsvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
 .flycard svg.stepkitsvg,.flycard svg.digkitsvg,.flycard svg.tornadosvg,.flycard svg.springsvg,.flycard svg.bombsvg,.flycard svg.jacksvg,.flycard svg.beigomasvg,
-.flycard svg.stonesvg,.flycard svg.wingsvg,.flycard svg.typhoonsvg,.flycard svg.tacklesvg,.flycard svg.dronesvg{width:28px;height:auto;display:block;overflow:visible}
+.flycard svg.stonesvg,.flycard svg.wingsvg,.flycard svg.typhoonsvg,.flycard svg.tacklesvg,.flycard svg.dronesvg,.flycard svg.posswapsvg{width:28px;height:auto;display:block;overflow:visible}
 #cardList svg.stepkitsvg,#cardList svg.digkitsvg,#cardList svg.tornadosvg,#cardList svg.springsvg,#cardList svg.jacksvg,#cardList svg.beigomasvg,#cardList svg.tacklesvg,
 #discards svg.stepkitsvg,#discards svg.digkitsvg,#discards svg.tornadosvg,#discards svg.springsvg,#discards svg.jacksvg,#discards svg.beigomasvg,#discards svg.tacklesvg,
 .detail b svg.stepkitsvg,.detail b svg.digkitsvg,.detail b svg.tornadosvg,.detail b svg.springsvg,.detail b svg.jacksvg,.detail b svg.beigomasvg,.detail b svg.tacklesvg,
@@ -174,6 +175,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 #cardList svg.stonesvg,#discards svg.stonesvg,.detail b svg.stonesvg,#tip b svg.stonesvg,.js-stone-icon svg{width:1.45em;height:.8em;display:inline-block;vertical-align:-0.12em;overflow:visible}
 #cardList svg.wingsvg,#discards svg.wingsvg,.detail b svg.wingsvg,#tip b svg.wingsvg,.js-wing-icon svg{width:1.35em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #cardList svg.dronesvg,#discards svg.dronesvg,.detail b svg.dronesvg,#tip b svg.dronesvg,.js-drone-icon svg.dronesvg,.js-steal-icon svg.dronesvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#cardList svg.posswapsvg,#discards svg.posswapsvg,.detail b svg.posswapsvg,#tip b svg.posswapsvg,.js-posswap-icon svg.posswapsvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #cardList svg.typhoonsvg,#discards svg.typhoonsvg,.detail b svg.typhoonsvg,#tip b svg.typhoonsvg,.js-typhoon-icon svg{width:1.5em;height:1.2em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #guide svg.stepkitsvg,#guide svg.digkitsvg,#guide svg.tornadosvg,#guide svg.springsvg,#guide svg.bombsvg,#guide svg.jacksvg,#guide svg.beigomasvg,#guide svg.tacklesvg,#guide svg.stonesvg,#guide svg.wingsvg,#guide svg.typhoonsvg,
 #confirmBtn svg,#prompt svg,button svg.tacklesvg,button svg.tornadosvg,button svg.typhoonsvg{width:1.15em;height:1.3em;display:inline-block;vertical-align:-0.25em;overflow:visible}
@@ -1046,6 +1048,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b>罠探知</b>は周囲8マスの罠のマスがわかります。<br>種類はわかりません。<br>分かったマスには🔍⚠が付きます。</li>
 <li><b><span class="js-drone-icon"></span>ドローンお宝探知</b>は、盤の好きな3マスを指定して、それぞれにお宝があるかないかが自分だけにわかります。<br>マスは離れていてもかまいません。<br>誰のお宝か・何個あるかはわかりません。<br>自分のお宝も反応します。<br>飛ばしたマスは全員にわかりますが、結果は自分だけです。<br>分かったマスには○／×の印が付きます。<br>山札に2枚あります。</li>
 <li><b><span class="js-steal-icon"></span>強奪</b>は、相手を1人選ぶと、その人の手札がすべて見えます。<br>その中から好きなカードを1枚奪って、自分の手札にします。<br>使ったことは全員に見えますが、何を奪ったかは奪った人と奪われた人にだけ見えます。<br>相手が誰も手札を持っていないときは使えません。</li>
+<li><b><span class="js-posswap-icon"></span>位置スワップ</b>（手札の枠2）は、相手を1人選び、自分と相手の位置を入れ替えます。<br>入れ替えたあと、このターンは掘れずに終了します。<br>漬物石が乗っていても入れ替えられます。着地したマスの👣踏む罠だけが発動します。<br>同じマスにいる相手とは入れ替えられません。使ったことは全員に公開されます。</li>
 <li><b>二分探知</b>は山札に2枚。<br>使うと捨て札にも山札にも戻らず、その場でなくなります。</li>
 </ul>
 <ul id="cardList"></ul>
@@ -1153,10 +1156,11 @@ const CARD_DEFS = {
   typhoon: { name: '台風', cat: 'attack', slot: 2, icon: '', desc: '自分以外のプレイヤー全員を、同時に、上下左右のランダムな一方向へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと各自の方向・着地は公開される。' },
 
   steal:   { name: '強奪', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選ぶと、その人の手札がすべて見える。その中から好きなカードを1枚奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人にだけ見える。山札に2枚。' },
+  posSwap: { name: '位置スワップ', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。使ったことは公開される。' },
   swap:    { name: 'カード全取っ替え', cat: 'special', icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
 };
-const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, wolf: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2, steal: 2 };
+const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, wolf: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2, steal: 2, posSwap: 2 };
 const HAND_LIMIT = 5; // 手札の枠の上限（5枠）。カードごとに CARD_DEFS[type].slot 枠を使い（未指定は1）、合計が超えたぶんは選んで捨て札へ
 const HAND_SLOTS = HAND_LIMIT;
 const START_HAND = 3; // 旧：最初に配る枚数。現行は dealStartHands が HAND_SLOTS ちょうどまで配る
@@ -1917,6 +1921,13 @@ function cardKeepScore(G, i, type) { useGame(G);
     case 'drone': return revealed ? 14 : 72;
     case 'bisect': return revealed ? 8 : 62;
     case 'steal': return 66;
+    case 'posSwap': {
+      if (!revealed) return 52;
+      const tk = cpuWolfView(G, i).k;
+      const myD = man(me.pos, tk);
+      const oppOnT = livingOthers(G, i).some(j => G.players[j].pos !== me.pos && man(G.players[j].pos, tk) <= 1);
+      return (oppOnT && (myD >= 3 || stoned(G, i))) ? 86 : 64;
+    }
     case 'swap': {
       const others = me.hand.filter(c => c.type !== 'swap');
       if (!others.length) return 70;
@@ -2936,7 +2947,7 @@ function usesLeft(G) { useGame(G); return G.phase === 'main' ? MAX_USE - (G.used
 
 /* ---- src/engine/05-cards.js ---- */
 /* engine: card play registry and playCard dispatcher */
-const STUN_BLOCK_CARDS = new Set(['dash', 'wing', 'double', 'dog', 'mole', 'nine', 'tackle']);
+const STUN_BLOCK_CARDS = new Set(['dash', 'wing', 'double', 'dog', 'mole', 'nine', 'tackle', 'posSwap']);
 function canPlaceTrapNow(G, card) { useGame(G);
   if (!card || !isTrap(card)) return false;
   if (G.phase !== 'main' || G.tackleWait || G.stealWait || (G.used || 0) >= MAX_USE) return false;
@@ -2954,6 +2965,7 @@ function hasLegalCardAction(G) { useGame(G);
     // こっそり掘りは、今いるマスをすぐに掘る。掘れないなら使えない
     if (c.type === 'sneak' && !canDigAt(G, p.pos)) continue;
     if (c.type === 'steal' && !stealTargets(G, G.cur).length) continue;
+    if (c.type === 'posSwap' && !posSwapTargets(G, G.cur).length) continue;
     if (isStoneType(c.type) && typeof stoneTargets === 'function' && !stoneTargets(G, G.cur).length) continue;
     return true;
   }
@@ -2972,10 +2984,10 @@ function turnHasNoAction(G) { useGame(G);
   if (hasLegalCardAction(G)) return false;
   return true;
 }
-const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'double', 'dash', 'beigoma']);
+const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'posSwap', 'double', 'dash', 'beigoma']);
 
 // Sync registry fields onto CARD_DEFS so a new card can be described in one place.
-const CARD_TARGET = { blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', drone: 'cell', dog: 'route', mole: 'route', steal: 'player' };
+const CARD_TARGET = { blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', drone: 'cell', dog: 'route', mole: 'route', steal: 'player', posSwap: 'player' };
 const CARD_UIMODE = { dog: 'route', mole: 'route', wing: 'wing', drone: 'drone', blow5: 'blow', blow10: 'blow', bisect: 'axis' };
 function syncCardRegistry() {
   for (const t of Object.keys(DECK_COUNTS)) if (CARD_DEFS[t]) CARD_DEFS[t].copies = DECK_COUNTS[t];
@@ -3298,6 +3310,7 @@ function playCard0(G, cardId, arg) { useGame(G);
   if (t === 'wing' && spinLocked(G, me)) return { ok: false, msg: SPIN_MOVE_MSG }; // T-122
   if (t === 'drone') { const dr = parseDroneDest(G, arg); if (!dr.ok) return dr; }
   if (t === 'steal') { const sr = parseStealTarget(G, me, arg); if (!sr.ok) return sr; }
+  if (t === 'posSwap') { const pr = parsePosSwapTarget(G, me, arg); if (!pr.ok) return pr; }
   if (isStoneType(t)) { const st = parseStoneTarget(G, me, arg); if (!st.ok) return st; }
   if (t === 'bisect' && arg !== 'ud' && arg !== 'lr') return { ok: false, msg: '上下か左右を選んでください' };
   if (G.used >= MAX_USE) return { ok: false, msg: LIMIT_MSG };
@@ -3469,7 +3482,7 @@ function stealPick(G, cardId) { useGame(G);
 function cpuStealScore(G, i, type) { useGame(G);
   const revealed = knownRevealed(G, i), digs = knownTreasureDigs(G, i);
   let s = cardKeepScore(G, i, type);
-  const win = { double: revealed ? 100 : 60, dog: revealed ? 100 : 62, mole: revealed ? 100 : 62, sneak: revealed ? (digs === 1 ? 82 : 20) : 65, nine: 56, beigoma: 54, stepShield: 52, digShield: 52, typhoon: 58, tackle: 50, blow10: 55, blow5: 52, wing: 54 };
+  const win = { double: revealed ? 100 : 60, dog: revealed ? 100 : 62, mole: revealed ? 100 : 62, sneak: revealed ? (digs === 1 ? 82 : 20) : 65, nine: 56, beigoma: 54, stepShield: 52, digShield: 52, typhoon: 58, tackle: 50, blow10: 55, blow5: 52, wing: 54, posSwap: revealed ? 76 : 50 };
   if (win[type] != null) s = Math.max(s, win[type]);
   if (revealed && digs >= 1 && (type === 'double' || type === 'dog' || type === 'mole')) s += 12;
   if (type === 'steal') s = 40;
@@ -3493,6 +3506,59 @@ function cpuStealTarget(G, i) { useGame(G);
     if (sc > bs) { bs = sc; best = j; }
   }
   return best;
+}
+
+// ---- 位置スワップ：相手1人と位置を入れ替え、掘れずにターン終了（漬物石も貫通） ----
+function posSwapTargets(G, me) {
+  useGame(G);
+  const myPos = G.players[me] && G.players[me].pos;
+  return livingOthers(G, me).filter(j => G.players[j].pos !== myPos);
+}
+function parsePosSwapTarget(G, me, arg) {
+  useGame(G);
+  let t = arg;
+  if (t && typeof t === 'object' && !Array.isArray(t) && t.target != null) t = t.target;
+  const ok = posSwapTargets(G, me);
+  if (!ok.length) return { ok: false, msg: '同じマスにいる相手とは入れ替えられません' };
+  if (typeof t !== 'number') {
+    if (ok.length === 1) t = ok[0];
+    else return { ok: false, msg: '相手を選んでください' };
+  }
+  if (!Number.isInteger(t) || t < 0 || t >= G.players.length || t === me) return { ok: false, msg: '相手を選んでください' };
+  if (G.players[t].out) return { ok: false, msg: '脱落した相手は選べません' };
+  if (G.players[t].pos === G.players[me].pos) return { ok: false, msg: '同じマスにいる相手とは入れ替えられません' };
+  return { ok: true, target: t };
+}
+function playPosSwap(G, ctx) {
+  const { card, me, p, arg } = ctx;
+  const pr = parsePosSwapTarget(G, me, arg);
+  if (!pr.ok) { p.hand.push(card); G.used--; return pr; }
+  const target = pr.target;
+  const o = G.players[target];
+  discardPush(G, card, { who: me, reason: 'play' });
+  const from = p.pos, to = o.pos;
+  p.pos = to;
+  o.pos = from;
+  G.moves = 0;
+  G.digsLeft = 0;
+  G.path.push(to);
+  log(G, `🪢 ${p.name}が${o.name}と位置スワップ！（${cellName(from)} ⇄ ${cellName(to)}）`);
+  fx(G, 'posSwap', { who: me, target, from, to });
+  // 着地マスの👣踏む罠・人間独楽の判定（入れ替え自体は漬物石を貫通）
+  enterCell(G, target, from, 0);
+  if (G.phase !== 'over' && o.pos === from) settleBeigoma(G, target, to);
+  if (G.phase !== 'over') {
+    enterCell(G, me, to, 0);
+    if (G.phase !== 'over' && p.pos === to) settleBeigoma(G, me, from);
+  }
+  if (G.phase === 'over') return { ok: true, target, from, to, msg: `🪢 ${o.name}と位置を入れ替えた！` };
+  G.moves = 0;
+  G.digsLeft = 0;
+  G.phase = 'afterDig';
+  if (G.forceEnd) return { ok: true, target, from, to, msg: `🪢 ${o.name}と位置を入れ替えた！` };
+  log(G, `位置スワップを使ったので${p.name}のターンは終了`);
+  endTurn(G);
+  return { ok: true, target, from, to, msg: `🪢 ${o.name}と位置を入れ替えた！（ターン終了）` };
 }
 
 function playSwap(G, ctx) {
@@ -3907,6 +3973,7 @@ if (!CARD_DEFS.wing) throw new Error('missing CARD_DEFS.wing'); CARD_DEFS.wing.p
 if (!CARD_DEFS.tackle) throw new Error('missing CARD_DEFS.tackle'); CARD_DEFS.tackle.play = playTackle;
 if (!CARD_DEFS.swap) throw new Error('missing CARD_DEFS.swap'); CARD_DEFS.swap.play = playSwap;
 if (!CARD_DEFS.steal) throw new Error('missing CARD_DEFS.steal'); CARD_DEFS.steal.play = playSteal;
+if (!CARD_DEFS.posSwap) throw new Error('missing CARD_DEFS.posSwap'); CARD_DEFS.posSwap.play = playPosSwap;
 if (!CARD_DEFS.metal) throw new Error('missing CARD_DEFS.metal'); CARD_DEFS.metal.play = playMetal;
 if (!CARD_DEFS.stepKit) throw new Error('missing CARD_DEFS.stepKit'); CARD_DEFS.stepKit.play = playStepKit;
 if (!CARD_DEFS.digKit) throw new Error('missing CARD_DEFS.digKit'); CARD_DEFS.digKit.play = playDigKit;
@@ -3970,6 +4037,10 @@ function authorizeAction(G, name, seatI, args) {
     if (card && card.type === 'steal') {
       const sr = parseStealTarget(G, seatI, args[1]);
       if (!sr.ok) return sr;
+    }
+    if (card && card.type === 'posSwap') {
+      const pr = parsePosSwapTarget(G, seatI, args[1]);
+      if (!pr.ok) return pr;
     }
     if (card && isStoneType(card.type)) {
       const st = parseStoneTarget(G, seatI, args[1]);
@@ -5188,6 +5259,22 @@ async function cpuTurn(G, i, wait) {
       if (man(k, me.pos) > 3 && ai.risk[k] < 0.2) { if (await usePet(k)) { if (!alive()) return; } }
     }
   }
+  // 位置スワップ：宝が公開で自分は遠い（または漬物石で届かない）のに相手が宝の上／隣にいるとき、入れ替えて宝を奪う（今ターン歩いて勝てるなら使わない）
+  if (has('posSwap') && left() >= 1 && !G.stunned && revealed) {
+    const tk = cpuWolfView(G, i).k;
+    const myD = man(me.pos, tk);
+    const canWinNow = tDigs >= 2 && myD <= G.moves;
+    if (!canWinNow && (myD >= 4 || (stoned(G, i) && myD >= 2))) {
+      const cands = posSwapTargets(G, i).slice().sort((a, b) => man(G.players[a].pos, tk) - man(G.players[b].pos, tk));
+      const tj = cands[0];
+      if (tj != null) {
+        const oppD = man(G.players[tj].pos, tk);
+        if ((oppD === 0 && myD >= 3) || (oppD <= 1 && oppD + 3 <= myD)) {
+          use('posSwap', tj); aiUpdate(G, i); await wait(); if (!alive()) return;
+        }
+      }
+    }
+  }
   // 二分探知は移動の前。周囲が広いときだけお宝探知も先に使う
   if (!revealed && left() >= 1 && !has('bisect') && has('radar')) {
     const cl = candList(); const A = new Set(around(me.pos));
@@ -5491,7 +5578,7 @@ async function cpuTurn(G, i, wait) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -6290,6 +6377,23 @@ function jackSVG() {
 </svg>`;
 }
 function stealSVG(grab) { return droneSVG(grab === false ? 'claw' : 'steal'); }
+function posSwapSVG() {
+  return '<svg class="posswapsvg" viewBox="0 0 40 36" aria-hidden="true">'
+    // ロープの輪（投げ縄）＋投げライン
+    + '<path d="M5 24 C10 28, 17 20, 24 14" fill="none" stroke="#78350f" stroke-width="4.2" stroke-linecap="round"/>'
+    + '<path d="M5 24 C10 28, 17 20, 24 14" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3.2 2.2"/>'
+    + '<ellipse cx="29.5" cy="11.5" rx="7.2" ry="4.6" transform="rotate(-22 29.5 11.5)" fill="none" stroke="#78350f" stroke-width="4"/>'
+    + '<ellipse cx="29.5" cy="11.5" rx="7.2" ry="4.6" transform="rotate(-22 29.5 11.5)" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="3.5 2"/>'
+    + '<circle cx="23.2" cy="14.2" r="2.2" fill="#b45309" stroke="#78350f" stroke-width="1"/>'
+    // 入れ替えの双方向矢印（上：シアン右向き、下：オレンジ左向き）
+    + '<path d="M6 12 C11 5, 20 5, 25 9" fill="none" stroke="#0284c7" stroke-width="3.6" stroke-linecap="round"/>'
+    + '<path d="M6 12 C11 5, 20 5, 25 9" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>'
+    + '<path d="M22 5.2 L26.6 9.6 L20.6 10.6 Z" fill="#38bdf8" stroke="#0284c7" stroke-width=".8" stroke-linejoin="round"/>'
+    + '<path d="M34 24 C29 31, 20 31, 15 27" fill="none" stroke="#c2410c" stroke-width="3.6" stroke-linecap="round"/>'
+    + '<path d="M34 24 C29 31, 20 31, 15 27" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/>'
+    + '<path d="M18 30.8 L13.4 26.4 L19.4 25.4 Z" fill="#fb923c" stroke="#c2410c" stroke-width=".8" stroke-linejoin="round"/>'
+    + '</svg>';
+}
 function wolfSVG() {
   return '<svg class="wolfsvg" viewBox="0 0 40 40" aria-hidden="true">'
     + '<path d="M8 4l7 7h10l7-7-1 12c2 3 3 6 2 9-1 6-6 11-13 11S8 31 7 25c-1-3 0-6 2-9z" fill="#8b5a2b" stroke="#4a2c12" stroke-width="1.6" stroke-linejoin="round"/>'
@@ -6328,6 +6432,7 @@ function cardIcon(type) {
   if (type === 'beigoma') return typeof beigomaSVG === 'function' ? beigomaSVG() : '';
   if (type === 'drone') return typeof droneSVG === 'function' ? droneSVG('scan') : '';
   if (type === 'steal') return typeof stealSVG === 'function' ? stealSVG(true) : '';
+  if (type === 'posSwap') return typeof posSwapSVG === 'function' ? posSwapSVG() : '';
   const d = CARD_DEFS[type];
   return (d && d.icon) ? d.icon : '';
 }
@@ -6349,6 +6454,7 @@ function decorateIcons(s) {
     .replace(/🪽/g, () => wrap(wingSVG))
     .replace(/🚁/g, () => wrap(droneSVG))
     .replace(/🪝/g, () => wrap(stealSVG))
+    .replace(/🪢/g, () => wrap(posSwapSVG))
     .replace(/🧨/g, () => wrap(bombSVG))
     .replace(/🎁/g, () => wrap(jackSVG))
     .replace(/🤜/g, () => wrap(tackleSVG));
@@ -7716,6 +7822,133 @@ async function runFx(e) {
       pop(c.x, c.y - 10, '🤜 体当たり！', 'orange');
       await sleep(T(200)); break;
     }
+    case 'posSwap': {
+      const a = cellRect(e.from), b = cellRect(e.to);
+      const meEl = $('char' + e.who), tgEl = $('char' + e.target);
+      const layer = fxLayer();
+      if (meEl && C(e.to) !== C(e.from)) meEl.classList.toggle('face-left', C(e.to) < C(e.from));
+      if (tgEl && C(e.from) !== C(e.to)) tgEl.classList.toggle('face-left', C(e.from) < C(e.to));
+      pop(a.cx, a.y - 10, '🪢 位置スワップ！', 'gold');
+      beep(360, .24, 'triangle', .1, 860);
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'posswap-fx');
+      svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:25';
+      const ropeOut = document.createElementNS(NS, 'path');
+      ropeOut.setAttribute('fill', 'none');
+      ropeOut.setAttribute('stroke', '#78350f');
+      ropeOut.setAttribute('stroke-width', '5');
+      ropeOut.setAttribute('stroke-linecap', 'round');
+      const ropeIn = document.createElementNS(NS, 'path');
+      ropeIn.setAttribute('fill', 'none');
+      ropeIn.setAttribute('stroke', '#f59e0b');
+      ropeIn.setAttribute('stroke-width', '2.8');
+      ropeIn.setAttribute('stroke-linecap', 'round');
+      ropeIn.setAttribute('stroke-dasharray', '6 4');
+      const loopOut = document.createElementNS(NS, 'ellipse');
+      loopOut.setAttribute('fill', 'none');
+      loopOut.setAttribute('stroke', '#78350f');
+      loopOut.setAttribute('stroke-width', '4.2');
+      const loopIn = document.createElementNS(NS, 'ellipse');
+      loopIn.setAttribute('fill', 'none');
+      loopIn.setAttribute('stroke', '#fbbf24');
+      loopIn.setAttribute('stroke-width', '2.2');
+      svg.appendChild(ropeOut); svg.appendChild(ropeIn); svg.appendChild(loopOut); svg.appendChild(loopIn);
+      layer.appendChild(svg);
+      const runRaf = (durMs, step) => new Promise(resolve => {
+        const d = Math.max(16, T(durMs));
+        const t0 = performance.now();
+        const tick = (now) => {
+          const u = Math.min(1, (now - t0) / d);
+          step(u);
+          if (u < 1) requestAnimationFrame(tick);
+          else resolve();
+        };
+        requestAnimationFrame(tick);
+      });
+      const setRope = (x1, y1, x2, y2, sag, rx, ry) => {
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + sag;
+        const dStr = `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
+        ropeOut.setAttribute('d', dStr);
+        ropeIn.setAttribute('d', dStr);
+        loopOut.setAttribute('cx', x2); loopOut.setAttribute('cy', y2);
+        loopOut.setAttribute('rx', rx); loopOut.setAttribute('ry', ry);
+        loopIn.setAttribute('cx', x2); loopIn.setAttribute('cy', y2);
+        loopIn.setAttribute('rx', rx); loopIn.setAttribute('ry', ry);
+      };
+      try {
+        // ① ロープを投げて相手を捕まえる
+        const throwDx = b.cx - a.cx, throwDy = b.cy - a.cy;
+        const loopR = Math.max(10, b.w * 0.36);
+        await runRaf(380, (u) => {
+          const eu = 1 - Math.pow(1 - u, 2);
+          const tx = a.cx + throwDx * eu;
+          const ty = a.cy + throwDy * eu;
+          const whip = Math.sin(u * Math.PI) * (-Math.min(34, Math.hypot(throwDx, throwDy) * 0.22));
+          setRope(a.cx, a.cy, tx, ty, whip, loopR * (0.4 + 0.7 * eu), loopR * 0.62 * (0.4 + 0.7 * eu));
+        });
+        // 捕獲エフェクト（輪がキュッと締まる）
+        setRope(a.cx, a.cy, b.cx, b.cy, 0, loopR * 0.78, loopR * 0.55);
+        ring(b.cx, b.cy, b.w * 1.45, '#f59e0b', 380);
+        pop(b.cx, b.y - 10, '捕まえた！', 'orange');
+        beep(920, .1, 'square', .08, 620);
+        await sleep(T(140));
+
+        // ② ロープを引っ張って相手を自分のマスに引き寄せる
+        beep(260, .45, 'sawtooth', .06, 520);
+        const tgBody = tgEl && tgEl.querySelector('.ch-body');
+        if (tgEl) tgEl.style.setProperty('--mv', '0s');
+        let lastDust = 0;
+        await runRaf(540, (u) => {
+          const eu = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          const cx = b.cx + (a.cx - b.cx) * eu;
+          const cy = b.cy + (a.cy - b.cy) * eu;
+          setRope(a.cx, a.cy, cx, cy, Math.sin(u * Math.PI * 5) * 3, loopR * 0.74, loopR * 0.52);
+          if (tgEl) {
+            tgEl.style.left = (cx - b.w / 2) + 'px';
+            tgEl.style.top = (cy - b.h / 2) + 'px';
+          }
+          if (tgBody) {
+            tgBody.style.transform = `rotate(${Math.sin(u * Math.PI * 6) * 10}deg) scale(1.04, 0.96)`;
+          }
+          if (u - lastDust > 0.22 && u < 0.92) {
+            lastDust = u;
+            burst(cx, cy + b.h * 0.25, 2, [], { emoji: ['💨'], spread: 10, up: 8, esize: 13, dur: 400 });
+          }
+        });
+        if (tgBody) tgBody.style.transform = '';
+        dispPos[e.target] = e.from;
+        if (tgEl) placeEl(tgEl, e.from);
+        svg.remove();
+        dirt(e.from, 6);
+        await sleep(T(90));
+
+        // ③ 自分がぴょんと相手のマスへ跳んで移動する
+        const dist = Math.max(1, cheb(e.from, e.to));
+        const hopDur = T(Math.min(720, 420 + dist * 45));
+        pop(a.cx, a.y - 12, 'ぴょん！', 'cyan');
+        beep(440, .26, 'sine', .12, 980);
+        const meBody = meEl && meEl.querySelector('.ch-body');
+        if (meBody) {
+          const arcH = a.h * (0.95 + Math.min(2.2, dist * 0.24));
+          const tilt = C(e.to) < C(e.from) ? -14 : 14;
+          meBody.animate([
+            { transform: 'translateY(0) scale(1.18, 0.82) rotate(0deg)' },
+            { transform: `translateY(${-arcH}px) scale(0.92, 1.16) rotate(${tilt}deg)`, offset: 0.48 },
+            { transform: 'translateY(0) scale(1.22, 0.78) rotate(0deg)', offset: 0.86 },
+            { transform: 'translateY(0) scale(1, 1) rotate(0deg)' }
+          ], { duration: hopDur, easing: 'cubic-bezier(.25,.85,.35,1)' });
+        }
+        await moveChar(e.who, e.to, hopDur, null);
+        dirt(e.to, 6);
+        ring(b.cx, b.cy, b.w * 1.25, '#38bdf8', 420);
+        syncChars();
+        await sleep(T(200));
+      } finally {
+        if (svg.parentNode) svg.remove();
+      }
+      break;
+    }
     case 'wing': {
       const c = charCenter(e.who);
       pop(c.x, c.y - 10, '🪽 翼！', 'gold');
@@ -8776,6 +9009,7 @@ function cardBlock(c) {
   if (G.tackleWait) return '先に体当たりの方向を選んでください';
   if (G.stealWait) return '先に奪うカードを選んでください';
   if (c.type === 'steal' && typeof stealTargets === 'function' && !stealTargets(G, typeof viewer === 'function' ? viewer() : G.cur).length) return '手札を持っている相手がいないので、強奪は使えません';
+  if (c.type === 'posSwap' && typeof posSwapTargets === 'function' && !posSwapTargets(G, typeof viewer === 'function' ? viewer() : G.cur).length) return '同じマスにいる相手とは入れ替えられません';
   if (c.type === 'wing' && typeof spinLocked === 'function' && spinLocked(G, G.cur)) return SPIN_MOVE_MSG; // T-122
   if (G.stunned && (typeof STUN_BLOCK_CARDS !== 'undefined' ? STUN_BLOCK_CARDS.has(c.type) : (c.type === 'dash' || c.type === 'wing' || c.type === 'double' || c.type === 'dog' || c.type === 'mole' || c.type === 'nine' || c.type === 'tackle'))) return 'このターンはもう移動も掘りもできません';
   if (c.type === 'sneak') {
@@ -9128,6 +9362,12 @@ function renderDetail() {
         + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
     else if (c.type === 'steal' && !(targetOthers(v).length > 1)) btn = `<span class="hintb">👉 使うと相手の手札がすべて見えます。その中から1枚奪えます</span><button class="primary" onclick="useCard(${c.id})">使う！</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+    else if (c.type === 'posSwap') {
+      const pts = typeof posSwapTargets === 'function' ? posSwapTargets(G, v) : targetOthers(v);
+      if (pts.length > 1) btn = pts.map(i => `<button class="primary" onclick="pickTarget(${i})">${esc(G.players[i].name)}と入れ替え</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+      else if (pts.length === 1) btn = `<span class="hintb">👉 ${esc(G.players[pts[0]].name)}と位置を入れ替えます（入れ替え後、掘れずにターン終了）</span><button class="primary" onclick="useCard(${c.id}, ${pts[0]})">使う！</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+      else btn = `<span class="small">同じマスにいる相手とは入れ替えられません</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+    }
     else if (c.type === 'bisect') btn = `<button class="primary" onclick="useCard(${c.id},'ud')">上下で判定</button><button class="primary" onclick="useCard(${c.id},'lr')">左右で判定</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     else if (needsTargetCard(c) && targetOthers(v).length > 1 && ui.mode !== 'blowdir') {
       btn = targetOthers(v).map(i => `<button class="primary" onclick="pickTarget(${i})">${esc(G.players[i].name)}を選ぶ</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
@@ -9470,6 +9710,7 @@ function beginSelect(c) {
     else if (G.phase === 'main' && mode === 'route') { ui.mode = c.type; ui.dogStep = 1; ui.dogTarget = null; ui.picks = []; }
     else if (G.phase === 'main' && mode === 'wing') { ui.mode = 'wing'; ui.picks = []; }
     else if (G.phase === 'main' && mode === 'drone') { ui.mode = 'drone'; ui.picks = []; }
+    else if (G.phase === 'main' && c.type === 'posSwap' && typeof posSwapTargets === 'function' && posSwapTargets(G, viewer()).length > 1) ui.mode = 'target';
     else if (G.phase === 'main' && needsTargetCard(c) && targetOthers(viewer()).length > 1) ui.mode = 'target';
     else if (G.phase === 'main' && mode === 'blow') beginBlowDir();
   }
@@ -10065,7 +10306,8 @@ document.addEventListener('DOMContentLoaded', () => {
     sneak: '今いるマスをすぐに掘る。掘ったことも結果も相手には見えない（罠と同じ見え方）。3/3の勝ちは公開。あとからふつうに掘ると本当の回数が公開される。',
     beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。人間独楽が勝つと体当たりは効かず、体当たりした側が人間独楽に弾き飛ばされる。対決すると両者の漬物石の数は公開される。次の自分の番の前まで何度でも弾き返す。公開。発動中は駒が回り続ける。回転中（次の自分の番の前まで）は自分からは移動できない（歩く・翼）。ほかの人に飛ばされるのは止められない。',
     swap: '手札を捨て、山札から5枚引き直す。公開。',
-    steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。'
+    steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。',
+    posSwap: '相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。公開。'
   };
 
   const CAT_LABEL = { trap: '罠', search: '探知', action: '行動', defense: '防御', attack: '攻撃', special: '特殊' };
@@ -10116,6 +10358,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fillIco('.js-jack-icon', jackSVG);
   fillIco('.js-drone-icon', droneSVG);
   fillIco('.js-steal-icon', stealSVG);
+  fillIco('.js-posswap-icon', posSwapSVG);
   fillIco('.js-tackle-icon', tackleSVG);
   fillIco('.js-beigoma-icon', beigomaSVG);
   $('spdBtn').textContent = SPD === 1 ? '🎬 演出：ふつう' : '⏩ 演出：はやい';
