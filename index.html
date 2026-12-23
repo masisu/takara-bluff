@@ -976,6 +976,77 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .clashov .cl-skip{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:12px;color:#cbd5e1;opacity:.8}
 .clashov.reduced *,.clashov.reduced .cl-rays{animation:none!important}
 .clashov.reduced .cl-stone{opacity:1}
+
+.titleSubBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.statsbtn{border-color:#60a5fa;color:#dbeafe;box-shadow:0 2px 0 #1e3a8a}
+#statsView{position:fixed;inset:0;background:#000c;z-index:130;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
+#statsView .statsbox{text-align:left;max-width:640px;width:100%;box-sizing:border-box;font-size:14px;color:var(--ink);line-height:1.55;padding:16px 16px 20px;overflow-x:hidden}
+.st-summary{background:linear-gradient(135deg,#25304a,#1b2438);border:1px solid #f6c34355;border-radius:12px;padding:12px 14px;margin:8px 0 12px}
+.st-sum-main{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.st-big-num{font-size:22px;font-weight:900;color:#fef08a;letter-spacing:.02em}
+.st-big-num span{font-size:13px;font-weight:700;color:var(--muted);margin-left:1px}
+.st-winrate{font-size:14px;color:#e2e8f0}
+.st-winrate b{font-size:17px;color:#4ade80}
+.st-subtag{display:inline-block;font-size:11px;background:#1d4ed8;color:#dbeafe;padding:1px 6px;border-radius:999px;margin-left:4px;vertical-align:middle}
+.st-sum-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff1a}
+#statsView .helphead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#statsView .helphead h2{margin:0;font-size:19px}
+.st-kpi{background:#0f172a66;border-radius:8px;padding:7px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.st-klab{font-size:11px;color:var(--muted);white-space:nowrap}
+.st-kpi b{font-size:15px;color:#fff;white-space:nowrap}
+.st-filters{background:#182032;border:1px solid #ffffff18;border-radius:10px;padding:10px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.st-frow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.st-flab{font-size:12px;font-weight:700;color:var(--muted);min-width:42px}
+.st-pills{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.st-pill{padding:5px 10px;font-size:12px;font-weight:700;border-radius:999px;border:1px solid #475569;background:#243047;color:#cbd5e1;cursor:pointer}
+.st-pill.on{background:#f6c343;color:#1e1600;border-color:#fde68a}
+.st-fclear{text-align:right}
+.st-mini{padding:5px 10px;font-size:12px;border-radius:8px;border:1px solid #475569;background:#293548;color:#e2e8f0;cursor:pointer}
+.st-sec{margin:12px 0}
+.st-sec h4{margin:0 0 7px;font-size:14px;color:#fde68a;border-left:3px solid #f6c343;padding-left:7px}
+.st-bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st-rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.st-bcard{background:#182032;border:1px solid #ffffff16;border-radius:10px;padding:9px 10px;min-width:0}
+.st-btit{font-size:12px;font-weight:800;color:#93c5fd;margin-bottom:5px}
+.st-brow{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:12px;padding:2px 0;border-bottom:1px dashed #ffffff12}
+.st-brow:last-child{border-bottom:none}
+.st-brow b{color:#fff;font-size:12px;white-space:nowrap}
+.st-rank{list-style:none;padding:0;margin:0}
+.st-rank li{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;padding:3px 0;border-bottom:1px dashed #ffffff12}
+.st-rank li:last-child{border-bottom:none}
+.st-rnm{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-rno{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#334155;color:#fde68a;font-size:10px;font-weight:800;flex-shrink:0}
+.st-empty{font-size:12px;color:var(--muted);margin:4px 0}
+.st-list{display:flex;flex-direction:column;gap:8px}
+.st-card{background:#182032;border:1px solid #ffffff18;border-left:4px solid #64748b;border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:4px}
+.st-card.win{border-left-color:#22c55e}
+.st-card.lose{border-left-color:#ef4444}
+.st-card.draw{border-left-color:#eab308}
+.st-ctop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.st-badge{display:inline-block;font-size:11px;font-weight:900;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.st-badge.win{background:#14532d;color:#bbf7d0;border:1px solid #22c55e88}
+.st-badge.lose{background:#7f1d1d;color:#fecaca;border:1px solid #ef444488}
+.st-badge.draw{background:#713f12;color:#fef08a;border:1px solid #eab30888}
+.st-cmeta{font-size:12px;font-weight:700;color:#e2e8f0}
+.st-winner{font-weight:400;color:var(--muted)}
+.st-cmove{font-size:12px;color:#cbd5e1;word-break:break-word}
+.st-cmove b{color:#fde68a;white-space:nowrap}
+.st-mlab{color:var(--muted);font-size:11px}
+.st-arrow{color:#60a5fa;font-weight:800;margin:0 2px}
+.st-cbot{font-size:11px;color:var(--muted)}
+.st-more{text-align:center;margin-top:8px}
+.st-reset{margin-top:14px;padding-top:10px;border-top:1px solid #ffffff16;text-align:center}
+.st-reset-msg{font-size:13px;color:#fca5a5;margin:0 0 8px}
+.st-reset-btns{display:flex;justify-content:center;gap:8px}
+.st-danger{padding:7px 14px;font-size:13px;font-weight:800;border-radius:8px;border:none;background:#dc2626;color:#fff;cursor:pointer}
+.st-danger-out{padding:6px 12px;font-size:12px;border-radius:8px;border:1px solid #ef444466;background:transparent;color:#fca5a5;cursor:pointer}
+@media (max-width: 560px) {
+  #statsView{padding:8px}
+  #statsView .statsbox{padding:12px 12px 16px}
+  .st-bgrid,.st-rgrid{grid-template-columns:1fr}
+  .st-big-num{font-size:20px}
+}
+
 </style>
 </head><body>
 <div id="app"><header><h1>💎 掘り掘りバトル <small>ホリバト</small></h1>
@@ -1122,6 +1193,14 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 </ul>
 
 <div class="ovbtns"><button class="big" onclick="$('help').classList.add('hidden')">閉じる</button></div>
+</div></div>
+<div id="statsView" class="hidden" onclick="if(event.target===this)hideStatsModal()"><div class="ovbox statsbox">
+<div class="helphead">
+<h2>📊 成績結果</h2>
+<button type="button" class="helpx" onclick="hideStatsModal()">閉じる</button>
+</div>
+<div id="statsBody"></div>
+<div class="ovbtns"><button type="button" class="big" onclick="hideStatsModal()">閉じる</button></div>
 </div></div>
 <div id="discardView" class="hidden" onclick="if(event.target===this)hideDiscardPile()"><div class="ovbox">
 <h3 id="discardTitle">捨て札</h3>
@@ -1386,7 +1465,9 @@ function restoreGame(data) {
   if (G.sneakDigsWho == null) G.sneakDigsWho = -1;
   if (!G.sneakCellDigs) G.sneakCellDigs = {};
   if (G.stealWait === undefined) G.stealWait = null;
-  for (const p of (G.players || [])) if (p && !Array.isArray(p.curses)) p.curses = [];
+  for (const p of (G.players || [])) { if (p && !Array.isArray(p.curses)) p.curses = []; if (p && !Array.isArray(p.recentActs)) p.recentActs = []; }
+  if (!G.startedAt) G.startedAt = Date.now();
+  if (!G.matchId) G.matchId = 'm_' + Date.now() + '_' + Math.floor(Math.random() * 1e9);
   G.rng = mulberry32(data.rngState | 0);
   G.fx = [];
   if (!Array.isArray(G.log)) G.log = [];
@@ -1747,7 +1828,7 @@ function newGame(opts = {}) {
   const names = opts.names || defaultNames(mode, n, cpuFlags);
   const G = {
     rng, mode, n, boardN: bn,
-    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), avatar: normalizeAvatar(opts.avatars && opts.avatars[i]), hand: [], pos: 0, skip: 0, stepShieldOn: false, digShieldOn: false, counterShieldOn: false, stepShieldLayers: 0, digShieldLayers: 0, counterShieldLayers: 0, stepShieldRevealed: false, digShieldRevealed: false, counterShieldRevealed: false, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneOn: false, stoneRevealed: false, stoneLayers: 0, stonePub: 0, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false, curses: [] })),
+    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), avatar: normalizeAvatar(opts.avatars && opts.avatars[i]), hand: [], pos: 0, skip: 0, stepShieldOn: false, digShieldOn: false, counterShieldOn: false, stepShieldLayers: 0, digShieldLayers: 0, counterShieldLayers: 0, stepShieldRevealed: false, digShieldRevealed: false, counterShieldRevealed: false, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneOn: false, stoneRevealed: false, stoneLayers: 0, stonePub: 0, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false, curses: [], recentActs: [] })),
     traps: {}, digs: {}, sneakCellDigs: {}, treasure: -1, treasureDigs: 0, publicDigs: 0, revealed: false, secretFinder: -1, sneakDigsWho: -1, sneakOn: false,
     deck: [], discard: [], discardHist: [], heldHidden: [], cur: 0, turn: 0, phase: 'setup', setupPlayer: 0, setupCount: Array(n).fill(0),
     moves: 0, path: [], digsLeft: 0, doubleDig: false, placedTrap: false, turnPlaced: 0, turnHidden: 0,
@@ -1756,6 +1837,7 @@ function newGame(opts = {}) {
     metalKnow: Array.from({ length: n }, () => ({})),
     droneKnow: Array.from({ length: n }, () => ({})),
     tackleOn: false, tackleWait: false, tackleQueue: [], tackleCell: null, stealWait: null,
+    startedAt: Date.now(), matchId: 'm_' + Date.now() + '_' + Math.floor(Math.random() * 1e9), winFinisher: null, hideLastDigger: -1, hideLastDigMethod: null,
   };
   for (const t in DECK_COUNTS) for (let i = 0; i < DECK_COUNTS[t]; i++) G.deck.push({ id: G.nextId++, type: t });
   shuffle(G.deck, rng);
@@ -2224,6 +2306,7 @@ function checkHideWin(G) { useGame(G);
     const p = alive[0];
     G.winner = p.i;
     G.winners = [p.i];
+    G.winFinisher = (G.hideLastDigger === p.i && G.hideLastDigMethod) ? G.hideLastDigMethod : '最後の1人生存';
     G.phase = 'over';
     fx(G, 'win', { who: p.i, hide: true });
     log(G, `🏆 ${p.name}のお宝は最後まで3回掘られなかった！ ${p.name}の勝ち`);
@@ -2233,6 +2316,7 @@ function checkHideWin(G) { useGame(G);
     const found = [...new Set(G.hideFoundThis || [])];
     G.winner = -1;
     G.winners = found;
+    G.winFinisher = '同時決着';
     G.phase = 'over';
     const names = found.map(i => (G.players[i] || {}).name).filter(Boolean).join('・');
     fx(G, 'draw', { hide: true, winners: found.slice() });
@@ -2254,7 +2338,7 @@ function hideKnownTreasureDigs(p, viewer, G) {
   if (p.announcedDigs != null) return p.announcedDigs;
   return n;
 }
-function applyHideDig(G, k, who, sneakOn, prefix, wolfOwn) { useGame(G);
+function applyHideDig(G, k, who, sneakOn, prefix, wolfOwn, finisherLabel) { useGame(G);
   // お宝隠しは通常と同じく 0→1→2→3。脱落は 3/3 だけ。
   // こっそり掘り：1/3・2/3 は発見者と持ち主だけに見え、脱落しない。
   // こっそりで 3/3 になったときだけ、負けもマスも全員に公開する。
@@ -2319,6 +2403,7 @@ function applyHideDig(G, k, who, sneakOn, prefix, wolfOwn) { useGame(G);
     G.hideRaceCell = k;
     G.winner = who;
     G.winners = [who];
+    G.winFinisher = finisherLabel || '通常掘り';
     G.phase = 'over';
     for (const p of hits) {
       if (p.i !== who) { p.out = true; p.foundPublic = true; }
@@ -2340,6 +2425,8 @@ function applyHideDig(G, k, who, sneakOn, prefix, wolfOwn) { useGame(G);
   if (becameOut.length || (publicNow && !sneakHidden)) {
     fx(G, 'hideFound', { k, who, owners: owners.slice(), n: maxN, sneak: false, publicCell: true, out: becameOut.length > 0 });
     if (becameOut.length) {
+      G.hideLastDigger = who;
+      G.hideLastDigMethod = finisherLabel || '通常掘り';
       fx(G, 'hideOut', { owners: becameOut.map(p => p.i), sneak: false, n: 3 });
       logDigLine(G, prefix, `💎 ${ownersOf(becameOut)}のお宝が3/3！ ${namesOf(becameOut)}は負け` + (prefix ? '' : `（${cellName(k)}${dugBy}）`));
       prefix = '';
@@ -2679,6 +2766,7 @@ function beginTurn(G) { useGame(G);
   if (G.turn > 800) {
     G.phase = 'over';
     G.winner = -1;
+    G.winFinisher = 'ターン上限判定';
     if (G.hideMode) {
       G.winners = hideAlive(G).map(x => x.i);
       const names = G.winners.map(i => G.players[i].name).join('・') || 'なし';
@@ -3008,6 +3096,7 @@ function placeTrap(G, cardId, cells) { useGame(G);
     if (cr) { finishAction(G); return cr; }
   }
   addTrapGroup(G, cells, card, G.cur); G.placedTrap = true; G.turnPlaced++;
+  if (typeof recordRecentAct === 'function') recordRecentAct(G, G.cur, isDigTrap(card) ? '掘る罠' : '踏む罠', card.type);
   fx(G, 'place', { who: G.cur, cells, k: cells[0], type: card.type }, G.cur);
   hiddenUse(G, G.cur);
   const stacked = need === 2 && cells[0] === cells[1];
@@ -3370,6 +3459,7 @@ function consumeCounterShield(G, defender, attacker, attackType) {
   def.counterShieldOn = left > 0;
   def.counterShieldRevealed = left > 0;
   revealHeldShield(G, defender, 'counter');
+  if (typeof recordRecentAct === 'function') recordRecentAct(G, defender, 'カウンターシールド', 'counterShield');
   fx(G, 'counterReflect', { who: defender, by: attacker, attack: attackType, left });
   log(G, `🛡️⚡ ${def.name}のカウンターシールド発動！${atk.name}の攻撃を跳ね返した！`);
   return true;
@@ -3450,7 +3540,9 @@ function playCard0(G, cardId, arg) { useGame(G);
   if (pub) fx(G, 'card', { who: me, type: t }); else { fx(G, 'card', { who: me, type: t }, me); hiddenUse(G, me); }
   const play = def && def.play;
   if (typeof play !== 'function') return { ok: false, msg: '?' };
-  return play(G, { card, me, p, arg, t });
+  const res = play(G, { card, me, p, arg, t });
+  if (res && res.ok && typeof recordRecentAct === 'function') recordRecentAct(G, me, actLabelForCard(t), t);
+  return res;
 }
 
 
@@ -3509,13 +3601,16 @@ function playDouble(G, ctx) {
       fx(G, 'double', { who: me });
       log(G, `⛏️ ${p.name}が連続掘りを使った（${cellName(p.pos)}を2回掘る）`);
       const k = p.pos, turn0 = G.turn;
-      dig(G, k);
-      // 1回目が⛏️掘る罠で無効／ターンが終わっていたら2回目はやらない（endTurn で次の自分の番が始まっても継続しない）
-      if (G.phase === 'over' || G.cur !== me || G.turn !== turn0 || G.digsLeft <= 0 || G.stunned || G.forceEnd) {
-        return { ok: true, msg: `⛏️ ${cellName(k)}を連続掘りした` };
-      }
-      dig(G, k);
-      return { ok: true, msg: `⛏️ ${cellName(k)}を2回掘った` };
+      G._doubleDigging = true;
+      try {
+        dig(G, k);
+        // 1回目が⛏️掘る罠で無効／ターンが終わっていたら2回目はやらない（endTurn で次の自分の番が始まっても継続しない）
+        if (G.phase === 'over' || G.cur !== me || G.turn !== turn0 || G.digsLeft <= 0 || G.stunned || G.forceEnd) {
+          return { ok: true, msg: `⛏️ ${cellName(k)}を連続掘りした` };
+        }
+        dig(G, k);
+        return { ok: true, msg: `⛏️ ${cellName(k)}を2回掘った` };
+      } finally { G._doubleDigging = false; }
 }
 
 function playDash(G, ctx) {
@@ -4407,6 +4502,7 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
   const wolfOwnDig = !byDog && !byMole && !(opt && opt.nine); // T-123: 狼少年は自分の掘り（ふつう・連続・こっそり）だけで発動
   const sneakOn = !!G.sneakOn;
   if (G.sneakOn) G.sneakOn = false;
+  const finisherLabel = (typeof digFinisherLabel === 'function') ? digFinisherLabel(G, byDog, opt, sneakOn) : '通常掘り';
   G.digs[k] = (G.digs[k] || 0) + 1;
   if (sneakOn) noteSneakCellDig(G, k, who);
   else revealCellDigs(G, k);
@@ -4419,7 +4515,7 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
     const had = wolfFakeAt(G, k, true);
     if (wolfFakeDigHide(G, k, who, sneakOn, prefix)) { if (G.phase === 'over') revealCellDigs(G, k); return; }
     const before = G.players.map(q => q.treasureDigs || 0);
-    applyHideDig(G, k, who, sneakOn, prefix, wolfOwnDig);
+    applyHideDig(G, k, who, sneakOn, prefix, wolfOwnDig, finisherLabel);
     const real = G.players.some((q, j) => (q.treasureDigs || 0) > before[j]);
     if (!had && wolfOwnDig) wolfAfterDig(G, k, who, sneakOn, prefix, real);
     else if (G.players[who] && G.players[who].wolfArmed) G.players[who].wolfArmed = false;
@@ -4445,7 +4541,7 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
         fx(G, 'treasureDig', { k, n });
         logDigLine(G, prefix, `宝を掘り進めた（${n}/3）`);
       }
-      G.winner = who; G.phase = 'over'; fx(G, 'win', { who, k }); log(G, `🏆 ${p.name}が宝を手に入れた！`);
+      G.winner = who; G.winFinisher = finisherLabel; G.phase = 'over'; fx(G, 'win', { who, k }); log(G, `🏆 ${p.name}が宝を手に入れた！`);
       if (wolfOwnDig) wolfAfterDig(G, k, who, sneakOn, prefix, true);
       return;
     }
@@ -5929,10 +6025,194 @@ async function cpuTurn(G, i, wait) {
   if (alive()) endTurn(G);
 }
 
+/* ---- src/engine/07b-stats.js ---- */
+/* engine: match finisher, setup moves tracking, stats filtering & aggregation */
+const ACT_LABELS = {
+  blow5: '吹き飛ばし5',
+  blow10: '吹き飛ばし10',
+  dog: 'ワンワン',
+  double: '連続掘り',
+  sneak: 'こっそり掘り',
+  mole: 'モグラ',
+  nine: '9マス掘り',
+  beigoma: '人間独楽',
+  tackle: '体当たり',
+  typhoon: '台風',
+  posSwap: '位置スワップ',
+  stone: '漬物石',
+  stone1: '漬物石',
+  stone2: '漬物石',
+  curse: '呪い',
+  counterShield: 'カウンターシールド',
+  stepShield: '踏みシールド',
+  stepShield1: '踏みシールド',
+  stepShield2: '踏みシールド',
+  digShield: '掘りシールド',
+  digShield1: '掘りシールド',
+  digShield2: '掘りシールド',
+  wing: '翼',
+  dash: 'ダッシュ',
+  steal: '強奪',
+  wolf: '狼少年',
+  radar: 'お宝探知',
+  drone: 'ドローン探知',
+  bisect: '二分探知',
+  metal: '罠探知',
+  stepKit: '踏み解除キット',
+  digKit: '掘り解除キット',
+  swap: 'カード全取っ替え',
+};
+
+function actLabelForCard(type) {
+  if (!type) return '';
+  if (ACT_LABELS[type]) return ACT_LABELS[type];
+  const def = (typeof CARD_DEFS !== 'undefined' && CARD_DEFS[type]) || null;
+  if (def && def.cat === 'trap') {
+    const tr = (typeof trigOf === 'function') ? trigOf(type) : (def.trig || 'step');
+    return tr === 'dig' ? '掘る罠' : '踏む罠';
+  }
+  return (def && def.name) || String(type);
+}
+
+function recordRecentAct(G, who, label, type) {
+  if (!G || !Array.isArray(G.players) || who == null) return;
+  const p = G.players[who];
+  if (!p || !label) return;
+  if (!Array.isArray(p.recentActs)) p.recentActs = [];
+  p.recentActs.push({ turn: G.turn || 0, label: String(label), type: type || '' });
+  if (p.recentActs.length > 16) p.recentActs.splice(0, p.recentActs.length - 16);
+}
+
+function digFinisherLabel(G, byDog, opt, sneakOn) {
+  if (byDog) return 'ワンワン';
+  if (opt && opt.byMole) return 'モグラ';
+  if (opt && opt.nine) return '9マス掘り';
+  if (sneakOn) return 'こっそり掘り';
+  if (G && (G.doubleDig || G._doubleDigging)) return '連続掘り';
+  return '通常掘り';
+}
+
+function extractSetupMoves(G, who, finisher) {
+  if (!G || !Array.isArray(G.players) || who == null || who < 0) return [];
+  const p = G.players[who];
+  if (!p || !Array.isArray(p.recentActs) || !p.recentActs.length) return [];
+  const turn = G.turn || 0;
+  const n = Math.max(2, G.n || G.players.length || 2);
+  // 勝利ターン＋その前の自分のターン（1〜2巡前まで）の主な行動を抽出
+  const winWindow = Math.max(n * 2, 4);
+  const filtered = p.recentActs.filter(a => a && a.label && (turn - (a.turn || 0)) <= winWindow);
+  if (!filtered.length) return [];
+  // 最後の行動が決まり手カードそのものと同一ターン・同一名なら除外
+  const list = filtered.slice();
+  if (finisher && list.length) {
+    const last = list[list.length - 1];
+    if ((last.turn || 0) === turn && last.label === finisher) list.pop();
+  }
+  const out = [];
+  for (const a of list) {
+    if (!a.label) continue;
+    if (out.length && out[out.length - 1] === a.label) continue;
+    out.push(a.label);
+  }
+  return out.slice(-3);
+}
+
+function buildMatchRecord(G, localIdx, endedAt) {
+  if (!G || G.phase !== 'over') return null;
+  const now = Number.isFinite(endedAt) ? endedAt : Date.now();
+  const started = Number.isFinite(G.startedAt) && G.startedAt > 0 ? G.startedAt : now;
+  const durationSec = Math.max(0, Math.round((now - started) / 1000));
+  const me = Number.isInteger(localIdx) && localIdx >= 0 && G.players && G.players[localIdx] ? localIdx : 0;
+  const winnerIdx = (Number.isInteger(G.winner) && G.winner >= 0 && G.players && G.players[G.winner]) ? G.winner : -1;
+  const draw = winnerIdx < 0;
+  const win = !draw && winnerIdx === me;
+  const finisher = G.winFinisher || (draw ? (G.turn > 800 ? 'ターン上限判定' : '引き分け') : (G.hideMode ? '最後の1人生存' : '通常掘り'));
+  const actorIdx = winnerIdx >= 0 ? winnerIdx : me;
+  const setupMoves = extractSetupMoves(G, actorIdx, finisher);
+  const winnerName = winnerIdx >= 0 ? ((G.players[winnerIdx] && G.players[winnerIdx].name) || '') : '引き分け';
+  return {
+    id: G.matchId || ('m_' + now + '_' + (G.turn || 0)),
+    playedAt: now,
+    win,
+    draw,
+    mode: G.hideMode ? 'hide' : 'normal',
+    size: (typeof clampBoardN === 'function') ? clampBoardN(G.boardN) : (G.boardN || 10),
+    players: (G.n || (G.players && G.players.length) || 2),
+    online: G.mode === 'online',
+    turns: Math.max(0, G.turn || 0),
+    durationSec,
+    finisher,
+    setupMoves,
+    winnerName,
+  };
+}
+
+function filterMatchStats(records, filter) {
+  const list = Array.isArray(records) ? records : [];
+  if (!filter || typeof filter !== 'object') return list.slice();
+  return list.filter(r => {
+    if (!r) return false;
+    if (filter.mode && filter.mode !== 'all' && r.mode !== filter.mode) return false;
+    if (filter.size && filter.size !== 'all' && Number(r.size) !== Number(filter.size)) return false;
+    if (filter.players && filter.players !== 'all' && Number(r.players) !== Number(filter.players)) return false;
+    return true;
+  });
+}
+
+function aggregateMatchStats(records) {
+  const list = Array.isArray(records) ? records : [];
+  let total = 0, wins = 0, draws = 0, losses = 0, turnSum = 0, durSum = 0;
+  const byMode = { normal: { total: 0, wins: 0 }, hide: { total: 0, wins: 0 } };
+  const bySize = { 6: { total: 0, wins: 0 }, 8: { total: 0, wins: 0 }, 10: { total: 0, wins: 0 } };
+  const byPlayers = { 2: { total: 0, wins: 0 }, 3: { total: 0, wins: 0 }, 4: { total: 0, wins: 0 } };
+  const finishers = {};
+  const setupMoves = {};
+  for (const r of list) {
+    if (!r) continue;
+    total++;
+    if (r.win) wins++;
+    else if (r.draw) draws++;
+    else losses++;
+    turnSum += Number(r.turns) || 0;
+    durSum += Number(r.durationSec) || 0;
+    const mk = r.mode === 'hide' ? 'hide' : 'normal';
+    byMode[mk].total++; if (r.win) byMode[mk].wins++;
+    const sk = (r.size === 6 || r.size === 8 || r.size === 10) ? r.size : 10;
+    bySize[sk].total++; if (r.win) bySize[sk].wins++;
+    const pk = (r.players === 2 || r.players === 3 || r.players === 4) ? r.players : 2;
+    byPlayers[pk].total++; if (r.win) byPlayers[pk].wins++;
+    const fin = r.finisher || '通常掘り';
+    finishers[fin] = (finishers[fin] || 0) + 1;
+    if (Array.isArray(r.setupMoves)) {
+      for (const mv of r.setupMoves) {
+        if (!mv) continue;
+        setupMoves[mv] = (setupMoves[mv] || 0) + 1;
+      }
+    }
+  }
+  const sortCounts = obj => Object.keys(obj)
+    .map(name => ({ name, count: obj[name] }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ja'));
+  return {
+    total,
+    wins,
+    losses,
+    draws,
+    winRate: total ? Math.round((wins / total) * 100) : 0,
+    avgTurns: total ? Math.round((turnSum / total) * 10) / 10 : 0,
+    avgDurationSec: total ? Math.round(durSum / total) : 0,
+    byMode,
+    bySize,
+    byPlayers,
+    finisherRanking: sortCounts(finishers),
+    setupMoveRanking: sortCounts(setupMoves),
+  };
+}
+
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, counterShieldLayers, stepShielded, digShielded, counterShielded, knownShielded, knownStepShielded, knownDigShielded, knownCounterShielded, consumeCounterShield, resolveCounterBounce, pickReflectDir, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, counterShieldLayers, stepShielded, digShielded, counterShielded, knownShielded, knownStepShielded, knownDigShielded, knownCounterShielded, consumeCounterShield, resolveCounterBounce, pickReflectDir, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER, actLabelForCard, recordRecentAct, digFinisherLabel, extractSetupMoves, buildMatchRecord, filterMatchStats, aggregateMatchStats };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -8948,7 +9228,7 @@ function showStart() {
   <div class="optrow"><div class="optlab">モード</div><div class="nbar" id="mbar"><button type="button" class="nbtn${playHideMode ? '' : ' on'}" onclick="setPlayHideMode(false)">通常（宝を探す）</button><button type="button" class="nbtn${playHideMode ? ' on' : ''}" onclick="setPlayHideMode(true)">お宝隠し</button></div></div>
   <div class="ovbtns">${typeof peekLocalSave === 'function' && peekLocalSave() ? `<button class="big" onclick="resumeLocalGame()">${esc(resumeSaveLabel(peekLocalSave()))}</button><button type="button" class="big alt" onclick="discardLocalSaveAndRefresh()">保存を破棄</button>` : ''}<button class="big" onclick="start('cpu')">🤖 コンピューターと対戦</button>
   <button class="big net" onclick="showOnline()">🌐 オンライン対戦</button>
-  <button type="button" class="rulesbtn" onclick="$('help').classList.remove('hidden')">📖 ルールを見る</button></div>`);
+  <div class="titleSubBtns"><button type="button" class="rulesbtn" onclick="$('help').classList.remove('hidden')">📖 ルールを見る</button><button type="button" class="rulesbtn statsbtn" onclick="showStatsModal()">📊 成績結果</button></div></div>`);
   $('overlay').classList.add('titleov');
   fitTitleBlurb();
   if (typeof scrollAvatarIntoView === 'function') scrollAvatarIntoView('avpick');
@@ -9042,6 +9322,7 @@ function hideOverlay() { const ov = $('overlay'); ov.classList.add('hidden'); ov
 function overButtons() {
   return `<div class="ovbtns"><button class="big" onclick="revealBoard=true;hideOverlay();render();">盤面を見る（罠も全部公開）</button>
       ${G.mode === 'online' ? (NET.role === 'host' ? '<button class="big net" onclick="netRematch()">🔁 同じ相手ともう一度</button>' : '<p class="small">部屋を作った人が「もう一度」を押すと次のゲームが始まります</p>') : ''}
+      <button type="button" class="big alt" onclick="showStatsModal()">📊 成績結果</button>
       <button class="big alt" onclick="showStart()">新しいゲーム</button></div>`;
 }
 function victoryFanfare() {
@@ -9060,6 +9341,7 @@ function hideTreasureSummary() {
 }
 function showGameOver() {
   if (!G || G.phase !== 'over') return;
+  if (typeof recordMatchIfNeeded === 'function') recordMatchIfNeeded(G);
   if (typeof clearPendingSelect === 'function') clearPendingSelect();
   if (typeof clearRoutePreview === 'function') clearRoutePreview(true);
   const ov = $('overlay'), box = $('ovbox');
@@ -9350,6 +9632,7 @@ function render() {
   if (ap) ap.classList.toggle('discardlock', discarding);
   if (typeof ensureDiscardInView === 'function') ensureDiscardInView();
   if (busy || (typeof winRevealPending === 'function' && winRevealPending())) return;
+  if (G.phase === 'over' && typeof recordMatchIfNeeded === 'function') recordMatchIfNeeded(G);
   if (G.phase === 'over' && !revealBoard) {
     const ov = $('overlay');
     const already = ov && !ov.classList.contains('hidden') && (ov.classList.contains('winov') || (G.winner < 0 && ($('ovbox').innerText || '').includes('引き分け')));
@@ -11246,6 +11529,230 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closePlayerPop(); });
 });
 
+/* ---- src/ui/11-stats.js ---- */
+/* ui: match stats & history modal (localStorage horibato_stats_v1) */
+const HORIBATO_STATS_KEY = 'horibato_stats_v1';
+const HORIBATO_STATS_MAX = 500;
+const _recordedMatchIds = new Set();
+let statsFilter = { mode: 'all', size: 'all', players: 'all' };
+let statsShowAll = false;
+let statsResetAsk = false;
+
+function loadMatchStats() {
+  try {
+    const raw = localStorage.getItem(HORIBATO_STATS_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(r => r && typeof r === 'object' && r.id)
+      .sort((a, b) => (Number(b.playedAt) || 0) - (Number(a.playedAt) || 0));
+  } catch (e) { return []; }
+}
+
+function saveMatchStats(list) {
+  try {
+    const trimmed = (Array.isArray(list) ? list : []).slice(0, HORIBATO_STATS_MAX);
+    localStorage.setItem(HORIBATO_STATS_KEY, JSON.stringify(trimmed));
+    return true;
+  } catch (e) { return false; }
+}
+
+function recordMatchIfNeeded(game) {
+  const g = game || (typeof G !== 'undefined' ? G : null);
+  if (!g || g.phase !== 'over' || g.mode === 'sim') return null;
+  if (typeof buildMatchRecord !== 'function') return null;
+  const id = g.matchId || '';
+  if (id && _recordedMatchIds.has(id)) return null;
+  const localIdx = (g.mode === 'online' && typeof NET !== 'undefined' && NET && Number.isInteger(NET.me) && NET.me >= 0) ? NET.me : 0;
+  const rec = buildMatchRecord(g, localIdx, Date.now());
+  if (!rec) return null;
+  const list = loadMatchStats();
+  if (list.some(r => r && r.id === rec.id)) {
+    _recordedMatchIds.add(rec.id);
+    return null;
+  }
+  _recordedMatchIds.add(rec.id);
+  list.unshift(rec);
+  saveMatchStats(list);
+  return rec;
+}
+
+function fmtStatsDuration(sec) {
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) return h + '時間' + m + '分' + r + '秒';
+  if (m > 0) return m + '分' + r + '秒';
+  return r + '秒';
+}
+
+function fmtStatsDate(ts) {
+  const d = new Date(Number(ts) || Date.now());
+  if (isNaN(d.getTime())) return '----/--/-- --:--';
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+function statsRateStr(w, t) {
+  if (!t) return '0戦';
+  return t + '戦 ' + w + '勝（' + Math.round((w / t) * 100) + '%）';
+}
+
+function showStatsModal() {
+  statsResetAsk = false;
+  renderStatsModal();
+  const el = $('statsView');
+  if (el) { el.classList.remove('hidden'); el.scrollTop = 0; }
+}
+
+function hideStatsModal() {
+  statsResetAsk = false;
+  const el = $('statsView');
+  if (el) el.classList.add('hidden');
+}
+
+function setStatsFilter(key, val) {
+  if (key === 'mode') statsFilter.mode = (val === 'normal' || val === 'hide') ? val : 'all';
+  else if (key === 'size') statsFilter.size = (val === '6' || val === '8' || val === '10' || val === 6 || val === 8 || val === 10) ? String(val) : 'all';
+  else if (key === 'players') statsFilter.players = (val === '2' || val === '3' || val === '4' || val === 2 || val === 3 || val === 4) ? String(val) : 'all';
+  statsShowAll = false;
+  renderStatsModal();
+}
+
+function resetStatsFilters() {
+  statsFilter = { mode: 'all', size: 'all', players: 'all' };
+  statsShowAll = false;
+  renderStatsModal();
+}
+
+function toggleStatsShowAll() {
+  statsShowAll = !statsShowAll;
+  renderStatsModal();
+}
+
+function askResetMatchStats() {
+  statsResetAsk = true;
+  renderStatsModal();
+}
+
+function cancelResetMatchStats() {
+  statsResetAsk = false;
+  renderStatsModal();
+}
+
+function confirmResetMatchStats() {
+  try { localStorage.removeItem(HORIBATO_STATS_KEY); } catch (e) {}
+  _recordedMatchIds.clear();
+  statsResetAsk = false;
+  statsShowAll = false;
+  renderStatsModal();
+  if (typeof toast === 'function') toast('成績履歴をリセットしました');
+}
+
+function renderStatsModal() {
+  const body = $('statsBody');
+  if (!body) return;
+  const all = loadMatchStats();
+  const filtered = (typeof filterMatchStats === 'function') ? filterMatchStats(all, statsFilter) : all;
+  const agg = (typeof aggregateMatchStats === 'function') ? aggregateMatchStats(filtered) : {
+    total: 0, wins: 0, losses: 0, draws: 0, winRate: 0, avgTurns: 0, avgDurationSec: 0,
+    byMode: { normal: { total: 0, wins: 0 }, hide: { total: 0, wins: 0 } },
+    bySize: { 6: { total: 0, wins: 0 }, 8: { total: 0, wins: 0 }, 10: { total: 0, wins: 0 } },
+    byPlayers: { 2: { total: 0, wins: 0 }, 3: { total: 0, wins: 0 }, 4: { total: 0, wins: 0 } },
+    finisherRanking: [], setupMoveRanking: [],
+  };
+  const allAgg = (typeof aggregateMatchStats === 'function') ? aggregateMatchStats(all) : agg;
+  const isFiltered = statsFilter.mode !== 'all' || statsFilter.size !== 'all' || statsFilter.players !== 'all';
+
+  const pill = (key, val, label) => {
+    const on = String(statsFilter[key]) === String(val);
+    return '<button type="button" class="st-pill' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="setStatsFilter(\'' + key + '\',\'' + val + '\')">' + esc(label) + '</button>';
+  };
+
+  const summaryHtml = '<div class="st-summary">'
+    + '<div class="st-sum-main">'
+    + '<div class="st-big-num">' + agg.total + '<span>戦</span> ' + agg.wins + '<span>勝</span> ' + agg.losses + '<span>敗</span>' + (agg.draws ? ' ' + agg.draws + '<span>分</span>' : '') + '</div>'
+    + '<div class="st-winrate">勝率 <b>' + agg.winRate + '%</b>' + (isFiltered ? ' <span class="st-subtag">絞り込み中</span>' : '') + '</div>'
+    + '</div>'
+    + '<div class="st-sum-sub">'
+    + '<div class="st-kpi"><span class="st-klab">平均ターン</span><b>' + (agg.total ? agg.avgTurns + 'T' : '-') + '</b></div>'
+    + '<div class="st-kpi"><span class="st-klab">平均プレイ時間</span><b>' + (agg.total ? fmtStatsDuration(agg.avgDurationSec) : '-') + '</b></div>'
+    + '</div>'
+    + '</div>';
+
+  const filterHtml = '<div class="st-filters">'
+    + '<div class="st-frow"><span class="st-flab">モード</span><div class="st-pills">'
+    + pill('mode', 'all', 'すべて') + pill('mode', 'normal', '宝探し') + pill('mode', 'hide', 'お宝隠し')
+    + '</div></div>'
+    + '<div class="st-frow"><span class="st-flab">マス</span><div class="st-pills">'
+    + pill('size', 'all', 'すべて') + pill('size', '6', '6×6') + pill('size', '8', '8×8') + pill('size', '10', '10×10')
+    + '</div></div>'
+    + '<div class="st-frow"><span class="st-flab">人数</span><div class="st-pills">'
+    + pill('players', 'all', 'すべて') + pill('players', '2', '2人') + pill('players', '3', '3人') + pill('players', '4', '4人')
+    + '</div></div>'
+    + (isFiltered ? '<div class="st-fclear"><button type="button" class="st-mini" onclick="resetStatsFilters()">絞り込みを解除</button></div>' : '')
+    + '</div>';
+
+  const breakdownHtml = '<div class="st-sec"><h4>条件別内訳（全体）</h4><div class="st-bgrid">'
+    + '<div class="st-bcard"><div class="st-btit">モード別</div>'
+    + '<div class="st-brow"><span>宝探し</span><b>' + statsRateStr(allAgg.byMode.normal.wins, allAgg.byMode.normal.total) + '</b></div>'
+    + '<div class="st-brow"><span>お宝隠し</span><b>' + statsRateStr(allAgg.byMode.hide.wins, allAgg.byMode.hide.total) + '</b></div>'
+    + '</div>'
+    + '<div class="st-bcard"><div class="st-btit">マス別</div>'
+    + '<div class="st-brow"><span>6×6</span><b>' + statsRateStr(allAgg.bySize[6].wins, allAgg.bySize[6].total) + '</b></div>'
+    + '<div class="st-brow"><span>8×8</span><b>' + statsRateStr(allAgg.bySize[8].wins, allAgg.bySize[8].total) + '</b></div>'
+    + '<div class="st-brow"><span>10×10</span><b>' + statsRateStr(allAgg.bySize[10].wins, allAgg.bySize[10].total) + '</b></div>'
+    + '</div>'
+    + '<div class="st-bcard"><div class="st-btit">人数別</div>'
+    + '<div class="st-brow"><span>2人</span><b>' + statsRateStr(allAgg.byPlayers[2].wins, allAgg.byPlayers[2].total) + '</b></div>'
+    + '<div class="st-brow"><span>3人</span><b>' + statsRateStr(allAgg.byPlayers[3].wins, allAgg.byPlayers[3].total) + '</b></div>'
+    + '<div class="st-brow"><span>4人</span><b>' + statsRateStr(allAgg.byPlayers[4].wins, allAgg.byPlayers[4].total) + '</b></div>'
+    + '</div>'
+    + '</div></div>';
+
+  const rankList = (arr, emptyMsg) => {
+    if (!arr || !arr.length) return '<p class="st-empty">' + esc(emptyMsg) + '</p>';
+    return '<ul class="st-rank">' + arr.slice(0, 6).map((x, idx) =>
+      '<li><span class="st-rnm"><span class="st-rno">' + (idx + 1) + '</span>' + esc(x.name) + '</span><b>' + x.count + '回</b></li>'
+    ).join('') + '</ul>';
+  };
+
+  const rankHtml = '<div class="st-sec"><h4>決まり手・繋がった技' + (isFiltered ? '（絞り込み）' : '') + '</h4><div class="st-rgrid">'
+    + '<div class="st-bcard"><div class="st-btit">決まり手</div>' + rankList(agg.finisherRanking, '記録なし') + '</div>'
+    + '<div class="st-bcard"><div class="st-btit">決まり手に繋がった技</div>' + rankList(agg.setupMoveRanking, '記録なし') + '</div>'
+    + '</div></div>';
+
+  const shown = statsShowAll ? filtered : filtered.slice(0, 50);
+  const histHtml = '<div class="st-sec"><h4>試合履歴（' + filtered.length + '件）</h4>'
+    + (!filtered.length
+      ? '<p class="st-empty">' + (all.length ? '条件に一致する試合がありません。' : 'まだ試合の記録がありません。1試合終わると自動で記録されます。') + '</p>'
+      : '<div class="st-list">' + shown.map(r => {
+          const badge = r.win ? '<span class="st-badge win">🏆 勝ち</span>' : (r.draw ? '<span class="st-badge draw">引き分け</span>' : '<span class="st-badge lose">負け</span>');
+          const modeLabel = r.mode === 'hide' ? 'お宝隠し' : '宝探し';
+          const metaTop = modeLabel + '・' + r.size + '×' + r.size + '・' + r.players + '人' + (r.online ? '・🌐オンライン' : '');
+          const setupTxt = (Array.isArray(r.setupMoves) && r.setupMoves.length) ? r.setupMoves.join(' → ') : 'なし';
+          const finTxt = r.finisher || '通常掘り';
+          const whoTxt = (!r.win && !r.draw && r.winnerName) ? ' <span class="st-winner">（勝者：' + esc(r.winnerName) + '）</span>' : '';
+          return '<div class="st-card ' + (r.win ? 'win' : (r.draw ? 'draw' : 'lose')) + '">'
+            + '<div class="st-ctop">' + badge + '<span class="st-cmeta">' + esc(metaTop) + whoTxt + '</span></div>'
+            + '<div class="st-cmove"><span class="st-mlab">直前：</span>' + esc(setupTxt) + ' <span class="st-arrow">→</span> <span class="st-mlab">決まり手：</span><b>' + esc(finTxt) + '</b></div>'
+            + '<div class="st-cbot">' + esc(fmtStatsDate(r.playedAt)) + ' ・ ' + (r.turns || 0) + 'T ・ ' + esc(fmtStatsDuration(r.durationSec)) + '</div>'
+            + '</div>';
+        }).join('') + '</div>'
+        + (filtered.length > 50 ? '<div class="st-more"><button type="button" class="st-mini" onclick="toggleStatsShowAll()">' + (statsShowAll ? '最新50件に戻す' : 'すべて表示（全' + filtered.length + '件）') + '</button></div>' : '')
+    )
+    + '</div>';
+
+  const resetHtml = all.length ? ('<div class="st-reset">'
+    + (statsResetAsk
+      ? '<p class="st-reset-msg">成績履歴（全' + all.length + '件）をすべて消去しますか？</p><div class="st-reset-btns"><button type="button" class="st-danger" onclick="confirmResetMatchStats()">消去する</button><button type="button" class="st-mini" onclick="cancelResetMatchStats()">キャンセル</button></div>'
+      : '<button type="button" class="st-danger-out" onclick="askResetMatchStats()">🗑️ 成績をリセット</button>')
+    + '</div>') : '';
+
+  body.innerHTML = summaryHtml + filterHtml + breakdownHtml + rankHtml + histHtml + resetHtml;
+}
+
 // ===== オンライン対戦（PeerJS / WebRTC、ホストが正、ゲストには見てよい情報だけ送る） =====
 const NET = { role: null, me: 0, peer: null, conn: null, seats: [], n: 2, started: false, code: '', token: '', fxSent: 0, lastSeen: 0, status: '', pend: {}, seq: 0, timer: null, retry: null, closing: false, retries: 0, needPump: false };
 const PEER_PREFIX = 'takarabluff-v1-';
@@ -11637,7 +12144,7 @@ function tryEng(name, args) {
 function viewFor(i) {
   const over = G.phase === 'over';
   const S = {};
-  const hide = new Set(['rng', 'ai', 'events', 'fx', 'deck', 'discard', 'discardHist', 'heldHidden', 'removed', 'groups', 'traps', 'players', 'log', 'nextGid', 'nextId', 'metalKnow', 'droneKnow', 'secretFinder', 'sneakDigsWho', 'publicDigs', 'lastHidden', 'lastHiddenBy', 'hiddenAt', 'hideSneak', 'sneakCellDigs', 'digs']);
+  const hide = new Set(['rng', 'ai', 'events', 'fx', 'deck', 'discard', 'discardHist', 'heldHidden', 'removed', 'groups', 'traps', 'players', 'log', 'nextGid', 'nextId', 'metalKnow', 'droneKnow', 'secretFinder', 'sneakDigsWho', 'publicDigs', 'lastHidden', 'lastHiddenBy', 'hiddenAt', 'hideSneak', 'sneakCellDigs', 'digs', 'hideLastDigger', 'hideLastDigMethod']);
   for (const k in G) if (!hide.has(k)) S[k] = G[k];
   const hid = (arr, base) => arr.map((c, n) => ({ id: base - n, type: 'hidden' }));
   S.players = G.players.map((p, j) => {
@@ -11663,6 +12170,7 @@ function viewFor(i) {
     delete o.announcedDigs;
     delete o.sneakDigsWho;
     if (j !== i && !over) delete o.wolfArmed; // T-123
+    if (!over) delete o.recentActs;
     o.curses = Array.isArray(p.curses) ? p.curses.map(cu => (over || cu.from === i) ? { cardId: cu.cardId, from: cu.from } : { from: cu.from }) : [];
     return o;
   });
