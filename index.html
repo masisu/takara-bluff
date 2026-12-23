@@ -1894,7 +1894,8 @@ function cardKeepScore(G, i, type) { useGame(G);
     case 'mole': return revealed ? 100 : 42;
     case 'beigoma': return revealed && (me.pos === cpuWolfView(G, i).k || nearT) ? 80 : 52;
     case 'sneak': {
-      if (revealed) return 14;
+      // T-136: こっそり掘りは公開1/3→2/3に使う札。1/3のうちは持ち続け、2/3以降は役目を終える
+      if (revealed) return digs === 1 ? 82 : 16;
       const cl = (G.ai[i] && G.ai[i].cand) ? G.ai[i].cand.filter(Boolean).length : 99;
       return cl <= 5 ? 70 : 54;
     }
@@ -3468,7 +3469,7 @@ function stealPick(G, cardId) { useGame(G);
 function cpuStealScore(G, i, type) { useGame(G);
   const revealed = knownRevealed(G, i), digs = knownTreasureDigs(G, i);
   let s = cardKeepScore(G, i, type);
-  const win = { double: revealed ? 100 : 60, dog: revealed ? 100 : 62, mole: revealed ? 100 : 62, sneak: revealed ? 40 : 72, nine: 56, beigoma: 54, stepShield: 52, digShield: 52, typhoon: 58, tackle: 50, blow10: 55, blow5: 52, wing: 54 };
+  const win = { double: revealed ? 100 : 60, dog: revealed ? 100 : 62, mole: revealed ? 100 : 62, sneak: revealed ? (digs === 1 ? 82 : 20) : 65, nine: 56, beigoma: 54, stepShield: 52, digShield: 52, typhoon: 58, tackle: 50, blow10: 55, blow5: 52, wing: 54 };
   if (win[type] != null) s = Math.max(s, win[type]);
   if (revealed && digs >= 1 && (type === 'double' || type === 'dog' || type === 'mole')) s += 12;
   if (type === 'steal') s = 40;
@@ -5053,8 +5054,10 @@ async function cpuTurn(G, i, wait) {
   const tgt0 = revealed ? cpuWolfView(G, i).k : -1;
   let reserveCard = (guardOn && revealed && !G.stunned && (
     (tDigs >= 2 && man(me.pos, tgt0) > 0 && (has('dog') || has('mole') || (man(me.pos, tgt0) > G.moves && (has('dash') || has('wing'))))) ||
-    (tDigs === 1 && has('double') && man(me.pos, tgt0) <= G.moves)
+    (tDigs === 1 && has('double') && man(me.pos, tgt0) <= G.moves) ||
+    (tDigs === 1 && has('sneak') && !has('double') && man(me.pos, tgt0) <= G.moves) // T-136: こっそり掘りは公開1/3→2/3のために取っておく
   )) ? 1 : 0;
+  const sneakReserve = guardOn && revealed && tDigs === 1 && !!has('sneak') && !has('double') && man(me.pos, tgt0) <= G.moves;
   // 2/3の宝を今の番で取れる位置・カードがある（取れるなら他のことより優先）
   const finishPlan = guardOn && revealed && tDigs >= 2 && !G.stunned && (
     man(me.pos, tgt0) <= G.moves + ((has('dash') || has('wing')) ? DASH_BONUS : 0) || has('dog') || has('mole'));
@@ -5293,7 +5296,7 @@ async function cpuTurn(G, i, wait) {
     if (G.forceEnd && G.phase !== 'over') finishAction(G);
   };
   const startPos = me.pos, startDigs = visibleDigs(G, me.pos, i); let dugNow = false;
-  reserveCard = 0; // 取っておいた枠は、ここから先（ダッシュ・翼・連続掘り）で使ってよい
+  if (!sneakReserve) reserveCard = 0; // 取っておいた枠は、ここから先（ダッシュ・翼・連続掘り）で使ってよい（こっそり掘りの枠は残す）
   let target = chooseTarget();
   if (left() >= 1 && around(me.pos).includes(target) && danger(target) + ddanger(target) > 0.3) { const typ = kitTypeFor(danger(target), ddanger(target)); if (typ) { await kitHere(typ); if (!alive()) return; } }
   // 体当たり：宝の上や近くにいる相手へ、残りの移動で踏み込めるなら使う（ダッシュとは併用不可）
@@ -5457,14 +5460,19 @@ async function cpuTurn(G, i, wait) {
     }
   }
   if (!alive()) return;
-  if (wantNine && left() >= 1 && G.phase === 'main' && !G.stunned) { use('nine'); dugNow = true; await wait(); }
+  // T-136: 公開1/3の宝の上でこっそり掘り → 相手には1/3のまま見せて2/3へ進める（2/3を公開で掘るのをためらう場面でも使う）
+  const sneakTo2 = revealed && tDigs === 1 && me.pos === cpuWolfView(G, i).k && !!has('sneak') && rawLeft() >= 1 && !doubleWins &&
+    G.digsLeft > 0 && G.phase === 'main' && canDigAt(G, me.pos);
+  if (sneakTo2 && !(wantDouble && willDig && left() >= 1)) {
+    if (sneakReserve) reserveCard = 0;
+    const r = use('sneak'); dugNow = !!(r && r.ok); await wait();
+  }
+  else if (wantNine && left() >= 1 && G.phase === 'main' && !G.stunned) { use('nine'); dugNow = true; await wait(); }
   else if (willDig && G.digsLeft > 0 && (G.phase === 'main' || G.phase === 'afterDig')) {
     if (wantDouble && left() >= 1 && G.phase === 'main') { use('double'); dugNow = true; await wait(); }
     else if (alive() && canDigAt(G, me.pos)) {
-      if (has('sneak') && left() >= 1 && !revealed && G.phase === 'main' && ai.cand[me.pos] && candList().length <= 5) {
-        // こっそり掘りは使うと今いるマスを掘る。2/3にする掘りは willDig の判定で既に見送っている
-        use('sneak'); dugNow = true; await wait();
-      } else if (alive() && canDigAt(G, me.pos) && G.digsLeft > 0) { dugNow = true; dig(G, me.pos); await wait(); }
+      // T-136: こっそり掘りは未公開の0/3→1/3には使わない（公開1/3→2/3のために取っておく）
+      if (alive() && canDigAt(G, me.pos) && G.digsLeft > 0) { dugNow = true; dig(G, me.pos); await wait(); }
     }
   }
   ai.noDig = dugNow ? 0 : (ai.noDig || 0) + 1;
