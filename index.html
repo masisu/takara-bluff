@@ -3121,7 +3121,7 @@ function placeTrap(G, cardId, cells) { useGame(G);
     if (cr) { finishAction(G); return cr; }
   }
   addTrapGroup(G, cells, card, G.cur); G.placedTrap = true; G.turnPlaced++;
-  if (typeof recordRecentAct === 'function') recordRecentAct(G, G.cur, isDigTrap(card) ? '掘る罠' : '踏む罠', card.type);
+  // T-146: 罠を仕掛けただけでは「決まり手に繋がった技」に記録しない（相手が実際に引っかかったときに記録する）
   fx(G, 'place', { who: G.cur, cells, k: cells[0], type: card.type }, G.cur);
   hiddenUse(G, G.cur);
   const stacked = need === 2 && cells[0] === cells[1];
@@ -4275,6 +4275,7 @@ function playDog(G, ctx) {
         if (rest.length) G.traps[stop] = rest; else delete G.traps[stop];
         refreshMetalKnow(G, [stop]);
         for (const x of steps) consumeCopy(G, x, { who: me, reason: 'trigger' });
+        if (typeof recordTrapHit === 'function') for (const x of steps) recordTrapHit(G, x, me); // T-146
         discardPush(G, card, { who: me, reason: 'play' });
         pubEvent(G, { type: 'clearStep', k: stop });
         fx(G, 'dogPathFail', { who: me, k: stop, type: stopType, path: route.slice(), target, step: true }); // T-119: 👣踏む罠
@@ -4288,6 +4289,7 @@ function playDog(G, ctx) {
         if (rest.length) G.traps[target] = rest; else delete G.traps[target];
         refreshMetalKnow(G, [target]);
         for (const x of digs) consumeCopy(G, x, { who: me, reason: 'trigger' });
+        if (typeof recordTrapHit === 'function') for (const x of digs) recordTrapHit(G, x, me); // T-146
         discardPush(G, card, { who: me, reason: 'play' });
         pubEvent(G, { type: 'clear', k: target }); fx(G, 'dogScared', { who: me, k: target, path: route.slice(), type: effectType(digs[0].card.type) }); // T-119
         log(G, `🐶 ${p.name}のワンちゃんが${cellName(target)}を掘ろうとしたら⛏️掘る罠が！罠は消え、掘りは無効になり、カードは捨て札へ`);
@@ -4321,6 +4323,7 @@ function playMole(G, ctx) {
         if (rest.length) G.traps[stop] = rest; else delete G.traps[stop];
         refreshMetalKnow(G, [stop]);
         for (const x of digs) consumeCopy(G, x, { who: me, reason: 'trigger' });
+        if (typeof recordTrapHit === 'function') for (const x of digs) recordTrapHit(G, x, me); // T-146
         discardPush(G, card, { who: me, reason: 'play' });
         pubEvent(G, { type: 'clearDig', k: stop });
         fx(G, 'molePathFail', { who: me, k: stop, type: stopType, path: route.slice(), target });
@@ -4334,6 +4337,7 @@ function playMole(G, ctx) {
         if (rest.length) G.traps[target] = rest; else delete G.traps[target];
         refreshMetalKnow(G, [target]);
         for (const x of digs) consumeCopy(G, x, { who: me, reason: 'trigger' });
+        if (typeof recordTrapHit === 'function') for (const x of digs) recordTrapHit(G, x, me); // T-146
         discardPush(G, card, { who: me, reason: 'play' });
         pubEvent(G, { type: 'clearDig', k: target }); fx(G, 'moleScared', { who: me, k: target, path: route.slice(), type: effectType(digs[0].card.type) }); // T-119: 演出で罠の名前を出す（ログにも公開される罠）
         log(G, `⛏️ ${p.name}のモグラが${cellName(target)}を掘ろうとしたら⛏️掘る罠が！罠は消え、掘りは無効になり、カードは捨て札へ`);
@@ -4637,6 +4641,7 @@ function triggerTraps(G, k, victim, depth = 0, mode = 'step', info) { useGame(G)
     let target = victim;
     if (blockShield(G, target, mode)) continue;
     const applied = applyTrap(G, typ, target, depth);
+    if (applied && target === victim && typeof recordTrapHit === 'function') recordTrapHit(G, tr, victim); // T-146
     if (target === victim && applied) stop = true;
   }
   return stop;
@@ -6371,13 +6376,26 @@ function actLabelForCard(type) {
   return (def && def.name) || String(type);
 }
 
-function recordRecentAct(G, who, label, type) {
+function recordRecentAct(G, who, label, type, flags) {
   if (!G || !Array.isArray(G.players) || who == null) return;
   const p = G.players[who];
   if (!p || !label) return;
   if (!Array.isArray(p.recentActs)) p.recentActs = [];
-  p.recentActs.push({ turn: G.turn || 0, label: String(label), type: type || '' });
+  const rec = { turn: G.turn || 0, label: String(label), type: type || '' };
+  if (flags && flags.trapHit) rec.trapHit = true;
+  p.recentActs.push(rec);
   if (p.recentActs.length > 16) p.recentActs.splice(0, p.recentActs.length - 16);
+}
+
+// T-146: 罠は仕掛けただけでは「決まり手に繋がった技」にしない。相手（相手のワンワン・モグラ含む）が
+// 実際に引っかかり、罠が効いたときだけ、罠を仕掛けた人の行動として記録する（自分の罠・シールドで無効・解除キットは対象外）
+function recordTrapHit(G, tr, victim) {
+  if (!G || !tr || tr.owner == null || victim == null) return;
+  if (tr.owner === victim) return;
+  if (!Array.isArray(G.players) || !G.players[tr.owner]) return;
+  const card = tr.card || {};
+  const dig = (typeof trigOf === 'function') ? trigOf(card.type) === 'dig' : ((typeof isDigTrap === 'function') && isDigTrap(card));
+  recordRecentAct(G, tr.owner, dig ? '掘る罠' : '踏む罠', card.type || '', { trapHit: true });
 }
 
 function digFinisherLabel(G, byDog, opt, sneakOn) {
@@ -6408,6 +6426,8 @@ function extractSetupMoves(G, who, finisher) {
   const out = [];
   for (const a of list) {
     if (!a.label) continue;
+    // T-146: 罠は相手が実際に引っかかった記録（trapHit）だけを数える（仕掛けただけの記録・旧セーブの記録は除外）
+    if ((a.label === '踏む罠' || a.label === '掘る罠') && !a.trapHit) continue;
     if (out.length && out[out.length - 1] === a.label) continue;
     out.push(a.label);
   }
