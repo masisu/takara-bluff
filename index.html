@@ -1034,6 +1034,15 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .st-mlab{color:var(--muted);font-size:11px}
 .st-arrow{color:#60a5fa;font-weight:800;margin:0 2px}
 .st-cbot{font-size:11px;color:var(--muted)}
+.st-kpi-total{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;background:#f6c3431a;border:1px solid #f6c34344}
+.st-kpi-total b{color:#fde68a;font-size:16px}
+.st-kpi b{white-space:normal;word-break:keep-all}
+.st-cmove{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.st-cmove .st-mlab{flex:0 0 auto;min-width:9.5em;font-weight:700}
+.st-cfin b{color:#fde68a;white-space:normal}
+.st-csetup span:last-child{color:#cbd5e1}
+.st-fin-sec .st-rno{background:#f6c34333}
+.st-setup-sec .st-rno{background:#60a5fa33}
 .st-more{text-align:center;margin-top:8px}
 .st-reset{margin-top:14px;padding-top:10px;border-top:1px solid #ffffff16;text-align:center}
 .st-reset-msg{font-size:13px;color:#fca5a5;margin:0 0 8px}
@@ -1468,6 +1477,8 @@ function restoreGame(data) {
   for (const p of (G.players || [])) { if (p && !Array.isArray(p.curses)) p.curses = []; if (p && !Array.isArray(p.recentActs)) p.recentActs = []; }
   if (!G.startedAt) G.startedAt = Date.now();
   if (!G.matchId) G.matchId = 'm_' + Date.now() + '_' + Math.floor(Math.random() * 1e9);
+  if (!(typeof G.playTimeMs === 'number' && Number.isFinite(G.playTimeMs) && G.playTimeMs >= 0)) { G.playTimeMs = 0; G.playTimeTracked = false; }
+  else G.playTimeMs = Math.round(G.playTimeMs);
   G.rng = mulberry32(data.rngState | 0);
   G.fx = [];
   if (!Array.isArray(G.log)) G.log = [];
@@ -1837,7 +1848,7 @@ function newGame(opts = {}) {
     metalKnow: Array.from({ length: n }, () => ({})),
     droneKnow: Array.from({ length: n }, () => ({})),
     tackleOn: false, tackleWait: false, tackleQueue: [], tackleCell: null, stealWait: null,
-    startedAt: Date.now(), matchId: 'm_' + Date.now() + '_' + Math.floor(Math.random() * 1e9), winFinisher: null, hideLastDigger: -1, hideLastDigMethod: null,
+    startedAt: Date.now(), playTimeMs: 0, playTimeTracked: false, matchId: 'm_' + Date.now() + '_' + Math.floor(Math.random() * 1e9), winFinisher: null, hideLastDigger: -1, hideLastDigMethod: null,
   };
   for (const t in DECK_COUNTS) for (let i = 0; i < DECK_COUNTS[t]; i++) G.deck.push({ id: G.nextId++, type: t });
   shuffle(G.deck, rng);
@@ -6121,7 +6132,11 @@ function buildMatchRecord(G, localIdx, endedAt) {
   if (!G || G.phase !== 'over') return null;
   const now = Number.isFinite(endedAt) ? endedAt : Date.now();
   const started = Number.isFinite(G.startedAt) && G.startedAt > 0 ? G.startedAt : now;
-  const durationSec = Math.max(0, Math.round((now - started) / 1000));
+  // T-145: 実対戦時間（画面が見えている状態で対戦中だった時間）が計測されていればそれを使う。
+  // 計測されていない場合（旧バージョンの試合など）だけ従来の経過時間にフォールバック。
+  const tracked = !!G.playTimeTracked && typeof G.playTimeMs === 'number' && Number.isFinite(G.playTimeMs) && G.playTimeMs >= 0;
+  const durationMs = tracked ? Math.round(G.playTimeMs) : Math.max(0, Math.round(now - started));
+  const durationSec = Math.round(durationMs / 1000);
   const me = Number.isInteger(localIdx) && localIdx >= 0 && G.players && G.players[localIdx] ? localIdx : 0;
   const winnerIdx = (Number.isInteger(G.winner) && G.winner >= 0 && G.players && G.players[G.winner]) ? G.winner : -1;
   const draw = winnerIdx < 0;
@@ -6141,10 +6156,18 @@ function buildMatchRecord(G, localIdx, endedAt) {
     online: G.mode === 'online',
     turns: Math.max(0, G.turn || 0),
     durationSec,
+    durationMs,
     finisher,
     setupMoves,
     winnerName,
   };
+}
+
+// 記録1件のプレイ時間（ミリ秒）。新形式 durationMs を優先し、旧記録は durationSec から換算
+function matchDurationMs(r) {
+  if (!r) return 0;
+  if (typeof r.durationMs === 'number' && Number.isFinite(r.durationMs) && r.durationMs >= 0) return Math.round(r.durationMs);
+  return Math.max(0, Math.round((Number(r.durationSec) || 0) * 1000));
 }
 
 function filterMatchStats(records, filter) {
@@ -6174,7 +6197,7 @@ function aggregateMatchStats(records) {
     else if (r.draw) draws++;
     else losses++;
     turnSum += Number(r.turns) || 0;
-    durSum += Number(r.durationSec) || 0;
+    durSum += matchDurationMs(r);
     const mk = r.mode === 'hide' ? 'hide' : 'normal';
     byMode[mk].total++; if (r.win) byMode[mk].wins++;
     const sk = (r.size === 6 || r.size === 8 || r.size === 10) ? r.size : 10;
@@ -6200,7 +6223,8 @@ function aggregateMatchStats(records) {
     draws,
     winRate: total ? Math.round((wins / total) * 100) : 0,
     avgTurns: total ? Math.round((turnSum / total) * 10) / 10 : 0,
-    avgDurationSec: total ? Math.round(durSum / total) : 0,
+    totalDurationMs: durSum,
+    avgDurationSec: total ? Math.round(durSum / total / 1000) : 0,
     byMode,
     bySize,
     byPlayers,
@@ -6212,7 +6236,7 @@ function aggregateMatchStats(records) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, counterShieldLayers, stepShielded, digShielded, counterShielded, knownShielded, knownStepShielded, knownDigShielded, knownCounterShielded, consumeCounterShield, resolveCounterBounce, pickReflectDir, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER, actLabelForCard, recordRecentAct, digFinisherLabel, extractSetupMoves, buildMatchRecord, filterMatchStats, aggregateMatchStats };
+  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, counterShieldLayers, stepShielded, digShielded, counterShielded, knownShielded, knownStepShielded, knownDigShielded, knownCounterShielded, consumeCounterShield, resolveCounterBounce, pickReflectDir, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER, actLabelForCard, recordRecentAct, digFinisherLabel, extractSetupMoves, buildMatchRecord, filterMatchStats, aggregateMatchStats, matchDurationMs };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -11264,6 +11288,7 @@ function saveLocalGame() {
     return false;
   }
   if (typeof serializeGame !== 'function') return false;
+  if (typeof syncPlayClock === 'function') { try { syncPlayClock(); } catch (e) {} } // T-145: 保存前に実対戦時間を確定
   const data = serializeGame(G);
   if (!data) return false;
   data.savedAt = Date.now();
@@ -11332,6 +11357,7 @@ function leaveToTitle() {
   tdLeaveOpen = false;
   hideLeaveGuard();
   tdLeaving = true;
+  if (typeof flushPlayClock === 'function') { try { flushPlayClock(); } catch (e) {} } // T-145
   if (localPlayActive()) saveLocalGame();
   if (typeof netClose === 'function') netClose();
   G = null;
@@ -11534,6 +11560,126 @@ document.addEventListener('DOMContentLoaded', () => {
 const HORIBATO_STATS_KEY = 'horibato_stats_v1';
 const HORIBATO_STATS_MAX = 500;
 const _recordedMatchIds = new Set();
+
+/* ---- T-145: 実対戦時間タイマー ----
+   画面が見えている状態で対戦中（G があり phase が over でない）の時間だけを G.playTimeMs に積算する。
+   タイトル・結果画面・非表示（バックグラウンド／画面オフ）の時間は数えない。 */
+const PLAY_CLOCK_MAX_STEP_MS = 10000; // これ以上の一度の空白はスリープ等の時計飛びとみなして加算しない
+const PLAY_CLOCK_TICK_MS = 1000;
+const PLAY_CLOCK_STORE_KEY = 'horibato_playtime_v1'; // オンライン戦（途中セーブなし）用の matchId 別保存
+let _pcGame = null;      // 計測対象の G オブジェクト
+let _pcMatchId = null;
+let _pcAnchor = null;    // 計測中なら最後に積算した時刻（単調時計）
+let _pcLocal = 0;        // このクライアントで計測した累積 ms
+
+function playClockNow() {
+  return (typeof performance !== 'undefined' && performance && typeof performance.now === 'function') ? performance.now() : Date.now();
+}
+function playClockVisible() {
+  return typeof document === 'undefined' || !document.visibilityState || document.visibilityState === 'visible';
+}
+function playClockLive(g) {
+  return !!(g && g.phase && g.phase !== 'title' && g.phase !== 'over');
+}
+function loadStoredPlayTime(id) {
+  if (!id) return 0;
+  try {
+    const o = JSON.parse(localStorage.getItem(PLAY_CLOCK_STORE_KEY) || '{}');
+    const v = o && typeof o === 'object' ? Number(o[id]) : 0;
+    return Number.isFinite(v) && v > 0 ? v : 0;
+  } catch (e) { return 0; }
+}
+function storePlayTime(id, ms) {
+  if (!id) return;
+  try {
+    let o = JSON.parse(localStorage.getItem(PLAY_CLOCK_STORE_KEY) || '{}');
+    if (!o || typeof o !== 'object' || Array.isArray(o)) o = {};
+    o[id] = Math.max(0, Math.round(ms));
+    const keys = Object.keys(o);
+    if (keys.length > 20) for (const k of keys.slice(0, keys.length - 20)) delete o[k];
+    localStorage.setItem(PLAY_CLOCK_STORE_KEY, JSON.stringify(o));
+  } catch (e) {}
+}
+function writePlayTime(g) {
+  if (!g) return;
+  g.playTimeMs = Math.max(0, Math.round(_pcLocal));
+  g.playTimeTracked = true;
+  if (g.mode === 'online') storePlayTime(g.matchId, _pcLocal);
+}
+// 計測中の経過分を積算して止める（anchor をリセット）
+function flushPlayClock(now) {
+  const t = Number.isFinite(now) ? now : playClockNow();
+  if (_pcAnchor != null && _pcGame) {
+    const dt = t - _pcAnchor;
+    if (dt > 0 && dt <= PLAY_CLOCK_MAX_STEP_MS) _pcLocal += dt;
+    const cur = (typeof G !== 'undefined') ? G : null;
+    writePlayTime(_pcGame);
+    if (cur && cur !== _pcGame && _pcMatchId && cur.matchId === _pcMatchId) writePlayTime(cur);
+  }
+  _pcAnchor = null;
+}
+// 現在の G・表示状態に合わせて計測を開始／継続／停止する
+function syncPlayClock(now) {
+  const t = Number.isFinite(now) ? now : playClockNow();
+  const g = (typeof G !== 'undefined') ? G : null;
+  if (g !== _pcGame) {
+    const sameMatch = !!(g && _pcGame && _pcMatchId && g.matchId === _pcMatchId);
+    flushPlayClock(t);
+    if (sameMatch) {
+      // オンライン同期などで G オブジェクトが差し替わった：自分の計測値を引き継ぐ
+      _pcGame = g;
+      writePlayTime(g);
+    } else {
+      _pcGame = g;
+      _pcMatchId = g ? (g.matchId || null) : null;
+      if (g) {
+        // オンラインでは G.playTimeMs にホスト側の値が届くことがあるので、自分の端末に保存した値だけを使う
+        if (g.mode === 'online') _pcLocal = loadStoredPlayTime(g.matchId);
+        else _pcLocal = (g.playTimeTracked && Number.isFinite(Number(g.playTimeMs))) ? Math.max(0, Number(g.playTimeMs)) : 0;
+      } else {
+        _pcLocal = 0;
+      }
+    }
+  } else if (_pcAnchor != null && _pcGame) {
+    // 継続中：前回からの経過を積算（時計飛びは捨てる）
+    const dt = t - _pcAnchor;
+    if (dt > 0 && dt <= PLAY_CLOCK_MAX_STEP_MS) _pcLocal += dt;
+    _pcAnchor = t;
+  }
+  const shouldRun = playClockLive(g) && playClockVisible();
+  if (shouldRun) {
+    if (!g.playTimeTracked || g.playTimeMs !== Math.round(_pcLocal)) writePlayTime(g);
+    if (_pcAnchor == null) _pcAnchor = t;
+  } else {
+    if (_pcAnchor != null) flushPlayClock(t);
+    _pcAnchor = null;
+  }
+  return g ? Math.round(_pcLocal) : 0;
+}
+function currentPlayTimeMs(g) {
+  syncPlayClock();
+  const cur = g || ((typeof G !== 'undefined') ? G : null);
+  if (cur && cur === _pcGame) return Math.round(_pcLocal);
+  if (cur && _pcMatchId && cur.matchId === _pcMatchId) return Math.round(_pcLocal);
+  return cur && Number.isFinite(Number(cur.playTimeMs)) ? Math.round(Number(cur.playTimeMs)) : 0;
+}
+
+if (typeof window !== 'undefined' && typeof document !== 'undefined' && !window._hbPlayClockBound) {
+  window._hbPlayClockBound = true;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      flushPlayClock();
+      if (typeof saveLocalGame === 'function') { try { saveLocalGame(); } catch (e) {} }
+    } else {
+      syncPlayClock();
+    }
+  });
+  window.addEventListener('pagehide', () => { flushPlayClock(); if (typeof saveLocalGame === 'function') { try { saveLocalGame(); } catch (e) {} } });
+  window.addEventListener('pageshow', () => { syncPlayClock(); });
+  window.addEventListener('beforeunload', () => { flushPlayClock(); });
+  window.addEventListener('freeze', () => { flushPlayClock(); });
+  setInterval(() => { try { syncPlayClock(); } catch (e) {} }, PLAY_CLOCK_TICK_MS);
+}
 let statsFilter = { mode: 'all', size: 'all', players: 'all' };
 let statsShowAll = false;
 let statsResetAsk = false;
@@ -11561,6 +11707,13 @@ function recordMatchIfNeeded(game) {
   const g = game || (typeof G !== 'undefined' ? G : null);
   if (!g || g.phase !== 'over' || g.mode === 'sim') return null;
   if (typeof buildMatchRecord !== 'function') return null;
+  // T-145: 決着時点までの実対戦時間を確定
+  if (typeof syncPlayClock === 'function') {
+    try {
+      syncPlayClock();
+      if (g.playTimeTracked && g !== _pcGame && _pcMatchId && g.matchId === _pcMatchId) { g.playTimeMs = Math.round(_pcLocal); }
+    } catch (e) {}
+  }
   const id = g.matchId || '';
   if (id && _recordedMatchIds.has(id)) return null;
   const localIdx = (g.mode === 'online' && typeof NET !== 'undefined' && NET && Number.isInteger(NET.me) && NET.me >= 0) ? NET.me : 0;
@@ -11585,6 +11738,15 @@ function fmtStatsDuration(sec) {
   if (h > 0) return h + '時間' + m + '分' + r + '秒';
   if (m > 0) return m + '分' + r + '秒';
   return r + '秒';
+}
+
+function fmtStatsDurationMs(ms) {
+  return fmtStatsDuration(Math.max(0, Math.round(Number(ms) || 0)) / 1000);
+}
+function recDurationMs(r) {
+  if (typeof matchDurationMs === 'function') return matchDurationMs(r);
+  if (r && typeof r.durationMs === 'number' && Number.isFinite(r.durationMs)) return r.durationMs;
+  return Math.max(0, (Number(r && r.durationSec) || 0) * 1000);
 }
 
 function fmtStatsDate(ts) {
@@ -11656,7 +11818,7 @@ function renderStatsModal() {
   const all = loadMatchStats();
   const filtered = (typeof filterMatchStats === 'function') ? filterMatchStats(all, statsFilter) : all;
   const agg = (typeof aggregateMatchStats === 'function') ? aggregateMatchStats(filtered) : {
-    total: 0, wins: 0, losses: 0, draws: 0, winRate: 0, avgTurns: 0, avgDurationSec: 0,
+    total: 0, wins: 0, losses: 0, draws: 0, winRate: 0, avgTurns: 0, avgDurationSec: 0, totalDurationMs: 0,
     byMode: { normal: { total: 0, wins: 0 }, hide: { total: 0, wins: 0 } },
     bySize: { 6: { total: 0, wins: 0 }, 8: { total: 0, wins: 0 }, 10: { total: 0, wins: 0 } },
     byPlayers: { 2: { total: 0, wins: 0 }, 3: { total: 0, wins: 0 }, 4: { total: 0, wins: 0 } },
@@ -11678,6 +11840,7 @@ function renderStatsModal() {
     + '<div class="st-sum-sub">'
     + '<div class="st-kpi"><span class="st-klab">平均ターン</span><b>' + (agg.total ? agg.avgTurns + 'T' : '-') + '</b></div>'
     + '<div class="st-kpi"><span class="st-klab">平均プレイ時間</span><b>' + (agg.total ? fmtStatsDuration(agg.avgDurationSec) : '-') + '</b></div>'
+    + '<div class="st-kpi st-kpi-total"><span class="st-klab">合計プレイ時間</span><b>' + fmtStatsDurationMs(agg.totalDurationMs != null ? agg.totalDurationMs : filtered.reduce((s, r) => s + recDurationMs(r), 0)) + '</b></div>'
     + '</div>'
     + '</div>';
 
@@ -11718,10 +11881,10 @@ function renderStatsModal() {
     ).join('') + '</ul>';
   };
 
-  const rankHtml = '<div class="st-sec"><h4>決まり手・繋がった技' + (isFiltered ? '（絞り込み）' : '') + '</h4><div class="st-rgrid">'
-    + '<div class="st-bcard"><div class="st-btit">決まり手</div>' + rankList(agg.finisherRanking, '記録なし') + '</div>'
-    + '<div class="st-bcard"><div class="st-btit">決まり手に繋がった技</div>' + rankList(agg.setupMoveRanking, '記録なし') + '</div>'
-    + '</div></div>';
+  const rankHtml = '<div class="st-sec st-fin-sec"><h4>決まり手' + (isFiltered ? '（絞り込み）' : '') + '</h4>'
+    + '<div class="st-bcard">' + rankList(agg.finisherRanking, '記録なし') + '</div></div>'
+    + '<div class="st-sec st-setup-sec"><h4>決まり手に繋がった技' + (isFiltered ? '（絞り込み）' : '') + '</h4>'
+    + '<div class="st-bcard">' + rankList(agg.setupMoveRanking, '記録なし') + '</div></div>';
 
   const shown = statsShowAll ? filtered : filtered.slice(0, 50);
   const histHtml = '<div class="st-sec"><h4>試合履歴（' + filtered.length + '件）</h4>'
@@ -11731,13 +11894,14 @@ function renderStatsModal() {
           const badge = r.win ? '<span class="st-badge win">🏆 勝ち</span>' : (r.draw ? '<span class="st-badge draw">引き分け</span>' : '<span class="st-badge lose">負け</span>');
           const modeLabel = r.mode === 'hide' ? 'お宝隠し' : '宝探し';
           const metaTop = modeLabel + '・' + r.size + '×' + r.size + '・' + r.players + '人' + (r.online ? '・🌐オンライン' : '');
-          const setupTxt = (Array.isArray(r.setupMoves) && r.setupMoves.length) ? r.setupMoves.join(' → ') : 'なし';
+          const setupTxt = (Array.isArray(r.setupMoves) && r.setupMoves.length) ? r.setupMoves.join('、') : 'なし';
           const finTxt = r.finisher || '通常掘り';
           const whoTxt = (!r.win && !r.draw && r.winnerName) ? ' <span class="st-winner">（勝者：' + esc(r.winnerName) + '）</span>' : '';
           return '<div class="st-card ' + (r.win ? 'win' : (r.draw ? 'draw' : 'lose')) + '">'
             + '<div class="st-ctop">' + badge + '<span class="st-cmeta">' + esc(metaTop) + whoTxt + '</span></div>'
-            + '<div class="st-cmove"><span class="st-mlab">直前：</span>' + esc(setupTxt) + ' <span class="st-arrow">→</span> <span class="st-mlab">決まり手：</span><b>' + esc(finTxt) + '</b></div>'
-            + '<div class="st-cbot">' + esc(fmtStatsDate(r.playedAt)) + ' ・ ' + (r.turns || 0) + 'T ・ ' + esc(fmtStatsDuration(r.durationSec)) + '</div>'
+            + '<div class="st-cmove st-cfin"><span class="st-mlab">決まり手</span><b>' + esc(finTxt) + '</b></div>'
+            + '<div class="st-cmove st-csetup"><span class="st-mlab">決まり手に繋がった技</span><span>' + esc(setupTxt) + '</span></div>'
+            + '<div class="st-cbot">' + esc(fmtStatsDate(r.playedAt)) + ' ・ ' + (r.turns || 0) + 'T ・ プレイ時間 ' + esc(fmtStatsDurationMs(recDurationMs(r))) + '</div>'
             + '</div>';
         }).join('') + '</div>'
         + (filtered.length > 50 ? '<div class="st-more"><button type="button" class="st-mini" onclick="toggleStatsShowAll()">' + (statsShowAll ? '最新50件に戻す' : 'すべて表示（全' + filtered.length + '件）') + '</button></div>' : '')
