@@ -2028,43 +2028,57 @@ function discardPickOk(G, i, ids) { useGame(G);
 function cardKeepScore(G, i, type) { useGame(G);
   const me = G.players[i];
   const revealed = knownRevealed(G, i), digs = knownTreasureDigs(G, i);
-  const nearT = revealed && livingOthers(G, i).some(j => man(G.players[j].pos, cpuWolfView(G, i).k) <= 6);
+  const tk = revealed ? cpuWolfView(G, i).k : -1;
+  const myD = (revealed && tk >= 0) ? man(me.pos, tk) : 99;
+  const nearT = revealed && tk >= 0 && livingOthers(G, i).some(j => man(G.players[j].pos, tk) <= 6);
+  const multiP = livingOthers(G, i).length >= 2;
   switch (type) {
-    case 'dog': return revealed ? 100 : 42;
-    case 'mole': return revealed ? 100 : 42;
-    case 'beigoma': return revealed && (me.pos === cpuWolfView(G, i).k || nearT) ? 80 : 52;
+    case 'dog': return revealed ? (digs >= 2 ? 360 : 145) : 48;
+    case 'mole': return revealed ? (digs >= 2 ? 360 : 145) : 48;
+    case 'beigoma': return revealed && (myD <= 3 || nearT) ? (digs === 1 && myD <= 3 ? 135 : 92) : 56;
     case 'sneak': {
-      // T-136: こっそり掘りは公開1/3→2/3に使う札。1/3のうちは持ち続け、2/3以降は役目を終える
-      if (revealed) return digs === 1 ? 82 : 16;
+      // パターン2：こっそり掘りは公開1/3→2/3に使う勝ち札。1/3のうちは絶対に捨てない
+      if (revealed) return digs === 1 ? (myD <= 3 ? 220 : 155) : 16;
       const cl = (G.ai[i] && G.ai[i].cand) ? G.ai[i].cand.filter(Boolean).length : 99;
-      return cl <= 5 ? 70 : 54;
+      return cl <= 6 ? 82 : 60;
     }
-    case 'double': return revealed && digs >= 1 ? (man(me.pos, cpuWolfView(G, i).k) <= 8 ? 95 : 36) : (revealed ? 34 : 30); // 3枠。宝から遠いうちは抱え込まない
-    case 'nine': return revealed && around(me.pos).includes(cpuWolfView(G, i).k) ? 96 : (revealed ? 40 : 58);
-    case 'stepShield': case 'stepShield1': case 'stepShield2': case 'digShield': case 'digShield1': case 'digShield2': return 76;
-    case 'counterShield': return nearT ? 88 : 78;
-    case 'stone': case 'stone1': case 'stone2': return nearT ? 82 : 74;
-    case 'stepKit': case 'digKit': return 70;
-    case 'dash': return revealed ? 66 : 46;
-    case 'wing': return revealed ? 78 : 58;
-    case 'blow10': return nearT ? 78 : 48;
-    case 'blow5': return nearT ? 74 : 44;
-    case 'typhoon': return nearT ? 86 : 54;
-    case 'tackle': return nearT ? 73 : 43;
-    case 'bomb': case 'bomb2': case 'mine': case 'mine2': return 56;
-    case 'spring': case 'spring2': case 'pit': case 'pit2': case 'jack': case 'jack2': return 50;
+    case 'double': {
+      // パターン1：連続掘りは5枠だが、1/3宝に届くなら即勝ち（500点）なので絶対に捨てない
+      if (!revealed) return 45;
+      if (digs === 1) return myD <= 3 ? 500 : (myD <= 6 ? 320 : (myD <= 9 ? 160 : 40));
+      if (digs >= 2) return 24;
+      return 40;
+    }
+    case 'nine': return revealed && tk >= 0 && around(me.pos).includes(tk) ? (digs >= 2 ? 240 : 105) : (revealed ? 40 : 66);
+    case 'digShield': case 'digShield1': case 'digShield2': return revealed && digs >= 1 ? (multiP ? 115 : 92) : 76;
+    case 'stepShield': case 'stepShield1': case 'stepShield2': return 76;
+    case 'counterShield': return nearT || myD <= 4 ? 98 : 78;
+    case 'stone': case 'stone1': case 'stone2': return (revealed && myD <= 1) ? 105 : (nearT ? 86 : 74);
+    case 'digKit': return revealed && digs >= 1 ? (multiP ? 105 : 85) : 70;
+    case 'stepKit': return 70;
+    case 'dash': return revealed ? (digs >= 2 && myD > 3 && myD <= 8 ? 320 : (digs >= 1 ? 95 : 68)) : 48;
+    case 'wing': return revealed ? (digs >= 2 && myD > 3 && myD <= 8 ? 340 : (digs >= 1 ? 92 : 80)) : 58;
+    case 'blow10': return nearT ? 92 : 52;
+    case 'blow5': return nearT ? 84 : 46;
+    case 'typhoon': return nearT ? 90 : 54;
+    case 'tackle': return nearT ? 85 : 45;
+    case 'mine': case 'mine2': return revealed && digs === 1 ? 74 : 58;
+    case 'jack': case 'jack2': return revealed && digs === 1 ? 68 : 52;
+    case 'bomb': case 'bomb2': return revealed ? 66 : 56;
+    case 'spring': case 'spring2': case 'pit': case 'pit2': return 50;
     case 'metal': return 48;
-    case 'radar': return revealed ? 12 : 60;
-    case 'drone': return revealed ? 14 : 72;
-    case 'bisect': return revealed ? 8 : 62;
-    case 'steal': return 66;
-    case 'curse': return 68;
+    case 'wolf': return revealed ? 12 : 56;
+    case 'radar': return revealed ? 12 : 59;
+    case 'drone': return revealed ? 14 : 78;
+    case 'bisect': return revealed ? 8 : 72;
+    case 'steal': return revealed ? 88 : 68;
+    case 'curse': return 72;
     case 'posSwap': {
       if (!revealed) return 52;
-      const tk = cpuWolfView(G, i).k;
-      const myD = man(me.pos, tk);
       const oppOnT = livingOthers(G, i).some(j => G.players[j].pos !== me.pos && man(G.players[j].pos, tk) <= 1);
-      return (oppOnT && (myD >= 3 || stoned(G, i))) ? 86 : 64;
+      const oppFort = livingOthers(G, i).some(j => G.players[j].pos === tk && (knownStoned(G, j) || knownBeigoma(G, j)));
+      if (oppFort) return 150;
+      return (oppOnT && (myD >= 3 || stoned(G, i) || digs >= 2)) ? 115 : 66;
     }
     case 'swap': {
       const others = me.hand.filter(c => c.type !== 'swap');
@@ -5007,6 +5021,7 @@ function aiEnsure(ai, G) {
   if (!ai.avoid || ai.avoid.length !== n) ai.avoid = new Array(n).fill(0);
   if (!ai.digTried || ai.digTried.length !== n) ai.digTried = new Array(n).fill(0);
   if (!ai.lastPos || ai.lastPos.length !== G.n) ai.lastPos = new Array(G.n).fill(-1);
+  if (!ai.suspectSneak || typeof ai.suspectSneak !== 'object') ai.suspectSneak = {};
 }
 function aiUpdate(G, i) { useGame(G);
   const ai = G.ai[i]; if (!ai) return;
@@ -5017,8 +5032,11 @@ function aiUpdate(G, i) { useGame(G);
     const e = G.events[ei];
     if (!visOk(e.vis, i)) continue;
     if (e.type === 'dig') {
-      if (!(cpuWolfView(G, i).revealed && e.k === cpuWolfView(G, i).k)) ai.cand[e.k] = false; // 公開の宝、またはこっそり掘りで自分が知っているマス以外は「宝なし」
+      const wvDig = cpuWolfView(G, i);
+      if (!(wvDig.revealed && e.k === wvDig.k)) ai.cand[e.k] = false; // 公開の宝、またはこっそり掘りで自分が知っているマス以外は「宝なし」
       ai.drisk[e.k] = 0; // 掘れた＝掘る罠はもう無い
+      // 公開の掘りが宝マスで起きたのに3/3にならなかったら、こっそり2/3疑いは解消
+      if (wvDig.revealed && e.k === wvDig.k && ai.suspectSneak[e.k]) delete ai.suspectSneak[e.k];
       if (e.who !== i) {
         ai.digTried[e.k] = (ai.digTried[e.k] || 0) + 1;
         const w = ai.digTried[e.k] >= 2 ? 0.55 : 0.22;
@@ -5033,6 +5051,7 @@ function aiUpdate(G, i) { useGame(G);
       ai.drisk[e.k] = 0;
       ai.heat[e.k] += 0.4;
       for (const k of around(e.k)) ai.heat[k] += 0.2;
+      if (ai.suspectSneak[e.k]) delete ai.suspectSneak[e.k];
     } else if (e.type === 'setupPlaced' && e.player !== i && e.n > 0) {
       const cl = candidateCells(G);
       for (const k of cl) { ai.risk[k] += e.n * 0.6 / cl.length; ai.drisk[k] += e.n * 0.5 / cl.length; }
@@ -5051,7 +5070,18 @@ function aiUpdate(G, i) { useGame(G);
         const area = new Set();
         const src = (e.hiddenAt && e.hiddenAt.length) ? e.hiddenAt.map(h => h.pos) : path;
         for (const h of src) for (const k of around(h)) area.add(k);
-        const da = [...area].filter(k => ai.cand[k] || (cpuWolfView(G, i).revealed && k === cpuWolfView(G, i).k));
+        const wvT = cpuWolfView(G, i);
+        const da = [...area].filter(k => ai.cand[k] || (wvT.revealed && k === wvT.k));
+        // パターン8（公開情報のみ）：公開1/3の宝マス上で相手が未知カードを使い、公開の掘りが無ければ「こっそり掘り→2/3」を疑う（1ターン限りの新鮮な疑い）
+        if (wvT.revealed && wvT.k >= 0 && wvT.digs === 1 && dug === 0 && end === wvT.k && src.includes(wvT.k) && !knownBeigoma(G, e.player) && !knownStoned(G, e.player)) {
+          const prev = ai.suspectSneak[wvT.k];
+          if (prev && prev.by === e.player) {
+            // 前の番にも疑われたのに今ターン勝たなかった＝こっそり2/3ではなかった
+            delete ai.suspectSneak[wvT.k];
+          } else if (walked) {
+            ai.suspectSneak[wvT.k] = { by: e.player, turn: e.turn || G.turn, score: 0.65 };
+          }
+        }
         if (walked && !dug) {
           for (const k of area) ai.risk[k] += e.hidden * 0.28 / Math.max(1, area.size);
           paintHeading(ai, start, end, 0.28);
@@ -5090,6 +5120,13 @@ function aiUpdate(G, i) { useGame(G);
         ai.avoid[k] *= 0.92;
         if (ai.heat[k] < 0.02) ai.heat[k] = 0;
         if (ai.avoid[k] < 0.02) ai.avoid[k] = 0;
+      }
+      for (const sk of Object.keys(ai.suspectSneak)) {
+        const rec = ai.suspectSneak[sk];
+        if (!rec || rec.by === e.player || (G.turn - (rec.turn || 0)) > G.n) {
+          // 疑われた本人が別の番を終えても勝たなかった、または1周したら疑いを消す
+          if (!rec || (rec.by === e.player && (G.turn - (rec.turn || 0)) >= 1) || (G.turn - (rec.turn || 0)) > G.n) delete ai.suspectSneak[sk];
+        }
       }
     }
   }
@@ -5564,6 +5601,155 @@ async function cpuTurnV46(G, i, wait) {
   ai.stall = (me.pos === startPos && visibleDigs(G, me.pos, i) === startDigs) ? (ai.stall || 0) + 1 : 0;
   if (alive()) endTurn(G);
 }
+// パターン3：自分が宝マス上で人間独楽を回しているとき、相手が次の番で取れる確率を正確に見積もる（公開情報＋自分情報のみ）
+function cpuBeigomaPushOk(G, i, T) { useGame(G);
+  const me = G.players[i], ai = G.ai && G.ai[i];
+  if (!me || me.pos !== T || !beigomaActive(G, i)) return false;
+  const myStone = stoneLayers(G, i);
+  const myCounter = counterShieldLayers(G, i) > 0;
+  let q = 1;
+  for (const j of livingOthers(G, i)) {
+    const o = G.players[j];
+    if ((o.skip || 0) > 0) continue;
+    const d = man(o.pos, T);
+    const stoneK = knownStoned(G, j);
+    const mv = stoneK ? 1 : BASE_MOVES;
+    const pr = cpuHolds(G, i, j, ['dog', 'mole']);
+    const pn = d <= mv + 1 ? cpuHolds(G, i, j, ['nine']) : 0;
+    const canTackleBeat = stonePublicLayers(G, j) >= myStone;
+    const pt = (d <= mv && canTackleBeat) ? cpuHolds(G, i, j, ['tackle']) : 0;
+    const pb = (!myStone && !myCounter && d <= mv) ? cpuHolds(G, i, j, ['blow5', 'blow10', 'typhoon']) : 0;
+    const p = 1 - (1 - pr) * (1 - pn) * (1 - pt) * (1 - pb);
+    q *= 1 - p;
+  }
+  const pTot = 1 - q;
+  const lim = livingOthers(G, i).length === 1 ? 0.22 : 0.55;
+  return pTot <= Math.max(cpuPushLimit(ai, G), lim);
+}
+
+// パターン17：全員が宝から十分遠いなら待たずに2/3へ独走する（公開位置＋公開カード確率のみ）
+function cpuAllFarPushOk(G, i, T) { useGame(G);
+  const me = G.players[i], ai = G.ai && G.ai[i];
+  if (!me || me.pos !== T) return false;
+  const others = livingOthers(G, i);
+  if (!others.length) return true;
+  let minDist = Infinity;
+  let anyKnownPet = false;
+  for (const j of others) {
+    const o = G.players[j];
+    if ((o.skip || 0) > 0) continue;
+    const d = man(o.pos, T);
+    const stoneK = knownStoned(G, j);
+    const mv = stoneK ? 1 : BASE_MOVES;
+    const maxReach = stoneK ? mv : (mv + DASH_BONUS);
+    if (d <= maxReach) return false; // ダッシュ・翼で届く相手がいるなら独走しない
+    if (d < minDist) minDist = d;
+    if (ai && ai.oppWho === j && Array.isArray(ai.opp) && G.turn - ai.oppTurn <= 4) {
+      if (ai.opp.some(x => { const tp = typeof x === 'object' ? x.type : x; return tp === 'dog' || tp === 'mole'; })) anyKnownPet = true;
+    }
+  }
+  if (anyKnownPet) return false;
+  return minDist > BASE_MOVES + DASH_BONUS;
+}
+
+// パターン9：漬物石の攻守使い分け（公開情報＋自分情報のみ）
+function cpuPickSmartStone(G, i, T, revealed, tDigs, canWinNow) { useGame(G);
+  if (canWinNow) return -1;
+  const me = G.players[i];
+  if (!me || me.out || !(me.hand || []).some(c => isStoneType(c.type))) return -1;
+  const others = livingOthers(G, i);
+  // 攻撃：隣接する相手を足止め（ただし既に宝の上に立っている相手には絶対に石を乗せない！吹き飛ばし・体当たり耐性を与えてしまう）
+  const adj = others.filter(j => cheb(G.players[j].pos, me.pos) <= 1 && stonePublicLayers(G, j) < 2);
+  if (revealed && T >= 0) {
+    const threatAdj = adj.filter(j => {
+      const d = man(G.players[j].pos, T);
+      return d >= 2 && d <= 6; // 宝へ向かってくる相手を1マス移動に縛る
+    }).sort((a, b) => man(G.players[a].pos, T) - man(G.players[b].pos, T));
+    if (threatAdj.length) return threatAdj[0];
+    const hasKnock = (me.hand || []).some(c => c.type === 'blow5' || c.type === 'blow10' || c.type === 'typhoon' || c.type === 'tackle');
+    if (!hasKnock) {
+      const onSameT = adj.filter(j => G.players[j].pos === T && me.pos === T && (G.digsLeft || 0) <= 0);
+      if (onSameT.length) return onSameT[0];
+    }
+  } else if (adj.length) {
+    // 未公開時は相手を足止めして探索速度を落とす（自分に不利はない）
+    const unstoned = adj.filter(j => stonePublicLayers(G, j) === 0);
+    if (unstoned.length) return unstoned[0];
+  }
+  // 防御：宝の上、または宝まで1マスで今ターン乗れる位置にいるとき、自分の足元を固める（吹き飛ばし無効＋独楽/体当たり石勝負で優位）
+  if (revealed && T >= 0 && stoneLayers(G, i) < 2) {
+    const myD = man(me.pos, T);
+    const rivalNear = others.some(j => man(G.players[j].pos, T) <= 7 || man(G.players[j].pos, me.pos) <= 5);
+    if (myD === 0 && (rivalNear || beigomaActive(G, i) || tDigs >= 1)) return i;
+    if (myD === 1 && (G.moves || 0) >= 1 && rivalNear) return i;
+  }
+  return -1;
+}
+
+// パターン12：強奪の対象選択（宝に最も近い・勝ちに近い相手を最優先）
+function cpuSmartStealTarget(G, i, T, revealed, tDigs) { useGame(G);
+  const c = stealTargets(G, i);
+  if (!c.length) return -1;
+  const tp = threatPlayer(G, i).i;
+  let best = c[0], bs = -1e9;
+  for (const j of c) {
+    const o = G.players[j];
+    let sc = o.hand.length * 1.8 + (j === tp ? 4 : 0);
+    if (revealed && T >= 0) {
+      const d = man(o.pos, T);
+      if (d === 0) sc += 18;
+      else if (d <= 2) sc += 11;
+      else if (d <= 3) sc += 7;
+      sc -= d * 1.2;
+      if (d <= 2 && (knownBeigoma(G, j) || knownStoned(G, j))) sc += 4;
+      if (tDigs >= 2 && d <= 8) sc += 5;
+    }
+    if (sc > bs) { bs = sc; best = j; }
+  }
+  return best;
+}
+
+// パターン14：呪いの対象＆捧げ札選択（勝ちコンボ札は温存し、重複札・低価値札を優先）
+function cpuSmartPickCurse(G, i, T, revealed, tDigs) { useGame(G);
+  const p = G.players[i];
+  if (!p) return null;
+  const curseCard = p.hand.find(c => c.type === 'curse');
+  if (!curseCard) return null;
+  const targets = curseTargets(G, i);
+  if (!targets.length) return null;
+  const cands = curseSacrificeCards(G, i, curseCard.id);
+  if (!cands.length) return null;
+  const tp = threatPlayer(G, i).i;
+  let bestT = targets[0], bestTs = -1e9;
+  for (const j of targets) {
+    const o = G.players[j];
+    const d = revealed && T >= 0 ? man(o.pos, T) : 0;
+    const sc = o.hand.length * 2 - d * (revealed ? 1.8 : 0) + (j === tp ? 6 : 0) + (revealed && d === 0 ? 8 : 0) - curseCount(G, j) * 3.5;
+    if (sc > bestTs) { bestTs = sc; bestT = j; }
+  }
+  const counts = {};
+  for (const c of p.hand) counts[c.type] = (counts[c.type] || 0) + 1;
+  const lethalSet = new Set(['double', 'sneak', 'dog', 'mole', 'dash', 'wing', 'posSwap', 'beigoma', 'digShield']);
+  const oppValue = {
+    double: 92, typhoon: 86, blow10: 84, blow5: 80, tackle: 78, posSwap: 76,
+    sneak: 75, wing: 74, dash: 72, dog: 72, mole: 72, beigoma: 70,
+    stone: 68, steal: 66, counterShield: 72, nine: 64, radar: revealed ? 25 : 62, drone: revealed ? 25 : 62,
+    bomb: 56, mine: 56, spring: 52, jack: 52, curse: 55
+  };
+  let bestC = null, bestCs = -1e9;
+  for (const c of cands) {
+    const dup = (counts[c.type] || 0) >= 2;
+    // 自分が公開宝で勝ちに使う札は重複がない限り絶対に捧げない
+    if (revealed && tDigs >= 1 && lethalSet.has(c.type) && !dup) continue;
+    const ov = oppValue[c.type] != null ? oppValue[c.type] : 40;
+    const myKeep = cardKeepScore(G, i, c.type);
+    const sc = ov - myKeep * (dup ? 0.15 : 0.5) + (dup ? 22 : 0) + ((c.id * 11) % 7) * 0.01;
+    if (sc > bestCs) { bestCs = sc; bestC = c; }
+  }
+  if (!bestC || bestCs < 24) return null;
+  return { curseCard, target: bestT, sacCard: bestC };
+}
+
 async function cpuTurn(G, i, wait) {
   if (G.hideMode) return cpuTurnHide(G, i, wait);
   if (G.ai[i] && G.ai[i].legacy) return cpuTurnV46(G, i, wait);
@@ -5574,24 +5760,39 @@ async function cpuTurn(G, i, wait) {
   if (!alive() || G.phase !== 'main') return;
   const ai = G.ai[i], me = G.players[i], opp = threatPlayer(G, i);
   aiEnsure(ai, G);
-  const revealed = knownRevealed(G, i);
-  const tDigs = knownTreasureDigs(G, i);
+  aiUpdate(G, i);
+  const wv0 = cpuWolfView(G, i);
+  const revealed = wv0.revealed;
+  const tDigs = wv0.digs;
   const guardOn = ai.guard !== false; // false は旧ロジック（比較用）
   if (ai.holdFor !== tDigs) { ai.holdFor = tDigs; ai.hold = 0; }
   let holdMarked = false;
   const markHold = () => { if (!holdMarked) { holdMarked = true; ai.hold = (ai.hold || 0) + 1; } };
   const has = t => me.hand.find(c => c.type === t);
-  // 勝ちに使うカードは、先に別のカードで枠を使い切らないよう取っておく
-  const tgt0 = revealed ? cpuWolfView(G, i).k : -1;
-  let reserveCard = (guardOn && revealed && !G.stunned && (
-    (tDigs >= 2 && man(me.pos, tgt0) > 0 && (has('dog') || has('mole') || (man(me.pos, tgt0) > G.moves && (has('dash') || has('wing'))))) ||
-    (tDigs === 1 && has('double') && man(me.pos, tgt0) <= G.moves) ||
-    (tDigs === 1 && has('sneak') && !has('double') && man(me.pos, tgt0) <= G.moves) // T-136: こっそり掘りは公開1/3→2/3のために取っておく
-  )) ? 1 : 0;
-  const sneakReserve = guardOn && revealed && tDigs === 1 && !!has('sneak') && !has('double') && man(me.pos, tgt0) <= G.moves;
+  const tgt0 = revealed ? wv0.k : -1;
+  const suspectRec = (revealed && tDigs === 1 && tgt0 >= 0 && ai.suspectSneak) ? ai.suspectSneak[tgt0] : null;
+  const suspectScore = suspectRec ? (suspectRec.score || 0) : 0;
+  const multiP = livingOthers(G, i).length >= 2;
+  const oppOnOrNearT = revealed && tgt0 >= 0 && livingOthers(G, i).some(j => (G.players[j].skip || 0) <= 0 && man(G.players[j].pos, tgt0) <= 3);
+  const suspect2 = suspectScore >= 0.55 && (multiP || !oppOnOrNearT || beigomaActive(G, i));
+  const beigomaOnT = revealed && tgt0 >= 0 && livingOthers(G, i).some(j => G.players[j].pos === tgt0 && knownBeigoma(G, j));
+  const ownDigTrapOnT = revealed && tgt0 >= 0 && ownTrapOf(G, i, tgt0, 'dig');
+  const ddanger0 = k => (ai.drisk[k] || 0) + (ownTrapOf(G, i, k, 'dig') ? 3 : 0);
+
+  // 各勝ちパターンの即時判定（枠温存用）
+  const canDigNow = (G.digsLeft || 0) > 0;
+  const canDoubleWin = guardOn && canDigNow && revealed && tDigs === 1 && !G.stunned && !!has('double') && man(me.pos, tgt0) <= G.moves && !ownDigTrapOnT && !beigomaOnT;
+  const canSneakPush = guardOn && canDigNow && revealed && tDigs === 1 && !G.stunned && !!has('sneak') && !canDoubleWin && man(me.pos, tgt0) <= G.moves && !ownDigTrapOnT && !beigomaOnT;
+  const canWalkWin2 = guardOn && canDigNow && revealed && tDigs >= 2 && !G.stunned && man(me.pos, tgt0) <= G.moves && !beigomaOnT;
+  const canPetWin2 = guardOn && revealed && (tDigs >= 2 || (suspect2 && multiP)) && !G.stunned && man(me.pos, tgt0) > 0 && !!(has('dog') || has('mole'));
+  const canDashWingWin2 = guardOn && canDigNow && revealed && (tDigs >= 2 || (suspect2 && !oppOnOrNearT)) && !G.stunned && man(me.pos, tgt0) > G.moves && man(me.pos, tgt0) <= G.moves + DASH_BONUS && !!(has('dash') || has('wing')) && !beigomaOnT;
+  const canTackleBeigomaWin2 = guardOn && canDigNow && revealed && tDigs >= 2 && !G.stunned && beigomaOnT && !!has('tackle') && man(me.pos, tgt0) <= G.moves && livingOthers(G, i).filter(j => G.players[j].pos === tgt0).every(j => tackleStoneOk(G, i, j));
+  const needSafeDig2 = canWalkWin2 && (ddanger0(tgt0) > (multiP ? 0.08 : 0.22) || ownDigTrapOnT) && !!(has('digKit') || has('digShield'));
+
+  let reserveCard = (canDoubleWin || canSneakPush || canPetWin2 || canDashWingWin2 || canTackleBeigomaWin2 || needSafeDig2) ? 1 : 0;
+  const sneakReserve = canSneakPush;
   // 2/3の宝を今の番で取れる位置・カードがある（取れるなら他のことより優先）
-  const finishPlan = guardOn && revealed && tDigs >= 2 && !G.stunned && (
-    man(me.pos, tgt0) <= G.moves + ((has('dash') || has('wing')) ? DASH_BONUS : 0) || has('dog') || has('mole'));
+  const finishPlan = guardOn && (canWalkWin2 || canPetWin2 || canDashWingWin2 || canTackleBeigomaWin2);
   const rawLeft = () => MAX_USE - (G.used || 0); // 1ターン1枚まで
   const left = () => rawLeft() - reserveCard; // 取っておく枠を引いた残り
   const use = (t, arg) => { const c = has(t); if (!c || rawLeft() <= 0) return { ok: false }; return playCard(G, c.id, arg); };
@@ -5599,79 +5800,9 @@ async function cpuTurn(G, i, wait) {
   const density = k => around(k).filter(x => ai.cand[x]).length;
   const danger = k => (ai.risk[k] || 0) + ((ai.avoid && ai.avoid[k]) || 0) * (revealed ? 0.12 : 0.5) + (ownTrapOf(G, i, k, 'step') ? 3 : 0);
   const ddanger = k => ai.drisk[k] + (ownTrapOf(G, i, k, 'dig') ? 3 : 0); // 掘ったら危ない度
-  aiUpdate(G, i);
   await wait();
 
-  // 強奪：手札が多い相手、または宝の近くにいる相手から、決め手・守りを奪う（選ぶ時は手札がすべて見える）
-  if (has('steal') && left() >= 1) {
-    const tj = cpuStealTarget(G, i);
-    if (tj >= 0) {
-      const th = G.players[tj];
-      const near = revealed && man(th.pos, cpuWolfView(G, i).k) <= 6;
-      if (th.hand.length >= 3 || (near && th.hand.length >= 2)) {
-        const r = use('steal', tj);
-        if (r && r.ok && G.stealWait) { await wait(); cpuStealPick(G, i); }
-        await wait(); if (!alive()) return;
-      }
-    }
-  }
-  const oppKnown = G.turn - ai.oppTurn <= 4 ? ai.opp : null;
-  const oppHas = t => !!(oppKnown && oppKnown.includes(t));
-  // カード全取っ替え：残りの手札が弱い／使い道が少ないときに引き直す
-  if (has('swap') && left() >= 1) {
-    const rest = me.hand.filter(c => c.type !== 'swap');
-    let avg = 0;
-    for (const c of rest) avg += cardKeepScore(G, i, c.type);
-    if (rest.length) avg /= rest.length;
-    const precious = rest.some(c => cardKeepScore(G, i, c.type) >= 80);
-    const weak = !rest.length || (!precious && (avg <= 38 || (revealed && rest.every(c => cardKeepScore(G, i, c.type) <= 48))));
-    if (weak) { use('swap'); await wait(); if (!alive()) return; }
-  }
-  // 漬物石：足元を固める。ただし宝や目的地まで2マス以上あるときは移動が大事なので使わない
-  if (left() >= 1 && (me.hand || []).some(c => isStoneType(c.type))) {
-    const tj = typeof cpuStoneTarget === 'function' ? cpuStoneTarget(G, i) : (typeof cpuShouldPlayStone === 'function' && cpuShouldPlayStone(G, i) ? i : -1);
-    const c = me.hand.find(x => isStoneType(x.type));
-    if (c && tj >= 0) { use(c.type, tj); await wait(); if (!alive()) return; }
-  }
-  if (left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2) {
-    const threatened = livingOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 4) || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, cpuWolfView(G, i).k) <= 5 && man(me.pos, cpuWolfView(G, i).k) <= 6));
-    // 探査を残しつつ、たまに罠ではなく防御の❓を使って読みにくくする
-    if (threatened && !has('bisect') && !has('radar') && G.rng() < 0.35) {
-      use('stepShield'); await wait(); if (!alive()) return;
-    }
-  }
-  // T-122: 回転中は自分から動けないので、移動の前には使わない。宝の上にいる・同じマスに相手がいるときだけ、ここで回す
-  if (has('beigoma') && left() >= 1 && !beigomaActive(G, i)) {
-    const onT = revealed && me.pos === cpuWolfView(G, i).k;
-    const onSame = livingOthers(G, i).some(j => G.players[j].pos === me.pos);
-    if (onT || onSame) { use('beigoma'); await wait(); if (!alive()) return; }
-  }
-  // 台風：相手が宝に近いとき、または未公開時は乱択で、全員をランダムな方向へ10マス飛ばしてかき乱す
-  if (has('typhoon') && left() >= 1) {
-    const others = livingOthers(G, i);
-    const movable = others.some(j => !knownStoned(G, j));
-    const threat = revealed
-      ? others.some(j => {
-        const d = man(G.players[j].pos, cpuWolfView(G, i).k);
-        return G.players[j].pos === cpuWolfView(G, i).k || d <= 6 || (tDigs >= 1 && d <= 8);
-      })
-      : G.rng() < 0.3;
-    if (threat && movable) { use('typhoon'); aiUpdate(G, i); await wait(); if (!alive()) return; }
-  }
-  // 吹き飛ばし：近くにいる相手を宝から遠ざける
-  const blow = ['blow10', 'blow5'].find(t => has(t));
-  if (blow && left() >= 1) {
-    const blowT = livingOthers(G, i).filter(j => !knownStoned(G, j)).map(j => G.players[j]).sort((a, b) => {
-      if (!revealed) return man(a.pos, me.pos) - man(b.pos, me.pos);
-      return man(a.pos, cpuWolfView(G, i).k) - man(b.pos, cpuWolfView(G, i).k);
-    })[0] || null;
-    const threat = blowT && (revealed ? (man(blowT.pos, cpuWolfView(G, i).k) <= 5 || (guardOn && tDigs >= 2 && man(blowT.pos, cpuWolfView(G, i).k) <= 8)) : G.rng() < 0.25);
-    const bn = blow === 'blow10' ? 10 : 5;
-    const dir = blowT ? pickBlowDir(G, i, blowT.i, bn) : null;
-    if (threat && dir) { use(blow, { target: blowT.i, dir }); aiUpdate(G, i); await wait(); if (!alive()) return; }
-  }
-  // ワンワン／モグラ：成功はターン終了なので、自分で届く宝は歩いて掘る。届かないときや、2/3を遠距離で奪うときに使う。
-  // 道中に👣が疑わしいときはモグラ、⛏️が疑わしいときはワンワン（隠れ情報は見ない）
+  // ワンワン／モグラ共通実行ヘルパ
   const usePet = async (k) => {
     const canDog = has('dog') && rawLeft() >= 1 && !G.stunned;
     const canMole = has('mole') && rawLeft() >= 1 && !G.stunned;
@@ -5690,20 +5821,139 @@ async function cpuTurn(G, i, wait) {
     use(typ, route); aiUpdate(G, i); await wait();
     return true;
   };
-  if ((has('dog') || has('mole')) && rawLeft() >= 1 && !G.stunned && revealed && tDigs >= 1) {
-    const dT = man(me.pos, cpuWolfView(G, i).k);
-    let reach = dT <= G.moves + ((has('dash') || has('wing')) && left() >= 1 ? DASH_BONUS : 0);
-    if (guardOn && tDigs >= 2 && dT > 0) {
-      // 取れる番：歩く道が危ない・歩いて届かないなら、遠隔で確実に取りにいく
-      const wp = dT <= G.moves ? aiPlan(G, i, cpuWolfView(G, i).k, G.moves) : [];
-      const walkRisk = dT <= G.moves ? wp.reduce((a, k) => a + danger(k), 0) : 99;
-      reach = dT <= G.moves && walkRisk <= 0.15;
+
+  // パターン5・8：2/3（またはこっそり2/3濃厚）をワンワン／モグラで即勝ち（歩けない・道が危ない・独楽が陣取っているとき）
+  if (canPetWin2 && rawLeft() >= 1) {
+    const dT = man(me.pos, tgt0);
+    const wp = (!beigomaOnT && dT <= G.moves) ? aiPlan(G, i, tgt0, G.moves) : [];
+    const walkRisk = (!beigomaOnT && dT <= G.moves) ? wp.reduce((a, k) => a + danger(k), 0) : 99;
+    const safeWalk = !beigomaOnT && !ownDigTrapOnT && dT <= G.moves && walkRisk <= 0.15 && ddanger(tgt0) <= 0.15;
+    if (!safeWalk) {
+      if (await usePet(tgt0)) { if (!alive()) return; }
     }
-    // 2/3から3/3にする（勝ち）のはいつでも。1/3から2/3にする遠隔掘りは、次に取られそうなら使わない
-    const petOk = tDigs >= 2 || (ai.risk[cpuWolfView(G, i).k] < 0.3 && (!guardOn || tDigs !== 1 || cpuPushOk(G, i)));
-    if (!reach && man(me.pos, cpuWolfView(G, i).k) > 0 && petOk) {
-      if (await usePet(cpuWolfView(G, i).k)) { if (!alive()) return; }
-    } else if (!reach && man(me.pos, cpuWolfView(G, i).k) > 0 && guardOn && tDigs === 1 && ai.risk[cpuWolfView(G, i).k] < 0.3) markHold();
+  }
+
+  // パターン12：強奪 — 宝に最も近い／手札が多い相手から勝ち札を奪う
+  if (has('steal') && left() >= 1) {
+    const tj = cpuSmartStealTarget(G, i, tgt0, revealed, tDigs);
+    if (tj >= 0) {
+      const th = G.players[tj];
+      const d = revealed && tgt0 >= 0 ? man(th.pos, tgt0) : 99;
+      const urgent = revealed && tDigs >= 1 && d <= 3 && th.hand.length >= 1;
+      const near = revealed && d <= 6 && th.hand.length >= 2;
+      if (urgent || near || th.hand.length >= 3) {
+        const r = use('steal', tj);
+        if (r && r.ok && G.stealWait) { await wait(); cpuStealPick(G, i); }
+        await wait(); if (!alive()) return;
+      }
+    }
+  }
+  const oppKnown = G.turn - ai.oppTurn <= 4 ? ai.opp : null;
+  const oppHas = t => !!(oppKnown && oppKnown.includes(t));
+  // カード全取っ替え：残りの手札が弱い／使い道が少ないときに引き直す
+  if (has('swap') && left() >= 1) {
+    const rest = me.hand.filter(c => c.type !== 'swap');
+    let avg = 0;
+    for (const c of rest) avg += cardKeepScore(G, i, c.type);
+    if (rest.length) avg /= rest.length;
+    const precious = rest.some(c => cardKeepScore(G, i, c.type) >= 80);
+    const weak = !rest.length || (!precious && (avg <= 38 || (revealed && rest.every(c => cardKeepScore(G, i, c.type) <= 48))));
+    if (weak) { use('swap'); await wait(); if (!alive()) return; }
+  }
+  // パターン13：位置スワップ — 要塞化した相手（漬物石／人間独楽）を宝マスから引きずり下ろす、または2/3の即勝ちを阻止
+  if (has('posSwap') && left() >= 1 && !G.stunned && revealed && !finishPlan) {
+    const tk = tgt0;
+    const myD = man(me.pos, tk);
+    const targets = posSwapTargets(G, i);
+    if (targets.length) {
+      // カウンターシールドが公開されている相手は後回し
+      const ranked = targets.slice().sort((a, b) => {
+        const ca = knownCounterShielded(G, a) ? 1 : 0, cb = knownCounterShielded(G, b) ? 1 : 0;
+        if (ca !== cb) return ca - cb;
+        const da = man(G.players[a].pos, tk), db = man(G.players[b].pos, tk);
+        if (da !== db) return da - db;
+        const fa = (knownStoned(G, a) || knownBeigoma(G, a)) ? 1 : 0;
+        const fb = (knownStoned(G, b) || knownBeigoma(G, b)) ? 1 : 0;
+        return fb - fa;
+      });
+      const tj = ranked[0];
+      if (tj != null) {
+        const oppD = man(G.players[tj].pos, tk);
+        const fortified = knownStoned(G, tj) || knownBeigoma(G, tj);
+        const denyFort = oppD === 0 && fortified && myD >= 1;
+        const denyWin2 = (tDigs >= 2 || suspectScore >= 0.55) && oppD <= 3 && oppD < myD;
+        const bigJump = (myD >= 4 || (stoned(G, i) && myD >= 2)) && ((oppD === 0 && myD >= 3) || (oppD <= 1 && oppD + 3 <= myD));
+        if ((denyFort || denyWin2 || bigJump) && (!knownCounterShielded(G, tj) || denyWin2)) {
+          use('posSwap', tj); aiUpdate(G, i); await wait(); if (!alive()) return;
+        }
+      }
+    }
+  }
+  // パターン9：漬物石の攻守使い分け
+  if (left() >= 1 && (me.hand || []).some(c => isStoneType(c.type))) {
+    const tj = cpuPickSmartStone(G, i, tgt0, revealed, tDigs, finishPlan || canDoubleWin || canSneakPush);
+    const c = me.hand.find(x => isStoneType(x.type));
+    if (c && tj >= 0) { use(c.type, tj); await wait(); if (!alive()) return; }
+  }
+  if (left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2) {
+    const threatened = livingOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 4) || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, tgt0) <= 5 && man(me.pos, tgt0) <= 6));
+    if (threatened && !has('bisect') && !has('radar') && G.rng() < 0.35) {
+      use('stepShield'); await wait(); if (!alive()) return;
+    }
+  }
+  // パターン3：宝マス上にいる（または同マスに相手がいる）なら人間独楽を回す（回転中は動けないため移動前はここに限る）
+  if (has('beigoma') && left() >= 1 && !beigomaActive(G, i)) {
+    const onT = revealed && me.pos === tgt0;
+    const onSame = livingOthers(G, i).some(j => G.players[j].pos === me.pos);
+    if (onT || onSame) { use('beigoma'); await wait(); if (!alive()) return; }
+  }
+  // パターン6：台風 — 自分が漬物石で宝を守っている時は最強。自分が無防備に宝の隣にいる時は吹き飛ばされないよう自重
+  if (has('typhoon') && left() >= 1) {
+    const others = livingOthers(G, i);
+    const movable = others.some(j => !knownStoned(G, j));
+    const myD = revealed ? man(me.pos, tgt0) : 99;
+    const oppOnT = revealed && others.some(j => !knownStoned(G, j) && G.players[j].pos === tgt0);
+    const threat = revealed
+      ? (stoned(G, i) && myD <= 2 && others.some(j => !knownStoned(G, j) && man(G.players[j].pos, tgt0) <= 6))
+        || (myD >= 5 && others.some(j => !knownStoned(G, j) && man(G.players[j].pos, tgt0) <= (tDigs >= 2 ? 5 : 2)))
+        || (tDigs >= 2 && !finishPlan && others.some(j => !knownStoned(G, j) && man(G.players[j].pos, tgt0) <= 4))
+        || (tDigs >= 2 && oppOnT && !finishPlan)
+      : false;
+    if (threat && movable) { use('typhoon'); aiUpdate(G, i); await wait(); if (!alive()) return; }
+  }
+  // パターン6：吹き飛ばし — 宝の近くの相手を遠ざけてから宝マスへ踏み込む
+  const blow = ['blow10', 'blow5'].find(t => has(t));
+  if (blow && left() >= 1) {
+    const blowT = livingOthers(G, i).filter(j => !knownStoned(G, j)).map(j => G.players[j]).sort((a, b) => {
+      const ca = knownCounterShielded(G, a.i) ? 1 : 0, cb = knownCounterShielded(G, b.i) ? 1 : 0;
+      if (ca !== cb) return ca - cb;
+      if (!revealed) return man(a.pos, me.pos) - man(b.pos, me.pos);
+      return man(a.pos, tgt0) - man(b.pos, tgt0);
+    })[0] || null;
+    const dBlow = blowT && revealed ? man(blowT.pos, tgt0) : 99;
+    const canStepIn = revealed && man(me.pos, tgt0) <= G.moves;
+    const threat = blowT && (revealed
+      ? (dBlow <= 5 || (tDigs >= 1 && canStepIn && dBlow <= 7) || (guardOn && (tDigs >= 2 || suspectScore >= 0.55) && dBlow <= 8))
+      : G.rng() < 0.22);
+    const bn = blow === 'blow10' ? 10 : 5;
+    const dir = blowT ? pickBlowDir(G, i, blowT.i, bn) : null;
+    if (threat && dir && (!knownCounterShielded(G, blowT.i) || tDigs >= 2)) {
+      use(blow, { target: blowT.i, dir }); aiUpdate(G, i); await wait(); if (!alive()) return;
+    }
+  }
+  // ワンワン／モグラ（1/3→2/3、または候補<=2の遠隔掘り）
+  if ((has('dog') || has('mole')) && rawLeft() >= 1 && !G.stunned && revealed && tDigs >= 1) {
+    const dT = man(me.pos, tgt0);
+    let reach = !beigomaOnT && dT <= G.moves + ((has('dash') || has('wing')) && left() >= 1 ? DASH_BONUS : 0);
+    if (guardOn && (tDigs >= 2 || suspect2) && dT > 0) {
+      const wp = (!beigomaOnT && dT <= G.moves) ? aiPlan(G, i, tgt0, G.moves) : [];
+      const walkRisk = (!beigomaOnT && dT <= G.moves) ? wp.reduce((a, k) => a + danger(k), 0) : 99;
+      reach = !beigomaOnT && !ownDigTrapOnT && dT <= G.moves && walkRisk <= 0.15;
+    }
+    const petOk = tDigs >= 2 || suspect2 || (ai.risk[tgt0] < 0.3 && (!guardOn || tDigs !== 1 || cpuPushOk(G, i)));
+    if (!reach && dT > 0 && petOk) {
+      if (await usePet(tgt0)) { if (!alive()) return; }
+    } else if (!reach && dT > 0 && guardOn && tDigs === 1 && ai.risk[tgt0] < 0.3) markHold();
   } else if ((has('dog') || has('mole')) && left() >= 1 && !G.stunned && !revealed) {
     const cl = candList();
     if (cl.length > 0 && cl.length <= 2) {
@@ -5711,28 +5961,12 @@ async function cpuTurn(G, i, wait) {
       if (man(k, me.pos) > 3 && ai.risk[k] < 0.2) { if (await usePet(k)) { if (!alive()) return; } }
     }
   }
-  // 呪い：手札に呪いと適当な捧げ札があれば、脅威な相手に呪いをかける（公開情報と自分の手札だけ使用）
-  if (has('curse') && left() >= 1 && G.phase === 'main' && typeof cpuPickCurse === 'function') {
-    const pick = cpuPickCurse(G, i);
-    if (pick && (!revealed || tDigs < 2 || man(me.pos, cpuWolfView(G, i).k) > G.moves)) {
+  // パターン14：呪い（脅威な相手へ、勝ち札温存・重複札優先で捧げる）
+  if (has('curse') && left() >= 1 && G.phase === 'main') {
+    const pick = cpuSmartPickCurse(G, i, tgt0, revealed, tDigs);
+    if (pick && (!revealed || tDigs < 2 || man(me.pos, tgt0) > G.moves)) {
       playCard(G, pick.curseCard.id, { target: pick.target, cardId: pick.sacCard.id });
       aiUpdate(G, i); await wait(); if (!alive()) return;
-    }
-  }
-  // 位置スワップ：宝が公開で自分は遠い（または漬物石で届かない）のに相手が宝の上／隣にいるとき、入れ替えて宝を奪う（今ターン歩いて勝てるなら使わない）
-  if (has('posSwap') && left() >= 1 && !G.stunned && revealed) {
-    const tk = cpuWolfView(G, i).k;
-    const myD = man(me.pos, tk);
-    const canWinNow = tDigs >= 2 && myD <= G.moves;
-    if (!canWinNow && (myD >= 4 || (stoned(G, i) && myD >= 2))) {
-      const cands = posSwapTargets(G, i).slice().sort((a, b) => man(G.players[a].pos, tk) - man(G.players[b].pos, tk));
-      const tj = cands[0];
-      if (tj != null) {
-        const oppD = man(G.players[tj].pos, tk);
-        if ((oppD === 0 && myD >= 3) || (oppD <= 1 && oppD + 3 <= myD)) {
-          use('posSwap', tj); aiUpdate(G, i); await wait(); if (!alive()) return;
-        }
-      }
     }
   }
   // 二分探知は移動の前。周囲が広いときだけお宝探知も先に使う
@@ -5785,7 +6019,10 @@ async function cpuTurn(G, i, wait) {
     }
     await wait(); return r;
   };
-  if (revealed && left() >= 1 && around(me.pos).includes(cpuWolfView(G, i).k) && danger(cpuWolfView(G, i).k) + ddanger(cpuWolfView(G, i).k) > 0.3) { const typ = kitTypeFor(danger(cpuWolfView(G, i).k), ddanger(cpuWolfView(G, i).k)); if (typ) { await kitHere(typ); if (!alive()) return; } }
+  if (revealed && left() >= 1 && around(me.pos).includes(tgt0) && danger(tgt0) + ddanger(tgt0) > (multiP ? 0.2 : 0.3)) {
+    const typ = kitTypeFor(danger(tgt0), ddanger(tgt0));
+    if (typ) { await kitHere(typ); if (!alive()) return; }
+  }
   // 罠探知：周りが怪しいなら調べる
   if (has('metal') && left() >= 1 && ai.metalAt !== me.pos && around(me.pos).some(k => (ai.risk[k] > 0.15 && ai.risk[k] < 0.6) || (ai.drisk[k] > 0.15 && ai.drisk[k] < 0.5))) {
     ai.metalAt = me.pos;
@@ -5801,7 +6038,7 @@ async function cpuTurn(G, i, wait) {
   }
   const cluster = k => { let n = 0; const cl = candList(); for (const c of cl) if (cheb(c, k) <= 2) n++; return n; };
   const chooseTarget = () => {
-    if (revealed) return cpuWolfView(G, i).k;
+    if (revealed) return tgt0;
     if (ai.droneHit != null && ai.cand[ai.droneHit]) return ai.droneHit;
     const cl = candList(); if (!cl.length) return me.pos;
     const bold = 1 + (ai.stall || 0) + (ai.noDig || 0) / 2;
@@ -5821,11 +6058,13 @@ async function cpuTurn(G, i, wait) {
     const pool = reachable.length ? reachable : cl;
     const many = cl.length >= 8;
     const distW = many ? 0.55 : 1;
+    const wantArea = !!(has('nine') || has('radar')) && left() >= 1;
+    const densW = wantArea ? 0.85 : 0.28;
     let best = pool[0], bs = 1e9;
     for (const k of pool) {
       const heat = (ai.heat && ai.heat[k]) || 0;
-      let s = man(me.pos, k) * distW + (danger(k) * 3 + ddanger(k) * 4) / bold - cluster(k) * 0.5 - density(k) * 0.2 - heat * 1.15 + G.rng() * 0.35;
-      if (k === me.pos && many) s += 0.2;
+      let s = man(me.pos, k) * distW + (danger(k) * 3 + ddanger(k) * 4) / bold - cluster(k) * 0.5 - density(k) * densW - heat * 1.15 + G.rng() * 0.18;
+      if (k === me.pos && many && !wantArea) s += 0.2;
       if (s < bs) { bs = s; best = k; }
     }
     return best;
@@ -5838,7 +6077,7 @@ async function cpuTurn(G, i, wait) {
     let path = aiPlan(G, i, target, G.moves);
     if (!path.length || (path.length >= 2 && path[path.length - 1] === me.pos)) return;
     const end = path[path.length - 1];
-    const must = revealed && end === cpuWolfView(G, i).k;
+    const must = revealed && end === tgt0;
     if (!G.tackleOn && !must && maybeBeigomaCell(G, i, end) && path.length > 1) path = path.slice(0, -1);
     const risky = path.reduce((a, k) => a + danger(k), 0);
     if (risky > 0.4 && left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2) { use('stepShield'); await wait(); }
@@ -5851,19 +6090,24 @@ async function cpuTurn(G, i, wait) {
     if (G.forceEnd && G.phase !== 'over') finishAction(G);
   };
   const startPos = me.pos, startDigs = visibleDigs(G, me.pos, i); let dugNow = false;
-  if (!sneakReserve) reserveCard = 0; // 取っておいた枠は、ここから先（ダッシュ・翼・連続掘り）で使ってよい（こっそり掘りの枠は残す）
+  // 移動・体当たり・ダッシュ・翼のフェーズへ：連続掘り／こっそり掘り／安全掘り用の枠以外は解放
+  if (!canDoubleWin && !sneakReserve && !needSafeDig2) reserveCard = 0;
   let target = chooseTarget();
-  if (left() >= 1 && around(me.pos).includes(target) && danger(target) + ddanger(target) > 0.3) { const typ = kitTypeFor(danger(target), ddanger(target)); if (typ) { await kitHere(typ); if (!alive()) return; } }
-  // 体当たり：宝の上や近くにいる相手へ、残りの移動で踏み込めるなら使う（ダッシュとは併用不可）
+  if (left() >= 1 && around(me.pos).includes(target) && danger(target) + ddanger(target) > (multiP ? 0.2 : 0.3)) {
+    const typ = kitTypeFor(danger(target), ddanger(target));
+    if (typ) { await kitHere(typ); if (!alive()) return; }
+  }
+  // パターン4：体当たり — 宝マス上の相手（人間独楽含む・公開石数チェック済み）を吹き飛ばして掘り進める
   let wantTackle = false;
-  if (has('tackle') && left() >= 1 && !G.stunned && !finishPlan) { // 2/3を取れる番は、体当たりで足元から離れない
+  if (has('tackle') && left() >= 1 && !G.stunned && (!finishPlan || canTackleBeigomaWin2)) {
     const threats = livingOthers(G, i).map(j => G.players[j]).filter(o => o.pos !== me.pos && tackleStoneOk(G, i, o.i) && man(me.pos, o.pos) >= 1 && man(me.pos, o.pos) <= G.moves);
     if (revealed) {
-      const pathT = man(me.pos, cpuWolfView(G, i).k) <= G.moves ? pathTo(me.pos, cpuWolfView(G, i).k) : [];
-      wantTackle = threats.some(o => o.pos === cpuWolfView(G, i).k || man(o.pos, cpuWolfView(G, i).k) <= 2 || pathT.includes(o.pos));
+      const pathT = man(me.pos, tgt0) <= G.moves ? pathTo(me.pos, tgt0) : [];
+      wantTackle = canTackleBeigomaWin2 || threats.some(o => o.pos === tgt0 || man(o.pos, tgt0) <= 2 || pathT.includes(o.pos));
     } else wantTackle = threats.some(o => man(o.pos, me.pos) <= 2) && G.rng() < 0.3;
   }
   if (wantTackle) { use('tackle'); await wait(); }
+  // パターン10：2/3瞬間（またはこっそり2/3疑い）の翼／ダッシュスナイプ
   else if (left() >= 1 && !G.stunned && has('wing')) {
     const range = wingRange(G);
     const d = man(me.pos, target);
@@ -5871,23 +6115,24 @@ async function cpuTurn(G, i, wait) {
       const dest = d <= range ? target : wingStepToward(me.pos, target, range);
       const walkPath = aiPlan(G, i, dest === target ? target : dest, Math.max(1, G.moves));
       const midRisk = walkPath.filter(k => k !== dest).reduce((a, k) => a + danger(k), 0);
-      if (dest != null && dest !== me.pos && man(me.pos, dest) <= range && (d > G.moves || midRisk > 0.2)) {
+      const snipeWing = revealed && (tDigs >= 2 || suspect2) && dest === tgt0 && !beigomaOnT && (d > G.moves || midRisk > 0.08);
+      if (dest != null && dest !== me.pos && man(me.pos, dest) <= range && (snipeWing || d > G.moves || midRisk > 0.2)) {
         use('wing', dest); await wait();
       }
     }
   }
   else if (man(me.pos, target) > G.moves && has('dash') && left() >= 1) { use('dash'); await wait(); }
   if (G.tackleOn && left() < 1) {
-    const hits = livingOthers(G, i).map(j => G.players[j]).filter(o => o.pos !== me.pos && man(me.pos, o.pos) <= G.moves);
-    hits.sort((a, b) => (revealed ? man(a.pos, cpuWolfView(G, i).k) - man(b.pos, cpuWolfView(G, i).k) : man(a.pos, me.pos) - man(b.pos, me.pos)));
-    if (hits[0] && (revealed ? (hits[0].pos === cpuWolfView(G, i).k || man(hits[0].pos, cpuWolfView(G, i).k) <= 2 || man(me.pos, hits[0].pos) <= G.moves) : true)) {
+    const hits = livingOthers(G, i).map(j => G.players[j]).filter(o => o.pos !== me.pos && man(me.pos, o.pos) <= G.moves && tackleStoneOk(G, i, o.i));
+    hits.sort((a, b) => (revealed ? man(a.pos, tgt0) - man(b.pos, tgt0) : man(a.pos, me.pos) - man(b.pos, me.pos)));
+    if (hits[0] && (revealed ? (hits[0].pos === tgt0 || man(hits[0].pos, tgt0) <= 2 || man(me.pos, hits[0].pos) <= G.moves) : true)) {
       await moveAlong(hits[0].pos);
       if (!alive()) return;
     }
   }
   await moveAlong(target);
   if (!alive()) return;
-  // スプリングで歩数が0になっても、未使用のカードがあれば着地からダッシュ／翼／遠隔掘りできる
+  // スプリングで歩数が0になっても、未使用のカードがあれば着地からダッシュ／翼できる
   if (alive() && G.phase === 'main' && (G.moves || 0) <= 0 && left() >= 1 && !G.stunned) {
     target = chooseTarget();
     if (me.pos !== target) {
@@ -5903,11 +6148,13 @@ async function cpuTurn(G, i, wait) {
     }
   }
   if (!alive()) return;
+  // 移動完了：安全掘り用の予約枠を解放
+  if (needSafeDig2) reserveCard = 0;
   // すでに同じマスに立っていて、このターン1マス以上移動していれば体当たりで押せる
   if (has('tackle') && left() >= 1 && !G.stunned && !G.tackleOn && movedThisTurn(G)) {
     const here = opponentsAt(G, me.pos, i).filter(j => tackleStoneOk(G, i, j));
     if (here.length) {
-      const useful = revealed ? here.some(j => me.pos === cpuWolfView(G, i).k || man(G.players[j].pos, cpuWolfView(G, i).k) <= 2) : true;
+      const useful = revealed ? here.some(j => me.pos === tgt0 || man(G.players[j].pos, tgt0) <= 2) : true;
       if (useful) { use('tackle'); await wait(); if (!alive()) return; }
     }
   }
@@ -5930,46 +6177,67 @@ async function cpuTurn(G, i, wait) {
     if (t2 !== me.pos) await moveAlong(t2);
   }
   if (!alive()) return;
-  // T-122: 移動を終えたあとに人間独楽を回す（回したあとは動けないので）
+  // パターン3：移動後に宝マス上・接近相手ありなら人間独楽を回す（1/3宝マスならこの後2/3へ掘る）
   if (has('beigoma') && left() >= 1 && !beigomaActive(G, i)) {
-    const onT2 = revealed && me.pos === cpuWolfView(G, i).k;
+    const onT2 = revealed && me.pos === tgt0;
     const onSame2 = livingOthers(G, i).some(j => G.players[j].pos === me.pos);
     const approached2 = livingOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 4)
-      || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, cpuWolfView(G, i).k) <= 5 && man(me.pos, cpuWolfView(G, i).k) <= 3));
+      || (revealed && livingOthers(G, i).some(j => man(G.players[j].pos, tgt0) <= 5 && man(me.pos, tgt0) <= 3));
     if (onT2 || approached2 || onSame2) { use('beigoma'); await wait(); if (!alive()) return; }
   }
-  let willDig = revealed ? me.pos === cpuWolfView(G, i).k : !!ai.cand[me.pos];
-  if (willDig && ddanger(me.pos) > 0.35) {
+  let willDig = revealed ? me.pos === tgt0 : !!ai.cand[me.pos];
+  const winningNow = revealed && me.pos === tgt0 && tDigs + G.digsLeft >= 3;
+  // パターン1：連続掘りで1/3→3/3即勝ち（自分の掘る罠が宝に無いとき）
+  const doubleWins = revealed && me.pos === tgt0 && !winningNow && G.digsLeft === 1 && !!has('double') && rawLeft() >= 1 && tDigs + 2 >= 3 && !ownTrapOf(G, i, tgt0, 'dig');
+
+  // パターン11：多人数戦・2/3決め手時の掘りシールド／解除キットによる安全な漁夫の利
+  const digDangerThresh = (revealed && me.pos === tgt0)
+    ? (tDigs >= 2 ? (multiP ? 0.08 : 0.22) : (multiP ? 0.2 : 0.35))
+    : 0.35;
+  if (willDig && !doubleWins && (ddanger(me.pos) > digDangerThresh || ownTrapOf(G, i, me.pos, 'dig'))) {
     if (has('digKit') && left() >= 1) { await kitHere('digKit'); if (!alive()) return; }
-    else if (left() >= 1 && (has('digShield')) && digShieldLayers(G, i) < 2) { use('digShield'); await wait(); if (!alive()) return; }
+    else if (left() >= 1 && has('digShield') && digShieldLayers(G, i) < 2) { use('digShield'); await wait(); if (!alive()) return; }
     else if (!revealed && (ownTrapOf(G, i, me.pos, 'dig') || ai.drisk[me.pos] > 0.6 / (1 + (ai.stall || 0))) && (ai.stall || 0) < 2 && (ai.noDig || 0) < 3 && candList().length > 3) willDig = false;
   }
-  // T-123: 狼少年 — 候補マスを掘る前に使う。外れなら偽の宝発見で相手を惑わす（当たりならふつうに見つかる）。使うときは他の人を騙す側で、掘りも自分でする
-  if (willDig && !revealed && has('wolf') && left() >= 1 && !me.wolfArmed && G.digsLeft > 0 && G.phase === 'main' && G.rng() < 0.55) { use('wolf'); await wait(); if (!alive()) return; }
-  const winningNow = revealed && me.pos === cpuWolfView(G, i).k && tDigs + G.digsLeft >= 3;
-  // 連続掘りで1/3→3/3にできるなら、それはその場で勝ち
-  const doubleWins = revealed && me.pos === cpuWolfView(G, i).k && !winningNow && G.digsLeft === 1 && has('double') && left() >= 1 && tDigs + 2 >= 3;
-  // 宝が2/3になる掘り（ふつうの掘り）は、次に相手に取られそうなら見送る
-  let holdPush = false;
-  if (guardOn && willDig && revealed && me.pos === cpuWolfView(G, i).k && !winningNow && !doubleWins && tDigs + G.digsLeft === 2) {
-    if (!cpuPushOk(G, i)) { willDig = false; holdPush = true; markHold(); }
+  // パターン16：狼少年 — 候補が広い未公開マス（外れ濃厚）を掘る前にデコイとして仕込み、相手を偽3/3（1回休み）へ誘う
+  if (willDig && !revealed && has('wolf') && left() >= 1 && !me.wolfArmed && G.digsLeft > 0 && G.phase === 'main') {
+    const clLen = candList().length;
+    const wolfProb = (clLen >= 8 && ai.droneHit !== me.pos) ? 0.82 : 0.58;
+    if (G.rng() < wolfProb) { use('wolf'); await wait(); if (!alive()) return; }
   }
-  const wantDouble = willDig && G.digsLeft === 1 && has('double') && left() >= 1 && !winningNow &&
+  // パターン3・8・17：1/3→2/3の掘り進め判断（人間独楽中・こっそり2/3疑い・全員遠い独走なら積極的に掘る）
+  let holdPush = false;
+  if (guardOn && willDig && revealed && me.pos === tgt0 && !winningNow && !doubleWins && tDigs + G.digsLeft === 2) {
+    const okPush = suspect2
+      || (beigomaActive(G, i) && cpuBeigomaPushOk(G, i, tgt0))
+      || cpuAllFarPushOk(G, i, tgt0)
+      || cpuPushOk(G, i);
+    if (!okPush) { willDig = false; holdPush = true; markHold(); }
+  }
+  const wantDouble = willDig && G.digsLeft === 1 && !!has('double') && (doubleWins ? rawLeft() >= 1 : left() >= 1) && !winningNow &&
     (revealed ? (guardOn ? doubleWins : (tDigs <= 1 || oppHas('dog') || oppHas('mole')))
-      : (candList().length <= 3 && (!guardOn || cpuPushOk(G, i)))); // 未公開でも、当たりなら2/3になるので安全なときだけ
+      : (candList().length <= 3 && (!guardOn || cpuPushOk(G, i))));
   const nineCells = around(me.pos);
-  const nineCands = nineCells.filter(k => revealed ? k === cpuWolfView(G, i).k : ai.cand[k]);
+  const nineCands = nineCells.filter(k => revealed ? k === tgt0 : ai.cand[k]);
   const nineRisk = nineCells.reduce((a, k) => a + ddanger(k), 0);
-  // 自分のマスのふつうの掘りで勝てるときは9マス掘りしない（罠を踏むマスを増やさない）。隣接なら9マスで宝を掘れる
-  const canReachTreasure = revealed && man(me.pos, cpuWolfView(G, i).k) <= G.moves && G.moves > 0;
+  const canReachTreasure = revealed && !beigomaOnT && man(me.pos, tgt0) <= G.moves && G.moves > 0;
   const wantNine = has('nine') && left() >= 1 && !G.stunned && G.phase === 'main' && !winningNow && !canReachTreasure &&
     (revealed
-      ? (nineCells.includes(cpuWolfView(G, i).k) && me.pos !== cpuWolfView(G, i).k && ddanger(cpuWolfView(G, i).k) < 0.85 && nineRisk < 1.2 && (!guardOn || tDigs !== 1 || cpuPushOk(G, i)))
+      ? (nineCells.includes(tgt0) && me.pos !== tgt0 && ddanger(tgt0) < 0.85 && nineRisk < 1.2 && (!guardOn || tDigs !== 1 || suspect2 || cpuPushOk(G, i)))
       : (nineCands.length >= 3 && nineRisk < 0.9));
-  if (!wantDouble && !wantNine && left() >= 1 && has('counterShield') && counterShieldLayers(G, i) < 2) { use('counterShield'); await wait(); if (!alive()) return; }
-  // 罠を仕掛ける：👣踏む罠は相手が通りそうなマス、⛏️掘る罠は相手が掘りそうなマス（宝・宝候補）
+  // パターン2：公開1/3の宝の上でこっそり掘り → 相手には1/3のまま見せて2/3へ進め、次ターン通常掘りで勝つ
+  const sneakTo2 = revealed && tDigs === 1 && me.pos === tgt0 && !!has('sneak') && rawLeft() >= 1 && !doubleWins && !ownTrapOf(G, i, tgt0, 'dig') &&
+    G.digsLeft > 0 && G.phase === 'main' && canDigAt(G, me.pos);
+  // パターン15：カウンターシールド — 宝マス付近での陣取り・接近戦時に事前装備
+  if (!wantDouble && !wantNine && !sneakTo2 && left() >= 1 && has('counterShield') && counterShieldLayers(G, i) < 2) {
+    const nearT = revealed && man(me.pos, tgt0) <= 4;
+    const rivalClose = livingOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 5);
+    const handFull = me.hand.length >= HAND_LIMIT - 1;
+    if (nearT || rivalClose || handFull) { use('counterShield'); await wait(); if (!alive()) return; }
+  }
+  // パターン6・7：罠を仕掛ける（1/3待ち時の宝マス掘る罠＋周囲の踏む罠）
   const holdTraps = knownShielded(G, opp.i);
-  if (!holdTraps && left() >= ((wantDouble || wantNine) ? 2 : 1) && alive() && G.phase === 'main') {
+  if (!holdTraps && !sneakTo2 && left() >= ((wantDouble || wantNine) ? 2 : 1) && alive() && G.phase === 'main') {
     const stepT = me.hand.filter(c => isTrap(c) && !isDigTrap(c)), digT = me.hand.filter(isDigTrap);
     const stepArea = placeCells(me.pos, 'bomb').filter(k => !ownTrap(G, i, k) && canPlaceAt(G, i, 'bomb', k));
     const digArea = placeCells(me.pos, 'mine').filter(k => !ownTrap(G, i, k) && canPlaceAt(G, i, 'mine', k));
@@ -5978,31 +6246,49 @@ async function cpuTurn(G, i, wait) {
     let digSpots = [];
     if (digT.length) {
       if (revealed) {
-        const T = cpuWolfView(G, i).k;
-        if (digArea.includes(T) && !willDig && !(guardOn && tDigs <= 1)) digSpots = [T]; // 1/3のうちは自分も掘れなくなるので宝のマスには仕掛けない
+        const T = tgt0;
+        const oppOnTNow = occupiedByOther(G, i, T);
+        const rivalNear = livingOthers(G, i).some(j => man(G.players[j].pos, T) <= 4);
+        const canClearSelf = !!(has('digKit') || has('digShield') || digShieldLayers(G, i) > 0);
+        const allowDigTrapOn1 = tDigs === 1 && !willDig && !ownTrapOf(G, i, T, 'dig') && !has('double') && !has('sneak')
+          && (oppOnTNow || (rivalNear && (me.pos !== T || canClearSelf || multiP)));
+        if (digArea.includes(T) && !willDig && (tDigs >= 2 || allowDigTrapOn1 || !guardOn)) digSpots = [T];
         digSpots = digSpots.concat(digArea.filter(k => k !== T && man(k, T) <= 1 && !digSpots.includes(k)));
       } else digSpots = digArea.filter(k => k !== me.pos && ai.cand[k] && !(visibleDigs(G, k, i) > 0))
         .sort((a, b) => ((ai.heat[b] || 0) - (ai.heat[a] || 0)));
     }
     const stepSpots = stepT.length ? stepArea.filter(k => {
-      if (revealed) return oppPos.some(op => between(k, op, cpuWolfView(G, i).k)) && k !== cpuWolfView(G, i).k;
+      if (revealed) return oppPos.some(op => between(k, op, tgt0)) && k !== tgt0;
       return ai.cand[k] || oppPos.some(op => digSpots.slice(0, 6).some(t => between(k, op, t)));
     }) : [];
     if (!revealed && G.rng() < 0.1) {
       const decoy = stepArea.concat(digArea).filter(k => !ai.cand[k] && around(k).some(nb => ai.cand[nb] || ((ai.heat[nb] || 0) > 0.25)));
       if (decoy.length) {
         if (digT.length && digArea.some(k => decoy.includes(k))) digSpots = decoy.filter(k => digArea.includes(k)).concat(digSpots);
-        else if (stepT.length) { /* approach decoy inserted as preferred step spots */ }
       }
     }
     let list = [], spots = [];
-    if (digSpots.length && (!stepSpots.length || revealed || G.rng() < 0.5)) { list = digT; spots = digSpots; }
+    const preferStepTrap = revealed && ownTrapOf(G, i, tgt0, 'dig') && stepSpots.length > 0;
+    if (!preferStepTrap && digSpots.length && (!stepSpots.length || revealed || G.rng() < 0.5)) { list = digT; spots = digSpots; }
     else if (stepSpots.length) { list = stepT; spots = stepSpots; }
     if (list.length) {
-      shuffle(spots, G.rng);
+      // 宝マスへの掘る罠は優先順位を保つためシャッフル前に先頭維持
+      const keepFirst = (list === digT && revealed && spots[0] === tgt0);
+      if (keepFirst) {
+        const restS = spots.slice(1);
+        shuffle(restS, G.rng);
+        spots = [tgt0].concat(restS);
+      } else {
+        shuffle(spots, G.rng);
+      }
       if (list === digT) {
         const occ = spots.filter(k => occupiedByOther(G, i, k));
         if (occ.length) spots = occ.concat(spots.filter(k => !occ.includes(k)));
+        // 1/3宝マス待ちは爆弾(mine)やびっくり箱(jack)を落とし穴(pit)より優先
+        list = list.slice().sort((a, b) => {
+          const scoreT = c => { const e = effectType(c.type); return e === 'mine' ? 3 : e === 'jack' ? 2 : 1; };
+          return scoreT(a) - scoreT(b); // singles[singles.length - 1] が選ばれるため昇順
+        });
       }
       const singles = list.filter(c => trapCopies(c.type) === 1);
       const multis = list.filter(c => trapCopies(c.type) === 2);
@@ -6016,18 +6302,18 @@ async function cpuTurn(G, i, wait) {
     }
   }
   if (!alive()) return;
-  // T-136: 公開1/3の宝の上でこっそり掘り → 相手には1/3のまま見せて2/3へ進める（2/3を公開で掘るのをためらう場面でも使う）
-  const sneakTo2 = revealed && tDigs === 1 && me.pos === cpuWolfView(G, i).k && !!has('sneak') && rawLeft() >= 1 && !doubleWins &&
-    G.digsLeft > 0 && G.phase === 'main' && canDigAt(G, me.pos);
-  if (sneakTo2 && !(wantDouble && willDig && left() >= 1)) {
-    if (sneakReserve) reserveCard = 0;
+  if (doubleWins && G.digsLeft > 0 && G.phase === 'main' && canDigAt(G, me.pos)) {
+    reserveCard = 0;
+    use('double'); dugNow = true; await wait();
+  }
+  else if (sneakTo2 && !(wantDouble && willDig && left() >= 1)) {
+    reserveCard = 0;
     const r = use('sneak'); dugNow = !!(r && r.ok); await wait();
   }
   else if (wantNine && left() >= 1 && G.phase === 'main' && !G.stunned) { use('nine'); dugNow = true; await wait(); }
   else if (willDig && G.digsLeft > 0 && (G.phase === 'main' || G.phase === 'afterDig')) {
     if (wantDouble && left() >= 1 && G.phase === 'main') { use('double'); dugNow = true; await wait(); }
     else if (alive() && canDigAt(G, me.pos)) {
-      // T-136: こっそり掘りは未公開の0/3→1/3には使わない（公開1/3→2/3のために取っておく）
       if (alive() && canDigAt(G, me.pos) && G.digsLeft > 0) { dugNow = true; dig(G, me.pos); await wait(); }
     }
   }
