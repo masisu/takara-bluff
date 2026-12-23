@@ -89,7 +89,15 @@ main{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12
 .panel{background:var(--panel);border-radius:12px;padding:10px 12px;margin-bottom:10px;box-shadow:0 4px 16px #0005}
 .plist{display:flex;flex-direction:column;gap:4px}.pinfo{padding:5px 8px;border-radius:8px;margin-bottom:4px;border-left:5px solid}.pinfo.p1{border-color:var(--p1)}.pinfo.p2{border-color:var(--p2)}.pinfo.p3{border-color:var(--p3)}.pinfo.p4{border-color:var(--p4)}.pinfo.cpu{border-color:#7c3aed}.pinfo.pickable{outline:2px dashed var(--gold);cursor:pointer;animation:pulse 1s infinite}
 .pinfo.turnnow{background:#ffffff14}
-.badge{display:inline-block;font-size:12px;padding:1px 6px;border-radius:10px;margin-left:4px}.badge.sh{background:#0e7490}.badge.sh-step{background:#0e7490}.badge.sh-dig{background:#b45309}.badge.sk{background:#7f1d1d}.badge.dg{background:#b45309}
+.badge{display:inline-block;font-size:12px;padding:1px 6px;border-radius:10px;margin-left:4px}.badge.sh{background:#0e7490}.badge.sh-step{background:#0e7490}.badge.sh-dig{background:#b45309}.badge.cur{background:#3b0764;color:#f3e8ff;border:1px solid #a855f7}
+.card.csel{outline:3px solid #a855f7;box-shadow:0 0 0 3px #c084fc88,0 0 12px #7e22ceaa;transform:translateY(-4px)}
+.curse-picker{width:100%;display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.curse-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.curse-lbl{font-size:12px;font-weight:700;color:#e9d5ff}
+.curse-opt{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;border:1.5px solid #7e22ce;background:#1e1033;color:#f3e8ff;font-size:12px;font-weight:700;cursor:pointer}
+.curse-opt svg{width:1.2em;height:1.1em;display:inline-block;vertical-align:-0.15em}
+.curse-opt.on{background:#7e22ce;border-color:#f3e8ff;color:#fff;box-shadow:0 0 8px #a855f7}
+.badge.sk{background:#7f1d1d}.badge.dg{background:#b45309}
 .status{margin:6px 0 2px}.meta{font-size:13px;color:var(--muted)}.thinking{color:var(--gold);animation:pulse 1s infinite}
 
 #side.hassel #actionPanel{margin-top:16px}
@@ -122,6 +130,13 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .char.step-shielded .ch-stepsh .ch-shmul:not(:empty),.char.dig-shielded .ch-digsh .ch-shmul:not(:empty){display:block}
 .char .ch-stone .ch-stmul{display:none;position:absolute;right:-10px;top:-8px;min-width:12px;padding:0 3px;border-radius:7px;border:1px solid #fff;font-size:9px;font-weight:900;line-height:1.2;color:#fff;background:#57534e;box-shadow:0 0 4px #0008;z-index:6;white-space:nowrap}
 .char.stoned .ch-stone .ch-stmul:not(:empty){display:block}
+.char .ch-curse{display:none;position:absolute;right:-8px;top:-6px;width:20px;height:18px;pointer-events:none;z-index:7;filter:drop-shadow(0 0 4px #a855f7) drop-shadow(0 1px 2px #000c)}
+.char.cursed .ch-curse{display:block;animation:curse-pulse 1.5s ease-in-out infinite}
+.char.cursed .ch-body{filter:drop-shadow(0 0 6px #9333eacc)}
+.char .ch-curse svg.cursesvg{width:20px;height:18px;display:block;overflow:visible}
+.char .ch-curse .ch-cumul{display:none;position:absolute;right:-7px;top:-6px;min-width:12px;padding:0 3px;border-radius:7px;border:1px solid #f3e8ff;font-size:9px;font-weight:900;line-height:1.2;color:#fff;background:#6b21a8;box-shadow:0 0 4px #000a;z-index:8;white-space:nowrap}
+.char.cursed .ch-curse .ch-cumul:not(:empty){display:block}
+@keyframes curse-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 
 .card .ci{position:relative}
 .card .ci svg.stepkitsvg,.card .ci svg.digkitsvg,.card .ci svg.tornadosvg,.card .ci svg.springsvg,.card .ci svg.jacksvg{width:30px;height:36px;display:block;overflow:visible}
@@ -132,6 +147,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card .ci svg.beigomasvg{width:34px;height:36px;display:block;overflow:visible}
 .card .ci svg.dronesvg{width:36px;height:32px;display:block;overflow:visible}
 .card .ci svg.posswapsvg{width:36px;height:32px;display:block;overflow:visible}
+.card .ci svg.cursesvg{width:36px;height:32px;display:block;overflow:visible}
 .card .ci .tornadoico{font-size:28px;line-height:1;display:block}
 .card .ci .typhoonico{display:block;position:relative;width:40px;height:32px}
 .card .ci .typhoonico .t-back{position:absolute;top:8px;font-size:16px;line-height:1}
@@ -163,9 +179,9 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card .ci .x2ico{position:absolute;right:1px;bottom:1px;font-size:11px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 1px #000;line-height:1;pointer-events:none}
 .bc-icon{position:relative}
 .bc-icon svg.stepkitsvg,.bc-icon svg.digkitsvg,.bc-icon svg.tornadosvg,.bc-icon svg.springsvg,.bc-icon svg.bombsvg,.bc-icon svg.jacksvg,.bc-icon svg.beigomasvg,
-.bc-icon svg.stonesvg,.bc-icon svg.wingsvg,.bc-icon svg.typhoonsvg,.bc-icon svg.tacklesvg,.bc-icon svg.dronesvg,.bc-icon svg.posswapsvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
+.bc-icon svg.stonesvg,.bc-icon svg.wingsvg,.bc-icon svg.typhoonsvg,.bc-icon svg.tacklesvg,.bc-icon svg.dronesvg,.bc-icon svg.posswapsvg,.bc-icon svg.cursesvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
 .flycard svg.stepkitsvg,.flycard svg.digkitsvg,.flycard svg.tornadosvg,.flycard svg.springsvg,.flycard svg.bombsvg,.flycard svg.jacksvg,.flycard svg.beigomasvg,
-.flycard svg.stonesvg,.flycard svg.wingsvg,.flycard svg.typhoonsvg,.flycard svg.tacklesvg,.flycard svg.dronesvg,.flycard svg.posswapsvg{width:28px;height:auto;display:block;overflow:visible}
+.flycard svg.stonesvg,.flycard svg.wingsvg,.flycard svg.typhoonsvg,.flycard svg.tacklesvg,.flycard svg.dronesvg,.flycard svg.posswapsvg,.flycard svg.cursesvg{width:28px;height:auto;display:block;overflow:visible}
 #cardList svg.stepkitsvg,#cardList svg.digkitsvg,#cardList svg.tornadosvg,#cardList svg.springsvg,#cardList svg.jacksvg,#cardList svg.beigomasvg,#cardList svg.tacklesvg,
 #discards svg.stepkitsvg,#discards svg.digkitsvg,#discards svg.tornadosvg,#discards svg.springsvg,#discards svg.jacksvg,#discards svg.beigomasvg,#discards svg.tacklesvg,
 .detail b svg.stepkitsvg,.detail b svg.digkitsvg,.detail b svg.tornadosvg,.detail b svg.springsvg,.detail b svg.jacksvg,.detail b svg.beigomasvg,.detail b svg.tacklesvg,
@@ -176,6 +192,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 #cardList svg.wingsvg,#discards svg.wingsvg,.detail b svg.wingsvg,#tip b svg.wingsvg,.js-wing-icon svg{width:1.35em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #cardList svg.dronesvg,#discards svg.dronesvg,.detail b svg.dronesvg,#tip b svg.dronesvg,.js-drone-icon svg.dronesvg,.js-steal-icon svg.dronesvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #cardList svg.posswapsvg,#discards svg.posswapsvg,.detail b svg.posswapsvg,#tip b svg.posswapsvg,.js-posswap-icon svg.posswapsvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#cardList svg.cursesvg,#discards svg.cursesvg,.detail b svg.cursesvg,#tip b svg.cursesvg,.js-curse-icon svg.cursesvg,.curse-opt svg.cursesvg,.badge.cur svg.cursesvg,.log svg.cursesvg,.pp-le svg.cursesvg,#guide svg.cursesvg,.toast svg.cursesvg,.dbtns svg.cursesvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #cardList svg.typhoonsvg,#discards svg.typhoonsvg,.detail b svg.typhoonsvg,#tip b svg.typhoonsvg,.js-typhoon-icon svg{width:1.5em;height:1.2em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #guide svg.stepkitsvg,#guide svg.digkitsvg,#guide svg.tornadosvg,#guide svg.springsvg,#guide svg.bombsvg,#guide svg.jacksvg,#guide svg.beigomasvg,#guide svg.tacklesvg,#guide svg.stonesvg,#guide svg.wingsvg,#guide svg.typhoonsvg,
 #confirmBtn svg,#prompt svg,button svg.tacklesvg,button svg.tornadosvg,button svg.typhoonsvg{width:1.15em;height:1.3em;display:inline-block;vertical-align:-0.25em;overflow:visible}
@@ -203,6 +220,7 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .slotb,.slotb.inline{display:inline-block;font-weight:900;line-height:1.25;padding:0 5px;border-radius:7px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;text-shadow:none;vertical-align:middle}
 .card .slotb{position:absolute;bottom:2px;left:3px;font-size:12px;pointer-events:none}
 .slotb.inline{font-size:11px;padding:0 6px}
+.slotb.s0,.slotb.inline.s0{background:#3b0764;border-color:#c084fc;color:#f3e8ff;box-shadow:0 0 0 1px #7e22ce}
 .slotb.s2,.slotb.inline.s2{background:#facc15;border-color:#a16207;color:#1f1600}
 .slotb.s3,.slotb.inline.s3{background:#be123c;border-color:#881337;color:#fff;box-shadow:0 0 0 1.5px #fecdd3}
 .slotb.s4,.slotb.inline.s4{background:#3b0764;border-color:#1e0338;color:#fff;box-shadow:0 0 0 1.5px #c084fc}
@@ -1049,6 +1067,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <li><b><span class="js-drone-icon"></span>ドローンお宝探知</b>は、盤の好きな3マスを指定して、それぞれにお宝があるかないかが自分だけにわかります。<br>マスは離れていてもかまいません。<br>誰のお宝か・何個あるかはわかりません。<br>自分のお宝も反応します。<br>飛ばしたマスは全員にわかりますが、結果は自分だけです。<br>分かったマスには○／×の印が付きます。<br>山札に2枚あります。</li>
 <li><b><span class="js-steal-icon"></span>強奪</b>は、相手を1人選ぶと、その人の手札がすべて見えます。<br>その中から好きなカードを1枚奪って、自分の手札にします。<br>使ったことは全員に見えますが、何を奪ったかは奪った人と奪われた人にだけ見えます。<br>相手が誰も手札を持っていないときは使えません。</li>
 <li><b><span class="js-posswap-icon"></span>位置スワップ</b>（手札の枠2）は、相手を1人選び、自分と相手の位置を入れ替えます。<br>入れ替えたあと、このターンは掘れずに終了します。<br>漬物石が乗っていても入れ替えられます。着地したマスの👣踏む罠だけが発動します。<br>同じマスにいる相手とは入れ替えられません。使ったことは全員に公開されます。</li>
+<li><b><span class="js-curse-icon"></span>呪い</b>（手札の枠0・山札に2枚）は、手札のほかのカード1枚（もう1枚の呪いも可）と相手1人を選び、2枚とも使って相手に呪いをかけます。<br>手札の枠が0なので、連続掘り（枠5）と一緒に持って呪いに使うこともできます。<br>呪われていることは全員にわかりますが、どのカードかはかけた人だけにわかります。<br>呪われた相手がそのカードを使うと、効果は不発になり、次のターン1回休みになります（呪いは解除）。使ったことは全員に公開されます。</li>
 <li><b>二分探知</b>は山札に2枚。<br>使うと捨て札にも山札にも戻らず、その場でなくなります。</li>
 </ul>
 <ul id="cardList"></ul>
@@ -1157,10 +1176,11 @@ const CARD_DEFS = {
 
   steal:   { name: '強奪', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選ぶと、その人の手札がすべて見える。その中から好きなカードを1枚奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人にだけ見える。山札に2枚。' },
   posSwap: { name: '位置スワップ', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。使ったことは公開される。' },
+  curse:   { name: '呪い', cat: 'special', slot: 0, icon: '', desc: '【手札の枠0】手札のほかのカード1枚（もう1枚の呪いも可）と相手1人を選び、2枚とも使って相手に呪いをかける。呪われたことは全員にわかるが、どのカードかはかけた人だけにわかる。呪われた相手がそのカードを使うと、効果は不発になり、次のターン1回休み（呪いは解除）。使ったことは公開される。' },
   swap:    { name: 'カード全取っ替え', cat: 'special', icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
 };
-const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, wolf: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2, steal: 2, posSwap: 2 };
+const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, wolf: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 2, steal: 2, posSwap: 2, curse: 2 };
 const HAND_LIMIT = 5; // 手札の枠の上限（5枠）。カードごとに CARD_DEFS[type].slot 枠を使い（未指定は1）、合計が超えたぶんは選んで捨て札へ
 const HAND_SLOTS = HAND_LIMIT;
 const START_HAND = 3; // 旧：最初に配る枚数。現行は dealStartHands が HAND_SLOTS ちょうどまで配る
@@ -1354,6 +1374,7 @@ function restoreGame(data) {
   if (G.sneakDigsWho == null) G.sneakDigsWho = -1;
   if (!G.sneakCellDigs) G.sneakCellDigs = {};
   if (G.stealWait === undefined) G.stealWait = null;
+  for (const p of (G.players || [])) if (p && !Array.isArray(p.curses)) p.curses = [];
   G.rng = mulberry32(data.rngState | 0);
   G.fx = [];
   if (!Array.isArray(G.log)) G.log = [];
@@ -1714,7 +1735,7 @@ function newGame(opts = {}) {
   const names = opts.names || defaultNames(mode, n, cpuFlags);
   const G = {
     rng, mode, n, boardN: bn,
-    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), avatar: normalizeAvatar(opts.avatars && opts.avatars[i]), hand: [], pos: 0, skip: 0, stepShieldOn: false, digShieldOn: false, stepShieldLayers: 0, digShieldLayers: 0, stepShieldRevealed: false, digShieldRevealed: false, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneOn: false, stoneRevealed: false, stoneLayers: 0, stonePub: 0, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false })),
+    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), avatar: normalizeAvatar(opts.avatars && opts.avatars[i]), hand: [], pos: 0, skip: 0, stepShieldOn: false, digShieldOn: false, stepShieldLayers: 0, digShieldLayers: 0, stepShieldRevealed: false, digShieldRevealed: false, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneOn: false, stoneRevealed: false, stoneLayers: 0, stonePub: 0, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false, curses: [] })),
     traps: {}, digs: {}, sneakCellDigs: {}, treasure: -1, treasureDigs: 0, publicDigs: 0, revealed: false, secretFinder: -1, sneakDigsWho: -1, sneakOn: false,
     deck: [], discard: [], discardHist: [], heldHidden: [], cur: 0, turn: 0, phase: 'setup', setupPlayer: 0, setupCount: Array(n).fill(0),
     moves: 0, path: [], digsLeft: 0, doubleDig: false, placedTrap: false, turnPlaced: 0, turnHidden: 0,
@@ -1759,8 +1780,18 @@ function fx(G, kind, data = {}, vis = 'all') { useGame(G); G.fx.push(Object.assi
 function pubEvent(G, e) { useGame(G); e.turn = G.turn; G.events.push(e); }
 function draw(G, i) { useGame(G);
   if (!G.deck.length) {
-    if (!G.discard.length) return null;
-    G.deck = shuffle(G.discard, G.rng); G.discard = []; G.discardHist = [];
+    const curseHeld = [];
+    if (Array.isArray(G.heldHidden) && G.heldHidden.length) {
+      const keep = [];
+      for (const h of G.heldHidden) {
+        if (h && h.reason === 'curse' && h.card) curseHeld.push(h.card);
+        else keep.push(h);
+      }
+      G.heldHidden = keep;
+    }
+    const pool = G.discard.concat(curseHeld);
+    if (!pool.length) return null;
+    G.deck = shuffle(pool, G.rng); G.discard = []; G.discardHist = [];
     log(G, '♻️ 山札が切れたので捨て札を切り直した');
   }
   const c = G.deck.pop(); G.players[i].hand.push(c); return c;
@@ -1875,7 +1906,7 @@ function totalCards(G) { useGame(G); return G.deck.length + G.players.reduce((s,
 
 // ---- 手札の枠（HAND_LIMIT=5枠）。カードごとに slot 枠を使い、合計が超えたら選んで捨て札へ（枚数だけ公開。枠の合計は自分にしか見えない） ----
 // 超過の整理は、引いたあと（自分の番の始め）に行う。強奪で奪ったカードも、カード全取っ替えで引いたカードも、次の自分の番の始めに整える（従来の手札上限と同じタイミング）
-function cardSlot(type) { const d = CARD_DEFS[type]; return (d && d.slot) || 1; }
+function cardSlot(type) { const d = CARD_DEFS[type]; return (d && d.slot != null) ? d.slot : 1; }
 function handSlots(G, i) { useGame(G); return G.players[i].hand.reduce((s, c) => s + cardSlot(c.type), 0); }
 function overHand(G, i) { useGame(G); return handSlots(G, i) > HAND_LIMIT; }
 // 捨てて空けるべき枠の数（超過分）
@@ -1921,6 +1952,7 @@ function cardKeepScore(G, i, type) { useGame(G);
     case 'drone': return revealed ? 14 : 72;
     case 'bisect': return revealed ? 8 : 62;
     case 'steal': return 66;
+    case 'curse': return 68;
     case 'posSwap': {
       if (!revealed) return 52;
       const tk = cpuWolfView(G, i).k;
@@ -1943,8 +1975,11 @@ function pickCpuDiscard(G, i) { useGame(G);
   const counts = {};
   for (const c of hand) counts[c.type] = (counts[c.type] || 0) + 1;
   let best = hand[0], bestS = Infinity;
+  const hasPos = hand.some(c => cardSlot(c.type) > 0);
   for (const c of hand) {
-    let s = (cardKeepScore(G, i, c.type) - (counts[c.type] - 1) * 8) / cardSlot(c.type);
+    const sl = cardSlot(c.type);
+    if (hasPos && sl <= 0) continue;
+    let s = (cardKeepScore(G, i, c.type) - (counts[c.type] - 1) * 8) / Math.max(0.5, sl);
     if (s < bestS || (s === bestS && c.id < best.id)) { bestS = s; best = c; }
   }
   return best;
@@ -1958,7 +1993,7 @@ function cpuDiscardSet(G, i) { useGame(G);
   const val = hand.map(c => cardKeepScore(G, i, c.type) - (counts[c.type] - 1) * 8);
   const n = hand.length;
   if (n > 14) { // 念のための上限。貪欲法で
-    const ids = []; let freed = 0; const pool = hand.slice();
+    const ids = []; let freed = 0; const pool = hand.filter(c => cardSlot(c.type) > 0);
     while (freed < need && pool.length) { pool.sort((x, y) => (cardKeepScore(G, i, x.type) / cardSlot(x.type)) - (cardKeepScore(G, i, y.type) / cardSlot(y.type)) || x.id - y.id); const c = pool.shift(); ids.push(c.id); freed += cardSlot(c.type); }
     return ids;
   }
@@ -2931,6 +2966,10 @@ function placeTrap(G, cardId, cells) { useGame(G);
   if (bad != null) return { ok: false, msg: placeDenyMsg(G, card.type, bad) };
   if (G.used >= MAX_USE) return { ok: false, msg: LIMIT_MSG };
   p.hand.splice(idx, 1); G.used++;
+  if (typeof triggerCurseIfMatched === 'function') {
+    const cr = triggerCurseIfMatched(G, G.cur, card);
+    if (cr) { finishAction(G); return cr; }
+  }
   addTrapGroup(G, cells, card, G.cur); G.placedTrap = true; G.turnPlaced++;
   fx(G, 'place', { who: G.cur, cells, k: cells[0], type: card.type }, G.cur);
   hiddenUse(G, G.cur);
@@ -2966,6 +3005,7 @@ function hasLegalCardAction(G) { useGame(G);
     if (c.type === 'sneak' && !canDigAt(G, p.pos)) continue;
     if (c.type === 'steal' && !stealTargets(G, G.cur).length) continue;
     if (c.type === 'posSwap' && !posSwapTargets(G, G.cur).length) continue;
+    if (c.type === 'curse' && (!curseTargets(G, G.cur).length || !curseSacrificeCards(G, G.cur, c.id).length)) continue;
     if (isStoneType(c.type) && typeof stoneTargets === 'function' && !stoneTargets(G, G.cur).length) continue;
     return true;
   }
@@ -2984,11 +3024,11 @@ function turnHasNoAction(G) { useGame(G);
   if (hasLegalCardAction(G)) return false;
   return true;
 }
-const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'posSwap', 'double', 'dash', 'beigoma']);
+const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'posSwap', 'curse', 'double', 'dash', 'beigoma']);
 
 // Sync registry fields onto CARD_DEFS so a new card can be described in one place.
-const CARD_TARGET = { blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', drone: 'cell', dog: 'route', mole: 'route', steal: 'player', posSwap: 'player' };
-const CARD_UIMODE = { dog: 'route', mole: 'route', wing: 'wing', drone: 'drone', blow5: 'blow', blow10: 'blow', bisect: 'axis' };
+const CARD_TARGET = { blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', drone: 'cell', dog: 'route', mole: 'route', steal: 'player', posSwap: 'player', curse: 'player' };
+const CARD_UIMODE = { dog: 'route', mole: 'route', wing: 'wing', drone: 'drone', blow5: 'blow', blow10: 'blow', bisect: 'axis', curse: 'curse' };
 function syncCardRegistry() {
   for (const t of Object.keys(DECK_COUNTS)) if (CARD_DEFS[t]) CARD_DEFS[t].copies = DECK_COUNTS[t];
   for (const t of PUBLIC_CARDS) if (CARD_DEFS[t]) CARD_DEFS[t].public = true;
@@ -3311,12 +3351,23 @@ function playCard0(G, cardId, arg) { useGame(G);
   if (t === 'drone') { const dr = parseDroneDest(G, arg); if (!dr.ok) return dr; }
   if (t === 'steal') { const sr = parseStealTarget(G, me, arg); if (!sr.ok) return sr; }
   if (t === 'posSwap') { const pr = parsePosSwapTarget(G, me, arg); if (!pr.ok) return pr; }
+  let curseParsed = null;
+  if (t === 'curse') { curseParsed = parseCurseArg(G, me, card.id, arg); if (!curseParsed.ok) return curseParsed; }
   if (isStoneType(t)) { const st = parseStoneTarget(G, me, arg); if (!st.ok) return st; }
   if (t === 'bisect' && arg !== 'ud' && arg !== 'lr') return { ok: false, msg: '上下か左右を選んでください' };
   if (G.used >= MAX_USE) return { ok: false, msg: LIMIT_MSG };
   if (G.stunned && STUN_BLOCK_CARDS.has(t)) return { ok: false, msg: 'このターンはもう移動も掘りもできません' };
   if (t === 'sneak' && !canDigAt(G, p.pos)) return { ok: false, msg: '今いるマスを掘れないときは、こっそり掘りは使えません' };
   p.hand.splice(p.hand.indexOf(card), 1); G.used++;
+  if (Array.isArray(p.curses) && p.curses.some(cu => cu && cu.cardId === t)) {
+    const extras = [];
+    if (t === 'curse' && curseParsed && curseParsed.sacCard) {
+      const si = p.hand.indexOf(curseParsed.sacCard);
+      if (si >= 0) extras.push(p.hand.splice(si, 1)[0]);
+    }
+    const cr = triggerCurseIfMatched(G, me, card, extras);
+    if (cr) return cr;
+  }
   const stoneOnOther = isStoneType(t) && parseStoneTarget(G, me, arg).target !== me;
   const pub = PUBLIC_CARDS.has(t) || stoneOnOther;
   if (pub) fx(G, 'card', { who: me, type: t }); else { fx(G, 'card', { who: me, type: t }, me); hiddenUse(G, me); }
@@ -3482,7 +3533,7 @@ function stealPick(G, cardId) { useGame(G);
 function cpuStealScore(G, i, type) { useGame(G);
   const revealed = knownRevealed(G, i), digs = knownTreasureDigs(G, i);
   let s = cardKeepScore(G, i, type);
-  const win = { double: revealed ? 100 : 60, dog: revealed ? 100 : 62, mole: revealed ? 100 : 62, sneak: revealed ? (digs === 1 ? 82 : 20) : 65, nine: 56, beigoma: 54, stepShield: 52, digShield: 52, typhoon: 58, tackle: 50, blow10: 55, blow5: 52, wing: 54, posSwap: revealed ? 76 : 50 };
+  const win = { double: revealed ? 100 : 60, dog: revealed ? 100 : 62, mole: revealed ? 100 : 62, sneak: revealed ? (digs === 1 ? 82 : 20) : 65, nine: 56, beigoma: 54, stepShield: 52, digShield: 52, typhoon: 58, tackle: 50, blow10: 55, blow5: 52, wing: 54, posSwap: revealed ? 76 : 50, curse: 62 };
   if (win[type] != null) s = Math.max(s, win[type]);
   if (revealed && digs >= 1 && (type === 'double' || type === 'dog' || type === 'mole')) s += 12;
   if (type === 'steal') s = 40;
@@ -3559,6 +3610,133 @@ function playPosSwap(G, ctx) {
   log(G, `位置スワップを使ったので${p.name}のターンは終了`);
   endTurn(G);
   return { ok: true, target, from, to, msg: `🪢 ${o.name}と位置を入れ替えた！（ターン終了）` };
+}
+
+// ---- 呪い（手札の枠0）：もう1枚の手札と一緒に相手へ呪いをかける。相手がそのカードを使うと不発＆1回休み ----
+function curseCount(G, i) {
+  const p = G && G.players && G.players[i];
+  return (p && Array.isArray(p.curses)) ? p.curses.length : 0;
+}
+function curseTargets(G, me) {
+  useGame(G);
+  return livingOthers(G, me);
+}
+function curseSacrificeCards(G, me, curseCardId) {
+  useGame(G);
+  const p = G && G.players && G.players[me];
+  if (!p || !Array.isArray(p.hand)) return [];
+  return p.hand.filter(c => c && c.id !== curseCardId);
+}
+function parseCurseArg(G, me, curseCardId, arg) {
+  useGame(G);
+  const okTargets = curseTargets(G, me);
+  if (!okTargets.length) return { ok: false, msg: '呪いをかける相手がいません' };
+  const cands = curseSacrificeCards(G, me, curseCardId);
+  if (!cands.length) return { ok: false, msg: '呪いに使うほかの手札がありません' };
+  let target = null, sacId = null;
+  if (arg && typeof arg === 'object' && !Array.isArray(arg)) {
+    if (arg.target != null) target = arg.target;
+    if (arg.cardId != null) sacId = arg.cardId;
+    else if (arg.sacrificeId != null) sacId = arg.sacrificeId;
+  } else if (typeof arg === 'number') {
+    sacId = arg;
+  }
+  if (target == null) {
+    if (okTargets.length === 1) target = okTargets[0];
+    else return { ok: false, msg: '呪いをかける相手を選んでください' };
+  }
+  if (!Number.isInteger(target) || !okTargets.includes(target)) return { ok: false, msg: '呪いをかける相手が不正です' };
+  if (sacId == null) return { ok: false, msg: '呪いをかけるカードを手札から選んでください' };
+  const sacCard = cands.find(c => c.id === sacId);
+  if (!sacCard) return { ok: false, msg: 'そのカードは呪いに使えません' };
+  return { ok: true, target, sacCard };
+}
+function triggerCurseIfMatched(G, me, card, extraCards) {
+  useGame(G);
+  const p = G && G.players && G.players[me];
+  if (!p || !Array.isArray(p.curses) || !p.curses.length || !card) return null;
+  const ci = p.curses.findIndex(cu => cu && cu.cardId === card.type);
+  if (ci < 0) return null;
+  const cu = p.curses.splice(ci, 1)[0];
+  discardPush(G, card, { who: me, reason: 'play' });
+  if (Array.isArray(extraCards)) {
+    for (const ec of extraCards) if (ec) discardPush(G, ec, { who: me, reason: 'play' });
+  }
+  // 元の呪いで捧げたカードがまだ heldHidden に残っていれば捨て札へ公開
+  if (Array.isArray(G.heldHidden)) {
+    const hi = G.heldHidden.findIndex(h => h && h.reason === 'curse' && h.who === cu.from && h.card && h.card.type === cu.cardId);
+    if (hi >= 0) {
+      const h = G.heldHidden.splice(hi, 1)[0];
+      discardPush(G, h.card, { who: h.who, reason: 'trigger' });
+    }
+  }
+  p.skip = (p.skip || 0) + 1;
+  const cardName = (CARD_DEFS[card.type] && CARD_DEFS[card.type].name) || card.type;
+  log(G, `💀 呪い発動！${p.name}の「${cardName}」は不発になり、次のターン1回休み！`);
+  fx(G, 'curseTrigger', { who: me, from: cu.from, cardId: card.type, cardName });
+  pubEvent(G, { type: 'curseTrigger', who: me, from: cu.from, cardId: card.type });
+  return { ok: true, cursed: true, fizzled: true, cardId: card.type, msg: `💀 呪い発動！「${cardName}」は不発＆次のターン1回休み！` };
+}
+function playCurse(G, ctx) {
+  const { card, me, p, arg } = ctx;
+  const pr = parseCurseArg(G, me, card.id, arg);
+  if (!pr.ok) { p.hand.push(card); G.used--; return pr; }
+  const { target, sacCard } = pr;
+  const si = p.hand.indexOf(sacCard);
+  if (si < 0) { p.hand.push(card); G.used--; return { ok: false, msg: '呪いに使うカードが手札にありません' }; }
+  p.hand.splice(si, 1);
+  discardPush(G, card, { who: me, reason: 'play' });
+  holdHiddenPlay(G, sacCard, { who: me, reason: 'curse' });
+  const tp = G.players[target];
+  if (!Array.isArray(tp.curses)) tp.curses = [];
+  tp.curses.push({ cardId: sacCard.type, from: me });
+  const sacName = (CARD_DEFS[sacCard.type] && CARD_DEFS[sacCard.type].name) || sacCard.type;
+  log(G, `🔮 ${p.name}が${tp.name}に呪いをかけた！（どのカードかは秘密）`);
+  log(G, `🔮 （かけた呪い：${tp.name}に「${sacName}」）`, me);
+  fx(G, 'curseCast', { who: me, target });
+  pubEvent(G, { type: 'curseCast', who: me, target });
+  return { ok: true, target, cardId: sacCard.type, msg: `🔮 ${tp.name}に「${sacName}」の呪いをかけた！` };
+}
+// CPU用：公開情報と自分の手札だけで呪いの対象と捧げるカードを選ぶ（他人がかけた呪いの中身は絶対に見ない）
+function cpuPickCurse(G, i) {
+  useGame(G);
+  const p = G.players[i];
+  if (!p) return null;
+  const curseCard = p.hand.find(c => c.type === 'curse');
+  if (!curseCard) return null;
+  const targets = curseTargets(G, i);
+  if (!targets.length) return null;
+  const cands = curseSacrificeCards(G, i, curseCard.id);
+  if (!cands.length) return null;
+  const revealed = knownRevealed(G, i), digs = knownTreasureDigs(G, i);
+  const tk = revealed ? cpuWolfView(G, i).k : -1;
+  // 対象：脅威度の高い相手（宝に近い／手札が多い）
+  let bestT = targets[0], bestTs = -1e9;
+  for (const j of targets) {
+    const o = G.players[j];
+    const d = revealed && tk >= 0 ? man(o.pos, tk) : 0;
+    const sc = o.hand.length * 2 - d * (revealed ? 1.5 : 0) + (j === threatPlayer(G, i).i ? 6 : 0) - curseCount(G, j) * 3;
+    if (sc > bestTs) { bestTs = sc; bestT = j; }
+  }
+  // 捧げるカード：相手が使いやすく強力なカードを優先しつつ、自分が今すぐ勝ちに使うカードは温存
+  const oppValue = {
+    double: 92, typhoon: 86, blow10: 84, blow5: 80, tackle: 78, posSwap: 76,
+    sneak: 75, wing: 74, dash: 72, dog: 72, mole: 72, beigoma: 70,
+    stone: 68, steal: 66, nine: 64, radar: revealed ? 25 : 62, drone: revealed ? 25 : 62,
+    bomb: 56, mine: 56, spring: 52, jack: 52, curse: 55
+  };
+  let bestC = null, bestCs = -1e9;
+  for (const c of cands) {
+    // 自分が今すぐ宝で勝てる連続掘り・ワンワン・モグラは捧げない
+    if (revealed && digs >= 1 && (c.type === 'double' || c.type === 'dog' || c.type === 'mole') && man(p.pos, tk) <= G.moves) continue;
+    if (revealed && digs === 1 && c.type === 'sneak' && man(p.pos, tk) <= G.moves) continue;
+    const ov = oppValue[c.type] != null ? oppValue[c.type] : 40;
+    const myKeep = cardKeepScore(G, i, c.type);
+    const sc = ov - myKeep * 0.45 + ((c.id * 11) % 7) * 0.01;
+    if (sc > bestCs) { bestCs = sc; bestC = c; }
+  }
+  if (!bestC || bestCs < 24) return null;
+  return { curseCard, target: bestT, sacCard: bestC };
 }
 
 function playSwap(G, ctx) {
@@ -3974,6 +4152,7 @@ if (!CARD_DEFS.tackle) throw new Error('missing CARD_DEFS.tackle'); CARD_DEFS.ta
 if (!CARD_DEFS.swap) throw new Error('missing CARD_DEFS.swap'); CARD_DEFS.swap.play = playSwap;
 if (!CARD_DEFS.steal) throw new Error('missing CARD_DEFS.steal'); CARD_DEFS.steal.play = playSteal;
 if (!CARD_DEFS.posSwap) throw new Error('missing CARD_DEFS.posSwap'); CARD_DEFS.posSwap.play = playPosSwap;
+if (!CARD_DEFS.curse) throw new Error('missing CARD_DEFS.curse'); CARD_DEFS.curse.play = playCurse;
 if (!CARD_DEFS.metal) throw new Error('missing CARD_DEFS.metal'); CARD_DEFS.metal.play = playMetal;
 if (!CARD_DEFS.stepKit) throw new Error('missing CARD_DEFS.stepKit'); CARD_DEFS.stepKit.play = playStepKit;
 if (!CARD_DEFS.digKit) throw new Error('missing CARD_DEFS.digKit'); CARD_DEFS.digKit.play = playDigKit;
@@ -4041,6 +4220,10 @@ function authorizeAction(G, name, seatI, args) {
     if (card && card.type === 'posSwap') {
       const pr = parsePosSwapTarget(G, seatI, args[1]);
       if (!pr.ok) return pr;
+    }
+    if (card && card.type === 'curse') {
+      const cr = parseCurseArg(G, seatI, card.id, args[1]);
+      if (!cr.ok) return cr;
     }
     if (card && isStoneType(card.type)) {
       const st = parseStoneTarget(G, seatI, args[1]);
@@ -5259,6 +5442,14 @@ async function cpuTurn(G, i, wait) {
       if (man(k, me.pos) > 3 && ai.risk[k] < 0.2) { if (await usePet(k)) { if (!alive()) return; } }
     }
   }
+  // 呪い：手札に呪いと適当な捧げ札があれば、脅威な相手に呪いをかける（公開情報と自分の手札だけ使用）
+  if (has('curse') && left() >= 1 && G.phase === 'main' && typeof cpuPickCurse === 'function') {
+    const pick = cpuPickCurse(G, i);
+    if (pick && (!revealed || tDigs < 2 || man(me.pos, cpuWolfView(G, i).k) > G.moves)) {
+      playCard(G, pick.curseCard.id, { target: pick.target, cardId: pick.sacCard.id });
+      aiUpdate(G, i); await wait(); if (!alive()) return;
+    }
+  }
   // 位置スワップ：宝が公開で自分は遠い（または漬物石で届かない）のに相手が宝の上／隣にいるとき、入れ替えて宝を奪う（今ターン歩いて勝てるなら使わない）
   if (has('posSwap') && left() >= 1 && !G.stunned && revealed) {
     const tk = cpuWolfView(G, i).k;
@@ -5578,7 +5769,7 @@ async function cpuTurn(G, i, wait) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
+  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, stepShielded, digShielded, knownShielded, knownStepShielded, knownDigShielded, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -6394,6 +6585,19 @@ function posSwapSVG() {
     + '<path d="M18 30.8 L13.4 26.4 L19.4 25.4 Z" fill="#fb923c" stroke="#c2410c" stroke-width=".8" stroke-linejoin="round"/>'
     + '</svg>';
 }
+function curseSVG() {
+  return '<svg class="cursesvg" viewBox="0 0 36 32" aria-hidden="true">'
+    + '<defs><radialGradient id="curGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.9"/><stop offset="100%" stop-color="#581c87" stop-opacity="0"/></radialGradient></defs>'
+    + '<circle cx="18" cy="16" r="15" fill="url(#curGlow)"/>'
+    + '<path d="M18 3 L29 10 L26 25 L18 29 L10 25 L7 10 Z" fill="#2e1065" stroke="#c084fc" stroke-width="2" stroke-linejoin="round"/>'
+    + '<path d="M18 6.5 L25.5 11.5 L23.2 22.8 L18 25.6 L12.8 22.8 L10.5 11.5 Z" fill="#4c1d95" stroke="#e9d5ff" stroke-width="1" stroke-linejoin="round" opacity="0.85"/>'
+    + '<path d="M12.5 15.5 Q18 10 23.5 15.5 Q18 21 12.5 15.5 Z" fill="#fae8ff" stroke="#1e0338" stroke-width="1.2"/>'
+    + '<circle cx="18" cy="15.5" r="2.7" fill="#9333ea"/><circle cx="18" cy="15.5" r="1.2" fill="#090214"/>'
+    + '<circle cx="18.8" cy="14.7" r="0.6" fill="#fff"/>'
+    + '<path d="M6 7 C4 12 4 20 7 25" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 2"/>'
+    + '<path d="M30 7 C32 12 32 20 29 25" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 2"/>'
+    + '</svg>';
+}
 function wolfSVG() {
   return '<svg class="wolfsvg" viewBox="0 0 40 40" aria-hidden="true">'
     + '<path d="M8 4l7 7h10l7-7-1 12c2 3 3 6 2 9-1 6-6 11-13 11S8 31 7 25c-1-3 0-6 2-9z" fill="#8b5a2b" stroke="#4a2c12" stroke-width="1.6" stroke-linejoin="round"/>'
@@ -6433,6 +6637,7 @@ function cardIcon(type) {
   if (type === 'drone') return typeof droneSVG === 'function' ? droneSVG('scan') : '';
   if (type === 'steal') return typeof stealSVG === 'function' ? stealSVG(true) : '';
   if (type === 'posSwap') return typeof posSwapSVG === 'function' ? posSwapSVG() : '';
+  if (type === 'curse') return typeof curseSVG === 'function' ? curseSVG() : '';
   const d = CARD_DEFS[type];
   return (d && d.icon) ? d.icon : '';
 }
@@ -6455,6 +6660,7 @@ function decorateIcons(s) {
     .replace(/🚁/g, () => wrap(droneSVG))
     .replace(/🪝/g, () => wrap(stealSVG))
     .replace(/🪢/g, () => wrap(posSwapSVG))
+    .replace(/🔮/g, () => wrap(curseSVG))
     .replace(/🧨/g, () => wrap(bombSVG))
     .replace(/🎁/g, () => wrap(jackSVG))
     .replace(/🤜/g, () => wrap(tackleSVG));
@@ -6749,7 +6955,7 @@ function avatarHeadFor(i) {
 /* ---- src/ui/02-board-chars.js ---- */
 /* ui: character tokens on the board */
 function buildChars() {
-  $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${typeof charSVGFor === 'function' ? charSVGFor(i) : charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div><div class="ch-stepsh">${typeof greaveSVG==='function'?greaveSVG():''}<span class="ch-shmul"></span></div><div class="ch-digsh">${typeof digShieldSVG==='function'?digShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-stone">${typeof stoneSVG==='function'?stoneSVG():''}<span class="ch-stmul"></span></div><div class="ch-wing">${typeof wingSVG==='function'?wingSVG():''}</div><div class="ch-beigoma">${typeof beigomaSVG==='function'?beigomaSVG():''}</div></div>`).join('');
+  $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${typeof charSVGFor === 'function' ? charSVGFor(i) : charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div><div class="ch-stepsh">${typeof greaveSVG==='function'?greaveSVG():''}<span class="ch-shmul"></span></div><div class="ch-digsh">${typeof digShieldSVG==='function'?digShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-stone">${typeof stoneSVG==='function'?stoneSVG():''}<span class="ch-stmul"></span></div><div class="ch-wing">${typeof wingSVG==='function'?wingSVG():''}</div><div class="ch-beigoma">${typeof beigomaSVG==='function'?beigomaSVG():''}</div><div class="ch-curse">${typeof curseSVG==='function'?curseSVG():''}<span class="ch-cumul"></span></div></div>`).join('');
   dogEl = null;
   if (typeof fitCharNames === 'function') fitCharNames();
 }
@@ -6838,6 +7044,12 @@ function syncChars() {
     el.classList.toggle('stoned', (typeof stoned === 'function' ? stoned(G, i) : !!(G.players[i].stoneOn || (G.players[i].stoneUntil || -1) >= G.turn)) && G.phase !== 'over' && ((typeof viewer === 'function' ? viewer() === i : false) || (typeof knownStoned === 'function' && knownStoned(G, i))));
     el.classList.toggle('spinning', (typeof beigomaSpinShown === 'function' ? beigomaSpinShown(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn && G.phase !== 'over'))); // T-97: 発動中はずっと回る
     el.classList.toggle('beigoma', (typeof beigomaSpinShown === 'function' ? beigomaSpinShown(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn && G.phase !== 'over'))); // T-97: 発動中は全員に見える
+    {
+      const cuN = (typeof curseCount === 'function') ? curseCount(G, i) : (Array.isArray(G.players[i].curses) ? G.players[i].curses.length : 0);
+      el.classList.toggle('cursed', cuN > 0 && G.phase !== 'over');
+      const cm = el.querySelector('.ch-curse .ch-cumul');
+      if (cm) { cm.textContent = cuN >= 2 ? ('×' + cuN) : ''; cm.hidden = cuN < 2; }
+    }
 
   }
   updateQBadges();
@@ -7949,6 +8161,97 @@ async function runFx(e) {
       }
       break;
     }
+    case 'curseCast': {
+      const a = charCenter(e.who), b = charCenter(e.target);
+      const caster = (G.players[e.who] && G.players[e.who].name) || '';
+      const victim = (G.players[e.target] && G.players[e.target].name) || '';
+      pop(a.x, a.y - 12, `🔮 ${caster}が${victim}に呪いをかけた！`, 'purple');
+      beep(310, .28, 'sawtooth', .08, 170);
+      const NS = 'http://www.w3.org/2000/svg';
+      const layer = fxLayer();
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'curse-fx');
+      svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:26';
+      const wisp = document.createElementNS(NS, 'path');
+      wisp.setAttribute('fill', 'none');
+      wisp.setAttribute('stroke', '#a855f7');
+      wisp.setAttribute('stroke-width', '4.5');
+      wisp.setAttribute('stroke-linecap', 'round');
+      wisp.setAttribute('stroke-dasharray', '8 6');
+      const orb = document.createElementNS(NS, 'circle');
+      orb.setAttribute('r', '10');
+      orb.setAttribute('fill', '#4c1d95');
+      orb.setAttribute('stroke', '#e9d5ff');
+      orb.setAttribute('stroke-width', '2.5');
+      svg.appendChild(wisp); svg.appendChild(orb);
+      layer.appendChild(svg);
+      const runRaf = (durMs, step) => new Promise(resolve => {
+        const d = Math.max(16, T(durMs));
+        const t0 = performance.now();
+        const tick = (now) => {
+          const u = Math.min(1, (now - t0) / d);
+          step(u);
+          if (u < 1) requestAnimationFrame(tick); else resolve();
+        };
+        requestAnimationFrame(tick);
+      });
+      try {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const arc = -Math.min(48, Math.max(20, Math.hypot(dx, dy) * 0.25));
+        await runRaf(460, (u) => {
+          const eu = 1 - Math.pow(1 - u, 2);
+          const x = a.x + dx * eu;
+          const y = a.y + dy * eu + Math.sin(u * Math.PI) * arc;
+          const mx = (a.x + x) / 2, my = (a.y + y) / 2 + arc * 0.6;
+          wisp.setAttribute('d', `M ${a.x} ${a.y} Q ${mx} ${my} ${x} ${y}`);
+          wisp.setAttribute('opacity', String(Math.max(0.15, 1 - u * 0.6)));
+          orb.setAttribute('cx', x); orb.setAttribute('cy', y);
+          orb.setAttribute('r', String(8 + Math.sin(u * Math.PI) * 5));
+        });
+        ring(b.x, b.y, 44, '#9333ea', 460);
+        ring(b.x, b.y, 28, '#e9d5ff', 360);
+        burst(b.x, b.y, 10, ['#9333ea', '#581c87', '#e9d5ff'], { spread: 42, up: 44, dur: 650 });
+        beep(190, .3, 'triangle', .1, 110);
+        syncChars();
+        await sleep(T(260));
+      } finally {
+        if (svg.parentNode) svg.remove();
+      }
+      break;
+    }
+    case 'curseTrigger': {
+      const c = charCenter(e.who);
+      const cname = e.cardName || (CARD_DEFS[e.cardId] && CARD_DEFS[e.cardId].name) || 'カード';
+      pop(c.x, c.y - 14, `💀 呪い発動！「${cname}」不発＆1回休み！`, 'red');
+      beep(240, .2, 'sawtooth', .12, 95);
+      setTimeout(() => beep(140, .34, 'square', .1, 68), T(120));
+      if (typeof shake === 'function') shake();
+      ring(c.x, c.y, 54, '#dc2626', 520);
+      ring(c.x, c.y, 38, '#9333ea', 460);
+      burst(c.x, c.y, 14, ['#dc2626', '#7e22ce', '#1e0338', '#f5d0fe'], { spread: 56, up: 54, dur: 760 });
+      const NS = 'http://www.w3.org/2000/svg';
+      const layer = fxLayer();
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'curse-trigger-fx');
+      svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:27';
+      const l1 = document.createElementNS(NS, 'line');
+      l1.setAttribute('x1', c.x - 24); l1.setAttribute('y1', c.y - 24);
+      l1.setAttribute('x2', c.x + 24); l1.setAttribute('y2', c.y + 24);
+      l1.setAttribute('stroke', '#c084fc'); l1.setAttribute('stroke-width', '5'); l1.setAttribute('stroke-linecap', 'round');
+      const l2 = document.createElementNS(NS, 'line');
+      l2.setAttribute('x1', c.x + 24); l2.setAttribute('y1', c.y - 24);
+      l2.setAttribute('x2', c.x - 24); l2.setAttribute('y2', c.y + 24);
+      l2.setAttribute('stroke', '#ef4444'); l2.setAttribute('stroke-width', '5'); l2.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(l1); svg.appendChild(l2);
+      layer.appendChild(svg);
+      try {
+        syncChars();
+        await sleep(T(620));
+      } finally {
+        if (svg.parentNode) svg.remove();
+      }
+      break;
+    }
     case 'wing': {
       const c = charCenter(e.who);
       pop(c.x, c.y - 10, '🪽 翼！', 'gold');
@@ -8742,6 +9045,11 @@ function renderGuide(v) {
       : `💎 <b>自分のお宝を隠すマスを選んでください</b>（盤のどこでもOK。スタート地点でも、他の人と同じマスでも構いません。一度隠すと変更できません）`;
     return;
   }
+  if (ui.mode === 'curse' && G && v >= 0 && myTurn()) {
+    el.className = 'show';
+    el.innerHTML = `${decorateIcons('🔮')} <b>呪い：</b>呪いに使う手札1枚と相手を選んでください（2枚とも消費・どのカードかは秘密）`;
+    return;
+  }
   if (ui.mode === 'target' && G && v >= 0 && myTurn()) {
     el.className = 'show';
     el.innerHTML = `🎯 <b>対象の相手を選んでください</b>（情報欄の名前か、下のボタン）`;
@@ -9010,6 +9318,11 @@ function cardBlock(c) {
   if (G.stealWait) return '先に奪うカードを選んでください';
   if (c.type === 'steal' && typeof stealTargets === 'function' && !stealTargets(G, typeof viewer === 'function' ? viewer() : G.cur).length) return '手札を持っている相手がいないので、強奪は使えません';
   if (c.type === 'posSwap' && typeof posSwapTargets === 'function' && !posSwapTargets(G, typeof viewer === 'function' ? viewer() : G.cur).length) return '同じマスにいる相手とは入れ替えられません';
+  if (c.type === 'curse') {
+    const who = typeof viewer === 'function' ? viewer() : G.cur;
+    if (typeof curseTargets === 'function' && !curseTargets(G, who).length) return '呪いをかける相手がいません';
+    if (typeof curseSacrificeCards === 'function' && !curseSacrificeCards(G, who, c.id).length) return '呪いに使うほかの手札がありません';
+  }
   if (c.type === 'wing' && typeof spinLocked === 'function' && spinLocked(G, G.cur)) return SPIN_MOVE_MSG; // T-122
   if (G.stunned && (typeof STUN_BLOCK_CARDS !== 'undefined' ? STUN_BLOCK_CARDS.has(c.type) : (c.type === 'dash' || c.type === 'wing' || c.type === 'double' || c.type === 'dog' || c.type === 'mole' || c.type === 'nine' || c.type === 'tackle'))) return 'このターンはもう移動も掘りもできません';
   if (c.type === 'sneak') {
@@ -9039,6 +9352,8 @@ function renderInfo(v) {
     const bgl = typeof buffLabel === 'function' ? buffLabel(G, p.beigomaUntil) : '次の自分の番の前まで';
     const bgm = bgOn ? `<span class="badge bgm">${decorateIcons('🌀人間独楽')}中（${bgl}）</span>` : '';
     const sk = p.skip > 0 ? `<span class="badge sk">💥次ターン${p.skip}回休み</span>` : '';
+    const cuN = (typeof curseCount === 'function') ? curseCount(G, i) : (Array.isArray(p.curses) ? p.curses.length : 0);
+    const cur = cuN > 0 ? `<span class="badge cur">${decorateIcons('🔮')}呪い中${cuN >= 2 ? '×' + cuN : ''}</span>` : '';
     const turn = G.phase !== 'setup' && G.phase !== 'hide' && G.phase !== 'over' && G.cur === i && !p.out ? ' turnnow' : '';
     const qn = qCount(i); const qb = qn ? `<span class="badge qb">❓×${qn} このターンのアイテム</span>` : '';
     let hideb = '';
@@ -9055,7 +9370,7 @@ function renderInfo(v) {
       }
     }
     const canPick = ui.mode === 'target' && i !== v && myTurn() && !p.out;
-    return `<div data-pp="${i}"${canPick ? '' : ` onclick="openPlayerPop(${i}, false)"`} class="pinfo ${charKind(i)}${turn}${hideHit}${((G.hideMode && typeof shownHideProgress === 'function') ? shownHideProgress(p, v).out : p.out) ? ' isout' : ''}${canPick ? ' pickable' : ''}" ${canPick ? `onclick="pickTarget(${i})"` : ''}><b>${typeof avatarHeadFor === 'function' ? avatarHeadFor(i) : ''}${esc(p.name)}${G.mode === 'online' && typeof NET !== 'undefined' && i === NET.me ? '（あなた）' : ''}</b> 手札 <b>${p.hand.length}</b>枚 ${sh}${stn}${bgm}${sk}${hideb}${qb}</div>`;
+    return `<div data-pp="${i}"${canPick ? '' : ` onclick="openPlayerPop(${i}, false)"`} class="pinfo ${charKind(i)}${turn}${hideHit}${((G.hideMode && typeof shownHideProgress === 'function') ? shownHideProgress(p, v).out : p.out) ? ' isout' : ''}${canPick ? ' pickable' : ''}" ${canPick ? `onclick="pickTarget(${i})"` : ''}><b>${typeof avatarHeadFor === 'function' ? avatarHeadFor(i) : ''}${esc(p.name)}${G.mode === 'online' && typeof NET !== 'undefined' && i === NET.me ? '（あなた）' : ''}</b> 手札 <b>${p.hand.length}</b>枚 ${sh}${stn}${bgm}${sk}${cur}${hideb}${qb}</div>`;
   }).join('');
   let st;
   if (G.phase === 'hide') st = `お宝隠し（${esc(G.players[G.hidePlayer].name)}）：自分のお宝を隠すマスを選んでください`;
@@ -9180,7 +9495,7 @@ function renderTreasureHud() {
 }
 // 捨てる候補として選んだカードが空ける枠の合計
 function discardFreed(v) { const p = G && G.players[v]; if (!p) return 0; return (ui.picks || []).reduce((s, id) => { const c = p.hand.find(x => x.id === id); return s + (c ? cardSlot(c.type) : 0); }, 0); }
-function slotPips(type) { const n = cardSlot(type); return '①②③④⑤'.charAt(Math.min(5, n) - 1); }
+function slotPips(type) { const n = cardSlot(type); return n === 0 ? '⓪' : '①②③④⑤'.charAt(Math.min(5, n) - 1); }
 function myDiscard() {
   if (busy || !G || G.phase !== 'discard' || passPending()) return false;
   const v = viewer();
@@ -9319,7 +9634,10 @@ function renderHand(v) {
     const chosen0 = discarding && typeof myDiscard === 'function' && myDiscard() && ui.picks.includes(c.id);
     const mark = chosen0 ? '<span class="discmark" aria-hidden="true">🗑️ 捨てる</span>' : '';
     const chosen = discarding && ui.picks.includes(c.id);
-    return `<button class="card${tw} ${d.cat}${d.cat === 'trap' && trigOf(c.type) === 'dig' ? ' digtrap' : ''}${ui.sel === c.id && !discarding ? ' sel' : ''}${chosen ? ' dsel' : ''}${bl ? ' lim' : ''}" aria-disabled="${bl ? 'true' : 'false'}" onclick="selectCard(${c.id})">${mark}${tg}<span class="slotb s${cardSlot(c.type)}" title="手札の枠${cardSlot(c.type)}" aria-label="枠${cardSlot(c.type)}">${slotPips(c.type)}</span><span class="ci">${cardIcon(c.type)}</span><span class="cn">${cardFaceName(c.type)}</span></button>`;
+    const curseChosen = !discarding && ui.mode === 'curse' && ui.curseSac === c.id;
+    const cursePickable = !discarding && ui.mode === 'curse' && ui.sel !== c.id;
+    const dis = cursePickable ? '' : bl;
+    return `<button class="card${tw} ${d.cat}${d.cat === 'trap' && trigOf(c.type) === 'dig' ? ' digtrap' : ''}${ui.sel === c.id && !discarding ? ' sel' : ''}${chosen ? ' dsel' : ''}${curseChosen ? ' csel' : ''}${dis ? ' lim' : ''}" aria-disabled="${bl ? 'true' : 'false'}" onclick="selectCard(${c.id})">${mark}${tg}<span class="slotb s${cardSlot(c.type)}" title="手札の枠${cardSlot(c.type)}" aria-label="枠${cardSlot(c.type)}">${slotPips(c.type)}</span><span class="ci">${cardIcon(c.type)}</span><span class="cn">${cardFaceName(c.type)}</span></button>`;
   }).join('') || '<div class="small">手札なし</div>';
   $('oppHand').innerHTML = G.players.map((o, i) => i === v ? '' : `<span class="pplink" onclick="openPlayerPop(${i}, false)">${esc(o.name)}</span>の手札：` + '<span class="back"></span>'.repeat(o.hand.length) + ` ${o.hand.length}枚`).filter(Boolean).join('<br>');
   renderDetail();
@@ -9362,6 +9680,23 @@ function renderDetail() {
         + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
     else if (c.type === 'steal' && !(targetOthers(v).length > 1)) btn = `<span class="hintb">👉 使うと相手の手札がすべて見えます。その中から1枚奪えます</span><button class="primary" onclick="useCard(${c.id})">使う！</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+    else if (c.type === 'curse') {
+      const cands = typeof curseSacrificeCards === 'function' ? curseSacrificeCards(G, v, c.id) : [];
+      const tgts = typeof curseTargets === 'function' ? curseTargets(G, v) : targetOthers(v);
+      if (ui.curseTarget == null && tgts.length === 1) ui.curseTarget = tgts[0];
+      const sacBtns = cands.map(sc => {
+        const sd = CARD_DEFS[sc.type];
+        const on = ui.curseSac === sc.id ? ' on' : '';
+        return `<button class="curse-opt${on}" type="button" onclick="pickCurseCard(${sc.id})">${cardIcon(sc.type)} ${esc(sd.name)}</button>`;
+      }).join('');
+      const tgtHtml = tgts.length > 1
+        ? `<div class="curse-row"><span class="curse-lbl">② 相手：</span>${tgts.map(i => `<button class="curse-opt${ui.curseTarget === i ? ' on' : ''}" type="button" onclick="pickCurseTarget(${i})">${esc(G.players[i].name)}</button>`).join('')}</div>`
+        : (tgts.length === 1 ? `<div class="curse-row"><span class="curse-lbl">対象：${esc(G.players[tgts[0]].name)}</span></div>` : '');
+      const ready = ui.curseSac != null && ui.curseTarget != null;
+      btn = `<div class="curse-picker"><div class="curse-row"><span class="curse-lbl">① 呪うカード：</span>${sacBtns || '<span class="small">なし</span>'}</div>${tgtHtml}</div>`
+        + `<button class="primary" ${ready ? '' : 'disabled'} onclick="confirmCurse()">${decorateIcons('🔮')} 呪いをかける！</button>`
+        + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+    }
     else if (c.type === 'posSwap') {
       const pts = typeof posSwapTargets === 'function' ? posSwapTargets(G, v) : targetOthers(v);
       if (pts.length > 1) btn = pts.map(i => `<button class="primary" onclick="pickTarget(${i})">${esc(G.players[i].name)}と入れ替え</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
@@ -9695,7 +10030,7 @@ function clearRoutePreview(removeSprite) {
 }
 // 選択中のカードの途中操作（×2の途中マス、ワンワン／モグラのルートなど）を、コストなしで取り消す。カード使用・捨て札・通信は発生しない
 function clearPendingSelect() {
-  ui.mode = null; ui.sel = null; ui.picks = []; ui.blowDir = null; ui.blowTarget = null; ui.typhoon = false; ui.typhoonQueue = null; ui.typhoonDirs = null;
+  ui.mode = null; ui.sel = null; ui.picks = []; ui.blowDir = null; ui.blowTarget = null; ui.typhoon = false; ui.typhoonQueue = null; ui.typhoonDirs = null; ui.curseSac = null; ui.curseTarget = null;
   clearDogUi();
   clearRoutePreview(false);
 }
@@ -9710,6 +10045,11 @@ function beginSelect(c) {
     else if (G.phase === 'main' && mode === 'route') { ui.mode = c.type; ui.dogStep = 1; ui.dogTarget = null; ui.picks = []; }
     else if (G.phase === 'main' && mode === 'wing') { ui.mode = 'wing'; ui.picks = []; }
     else if (G.phase === 'main' && mode === 'drone') { ui.mode = 'drone'; ui.picks = []; }
+    else if (G.phase === 'main' && c.type === 'curse') {
+      ui.mode = 'curse'; ui.curseSac = null;
+      const tgts = typeof curseTargets === 'function' ? curseTargets(G, viewer()) : targetOthers(viewer());
+      ui.curseTarget = tgts.length === 1 ? tgts[0] : null;
+    }
     else if (G.phase === 'main' && c.type === 'posSwap' && typeof posSwapTargets === 'function' && posSwapTargets(G, viewer()).length > 1) ui.mode = 'target';
     else if (G.phase === 'main' && needsTargetCard(c) && targetOthers(viewer()).length > 1) ui.mode = 'target';
     else if (G.phase === 'main' && mode === 'blow') beginBlowDir();
@@ -9733,6 +10073,11 @@ function selectCard(id) {
   }
   // 同じカードをもう一度タップしたら選択解除
   if (ui.sel === id) { cancelMode(); return; }
+  // 呪い選択中は、ほかの手札をタップして呪うカードを選べる
+  if (ui.mode === 'curse' && G && G.phase === 'main' && myTurn()) {
+    pickCurseCard(id);
+    return;
+  }
   const v = V(); const c = v >= 0 && G && G.players[v].hand.find(x => x.id === id);
   if (!c) return;
   // 使えないカードには切り替えない（今の選択・途中の配置はそのまま）
@@ -9742,6 +10087,29 @@ function selectCard(id) {
   clearPendingSelect();
   beginSelect(c);
   render();
+}
+function pickCurseCard(id) {
+  if (!G || ui.mode !== 'curse' || !myTurn() || busy) return;
+  if (id === ui.sel) return;
+  ui.curseSac = (ui.curseSac === id) ? null : id;
+  beep(680, .05, 'triangle', .06);
+  render();
+}
+function pickCurseTarget(idx) {
+  if (!G || ui.mode !== 'curse' || !myTurn() || busy) return;
+  ui.curseTarget = idx;
+  beep(720, .05, 'triangle', .06);
+  render();
+}
+async function confirmCurse() {
+  if (!G || ui.mode !== 'curse' || !myTurn() || busy) return;
+  if (ui.sel == null || ui.curseSac == null || ui.curseTarget == null) {
+    toast('呪うカードと相手を選んでください', 'bad'); return;
+  }
+  const cid = ui.sel, arg = { target: ui.curseTarget, cardId: ui.curseSac };
+  clearPendingSelect();
+  const r = await act(() => call('playCard', cid, arg));
+  if (r && !r.ok) toast(r.msg, 'bad');
 }
 function pickDogTarget(k) {
   if (!G || !petMode() || !myTurn() || busy) return;
@@ -10307,7 +10675,8 @@ document.addEventListener('DOMContentLoaded', () => {
     beigoma: '自分のマスに止まった相手をやってきた方向へ弾き飛ばす。同じマスに既にいる相手もランダムな方向へ弾き飛ばす。弾き飛ばされた相手は次のターン1回休み。ワンワンも弾き飛ばす（モグラは弾き飛ばさない）。体当たりを使って侵入してきた相手には負ける。ただし漬物石などで飛ばずに同じマスに残ったときは、体当たりした相手を弾き飛ばす。人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。人間独楽が勝つと体当たりは効かず、体当たりした側が人間独楽に弾き飛ばされる。対決すると両者の漬物石の数は公開される。次の自分の番の前まで何度でも弾き返す。公開。発動中は駒が回り続ける。回転中（次の自分の番の前まで）は自分からは移動できない（歩く・翼）。ほかの人に飛ばされるのは止められない。',
     swap: '手札を捨て、山札から5枚引き直す。公開。',
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。',
-    posSwap: '相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。公開。'
+    posSwap: '相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。公開。',
+    curse: '【手札の枠0】手札のほかのカード1枚（もう1枚の呪いも可）と相手1人を選び、2枚とも使って呪いをかける。呪われたことは全員に見えるが、どのカードかはかけた人だけにわかる。相手がそのカードを使うと不発＆次のターン1回休み（呪い解除）。公開。'
   };
 
   const CAT_LABEL = { trap: '罠', search: '探知', action: '行動', defense: '防御', attack: '攻撃', special: '特殊' };
@@ -10331,14 +10700,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // T-100: 枠ごとのカード一覧を CARD_DEFS から作る
   const ss = document.getElementById('slotSummary');
   if (ss) {
-    const groups = { 5: [], 4: [], 3: [], 2: [], 1: [] };
+    const groups = { 5: [], 4: [], 3: [], 2: [], 1: [], 0: [] };
     for (const t of Object.keys(CARD_DEFS)) {
       if (/^stone[12]$/.test(t) || !(DECK_COUNTS[t] > 0)) continue;
       const s = cardSlot(t); const nm = t === 'dog' ? 'ワンワン' : CARD_DEFS[t].name;
       if (groups[s] && !groups[s].includes(nm)) groups[s].push(nm);
     }
     ss.innerHTML = [5, 4, 3, 2].filter(s => groups[s].length).map(s => `<span class="slotrow"><span class="slotb inline s${s}">枠${s}</span>${groups[s].join('・')}</span>`).join('')
-      + `<span class="slotrow"><span class="slotb inline s1">枠1</span>その他のカードすべて</span>`;
+      + `<span class="slotrow"><span class="slotb inline s1">枠1</span>その他のカードすべて</span>`
+      + (groups[0].length ? `<span class="slotrow"><span class="slotb inline s0">枠0</span>${groups[0].join('・')}</span>` : '');
   }
   $('cardList').innerHTML = cards; $('deckTotal').textContent = Object.values(DECK_COUNTS).reduce((a, b) => a + b, 0);
   const fillIco = (sel, fn) => { if (typeof fn === 'function') document.querySelectorAll(sel).forEach(el => { el.innerHTML = fn(); }); };
@@ -10359,6 +10729,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fillIco('.js-drone-icon', droneSVG);
   fillIco('.js-steal-icon', stealSVG);
   fillIco('.js-posswap-icon', posSwapSVG);
+  fillIco('.js-curse-icon', curseSVG);
   fillIco('.js-tackle-icon', tackleSVG);
   fillIco('.js-beigoma-icon', beigomaSVG);
   $('spdBtn').textContent = SPD === 1 ? '🎬 演出：ふつう' : '⏩ 演出：はやい';
@@ -10537,7 +10908,7 @@ function ppNameHit(text, name) {
   return false;
 }
 function ppStripLead(text) {
-  return String(text || '').replace(/^(?:[\s…・🔒❓🃏🗑️♻️🎲⚠️🧨💣🌀🌪️💨🪨🤫📡🧭⛏️🐶🐺💎📣🏁🎉⏱️🪽🔄🥷🛡️✨💥🚨⏩⏸️🟥🟦🟩🟨]|⛏️9|💣×2)+/u, '');
+  return String(text || '').replace(/^(?:[\s…・🔒❓🃏🗑️♻️🎲⚠️🧨💣🌀🌪️💨🪨🤫📡🧭⛏️🐶🐺💎📣🏁🎉⏱️🪽🔄🥷🛡️✨💥🚨⏩⏸️🟥🟦🟩🟨🔮💀🪢]|⛏️9|💣×2)+/u, '');
 }
 function playerLogEntries(i, v) {
   const names = G.players.map(p => p && p.name);
@@ -11086,6 +11457,7 @@ function viewFor(i) {
     delete o.announcedDigs;
     delete o.sneakDigsWho;
     if (j !== i && !over) delete o.wolfArmed; // T-123
+    o.curses = Array.isArray(p.curses) ? p.curses.map(cu => (over || cu.from === i) ? { cardId: cu.cardId, from: cu.from } : { from: cu.from }) : [];
     return o;
   });
   S.traps = {};
