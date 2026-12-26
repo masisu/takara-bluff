@@ -847,7 +847,9 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
   .pinfo{font-size:13px;padding:3px 6px;margin:0;line-height:1.35}
   .pinfo b{font-size:13px}
   .badge{font-size:11px;padding:0 4px;margin-left:2px}
-  #log{max-height:140px;font-size:13px}
+  /* T-155: スマホのログを大幅に高くして読みやすく */
+  #log{max-height:62dvh;font-size:14.5px;line-height:1.55}
+  #log .le{padding:5px 0}
   #logCol{width:min(96vw,600px);max-width:100%}
   #oppHand{font-size:13px;line-height:1.45}
   .status{font-size:14px}
@@ -922,6 +924,15 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .pp-le.tgt{opacity:.92}
 .pp-turn{display:inline-block;min-width:26px;margin-right:5px;font-size:10px;color:#94a3b8;font-weight:700}
 .pp-empty{color:#94a3b8;padding:8px 2px}
+/* T-155: スマホのプレイヤーログのポップアップを画面の大部分まで高くする */
+@media (max-width:700px){
+  #playerPop{padding:10px 8px}
+  #playerPop .pp-box{width:100%;height:84dvh;max-height:84dvh}
+  #playerPop .pp-list{flex:1 1 auto;min-height:0;font-size:15px;line-height:1.6}
+  #playerPop .pp-le{padding:7px 2px}
+  #playerPop .pp-turn{font-size:11px}
+  #playerPop .pp-title{font-size:13px}
+}
 .pinfo[data-pp]{cursor:pointer}
 .pplink{cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px}
 /* T-126: 枠バッジは左下のまま。罠の👣踏む／⛏️掘るラベル（右上）とも名前とも重ならないよう、カードの下に枠バッジの分の余白を取り、アイコンと名前を少し詰める */
@@ -2485,9 +2496,8 @@ function applyHideDig(G, k, who, sneakOn, prefix, wolfOwn, finisherLabel) { useG
       for (const p of progressed) (byN[p.treasureDigs] || (byN[p.treasureDigs] = [])).push(p);
       for (const ns of Object.keys(byN).sort()) {
         const n = +ns, grp = byN[n];
-        const remain = n === 1 ? 'あと2回掘られたら負け' : 'あと1回掘られたら負け';
         const verb = n === 1 ? 'が見つかった' : 'を掘り進めた';
-        logDigLine(G, prefix, `💎 ${ownersOf(grp)}のお宝${verb}！（${n}/3）${remain}` + (prefix ? '' : `（${cellName(k)}${dugBy}）`));
+        logDigLine(G, prefix, `💎 ${ownersOf(grp)}のお宝${verb}！（${n}/3）` + (prefix ? '' : `（${cellName(k)}${dugBy}）`));
         prefix = '';
       }
     }
@@ -2495,9 +2505,8 @@ function applyHideDig(G, k, who, sneakOn, prefix, wolfOwn, finisherLabel) { useG
   } else if (sneakHidden) {
     // こっそり掘りは、勝ち以外は罠と同じく相手には何も見えない（偽の「宝はなかった」も出さない）
     if (maxN === 1) {
-      const remain = 'あと2回掘られたら負け';
       fx(G, 'hideFound', { k, who, owners: owners.slice(), n: 1, sneak: true, publicCell: false, out: false }, know);
-      logDigLine(G, prefix, `💎 ${ownersOf(hits)}のお宝を見つけた！（1/3）${remain} ほかの人にはまだ見えていません` + (prefix ? '' : `（${cellName(k)}）`), know);
+      logDigLine(G, prefix, `💎 ${ownersOf(hits)}のお宝を見つけた！（1/3）ほかの人にはまだ見えていません` + (prefix ? '' : `（${cellName(k)}）`), know);
     } else {
       fx(G, 'hideFound', { k, who, owners: owners.slice(), n: maxN, sneak: true, publicCell: false, out: false }, who);
       const locPublic = hits.some(p => p.foundPublic);
@@ -4711,11 +4720,11 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
       G.sneakDigsWho = -1;
       if (n === 1) {
         fx(G, 'treasure', { k, n: 1 });
-        logDigLine(G, prefix, '宝が見つかった！（1/3）あと2回掘った人のもの');
+        logDigLine(G, prefix, '宝が見つかった！（1/3）');
       } else {
         if (n < 3) fx(G, 'treasureDig', { k, n });
         fx(G, 'treasure', { k, n, late: true });
-        logDigLine(G, prefix, `宝が見つかった！（${n}/3）あと${3 - n}回掘った人のもの`);
+        logDigLine(G, prefix, `宝が見つかった！（${n}/3）`);
       }
     } else {
       G.publicDigs = n;
@@ -4918,8 +4927,8 @@ function wolfAfterDig(G, k, who, sneakOn, prefix, foundReal) { useGame(G);
   (G.wolfKnow = G.wolfKnow || []).push({ k, who });
   if (G.hideMode) pubEvent(G, { type: 'hideFound', k, who, owners: [], n: 1, publicCell: true, wolf: true, by: who });
   fx(G, 'treasure', { k, n: 1 });
-  if (G.hideMode) logDigLine(G, prefix, `💎 お宝が見つかった！（1/3）あと2回掘られると3/3（${cellName(k)}）`);
-  else logDigLine(G, prefix, '宝が見つかった！（1/3）あと2回掘った人のもの');
+  if (G.hideMode) logDigLine(G, prefix, `💎 お宝が見つかった！（1/3）（${cellName(k)}）`);
+  else logDigLine(G, prefix, '宝が見つかった！（1/3）');
   log(G, '🐺 （本当は：ハズレ）', who); // T-131: 本人だけに本当の結果
 }
 // こっそり作った偽の発見が、あとで公の掘りで現れる
@@ -4930,7 +4939,7 @@ function wolfRevealSecretFake(G, f, prefix, who) {
   if (f.hide) pubEvent(G, { type: 'hideFound', k: f.k, who: f.by, owners: [], n: f.digs, publicCell: true, wolf: true, by: f.by, out: f.digs >= 3 });
   if (f.digs >= 3) { f.exposed = true; fx(G, 'wolfReveal', { k: f.k, who }); logDigLine(G, prefix, `🐺 ${WOLF_MSG}（${cellName(f.k)}）`); wolfFakeDugSkip(G, who); return; }
   fx(G, 'treasure', { k: f.k, n: f.digs, late: f.digs > 1 });
-  logDigLine(G, prefix, f.hide ? `💎 お宝が見つかった！（${f.digs}/3）（${cellName(f.k)}）` : `宝が見つかった！（${f.digs}/3）あと${3 - f.digs}回掘った人のもの`);
+  logDigLine(G, prefix, f.hide ? `💎 お宝が見つかった！（${f.digs}/3）（${cellName(f.k)}）` : `宝が見つかった！（${f.digs}/3）`);
 }
 // クラシック：このマスに偽の発見がある（あった）ときの掘り。処理したら true
 function wolfFakeDigClassic(G, k, who, sneakOn, prefix) { useGame(G);
