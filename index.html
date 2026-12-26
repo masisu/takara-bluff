@@ -634,6 +634,12 @@ table.trapsheet td{background:#1a2230;color:#e2e8f0}
 .dmark.miss{color:#e2e8f0;background:#334155;border:1px solid #94a3b8;box-shadow:0 0 5px #64748b}
 .cell.target.dronedest{box-shadow:inset 0 0 0 2px #22d3ee,0 0 8px #22d3ee88}
 .cell.target.dronedest.picked{box-shadow:inset 0 0 0 3px #facc15,0 0 10px #22d3eeaa;background:#164e6388}
+.bomberfly{position:absolute;z-index:72;pointer-events:none;filter:drop-shadow(0 3px 3px #0009)}.bomberfly svg{width:100%;height:auto;display:block}
+.bomberbomb{position:absolute;z-index:71;pointer-events:none;filter:drop-shadow(0 2px 2px #0009)}
+.bombblast{position:absolute;z-index:73;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff7d6 0%,#fde047 22%,#f97316 48%,#dc2626 70%,#7f1d1d00 100%)}
+.card .ci svg.bombersvg{width:38px;height:34px;display:block;overflow:visible}
+.bc-icon svg.bombersvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
+#cardList svg.bombersvg,#discards svg.bombersvg,.detail b svg.bombersvg,#tip b svg.bombersvg,.log svg.bombersvg,.toast svg.bombersvg,.dbtns svg.bombersvg,.pop svg.bombersvg{width:1.3em;height:1.15em;vertical-align:-0.2em}
 .dronefly{position:absolute;z-index:70;pointer-events:none;filter:drop-shadow(0 2px 3px #0008)}
 .dronenoticewrap{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:90;width:min(340px,92vw);pointer-events:auto}
 .dronenoticewrap.hidden{display:none!important}
@@ -1331,7 +1337,7 @@ const CARD_DEFS = {
   digKit:  { name: '掘り解除キット', cat: 'defense', icon: '', desc: '自分と周囲8マスの⛏️掘る罠だけを取り除き、捨て札に置く。手札には入らない。👣踏む罠はそのまま。片方だけの×2は、残った罠はそのまま。' },
   stepShield: { name: '踏みシールド', cat: 'defense', slot: 2, icon: '', desc: '【手札の枠2】使うと、踏む罠1回分のシールドを張り続ける。⛏️掘る罠は防げない。同じ踏みシールドを重ねて張れ、重ねた分だけ防げる。1回防ぐと1枚弾けて減る。食らわなければずっと有効。使ったことは相手に見えない。防いだとき初めて公開される。' },
   digShield:  { name: '掘りシールド', cat: 'defense', slot: 2, icon: '', desc: '【手札の枠2】使うと、掘る罠1回分のシールドを張り続ける。👣踏む罠は防げない。同じ掘りシールドを重ねて張れ、重ねた分だけ防げる。1回防ぐと1枚弾けて減る。食らわなければずっと有効。使ったことは相手に見えない。防いだとき初めて公開される。' },
-  counterShield: { name: 'カウンターシールド', cat: 'defense', slot: 4, icon: '', desc: '【手札の枠4】使うと、相手からの攻撃（吹き飛ばし・台風・体当たり・位置スワップ・相手からの漬物石・強奪・呪い）を1回だけ攻撃してきた相手にそっくり跳ね返すシールドを張り続ける。踏む罠・掘る罠・狼少年は跳ね返せない。位置スワップは跳ね返しても入れ替えは起きず、不発になります。重ねて張れ、1回跳ね返すと1枚弾けて減る。食らわなければずっと有効。使ったことは相手に見えない。跳ね返したとき初めて公開される。' },
+  counterShield: { name: 'カウンターシールド', cat: 'defense', slot: 4, icon: '', desc: '【手札の枠4】使うと、相手からの攻撃（吹き飛ばし・台風・体当たり・位置スワップ・相手からの漬物石・強奪・呪い・爆撃機）を1回だけ攻撃してきた相手にそっくり跳ね返すシールドを張り続ける。踏む罠・掘る罠・狼少年は跳ね返せない。位置スワップは跳ね返しても入れ替えは起きず、不発になります。重ねて張れ、1回跳ね返すと1枚弾けて減る。食らわなければずっと有効。使ったことは相手に見えない。跳ね返したとき初めて公開される。' },
   stepShield1: { name: '踏みシールド', cat: 'defense', slot: 2, icon: '', desc: '（旧カード。セーブ互換）' },
   digShield1:  { name: '掘りシールド', cat: 'defense', slot: 2, icon: '', desc: '（旧カード。セーブ互換）' },
   stepShield2: { name: '踏みシールド', cat: 'defense', slot: 2, icon: '', desc: '（旧カード。セーブ互換）' },
@@ -1359,13 +1365,14 @@ const CARD_DEFS = {
   steal:   { name: '強奪', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選ぶと、その人の手札がすべて見える。その中から好きなカードを1枚奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人にだけ見える。山札に4枚。' },
   posSwap: { name: '位置スワップ', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。使ったことは公開される。' },
   exorcise: { name: '除霊', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、縦横の隣のマスにいる肥満化した相手1人の肥満化を解除する。対象がないときは使えない。使ったことは公開されるが、自分の石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。' },
-  stealth: { name: 'ステルス', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】使うと自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・台風・漬物石の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たりと人間独楽はそのまま当たる。掘る（通常掘り・連続掘り・9マス掘り・こっそり掘り等）か、体当たり・人間独楽で吹き飛ばされるとステルスが解除されて姿が現れる。山札に2枚。' },
+  bomber:  { name: '爆撃機', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を選んで爆撃機（ドローン）で爆撃する。爆撃された相手は次のターン1回休み。ステルス中の相手は選べず、爆撃も食らわない。相手のカウンターシールドで跳ね返されると、使った自分が次のターン1回休み。使ったことと対象は公開される。使ったあとも移動や掘りを続けられる。山札に2枚。' },
+  stealth: { name: 'ステルス', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】使うと自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・台風・漬物石・爆撃機の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たりと人間独楽はそのまま当たる。掘る（通常掘り・連続掘り・9マス掘り・こっそり掘り等）か、体当たり・人間独楽で吹き飛ばされるとステルスが解除されて姿が現れる。山札に2枚。' },
   fat:     { name: '肥満化', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分の体を肥満化させる（公開・永続）。肥満化しているあいだ、ほかのプレイヤーは自分のマスへ入れず、自分もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。同じマスにほかのプレイヤーがいるときや、すでに肥満化しているときは使えない。使ったあとも移動や掘りを続けられる。自分か縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。' },
   curse:   { name: '呪い', cat: 'special', slot: 0, icon: '', desc: '【手札の枠0】手札のほかのカードを何枚でも（1枚以上）と相手1人を選び、呪いと一緒に使って相手に呪いをかける。呪われたことは全員にわかるが、どのカードかはかけた人だけにわかる。呪われた相手が選ばれたカードのどれかを使うと、効果は不発になり、次のターン1回休み（その呪いは解除）。×1／×2や吹き飛ばしのマス数違いは区別せず発動する。使ったことは公開される。' },
   swap:    { name: 'カード全取っ替え', cat: 'special', slot: 1, icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
 };
-const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, counterShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, wolf: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 4, steal: 4, posSwap: 2, curse: 4, exorcise: 4, fat: 2, stealth: 2 };
+const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, counterShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, wolf: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 4, steal: 4, posSwap: 2, curse: 4, exorcise: 4, fat: 2, stealth: 2, bomber: 2 };
 const HAND_LIMIT = 5; // 手札の枠の上限（5枠）。カードごとに CARD_DEFS[type].slot 枠を使い（未指定は1）、合計が超えたぶんは選んで捨て札へ
 const HAND_SLOTS = HAND_LIMIT;
 const START_HAND = 3; // 旧：最初に配る枚数。現行は dealStartHands が HAND_SLOTS ちょうどまで配る
@@ -2166,6 +2173,7 @@ function cardKeepScore(G, i, type) { useGame(G);
     case 'bisect': return revealed ? 8 : 72;
     case 'steal': return revealed ? 88 : 68;
     case 'curse': return 72;
+    case 'bomber': return nearT ? 88 : 50;
     case 'stealth': return me.stealth ? 10 : (revealed && tk >= 0 && man(me.pos, tk) > 1 ? 82 : 66);
     case 'posSwap': {
       if (!revealed) return 52;
@@ -2699,6 +2707,13 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
     use('counterShield'); await wait(); if (!alive()) return;
   } else if (left() >= 1 && (has('stepShield')) && stepShieldLayers(G, i) < 2 && (ownThreatened || approached) && (ownPublic || G.rng() < 0.55)) {
     use('stepShield'); await wait(); if (!alive()) return;
+  }
+  // T-160: 爆撃機 — 公開されている相手のお宝や、自分が見つけた相手のお宝の上・近くにいる相手を爆撃して休ませる
+  if (has('bomber') && left() >= 1 && typeof cpuBomberTarget === 'function') {
+    const spots = visibleHideTreasures(G, i).filter(t => !t.own && !t.out).map(t => ({ k: t.k, digs: t.foundPublic ? (t.digs || 0) : 0 }));
+    for (const k of finishList()) spots.push({ k, digs: (ai.finish[k] && ai.finish[k].n) || 0 });
+    const bmT = spots.length ? cpuBomberTarget(G, i, spots) : null;
+    if (bmT != null) { const r = use('bomber', { target: bmT }); if (r && r.ok) { await wait(); if (!alive()) return; } }
   }
   const onSame = living.some(j => G.players[j].pos === me.pos);
   // T-122: 回転中は自分から動けないので、移動の前は、自分のお宝の上か同じマスに相手がいるときだけ
@@ -3402,6 +3417,7 @@ function hasLegalCardAction(G) { useGame(G);
     if (c.type === 'fat' && !canUseFat(G, G.cur)) continue;
     if (c.type === 'stealth' && !canUseStealth(G, G.cur)) continue;
     if ((c.type === 'blow5' || c.type === 'blow10') && !blowTargets(G, G.cur).length) continue;
+    if (c.type === 'bomber' && !bomberTargets(G, G.cur).length) continue;
     return true;
   }
   return false;
@@ -3419,10 +3435,10 @@ function turnHasNoAction(G) { useGame(G);
   if (hasLegalCardAction(G)) return false;
   return true;
 }
-const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'posSwap', 'curse', 'exorcise', 'fat', 'stealth', 'double', 'dash', 'beigoma']);
+const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'posSwap', 'curse', 'exorcise', 'fat', 'stealth', 'bomber', 'double', 'dash', 'beigoma']);
 
 // Sync registry fields onto CARD_DEFS so a new card can be described in one place.
-const CARD_TARGET = { blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', drone: 'cell', dog: 'route', mole: 'route', steal: 'player', posSwap: 'player', curse: 'player' };
+const CARD_TARGET = { bomber: 'player', blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', drone: 'cell', dog: 'route', mole: 'route', steal: 'player', posSwap: 'player', curse: 'player' };
 const CARD_UIMODE = { dog: 'route', mole: 'route', wing: 'wing', drone: 'drone', blow5: 'blow', blow10: 'blow', bisect: 'axis', curse: 'curse' };
 function syncCardRegistry() {
   for (const t of Object.keys(DECK_COUNTS)) if (CARD_DEFS[t]) CARD_DEFS[t].copies = DECK_COUNTS[t];
@@ -3796,6 +3812,7 @@ function playCard0(G, cardId, arg) { useGame(G);
   if (t === 'exorcise') { const er = parseExorciseTarget(G, me, arg); if (!er.ok) return er; }
   if (t === 'fat') { const fm = fatBlockMsg(G, me); if (fm) return { ok: false, msg: fm }; }
   if (t === 'stealth') { const sm = stealthBlockMsg(G, me); if (sm) return { ok: false, msg: sm }; }
+  if (t === 'bomber') { const bm = parseBomberTarget(G, me, arg); if (!bm.ok) return bm; }
   if (t === 'blow5' || t === 'blow10') { const bt = parseTarget(G, me, arg); if (!bt.ok) return bt; if (isStealthed(G, bt.target)) return { ok: false, msg: 'ステルス中の相手は選べません' }; }
   if (t === 'bisect' && arg !== 'ud' && arg !== 'lr') return { ok: false, msg: '上下か左右を選んでください' };
   if (G.used >= MAX_USE) return { ok: false, msg: LIMIT_MSG };
@@ -4883,6 +4900,44 @@ function playFat(G, ctx) {
 }
 if (!CARD_DEFS.curse) throw new Error('missing CARD_DEFS.curse'); CARD_DEFS.curse.play = playCurse;
 if (!CARD_DEFS.exorcise) throw new Error('missing CARD_DEFS.exorcise'); CARD_DEFS.exorcise.play = playExorcise;
+// T-160: 爆撃機 — 盤のどこにいる相手でも狙えるが、ステルス中の相手は対象外
+const BOMBER_NONE_MSG = '爆撃できる相手がいません（ステルス中の相手は選べません）';
+function bomberTargets(G, me) { useGame(G); return visibleOthers(G, me); }
+function parseBomberTarget(G, me, arg) { useGame(G);
+  const opts = bomberTargets(G, me);
+  if (!opts.length) return { ok: false, msg: BOMBER_NONE_MSG };
+  let t = arg;
+  if (t && typeof t === 'object' && !Array.isArray(t) && t.target != null) t = t.target;
+  if (t == null || t === '') {
+    if (opts.length === 1) return { ok: true, target: opts[0] };
+    return { ok: false, msg: '爆撃する相手を選んでください' };
+  }
+  if (typeof t === 'string' && /^\d+$/.test(t)) t = +t;
+  if (!Number.isInteger(t) || t < 0 || t >= G.players.length || t === me) return { ok: false, msg: '爆撃する相手を選んでください' };
+  if (G.players[t] && G.players[t].out) return { ok: false, msg: '脱落した相手は選べません' };
+  if (isStealthed(G, t)) return { ok: false, msg: 'ステルス中の相手は選べません（ステルス状態では選択されないので食らいません）' };
+  return { ok: true, target: t };
+}
+function playBomber(G, ctx) {
+  const { card, me, p, arg } = ctx;
+  const bt = parseBomberTarget(G, me, arg);
+  if (!bt.ok) { p.hand.push(card); G.used--; return bt; }
+  const o = G.players[bt.target];
+  discardPush(G, card, { who: me, reason: 'play' });
+  log(G, `✈️💣 ${p.name}が${o.name}に爆撃機を使った！`);
+  const cb = resolveCounterBounce(G, me, bt.target, 'bomber');
+  const vt = cb.finalTarget, vo = G.players[vt];
+  vo.skip = (vo.skip || 0) + 1;
+  fx(G, 'bomber', { who: cb.finalAttacker, from: me, target: vt, origTarget: bt.target, countered: cb.bounced > 0 });
+  pubEvent(G, { type: 'bomber', who: cb.finalAttacker, target: vt, countered: cb.bounced > 0 });
+  if (cb.bounced > 0) {
+    log(G, `💥 ${G.players[cb.finalAttacker].name}のカウンターで爆撃が${vo.name}に跳ね返った！${vo.name}は次のターン${vo.skip > 1 ? vo.skip + '回' : '1回'}休み`);
+    return { ok: true, target: vt, countered: true, msg: `🛡️⚡ カウンターで爆撃が${vo.name}に跳ね返った！${vo.name}は次のターン1回休み` };
+  }
+  log(G, `💥 ${o.name}は爆撃機の爆撃を食らって、次のターン${o.skip > 1 ? o.skip + '回' : '1回'}休み`);
+  return { ok: true, target: bt.target, msg: `✈️💣 ${o.name}を爆撃！${o.name}は次のターン1回休み` };
+}
+if (!CARD_DEFS.bomber) throw new Error('missing CARD_DEFS.bomber'); CARD_DEFS.bomber.play = playBomber;
 function stealthBlockMsg(G, i) { useGame(G);
   const p = G && G.players && G.players[i];
   if (!p || p.out) return 'ステルスは使えません';
@@ -5351,6 +5406,26 @@ function wolfDisplayFakes(G, i) { useGame(G);
 }
 
 /* ---- src/engine/07-cpu.js ---- */
+// T-160: 爆撃機 — 公開情報だけで、公開宝の上や近くにいる（勝ちに近い）ステルスでない相手を選ぶ。カウンターシールドが見えている相手は避ける
+function cpuBomberTarget(G, i, spots) {
+  useGame(G);
+  const cands = visibleOthers(G, i).filter(j => !knownCounterShielded(G, j) && (G.players[j].skip || 0) <= 0);
+  let best = null, bestSc = 0;
+  for (const j of cands) {
+    const o = G.players[j];
+    let sc = 0;
+    for (const sp of spots) {
+      if (sp.k == null || sp.k < 0) continue;
+      const d = man(o.pos, sp.k);
+      let v = d === 0 ? 100 : d <= 1 ? 80 : d <= 2 ? 62 : d <= 3 ? 40 : 0;
+      if ((sp.digs || 0) >= 2 && d <= 2) v += 30;
+      else if ((sp.digs || 0) >= 1 && d <= 1) v += 12;
+      sc = Math.max(sc, v);
+    }
+    if (sc > bestSc) { bestSc = sc; best = j; }
+  }
+  return bestSc >= 62 ? best : null;
+}
 /* engine: CPU / AI. Decision order is part of game behavior — keep it. */
 function aiInit(G, i) { useGame(G);
   const cand = new Array(N * N).fill(false);
@@ -5886,6 +5961,11 @@ async function cpuTurnV46(G, i, wait) {
       })
       : G.rng() < 0.3;
     if (threat && movable) { use('typhoon'); aiUpdateV46(G, i); await wait(); if (!alive()) return; }
+  }
+  // T-160: 爆撃機（旧CPU）
+  if (has('bomber') && left() >= 1 && cpuWolfView(G, i).revealed && typeof cpuBomberTarget === 'function') {
+    const bmT = cpuBomberTarget(G, i, [{ k: cpuWolfView(G, i).k, digs: cpuWolfView(G, i).digs }]);
+    if (bmT != null) { const r = use('bomber', { target: bmT }); if (r && r.ok) { aiUpdateV46(G, i); await wait(); if (!alive()) return; } }
   }
   // 吹き飛ばし：近くにいる相手を宝から遠ざける
   const blow = ['blow10', 'blow5'].find(t => has(t));
@@ -6458,6 +6538,11 @@ async function cpuTurn(G, i, wait) {
       : false;
     if (threat && movable) { use('typhoon'); aiUpdate(G, i); await wait(); if (!alive()) return; }
   }
+  // T-160: 爆撃機 — 公開宝の上や近くにいる相手を爆撃して次のターンを休ませる
+  if (has('bomber') && left() >= 1 && revealed && tgt0 >= 0 && typeof cpuBomberTarget === 'function') {
+    const bmT = cpuBomberTarget(G, i, [{ k: tgt0, digs: tDigs }]);
+    if (bmT != null) { const r = use('bomber', { target: bmT }); if (r && r.ok) { aiUpdate(G, i); await wait(); if (!alive()) return; } }
+  }
   // パターン6：吹き飛ばし — 宝の近くの相手を遠ざけてから宝マスへ踏み込む
   const blow = ['blow10', 'blow5'].find(t => has(t));
   if (blow && left() >= 1) {
@@ -6887,6 +6972,7 @@ const ACT_LABELS = {
   exorcise: '除霊',
   fat: '肥満化',
   stealth: 'ステルス',
+  bomber: '爆撃機',
   counterShield: 'カウンターシールド',
   stepShield: '踏みシールド',
   stepShield1: '踏みシールド',
@@ -7087,7 +7173,7 @@ function aggregateMatchStats(records) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, counterShieldLayers, stepShielded, digShielded, counterShielded, knownShielded, knownStepShielded, knownDigShielded, knownCounterShielded, consumeCounterShield, resolveCounterBounce, pickReflectDir, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseGroupKey, curseMatches, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, isStealthed, posVisibleTo, breakStealth, stealthBlockMsg, canUseStealth, blowTargets, visibleOthers, isFat, fatBlockedCell, FAT_BLOCK_MSG, fatBlockMsg, canUseFat, reachableCells, shortestMovePath, exorciseSelfNeeded, exorciseAdjFatTargets, exorciseTargets, exorciseNeeded, parseExorciseTarget, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER, actLabelForCard, recordRecentAct, digFinisherLabel, extractSetupMoves, buildMatchRecord, filterMatchStats, aggregateMatchStats, matchDurationMs };
+  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, counterShieldLayers, stepShielded, digShielded, counterShielded, knownShielded, knownStepShielded, knownDigShielded, knownCounterShielded, consumeCounterShield, resolveCounterBounce, pickReflectDir, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseGroupKey, curseMatches, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, isStealthed, posVisibleTo, breakStealth, stealthBlockMsg, canUseStealth, blowTargets, bomberTargets, parseBomberTarget, visibleOthers, isFat, fatBlockedCell, FAT_BLOCK_MSG, fatBlockMsg, canUseFat, reachableCells, shortestMovePath, exorciseSelfNeeded, exorciseAdjFatTargets, exorciseTargets, exorciseNeeded, parseExorciseTarget, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER, actLabelForCard, recordRecentAct, digFinisherLabel, extractSetupMoves, buildMatchRecord, filterMatchStats, aggregateMatchStats, matchDurationMs };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -7967,6 +8053,25 @@ function curseSVG() {
     + '<path d="M30 7 C32 12 32 20 29 25" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 2"/>'
     + '</svg>';
 }
+function bomberSVG() {
+  return '<svg class="bombersvg" viewBox="0 0 40 40" aria-hidden="true">'
+    + '<defs><linearGradient id="bmBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs>'
+    + '<path d="M4 12 H16 M24 12 H36 M12 6 V18 M28 6 V18" stroke="#475569" stroke-width="2" stroke-linecap="round"/>'
+    + '<ellipse cx="9" cy="11" rx="6.5" ry="1.8" fill="#cbd5e1" stroke="#1e293b" stroke-width=".8" opacity=".95"/>'
+    + '<ellipse cx="31" cy="11" rx="6.5" ry="1.8" fill="#cbd5e1" stroke="#1e293b" stroke-width=".8" opacity=".95"/>'
+    + '<ellipse cx="9" cy="13" rx="6.5" ry="1.8" fill="#e2e8f0" stroke="#1e293b" stroke-width=".8" opacity=".55"/>'
+    + '<ellipse cx="31" cy="13" rx="6.5" ry="1.8" fill="#e2e8f0" stroke="#1e293b" stroke-width=".8" opacity=".55"/>'
+    + '<circle cx="9" cy="12" r="1.6" fill="#0f172a"/><circle cx="31" cy="12" r="1.6" fill="#0f172a"/>'
+    + '<rect x="13" y="13" width="14" height="9" rx="4" fill="url(#bmBody)" stroke="#0f172a" stroke-width="1.4"/>'
+    + '<circle cx="20" cy="17.5" r="2.2" fill="#38bdf8" stroke="#0c4a6e" stroke-width=".8"/><circle cx="19.3" cy="16.8" r=".7" fill="#fff"/>'
+    + '<path d="M20 22 V24" stroke="#0f172a" stroke-width="1.4"/>'
+    + '<ellipse cx="20" cy="29" rx="4.2" ry="5" fill="#1f2937" stroke="#0b1120" stroke-width="1.2"/>'
+    + '<rect x="18" y="23.2" width="4" height="2" rx=".6" fill="#ef4444"/>'
+    + '<path d="M17.6 28 Q20 26.4 22.4 28" stroke="#f87171" stroke-width="1.1" fill="none"/>'
+    + '<path d="M6 30 L9 27 L8 31 L11 30 L7 35 L8 31.5 L5 33 Z" fill="#fbbf24" opacity=".9"/>'
+    + '<path d="M33 31 L36 28 L35 32 L38 31 L34 36 L35 32.5 L32 34 Z" fill="#f97316" opacity=".9"/>'
+    + '</svg>';
+}
 function stealthSVG() {
   return '<svg class="stealthsvg" viewBox="0 0 40 40" aria-hidden="true">'
     + '<defs><linearGradient id="stCloak" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>'
@@ -8022,6 +8127,7 @@ function cardIcon(type) {
   if (type === 'exorcise') return typeof exorciseSVG === 'function' ? exorciseSVG() : '';
   if (type === 'fat') return typeof fatSVG === 'function' ? fatSVG() : '';
   if (type === 'stealth') return typeof stealthSVG === 'function' ? stealthSVG() : '';
+  if (type === 'bomber') return typeof bomberSVG === 'function' ? bomberSVG() : '';
   const d = CARD_DEFS[type];
   return (d && d.icon) ? d.icon : '';
 }
@@ -9227,6 +9333,88 @@ async function runFx(e) {
       const shIcon = dig ? '⛏️🛡️' : '👣🛡️';
       pop(c.x, r.y - 6, `カキーン！${shIcon}`, dig ? 'gold' : 'cyan');
       await bigText(`🛡️ シールドで防御！<br><span class="bt-sub">${dig ? '掘る罠' : '踏む罠'}を弾いた！</span>`, 'shieldblockfx', 1500, { html: true });
+      break;
+    }
+    case 'bomber': {
+      // T-160: 爆撃機。ドローンが飛来 → 爆弾投下（ヒュー） → ドカン！ → 1回休み。カウンター時は跳ね返って使用者へ
+      for (let w = 0; w < 12 && document.querySelector('#bigfx .bigcard'); w++) await sleep(T(60));
+      const layer = fxLayer();
+      const src = (e.from != null && G.players[e.from]) ? e.from : e.who;
+      const a = charCenter(src);
+      const tgtIdx = e.origTarget != null ? e.origTarget : e.target;
+      const b = charCenter(tgtIdx);
+      const nodes = [];
+      const mk = (cls, html, x, y, st) => { const d = spawn(layer, cls, html, x, y, st || {}); nodes.push(d); return d; };
+      const drone = mk('bomberfly', typeof bomberSVG === 'function' ? bomberSVG() : '✈️', a.x, a.y - a.r.h * 1.2, { width: Math.max(40, a.r.w * 1.7) + 'px' });
+      const dsvg = drone.querySelector('svg'); if (dsvg) { dsvg.style.width = '100%'; dsvg.style.height = 'auto'; dsvg.style.display = 'block'; }
+      // プロペラのブーン
+      beep(140, .55, 'sawtooth', .05, 190); beep(280, .5, 'square', .025, 360);
+      const hoverY = b.r.cy - b.r.h * 1.9;
+      const dx = b.x - a.x, dy = hoverY - (a.y - a.r.h * 1.2);
+      await anim(drone, [
+        { transform: 'translate(-50%,-50%) scale(.5)', opacity: 0 },
+        { transform: `translate(calc(-50% + ${dx * .35}px), calc(-50% + ${dy * .35 - 26}px)) scale(1.05)`, opacity: 1, offset: .35 },
+        { transform: `translate(calc(-50% + ${dx * .75}px), calc(-50% + ${dy * .75 - 14}px)) scale(1)`, opacity: 1, offset: .75 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 1 }
+      ], 950, { easing: 'cubic-bezier(.3,.6,.3,1)' });
+      await anim(drone, [
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(-4deg)` },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy - 4}px)) rotate(4deg)` },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(0deg)` }
+      ], 260);
+      const dropBomb = async (to) => {
+        const bomb = mk('bomberbomb', '<svg viewBox="0 0 20 26" aria-hidden="true"><ellipse cx="10" cy="16" rx="7" ry="8.5" fill="#1f2937" stroke="#0b1120" stroke-width="1.4"/><rect x="7" y="5" width="6" height="3" rx="1" fill="#ef4444"/><path d="M6 15 Q10 12 14 15" stroke="#f87171" stroke-width="1.4" fill="none"/></svg>', b.x, hoverY + 10, { width: Math.max(14, b.r.w * .55) + 'px' });
+        bomb.querySelector('svg').style.cssText = 'width:100%;height:auto;display:block';
+        beep(1800, .42, 'sine', .07, 420); // ヒュー
+        const fall = to.r.cy - (hoverY + 10);
+        await anim(bomb, [
+          { transform: 'translate(-50%,-50%) scale(.7)', opacity: 1 },
+          { transform: `translate(-50%, calc(-50% + ${fall}px)) scale(1)`, opacity: 1 }
+        ], 420, { easing: 'cubic-bezier(.5,0,.9,.6)' });
+        bomb.remove();
+      };
+      const explode = (c, label) => {
+        const r = c.r;
+        beep(60, .55, 'sine', .38, 26); beep(120, .22, 'square', .16, 40); setTimeout(() => beep(40, .6, 'sawtooth', .2, 20), T(60));
+        shake(true); flash('#f9731688', 420);
+        const fire = mk('bombblast', '', c.x, r.cy, { width: r.w * 2.6 + 'px', height: r.w * 2.6 + 'px' });
+        anim(fire, [{ transform: 'translate(-50%,-50%) scale(.15)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1.15)', opacity: .95, offset: .35 }, { transform: 'translate(-50%,-50%) scale(1.5)', opacity: 0 }], 720).then(() => fire.remove());
+        for (let i = 0; i < 3; i++) setTimeout(() => ring(c.x, r.cy, r.w * (3 + i * 1.5), i === 1 ? '#fde047' : '#f97316', 760), T(i * 90));
+        burst(c.x, r.cy, 30, ['#f97316', '#fde047', '#ef4444', '#fff7ed', '#475569'], { spread: r.w * 2.6, up: r.h * 2.2, size: 8, dur: 880 });
+        burst(c.x, r.cy - r.h * .2, 8, [], { emoji: ['💥', '🔥', '💨'], spread: r.w * 2.0, up: r.h * 1.6, esize: 20, dur: 860 });
+        const cel = $('char' + (c.who));
+        if (cel && cel.querySelector('.ch-body')) cel.querySelector('.ch-body').animate([{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(-14deg) scale(1.1,.85)', offset: .25 }, { transform: 'rotate(12deg) scale(.95,1.05)', offset: .55 }, { transform: 'rotate(0) scale(1)' }], { duration: T(620) });
+        pop(c.x, r.y - 10, label, 'bad');
+        syncChars(); // 頭上の「1回休み」バッジをすぐ表示
+      };
+      await dropBomb(b);
+      if (e.countered) {
+        // カウンターで跳ね返し：爆発は起きず、爆弾が使用者へ跳ね返る
+        beep(880, .09, 'sawtooth', .12, 1760);
+        const back = mk('bomberbomb', '<svg viewBox="0 0 20 26" aria-hidden="true"><ellipse cx="10" cy="16" rx="7" ry="8.5" fill="#1f2937" stroke="#0b1120" stroke-width="1.4"/><rect x="7" y="5" width="6" height="3" rx="1" fill="#ef4444"/></svg>', b.x, b.r.cy, { width: Math.max(14, b.r.w * .55) + 'px' });
+        back.querySelector('svg').style.cssText = 'width:100%;height:auto;display:block';
+        const rx = a.x - b.x, ry = a.r.cy - b.r.cy;
+        beep(1500, .4, 'sine', .07, 500);
+        await anim(back, [
+          { transform: 'translate(-50%,-50%) scale(1) rotate(0)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${rx * .5}px), calc(-50% + ${ry * .5 - 50}px)) scale(1.2) rotate(180deg)`, opacity: 1, offset: .5 },
+          { transform: `translate(calc(-50% + ${rx}px), calc(-50% + ${ry}px)) scale(1) rotate(360deg)`, opacity: 1 }
+        ], 620, { easing: 'ease-in-out' });
+        back.remove();
+        explode({ x: a.x, r: a.r, who: src }, '💥 跳ね返り！1回休み');
+      } else {
+        explode({ x: b.x, r: b.r, who: tgtIdx }, '💥 爆撃！1回休み');
+      }
+      const nm = (G.players[e.target] && G.players[e.target].name) || '';
+      // ドローンは飛び去る
+      anim(drone, [
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx + 60}px), calc(-50% + ${dy - 90}px)) scale(.5)`, opacity: 0 }
+      ], 620).then(() => drone.remove());
+      await bigText(e.countered ? `🛡️⚡ 爆撃が跳ね返った！<br><span class="bt-sub">${esc(nm)}は次のターン1回休み</span>` : `✈️💣 爆撃命中！<br><span class="bt-sub">${esc(nm)}は次のターン1回休み</span>`, e.countered ? 'counterfx' : 'bombfx', 1300, { html: true });
+      await sleep(T(200));
+      nodes.forEach(n => n.remove());
+      syncChars();
       break;
     }
     case 'counterReflect': {
@@ -11092,6 +11280,7 @@ function cardBlock(c) {
   if (G.stealWait) return '先に奪うカードを選んでください';
   if (c.type === 'steal' && typeof stealTargets === 'function' && !stealTargets(G, typeof viewer === 'function' ? viewer() : G.cur).length) return '手札を持っている相手がいないので、強奪は使えません';
   if ((c.type === 'blow5' || c.type === 'blow10') && typeof blowTargets === 'function' && !blowTargets(G, typeof viewer === 'function' ? viewer() : G.cur).length) return '吹き飛ばせる相手がいません（ステルス中の相手は選べません）';
+  if (c.type === 'bomber' && typeof bomberTargets === 'function' && !bomberTargets(G, typeof viewer === 'function' ? viewer() : G.cur).length) return '爆撃できる相手がいません（ステルス中の相手は選べません）';
   if (c.type === 'posSwap' && typeof posSwapTargets === 'function' && !posSwapTargets(G, typeof viewer === 'function' ? viewer() : G.cur).length) return '入れ替えられる相手がいません';
   if (c.type === 'curse') {
     const who = typeof viewer === 'function' ? viewer() : G.cur;
@@ -11168,7 +11357,7 @@ function renderInfo(v) {
       }
     }
     const selC = typeof selectedCard === 'function' ? selectedCard() : null;
-    const blockStealthPick = !!(selC && (selC.type === 'blow5' || selC.type === 'blow10' || selC.type === 'posSwap') && p.stealth);
+    const blockStealthPick = !!(selC && (selC.type === 'blow5' || selC.type === 'blow10' || selC.type === 'posSwap' || selC.type === 'bomber') && p.stealth);
     const canPick = ui.mode === 'target' && i !== v && myTurn() && !p.out && !blockStealthPick;
     return `<div data-pp="${i}"${canPick ? '' : ` onclick="openPlayerPop(${i}, false)"`} class="pinfo ${charKind(i)}${turn}${hideHit}${((G.hideMode && typeof shownHideProgress === 'function') ? shownHideProgress(p, v).out : p.out) ? ' isout' : ''}${canPick ? ' pickable' : ''}" ${canPick ? `onclick="pickTarget(${i})"` : ''}><b>${typeof avatarHeadFor === 'function' ? avatarHeadFor(i) : ''}${esc(p.name)}${G.mode === 'online' && typeof NET !== 'undefined' && i === NET.me ? '（あなた）' : ''}</b> 手札 <b>${p.hand.length}</b>枚 ${sh}${stn}${bgm}${sk}${cur}${fatb}${stb}${hideb}${qb}</div>`;
   }).join('');
@@ -11497,6 +11686,12 @@ function renderDetail() {
       btn = `<div class="curse-picker"><div class="curse-row"><span class="curse-lbl">① 呪うカード（何枚でも）：</span><span class="curse-count" id="curseSelCount">${sacSel.length}枚選択中</span></div><div class="curse-row">${sacBtns || '<span class="small">なし</span>'}</div>${tgtHtml}</div>`
         + `<button class="primary" ${ready ? '' : 'disabled'} onclick="confirmCurse()">${decorateIcons('🔮')} 呪いをかける！${sacSel.length ? `（${sacSel.length}枚）` : ''}</button>`
         + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+    }
+    else if (c.type === 'bomber') {
+      const bts = typeof bomberTargets === 'function' ? bomberTargets(G, v) : targetOthers(v);
+      if (bts.length > 1) btn = bts.map(i => `<button class="primary" onclick="pickTarget(${i})">${esc(G.players[i].name)}を爆撃</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+      else if (bts.length === 1) btn = `<span class="hintb">👉 ${esc(G.players[bts[0]].name)}を爆撃して、次のターン1回休みにします</span><button class="primary" onclick="useCard(${c.id}, ${bts[0]})">使う！</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+      else btn = `<span class="small">爆撃できる相手がいません（ステルス中の相手は選べません）</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
     else if (c.type === 'posSwap') {
       const pts = typeof posSwapTargets === 'function' ? posSwapTargets(G, v) : targetOthers(v);
@@ -11861,6 +12056,7 @@ function beginSelect(c) {
       const tgts = typeof curseTargets === 'function' ? curseTargets(G, viewer()) : targetOthers(viewer());
       ui.curseTarget = tgts.length === 1 ? tgts[0] : null;
     }
+    else if (G.phase === 'main' && c.type === 'bomber' && typeof bomberTargets === 'function' && bomberTargets(G, viewer()).length > 1) ui.mode = 'target';
     else if (G.phase === 'main' && c.type === 'posSwap' && typeof posSwapTargets === 'function' && posSwapTargets(G, viewer()).length > 1) ui.mode = 'target';
     else if (G.phase === 'main' && (c.type === 'blow5' || c.type === 'blow10') && typeof blowTargets === 'function') { if (blowTargets(G, viewer()).length > 1) ui.mode = 'target'; else if (blowTargets(G, viewer()).length === 1) beginBlowDir(blowTargets(G, viewer())[0]); }
     else if (G.phase === 'main' && needsTargetCard(c) && targetOthers(viewer()).length > 1) ui.mode = 'target';
@@ -12183,7 +12379,7 @@ function pickTarget(i) {
   if (!G || !myTurn() || busy || ui.mode !== 'target' || ui.sel == null) return;
   if (G.players[i] && G.players[i].out) return;
   const c = selectedCard();
-  if (c && (c.type === 'blow5' || c.type === 'blow10' || c.type === 'posSwap') && G.players[i] && G.players[i].stealth) { toast('🚫 ステルス中の相手は選べません', 'bad'); return; }
+  if (c && (c.type === 'blow5' || c.type === 'blow10' || c.type === 'posSwap' || c.type === 'bomber') && G.players[i] && G.players[i].stealth) { toast('🚫 ステルス中の相手は選べません', 'bad'); return; }
   if (c && (c.type === 'blow5' || c.type === 'blow10')) {
     beginBlowDir(i);
     render();
@@ -12486,7 +12682,7 @@ document.addEventListener('DOMContentLoaded', () => {
     digKit: '自分と周囲8マスの⛏️掘る罠だけを外し、取り除いた罠は捨て札へ。踏む罠はそのまま。手札には入りません。',
     stepShield: '踏む罠を防ぐまで有効。重ねて張れ、1回防ぐと1枚弾ける。非公開。',
     digShield: '掘る罠を防ぐまで有効。重ねて張れ、1回防ぐと1枚弾ける。非公開。',
-    counterShield: '相手からの攻撃（吹き飛ばし・台風・体当たり・位置スワップ・相手からの漬物石・強奪・呪い）を1回だけ相手にそっくり跳ね返す。踏む罠・掘る罠・狼少年は対象外。位置スワップは跳ね返しても入れ替えは起きず、不発になります。重ねて張れ、1回跳ね返すと1枚弾ける。非公開。',
+    counterShield: '相手からの攻撃（吹き飛ばし・台風・体当たり・位置スワップ・相手からの漬物石・強奪・呪い・爆撃機）を1回だけ相手にそっくり跳ね返す。踏む罠・掘る罠・狼少年は対象外。位置スワップは跳ね返しても入れ替えは起きず、不発になります。重ねて張れ、1回跳ね返すと1枚弾ける。非公開。',
     stone: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。同じマスにいる相手にも、隣接するマスにいる相手（自分の周りの9マス）にも使える（公開）。自分に使ったときは非公開。重ねて使える（1個につき飛ばしを1回防ぐ）。人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。',
     stone1: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。非公開。',
     stone2: '飛ばしを1回防ぐまで有効。そのあいだ移動は1マスまで（ダッシュや翼も1マス）。重ねて使える（1個につき飛ばしを1回防ぐ）。非公開。',
@@ -12503,7 +12699,8 @@ document.addEventListener('DOMContentLoaded', () => {
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪って自分の手札にする。相手が誰も手札を持っていないときは使えない。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。',
     posSwap: '相手を1人選び、自分と相手の位置を入れ替える。同じマスにいる相手とは入れ替えられない。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。公開。',
     exorcise: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、縦横の隣のマスにいる肥満化した相手1人の肥満化を解除する。対象がないときは使えない。公開。外した石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。',
-    stealth: '【手札の枠2】自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・台風・漬物石の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たりと人間独楽はそのまま当たる。掘るか、体当たり・人間独楽で吹き飛ばされると解除される。',
+    bomber: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を爆撃機（ドローン）で爆撃する。爆撃された相手は次のターン1回休み。ステルス中の相手は選べず、食らわない。カウンターシールドで跳ね返されると、使った自分が次のターン1回休み。公開。使ったあとも移動や掘りを続けられる。山札に2枚。',
+    stealth: '【手札の枠2】自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・台風・漬物石・爆撃機の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たりと人間独楽はそのまま当たる。掘るか、体当たり・人間独楽で吹き飛ばされると解除される。',
     fat: '【手札の枠2】自分の体を肥満化させる（永続・公開）。肥満化しているあいだ、ほかのプレイヤーは自分のいるマスへ入れず、自分もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。同じマスにほかのプレイヤーがいるときや、すでに肥満化しているときは使えない。使ったあとも移動や掘りを続けられる。自分か縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。',
     curse: '【手札の枠0】手札のほかのカードを何枚でも（1枚以上）と相手1人を選び、呪いと一緒に使って呪いをかける。呪われたことは全員に見えるが、どのカードかはかけた人だけにわかる。相手が選ばれたカードのどれかを使うと不発＆次のターン1回休み（その呪いは解除）。×1／×2や吹き飛ばしのマス数違いは区別せず発動する。公開。'
   };
