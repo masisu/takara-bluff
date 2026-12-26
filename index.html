@@ -6518,12 +6518,15 @@ function aggregateMatchStats(records) {
     bySize[sk].total++; if (r.win) bySize[sk].wins++;
     const pk = (r.players === 2 || r.players === 3 || r.players === 4) ? r.players : 2;
     byPlayers[pk].total++; if (r.win) byPlayers[pk].wins++;
-    const fin = r.finisher || '通常掘り';
-    finishers[fin] = (finishers[fin] || 0) + 1;
-    if (Array.isArray(r.setupMoves)) {
-      for (const mv of r.setupMoves) {
-        if (!mv) continue;
-        setupMoves[mv] = (setupMoves[mv] || 0) + 1;
+    // T-149: 決まり手・決まり手に繋がった技の集計は、自分が勝った試合だけ（相手の勝利・引き分けは数えない）
+    if (r.win && !r.draw) {
+      const fin = r.finisher || '通常掘り';
+      finishers[fin] = (finishers[fin] || 0) + 1;
+      if (Array.isArray(r.setupMoves)) {
+        for (const mv of r.setupMoves) {
+          if (!mv) continue;
+          setupMoves[mv] = (setupMoves[mv] || 0) + 1;
+        }
       }
     }
   }
@@ -12195,10 +12198,12 @@ function renderStatsModal() {
     ).join('') + '</ul>';
   };
 
-  const rankHtml = '<div class="st-sec st-fin-sec"><h4>決まり手' + (isFiltered ? '（絞り込み）' : '') + '</h4>'
-    + '<div class="st-bcard">' + rankList(agg.finisherRanking, '記録なし') + '</div></div>'
-    + '<div class="st-sec st-setup-sec"><h4>決まり手に繋がった技' + (isFiltered ? '（絞り込み）' : '') + '</h4>'
-    + '<div class="st-bcard">' + rankList(agg.setupMoveRanking, '記録なし') + '</div></div>';
+  // T-149: 集計は自分が勝った試合だけ（試合履歴は従来どおり勝者の決まり手・技を表示）
+  const rankScope = isFiltered ? '（自分の勝利・絞り込み）' : '（自分の勝利）';
+  const rankHtml = '<div class="st-sec st-fin-sec"><h4>決まり手' + rankScope + '</h4>'
+    + '<div class="st-bcard">' + rankList(agg.finisherRanking, '自分の勝利の記録なし') + '</div></div>'
+    + '<div class="st-sec st-setup-sec"><h4>決まり手に繋がった技' + rankScope + '</h4>'
+    + '<div class="st-bcard">' + rankList(agg.setupMoveRanking, '自分の勝利の記録なし') + '</div></div>';
 
   const shown = statsShowAll ? filtered : filtered.slice(0, 50);
   const histHtml = '<div class="st-sec"><h4>試合履歴（' + filtered.length + '件）</h4>'
