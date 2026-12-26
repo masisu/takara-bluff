@@ -976,6 +976,25 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 .curse-banner .cb-card{margin-top:4px;font-size:clamp(18px,5.2vw,28px);font-weight:900;color:#fecdd3;text-shadow:0 3px 0 #4c0519,0 0 14px #fb7185}
 .curse-banner .cb-skip{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;font-size:clamp(17px,5vw,26px);font-weight:900;color:#fff;background:linear-gradient(#be123c,#4c0519);border:2px solid #fda4af;box-shadow:0 0 16px #fb7185;text-shadow:0 2px 0 #000}
 @media (prefers-reduced-motion:reduce){#app.curse-shake{animation:none}}
+/* T-156: 山札の残り枚数バッジと切り直し演出 */
+.deckcount{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;background:#1e2a44;color:#eef1f7;border:1.5px solid #93c5fd;font-weight:800;font-size:13px;line-height:1.3;white-space:nowrap;vertical-align:middle}
+.deckcount b{font-size:16px;color:#fde68a}
+.deckcount.low{border-color:#fb923c;background:#7c2d12;color:#ffedd5;box-shadow:0 0 0 2px #fb923c55}
+.deckcount.low b{color:#fed7aa}
+.deckcount.reshuffle{animation:deckResetPulse .8s ease-out}
+@keyframes deckResetPulse{0%{transform:scale(1)}35%{transform:scale(1.3);box-shadow:0 0 18px #fde047;background:#854d0e}100%{transform:scale(1)}}
+.deckshuffle{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 18px 12px;border-radius:18px;background:#0b1220e6;border:2px solid #f6c343;box-shadow:0 8px 30px #000a;max-width:92vw;animation:dsIn .25s ease-out both}
+@keyframes dsIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.deckshuffle .ds-stage{position:relative;width:210px;height:96px}
+.deckshuffle .ds-card{position:absolute;left:50%;top:50%;width:46px;height:66px;margin:-33px 0 0 -23px;border-radius:6px;background:repeating-linear-gradient(45deg,#1d4ed8 0 6px,#2563eb 6px 12px);border:2px solid #f8fafc;box-shadow:0 2px 6px #0008}
+.deckshuffle .ds-card.l{animation:dsLeft .6s ease-in-out both}
+.deckshuffle .ds-card.r{animation:dsRight .6s ease-in-out both}
+.deckshuffle .ds-card.c{animation:dsDrop .5s ease-out both}
+@keyframes dsLeft{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(-62px,-14px) rotate(-28deg)}100%{transform:translate(0,0) rotate(-3deg)}}
+@keyframes dsRight{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(62px,-14px) rotate(28deg)}100%{transform:translate(0,0) rotate(3deg)}}
+@keyframes dsDrop{0%{transform:translate(0,-40px) scale(.8);opacity:0}60%{opacity:1}100%{transform:translate(0,0) scale(1);opacity:1}}
+.deckshuffle .ds-title{font-size:clamp(20px,6vw,30px);font-weight:900;color:#fde047;text-shadow:0 3px 0 #000;white-space:nowrap}
+.deckshuffle .ds-sub{font-size:clamp(13px,3.8vw,17px);font-weight:700;color:#fff;white-space:nowrap}
 </style><style id="clashcss">
 .clashov{position:fixed;inset:0;z-index:95;background:radial-gradient(circle at 50% 45%,#3b2a6ee6,#0b0f18f5 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;opacity:0;transition:opacity .18s}
 .clashov.in{opacity:1}
@@ -1931,7 +1950,10 @@ function draw(G, i) { useGame(G);
     const pool = G.discard.concat(curseHeld);
     if (!pool.length) return null;
     G.deck = shuffle(pool, G.rng); G.discard = []; G.discardHist = [];
-    log(G, '♻️ 山札が切れたので捨て札を切り直した');
+    // T-156: 切り直しは全員に公開。切り直した直後（この1枚を引く前）の山札枚数を演出・ログに出す
+    const reshuffled = G.deck.length;
+    log(G, `🔀 山札が0枚になった！捨て札をシャッフルして山札を切り直した（残り${reshuffled}枚）`);
+    fx(G, 'reshuffle', { count: reshuffled }, 'all');
   }
   const c = G.deck.pop(); G.players[i].hand.push(c); return c;
 }
@@ -9258,6 +9280,31 @@ async function runFx(e) {
       }
       break;
     }
+    case 'reshuffle': {
+      // T-156: 山札が0枚 → 捨て札をシャッフルしてリセット。中央でカードを切り、リフル音、山札バッジを光らせる
+      const n = (e.count != null) ? e.count : ((typeof deckRemaining === 'function') ? deckRemaining(G) : G.deck.length);
+      const cards = [];
+      for (let i = 0; i < 4; i++) cards.push(`<div class="ds-card l" style="animation-delay:${(i * 0.07).toFixed(2)}s"></div>`);
+      for (let i = 0; i < 4; i++) cards.push(`<div class="ds-card r" style="animation-delay:${(0.03 + i * 0.07).toFixed(2)}s"></div>`);
+      cards.push('<div class="ds-card c" style="animation-delay:.55s"></div>');
+      const box = spawn($('bigfx'), 'deckshuffle', `<div class="ds-stage">${cards.join('')}</div><div class="ds-title">🔀 山札シャッフル！</div><div class="ds-sub">捨て札を混ぜてリセット（残り${esc(String(n))}枚）</div>`, null, null);
+      // カードを切る音（短い連続音）
+      for (let i = 0; i < 8; i++) setTimeout(() => beep(520 + i * 70, .05, 'square', .06, 380 + i * 50), T(60 + i * 55));
+      setTimeout(() => { beep(880, .16, 'triangle', .09, 1320); beep(1320, .22, 'sine', .06, 1760); }, T(560));
+      const badge = document.getElementById('deckCount');
+      if (badge) {
+        const b = badge.querySelector('b');
+        if (b) b.textContent = String(n);
+        badge.classList.remove('reshuffle'); void badge.offsetWidth; badge.classList.add('reshuffle');
+      }
+      try { await sleep(T(1250)); } finally {
+        if (box && box.parentNode) box.remove();
+        const bd = document.getElementById('deckCount');
+        if (bd) bd.classList.remove('reshuffle');
+        if (typeof renderInfo === 'function') renderInfo(V());
+      }
+      break;
+    }
     case 'exorcise': {
       // T-154: 除霊。お札が舞い上がり、金色の光の輪と浄化の鈴の音で祓う（外したものの中身・数は出さない）
       const c = charCenter(e.who), rr = c.r;
@@ -10125,6 +10172,12 @@ function dismissDroneNotice() {
 }
 
 /* ---- src/ui/05-panels.js ---- */
+// T-156: 山札の残り枚数バッジ（オンラインのゲストにも deckCount で同じ枚数が見える。5枚以下は残りわずか表示）
+function deckRemaining(G) { return (G && G.deckCount != null) ? G.deckCount : ((G && G.deck) ? G.deck.length : 0); }
+function deckBadge() {
+  const n = deckRemaining(G);
+  return `<span class="deckcount${n <= 5 ? ' low' : ''}" id="deckCount" title="山札の残り枚数${n <= 5 ? '（残りわずか）' : ''}">🃏 山札 <b>${n}</b>枚</span>`;
+}
 /* ui: board render, info, hand, actions, card detail */
 function toggleSpeed() { SPD = SPD === 1 ? 0.5 : 1; localStorage.setItem('tdSpd', SPD); $('spdBtn').textContent = SPD === 1 ? '🎬 演出：ふつう' : '⏩ 演出：はやい'; }
 
@@ -10509,7 +10562,7 @@ function renderInfo(v) {
       : `<span class="tbinfo dim">💎 宝 未発見</span>`;
   }
   const dn = (G.discard || []).length;
-  $('info').innerHTML = `<div class="plist n${G.players.length}">${pl}</div><div class="status">${st}</div><div class="meta">${tbadge}　山札 ${G.deck.length}枚　<button type="button" class="discardbtn" id="discardBtn" onclick="showDiscardPile()">捨て札 ${dn}枚</button></div>`;
+  $('info').innerHTML = `<div class="plist n${G.players.length}">${pl}</div><div class="status">${st}</div><div class="meta">${tbadge}　${deckBadge()}　<button type="button" class="discardbtn" id="discardBtn" onclick="showDiscardPile()">捨て札 ${dn}枚</button></div>`;
 }
 function hideTreasureGoldAura() {
   const aura = $('tgoldAura');
@@ -12949,6 +13002,7 @@ function viewFor(i) {
   for (const k in G.traps) { const l = G.traps[k].filter(t => over || t.owner === i); if (l.length) S.traps[k] = l.map(t => ({ card: { id: t.card.id, type: t.card.type }, owner: t.owner, gid: t.gid })); }
   S.groups = {}; for (const g in G.groups) if (over || G.groups[g].owner === i) S.groups[g] = { card: { type: G.groups[g].card.type }, owner: G.groups[g].owner, left: G.groups[g].left };
   S.deck = hid(G.deck, -1000);
+  S.deckCount = G.deck.length; // T-156: 山札の残り枚数だけ公開（中身は隠したまま）
   // 捨て札の中身（カード名と、誰が・どうして捨てたか）は全員に公開。盤上の罠の場所は見せない。二分探知などの除外カードは捨て札ではないので内訳は隠す
   S.discard = (G.discard || []).map(c => ({ id: c.id, type: c.type }));
   S.discardHist = (G.discardHist || []).map(h => ({ id: h.id, type: h.type, who: h.who, reason: h.reason, turn: h.turn }));
