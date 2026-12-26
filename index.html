@@ -609,6 +609,14 @@ table.trapsheet td{background:#1a2230;color:#e2e8f0}
 .char.qaura .ch-body{filter:drop-shadow(0 0 8px #c084fc) drop-shadow(0 0 18px #a855f7);animation:qpulse .5s ease-in-out infinite alternate}
 @keyframes qpulse{from{filter:drop-shadow(0 0 6px #c084fc) drop-shadow(0 0 12px #a855f7)}to{filter:drop-shadow(0 0 14px #e9d5ff) drop-shadow(0 0 30px #a855f7)}}
 .qbubble{position:absolute;z-index:70;font-weight:900;font-size:26px;color:#7c3aed;background:#fff;border:3px solid #7c3aed;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px #a855f7;pointer-events:none}
+/* T-153: 1回休みバッジ（プレイヤーの頭上、全員に公開） */
+.char .ch-skip{display:none;position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);white-space:nowrap;font-size:clamp(8px,2.3vw,11px);font-weight:900;line-height:1.25;letter-spacing:.02em;color:#fff;background:#475569;border:1.5px solid #e2e8f0;border-radius:999px;padding:0 4px;box-shadow:0 1px 3px #000a;z-index:9;pointer-events:none}
+.char.skipping .ch-skip:not([hidden]){display:block}
+.char.skipping.active .ch-skip{bottom:calc(100% + 15px)}
+.char.skipping .ch-arrow{top:-92%}
+.char.skipping.skip-top.active .ch-skip{bottom:calc(100% + 1px)}
+.char.skipping.skip-top .ch-arrow{top:-58%}
+@media (max-width:700px){.char .ch-skip{font-size:clamp(7px,2.5vw,10px);padding:0 3px;border-width:1px}}
 .qbadge{position:absolute;left:50%;top:-34%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:900;color:#fff;background:#7c3aed;border:2px solid #e9d5ff;border-radius:10px;padding:0 5px;box-shadow:0 0 10px #a855f7;z-index:5}
 .badge.qb{background:#4c1d95;color:#f5d0fe;border:1px solid #c084fc}
 .toast.opp{border-color:#c084fc!important;background:linear-gradient(90deg,#4c1d95f2,#1e1b4bf2)!important;font-weight:900;font-size:16px;box-shadow:0 0 18px #a855f7}
@@ -7838,7 +7846,7 @@ function avatarHeadFor(i) {
 /* ---- src/ui/02-board-chars.js ---- */
 /* ui: character tokens on the board */
 function buildChars() {
-  $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${typeof charSVGFor === 'function' ? charSVGFor(i) : charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div><div class="ch-stepsh">${typeof greaveSVG==='function'?greaveSVG():''}<span class="ch-shmul"></span></div><div class="ch-digsh">${typeof digShieldSVG==='function'?digShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-cntsh">${typeof counterShieldSVG==='function'?counterShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-stone">${typeof stoneSVG==='function'?stoneSVG():''}<span class="ch-stmul"></span></div><div class="ch-wing">${typeof wingSVG==='function'?wingSVG():''}</div><div class="ch-beigoma">${typeof beigomaSVG==='function'?beigomaSVG():''}</div><div class="ch-curse">${typeof curseSVG==='function'?curseSVG():''}<span class="ch-cumul"></span></div></div>`).join('');
+  $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${typeof charSVGFor === 'function' ? charSVGFor(i) : charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div><div class="ch-stepsh">${typeof greaveSVG==='function'?greaveSVG():''}<span class="ch-shmul"></span></div><div class="ch-digsh">${typeof digShieldSVG==='function'?digShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-cntsh">${typeof counterShieldSVG==='function'?counterShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-stone">${typeof stoneSVG==='function'?stoneSVG():''}<span class="ch-stmul"></span></div><div class="ch-wing">${typeof wingSVG==='function'?wingSVG():''}</div><div class="ch-beigoma">${typeof beigomaSVG==='function'?beigomaSVG():''}</div><div class="ch-curse">${typeof curseSVG==='function'?curseSVG():''}<span class="ch-cumul"></span></div><div class="ch-skip" hidden></div></div>`).join('');
   dogEl = null;
   if (typeof fitCharNames === 'function') fitCharNames();
 }
@@ -7906,6 +7914,18 @@ function syncChars() {
     else el.classList.remove('on-treasure');
     el.classList.toggle('active', G.phase !== 'setup' && G.phase !== 'hide' && G.phase !== 'over' && G.cur === i && !G.players[i].out);
     el.classList.toggle('out', !!G.players[i].out);
+    { // T-153: 1回休みのプレイヤーの頭上に「1回休み」を表示（公開情報）
+      const skN = G.players[i].skip | 0;
+      const skShow = skN > 0 && !G.players[i].out && G.phase !== 'setup' && G.phase !== 'hide' && G.phase !== 'over';
+      el.classList.toggle('skipping', skShow);
+      el.classList.toggle('skip-top', skShow && R(dispPos[i]) === 0);
+      const sb = el.querySelector('.ch-skip');
+      if (sb) {
+        const txt = skN > 1 ? ('休み×' + skN) : '1回休み';
+        if (sb.textContent !== txt) sb.textContent = txt;
+        sb.hidden = !skShow;
+      }
+    }
     const ownView = G.phase !== 'over' && (typeof viewer === 'function' ? viewer() === i : false);
     const stepN = ownView ? (typeof stepShieldLayers === 'function' ? stepShieldLayers(G, i) : (((G.players[i].stepShieldLayers | 0) || ((G.players[i].stepShieldUntil || -1) >= G.turn ? 1 : 0)))) : 0;
     const digN = ownView ? (typeof digShieldLayers === 'function' ? digShieldLayers(G, i) : (((G.players[i].digShieldLayers | 0) || ((G.players[i].digShieldUntil || -1) >= G.turn ? 1 : 0)))) : 0;
