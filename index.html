@@ -438,6 +438,7 @@ a:hover,a:focus-visible{color:#fff8d6}
 .char.fat .ch-body svg{transform:scaleX(1.5) scaleY(1.06);filter:drop-shadow(0 0 4px #fb923caa) drop-shadow(0 2px 2px #0008)}
 .badge.fat{background:#c2410c;color:#fff7ed;border:1px solid #fdba74}
 .char.stealth-own{opacity:.48;filter:drop-shadow(0 0 6px #818cf8cc)}
+.char.kage-own{opacity:.62}
 .char.stealth-own .ch-body svg{filter:drop-shadow(0 0 4px #38bdf8bb)}
 .badge.stealth{background:#312e81;color:#e0e7ff;border:1px solid #818cf8}
 .char svg{width:100%;display:block;overflow:visible}
@@ -637,6 +638,9 @@ table.trapsheet td{background:#1a2230;color:#e2e8f0}
 .bomberfly{position:absolute;z-index:72;pointer-events:none;filter:drop-shadow(0 3px 3px #0009)}.bomberfly svg{width:100%;height:auto;display:block}
 .bomberbomb{position:absolute;z-index:71;pointer-events:none;filter:drop-shadow(0 2px 2px #0009)}
 .bombblast{position:absolute;z-index:73;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff7d6 0%,#fde047 22%,#f97316 48%,#dc2626 70%,#7f1d1d00 100%)}
+.card .ci svg.kagemushasvg{width:38px;height:34px;display:block;overflow:visible}
+.bc-icon svg.kagemushasvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
+#cardList svg.kagemushasvg,#discards svg.kagemushasvg,.detail b svg.kagemushasvg,#tip b svg.kagemushasvg,.log svg.kagemushasvg{width:1.45em;height:1.25em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 .card .ci svg.bombersvg{width:38px;height:34px;display:block;overflow:visible}
 .bc-icon svg.bombersvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
 #cardList svg.bombersvg,#discards svg.bombersvg,.detail b svg.bombersvg,#tip b svg.bombersvg,.log svg.bombersvg,.toast svg.bombersvg,.dbtns svg.bombersvg,.pop svg.bombersvg{width:1.3em;height:1.15em;vertical-align:-0.2em}
@@ -1365,6 +1369,7 @@ const CARD_DEFS = {
   steal:   { name: '強奪', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選ぶと、その人の手札がすべて見える。その中から好きなカードを1枚奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人にだけ見える。山札に4枚。' },
   posSwap: { name: '位置スワップ', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。使ったことは公開される。' },
   exorcise: { name: '除霊', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、縦横の隣のマスにいる肥満化した相手1人の肥満化を解除する。対象がないときは使えない。使ったことは公開されるが、自分の石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。' },
+  kagemusha: { name: '影武者', cat: 'special', slot: 5, icon: '', desc: '【手札の枠5】今いるマスに自分の影武者（分身）を1体出す（すでに影武者がいるときは使えない）。使ったあとも自分のターンは続く。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード使用不可）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人からは影武者が少し薄く見えるが、ほかのプレイヤーからは本体と影武者がまったく同じに見える（行動順をよく観察すると見分けられる）。影武者は相手からの攻撃（吹き飛ばし・台風・体当たり・人間独楽・漬物石・爆撃機・位置スワップ）を受けるか、👣踏む罠・⛏️掘る罠にかかると煙となって消える。山札に2枚。' },
   bomber:  { name: '爆撃機', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を選んで爆撃機（ドローン）で爆撃する。爆撃された相手は次のターン1回休み。ステルス中の相手は選べず、爆撃も食らわない。相手のカウンターシールドで跳ね返されると、使った自分が次のターン1回休み。使ったことと対象は公開される。使ったあとも移動や掘りを続けられる。山札に2枚。' },
   stealth: { name: 'ステルス', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】使うと自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・台風・漬物石・爆撃機の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たりと人間独楽はそのまま当たる。掘る（通常掘り・連続掘り・9マス掘り・こっそり掘り等）か、体当たり・人間独楽で吹き飛ばされるとステルスが解除されて姿が現れる。山札に2枚。' },
   fat:     { name: '肥満化', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分の体を肥満化させる（公開・永続）。肥満化しているあいだ、ほかのプレイヤーは自分のマスへ入れず、自分もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。同じマスにほかのプレイヤーがいるときや、すでに肥満化しているときは使えない。使ったあとも移動や掘りを続けられる。自分か縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。' },
@@ -1372,7 +1377,7 @@ const CARD_DEFS = {
   swap:    { name: 'カード全取っ替え', cat: 'special', slot: 1, icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
 };
-const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, counterShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, wolf: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 4, steal: 4, posSwap: 2, curse: 4, exorcise: 4, fat: 2, stealth: 2, bomber: 2 };
+const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, counterShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, wolf: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 4, steal: 4, posSwap: 2, curse: 4, exorcise: 4, fat: 2, stealth: 2, bomber: 2, kagemusha: 2 };
 const HAND_LIMIT = 5; // 手札の枠の上限（5枠）。カードごとに CARD_DEFS[type].slot 枠を使い（未指定は1）、合計が超えたぶんは選んで捨て札へ
 const HAND_SLOTS = HAND_LIMIT;
 const START_HAND = 3; // 旧：最初に配る枚数。現行は dealStartHands が HAND_SLOTS ちょうどまで配る
@@ -1570,7 +1575,8 @@ function restoreGame(data) {
   if (G.sneakDigsWho == null) G.sneakDigsWho = -1;
   if (!G.sneakCellDigs) G.sneakCellDigs = {};
   if (G.stealWait === undefined) G.stealWait = null;
-  for (const p of (G.players || [])) { if (p && !Array.isArray(p.curses)) p.curses = []; if (p && !Array.isArray(p.recentActs)) p.recentActs = []; if (p) { p.fat = !!p.fat; p.stealth = !!p.stealth; } }
+  for (const p of (G.players || [])) { if (p && !Array.isArray(p.curses)) p.curses = []; if (p && !Array.isArray(p.recentActs)) p.recentActs = []; if (p) { p.fat = !!p.fat; p.stealth = !!p.stealth; p.kagePos = (Number.isInteger(p.kagePos) && p.kagePos >= 0) ? p.kagePos : -1; } }
+  G.kageTurn = !!G.kageTurn;
   if (!G.startedAt) G.startedAt = Date.now();
   if (!G.matchId) G.matchId = 'm_' + Date.now() + '_' + Math.floor(Math.random() * 1e9);
   if (!(typeof G.playTimeMs === 'number' && Number.isFinite(G.playTimeMs) && G.playTimeMs >= 0)) { G.playTimeMs = 0; G.playTimeTracked = false; }
@@ -1859,17 +1865,37 @@ function defaultNames(mode, n, cpu) {
   let u = 0, c = 0;
   return Array.from({ length: n }, (_, i) => flags[i] ? 'CPU' + (++c) : 'User' + (++u));
 }
+function parseTokenRef(arg) {
+  if (typeof arg === 'string') {
+    const m = /^k(\d+)$/.exec(arg.trim());
+    if (m) return { target: +m[1], kage: true };
+    if (/^\d+$/.test(arg.trim())) return { target: +arg.trim(), kage: false };
+    return null;
+  }
+  if (typeof arg === 'number' && Number.isInteger(arg)) return { target: arg, kage: false };
+  if (arg && typeof arg === 'object' && !Array.isArray(arg) && arg.target != null) {
+    if (typeof arg.target === 'string') {
+      const m = /^k(\d+)$/.exec(arg.target.trim());
+      if (m) return { target: +m[1], kage: true };
+      if (/^\d+$/.test(arg.target.trim())) return { target: +arg.target.trim(), kage: !!arg.kage };
+    }
+    if (typeof arg.target === 'number' && Number.isInteger(arg.target)) return { target: arg.target, kage: !!arg.kage };
+  }
+  return null;
+}
 function parseTarget(G, me, arg) { useGame(G);
-  let t = arg;
-  if (t && typeof t === 'object' && !Array.isArray(t) && t.target != null) t = t.target;
+  const ref = parseTokenRef(arg);
+  let t = ref ? ref.target : arg;
+  let kage = !!(ref && ref.kage);
   if (typeof t !== 'number') {
     const o = livingOthers(G, me);
-    if (o.length === 1) t = o[0];
+    if (o.length === 1 && !(typeof hasKage === 'function' && hasKage(G, o[0]))) t = o[0];
     else return { ok: false, msg: '相手を選んでください' };
   }
   if (!Number.isInteger(t) || t < 0 || t >= G.players.length || t === me) return { ok: false, msg: '相手を選んでください' };
   if (G.players[t] && G.players[t].out) return { ok: false, msg: '脱落した相手は選べません' };
-  return { ok: true, target: t };
+  if (kage && !(typeof hasKage === 'function' && hasKage(G, t))) return { ok: false, msg: 'その影武者はすでにいません' };
+  return { ok: true, target: t, kage };
 }
 function threatPlayer(G, i) { useGame(G);
   const rs = G.players.filter(p => p.i !== i && !p.out && !p.stealth);
@@ -1936,7 +1962,7 @@ function newGame(opts = {}) {
   const names = opts.names || defaultNames(mode, n, cpuFlags);
   const G = {
     rng, mode, n, boardN: bn,
-    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), avatar: normalizeAvatar(opts.avatars && opts.avatars[i]), hand: [], pos: 0, skip: 0, stepShieldOn: false, digShieldOn: false, counterShieldOn: false, stepShieldLayers: 0, digShieldLayers: 0, counterShieldLayers: 0, stepShieldRevealed: false, digShieldRevealed: false, counterShieldRevealed: false, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneOn: false, stoneRevealed: false, stoneLayers: 0, stonePub: 0, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false, curses: [], fat: false, stealth: false, recentActs: [] })),
+    players: Array.from({ length: n }, (_, i) => ({ i, name: names[i] || ('P' + (i + 1)), avatar: normalizeAvatar(opts.avatars && opts.avatars[i]), hand: [], pos: 0, skip: 0, stepShieldOn: false, digShieldOn: false, counterShieldOn: false, stepShieldLayers: 0, digShieldLayers: 0, counterShieldLayers: 0, stepShieldRevealed: false, digShieldRevealed: false, counterShieldRevealed: false, stepShieldUntil: -1, stepShieldRevealedUntil: -1, digShieldUntil: -1, digShieldRevealedUntil: -1, stoneOn: false, stoneRevealed: false, stoneLayers: 0, stonePub: 0, stoneUntil: -1, stoneRevealedUntil: -1, beigomaUntil: -1, beigomaRevealedUntil: -1, cpu: !!cpuFlags[i], treasure: -1, treasureDigs: 0, out: false, foundPublic: false, curses: [], fat: false, stealth: false, kagePos: -1, recentActs: [] })),
     traps: {}, digs: {}, sneakCellDigs: {}, treasure: -1, treasureDigs: 0, publicDigs: 0, revealed: false, secretFinder: -1, sneakDigsWho: -1, sneakOn: false,
     deck: [], discard: [], discardHist: [], heldHidden: [], cur: 0, turn: 0, phase: 'setup', setupPlayer: 0, setupCount: Array(n).fill(0),
     moves: 0, path: [], digsLeft: 0, doubleDig: false, placedTrap: false, turnPlaced: 0, turnHidden: 0,
@@ -1944,7 +1970,7 @@ function newGame(opts = {}) {
     lastHiddenBy: Array(n).fill(null),
     metalKnow: Array.from({ length: n }, () => ({})),
     droneKnow: Array.from({ length: n }, () => ({})),
-    tackleOn: false, tackleWait: false, tackleQueue: [], tackleCell: null, stealWait: null,
+    tackleOn: false, tackleWait: false, tackleQueue: [], tackleCell: null, stealWait: null, kageTurn: false,
     startedAt: Date.now(), playTimeMs: 0, playTimeTracked: false, matchId: 'm_' + Date.now() + '_' + Math.floor(Math.random() * 1e9), winFinisher: null, hideLastDigger: -1, hideLastDigMethod: null,
   };
   for (const t in DECK_COUNTS) for (let i = 0; i < DECK_COUNTS[t]; i++) G.deck.push({ id: G.nextId++, type: t });
@@ -2654,9 +2680,10 @@ function aiUpdateHide(G, i) { useGame(G);
   }
 }
 async function cpuTurnHide(G, i, wait) { useGame(G);
+  if (G.kageTurn && G.cur === i) return cpuKageSubTurn(G, i, wait);
   wait = wait || (async () => { });
   const myTurn = G.turn;
-  const alive = () => G.phase !== 'over' && G.phase !== 'discard' && G.cur === i && G.turn === myTurn && !G.players[i].out;
+  const alive = () => G.phase !== 'over' && G.phase !== 'discard' && G.cur === i && G.turn === myTurn && !G.players[i].out && !G.kageTurn;
   if (!alive() || G.phase !== 'main') return;
   const ai = G.ai[i] || (G.ai[i] = aiInit(G, i));
   const me = G.players[i];
@@ -2717,6 +2744,9 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
   }
   const onSame = living.some(j => G.players[j].pos === me.pos);
   // T-122: 回転中は自分から動けないので、移動の前は、自分のお宝の上か同じマスに相手がいるときだけ
+  if (has('kagemusha') && left() >= 1 && typeof canUseKage === 'function' && canUseKage(G, i)) {
+    use('kagemusha'); await wait(); if (!alive()) return;
+  }
   if (has('stealth') && left() >= 1 && typeof canUseStealth === 'function' && canUseStealth(G, i) && ((finishList().length > 0 && !(me.pos !== own && ai.finish && ai.finish[me.pos] && (ai.finish[me.pos].n || 0) < 3)) || approached)) { use('stealth'); await wait(); if (!alive()) return; }
   if (has('beigoma') && left() >= 1 && !beigomaActive(G, i) && (onSame || (own >= 0 && me.pos === own))) {
     use('beigoma'); await wait(); if (!alive()) return;
@@ -2903,6 +2933,7 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
     if (alive() && isFinish(me.pos) && G.digsLeft > 0 && canDigAt(G, me.pos) && (me.pos !== own || racing) && G.phase !== 'over') { dig(G, me.pos); await wait(); }
   }
   if (alive()) endTurn(G);
+  if (G.phase !== 'over' && G.cur === i && G.turn === myTurn && G.kageTurn) await cpuKageSubTurn(G, i, wait);
 }
 
 
@@ -2942,13 +2973,42 @@ function beginTurn(G) { useGame(G);
   G.dugThisTurn = false;
   log(G, `―― ${p.name}のターン ――` + (c ? '' : '（山札なし）'));
   if (c) log(G, `🃏 引いたカード：${CARD_DEFS[c.type].name}`, G.cur);
+  G.kageTurn = false;
   G.moves = BASE_MOVES; G.path = [p.pos]; if (typeof applyStoneMoveCap === 'function') applyStoneMoveCap(G); G.digsLeft = 1; G.doubleDig = false; G.placedTrap = false; G.turnPlaced = 0; G.turnHidden = 0; G.used = 0; G.hiddenAt = []; G.forceEnd = null; G.stunned = false; G.moveHalted = false; G.phase = 'main'; G.tackleOn = false; G.tackleWait = false; G.tackleQueue = []; G.tackleCell = null; G.sneakOn = false;
   beginDiscardIfNeeded(G, G.cur);
+}
+function hasKage(G, i) { const p = G && G.players && G.players[i]; return !!(p && !p.out && Number.isInteger(p.kagePos) && p.kagePos >= 0); }
+function kageBlockMsg(G, i) { useGame(G);
+  const p = G && G.players && G.players[i];
+  if (!p || p.out) return '影武者は使えません';
+  if (hasKage(G, i)) return 'すでに影武者が出ています';
+  return '';
+}
+function canUseKage(G, i) { useGame(G); return !kageBlockMsg(G, i); }
+function kageOpponentsAt(G, k, except) { useGame(G); return G.players.filter(p => p.i !== except && !p.out && Number.isInteger(p.kagePos) && p.kagePos === k).map(p => p.i); }
+function vanishKage(G, ownerIdx, reason) { useGame(G);
+  if (!hasKage(G, ownerIdx)) return false;
+  const p = G.players[ownerIdx];
+  const k = p.kagePos;
+  p.kagePos = -1;
+  log(G, `💨 ${p.name}の影武者が煙となって消えた！${reason ? '（' + reason + '）' : ''}`);
+  fx(G, 'kageVanish', { who: ownerIdx, k, reason: reason || '' });
+  pubEvent(G, { type: 'kageVanish', who: ownerIdx, k, reason: reason || '' });
+  if (G.kageTurn && G.cur === ownerIdx) {
+    G.moves = 0; G.digsLeft = 0; G.moveHalted = true; G.forceEnd = 'kageVanish';
+  }
+  return true;
 }
 function endTurn(G) { useGame(G);
   if (G.tackleWait || G.stealWait) return;
   if (G.phase === 'over' || G.phase === 'setup' || G.phase === 'discard' || G.phase === 'hide') return;
   const actor = cp(G);
+  if (G.kageTurn) {
+    if (actor && !G.dugThisTurn && G.phase !== 'skip' && hasKage(G, G.cur)) log(G, `${actor.name}は掘らなかった`);
+    G.kageTurn = false;
+    G.cur = nextIndex(G, G.cur); beginTurn(G);
+    return;
+  }
   if (actor && !G.dugThisTurn && G.phase !== 'skip') log(G, `${actor.name}は掘らなかった`);
   const stEnd = isStealthed(G, G.cur);
   const hiddenAt = stEnd ? [] : (G.hiddenAt || []).slice(); G.lastHidden = { player: G.cur, turn: G.turn, list: hiddenAt };
@@ -2958,12 +3018,34 @@ function endTurn(G) { useGame(G);
   // T-126: 狼少年は使ったターンのあいだだけ有効。ターンが終われば（掘らずに終了・罠・飛ばされ・休みなど）不発になって消える
   if (actor && actor.wolfArmed && typeof wolfFizzle === 'function') wolfFizzle(G, G.cur, 'このターンは掘らなかった');
   else if (actor) actor.wolfArmed = false;
+  if (actor && !actor.out && hasKage(G, G.cur)) {
+    G.kageTurn = true;
+    G.dugThisTurn = false;
+    G.moves = BASE_MOVES;
+    G.path = [actor.kagePos];
+    G.digsLeft = 1;
+    G.doubleDig = false;
+    G.placedTrap = false;
+    G.turnPlaced = 0;
+    G.used = MAX_USE;
+    G.forceEnd = null;
+    G.stunned = false;
+    G.moveHalted = false;
+    G.phase = 'main';
+    G.tackleOn = false;
+    G.tackleWait = false;
+    G.tackleQueue = [];
+    G.tackleCell = null;
+    G.sneakOn = false;
+    log(G, `🥷 影武者の行動（移動${BASE_MOVES}マス・掘り1回）`, G.cur);
+    return;
+  }
   G.cur = nextIndex(G, G.cur); beginTurn(G);
 }
 // T-122: 人間独楽で回転中（次の自分の番の前まで）は、自分からは移動できない
 const SPIN_MOVE_MSG = '人間独楽で回転中は移動できません';
 function spinLocked(G, i) { useGame(G); return typeof beigomaActive === 'function' && i != null && beigomaActive(G, i); }
-function canMove(G) { useGame(G); return G.phase === 'main' && G.moves > 0 && !G.stunned && !G.tackleWait && !G.stealWait && !spinLocked(G, G.cur); }
+function canMove(G) { useGame(G); if (G.kageTurn) return G.phase === 'main' && G.moves > 0 && !G.stunned && !G.tackleWait && !G.stealWait && hasKage(G, G.cur); return G.phase === 'main' && G.moves > 0 && !G.stunned && !G.tackleWait && !G.stealWait && !spinLocked(G, G.cur); }
 function walkedThisTurn(G) { useGame(G); return Math.max(0, ((G.path && G.path.length) || 1) - 1); }
 function stoneMoveLeft(G) { useGame(G); return Math.max(0, 1 - walkedThisTurn(G)); }
 function applyStoneMoveCap(G) {
@@ -2998,6 +3080,7 @@ function canDigAt(G, k) { useGame(G);
   // スタン中でも、まだ掘り回数が残っていれば着地マスを掘れる（スプリング）。移動は canMove が別途阻む
   if (!(G.phase === 'main' || G.phase === 'afterDig') || G.digsLeft <= 0 || G.tackleWait || G.stealWait) return false;
   if (k == null || k < 0 || k >= N * N) return false;
+  if (G.kageTurn) return hasKage(G, G.cur) && k === cp(G).kagePos;
   return k === cp(G).pos;
 }
 function stepTo(G, k) { useGame(G); const r = stepTo0(G, k); if (r && r.ok && G.tackleWait && !G.inPathMove) resolvePendingTackles(G); if (r && r.ok && !G.tackleWait) finishAction(G); return r; }
@@ -3021,7 +3104,7 @@ function fatBlockedCell(G, who, k, opt) { useGame(G);
   if (opt && opt.allowTackle) return false;
   const occ = (opt && opt.visibleOnly) ? opponentsAt(G, k, who).filter(j => posVisibleTo(G, j, who)) : opponentsAt(G, k, who);
   if (!occ.length) return false;
-  if (isFat(G, who)) return true;
+  if (!(opt && opt.isKage) && isFat(G, who)) return true;
   return occ.some(j => isFat(G, j));
 }
 function fatOverlapAt(G, who, k) { useGame(G);
@@ -3054,8 +3137,10 @@ function reachableCells(G, who, maxSteps, opt) { useGame(G);
   if (!p || p.out || !(maxSteps > 0)) return dist;
   const allowTackle = !!(opt && opt.allowTackle);
   const visibleOnly = !!(opt && opt.visibleOnly);
-  const q = [[p.pos, 0]];
-  const seen = new Map([[p.pos, 0]]);
+  const isKage = !!(opt && opt.isKage);
+  const startK = (opt && opt.from != null) ? opt.from : p.pos;
+  const q = [[startK, 0]];
+  const seen = new Map([[startK, 0]]);
   for (let qi = 0; qi < q.length; qi++) {
     const [k, d] = q[qi];
     if (d >= maxSteps) continue;
@@ -3064,7 +3149,7 @@ function reachableCells(G, who, maxSteps, opt) { useGame(G);
       if (!inB(r, c)) continue;
       const nk = K(r, c);
       if (seen.has(nk)) continue;
-      const blocked = fatBlockedCell(G, who, nk, { visibleOnly });
+      const blocked = fatBlockedCell(G, who, nk, { visibleOnly, isKage });
       if (blocked) {
         if (allowTackle) { seen.set(nk, d + 1); dist.set(nk, d + 1); }
         continue;
@@ -3080,12 +3165,13 @@ function shortestMovePath(G, who, from, to, maxSteps, opt) { useGame(G);
   if (from == null || to == null || from === to) return [from];
   const allowTackle = !!(opt && opt.allowTackle);
   const visibleOnly = !!(opt && opt.visibleOnly);
+  const isKage = !!(opt && opt.isKage);
   const limit = maxSteps != null ? maxSteps : (N * N);
   const def = pathTo(from, to);
   if (def.length <= limit) {
     let ok = true;
     for (let i = 0; i < def.length; i++) {
-      if (fatBlockedCell(G, who, def[i], { allowTackle: allowTackle && i === def.length - 1, visibleOnly })) { ok = false; break; }
+      if (fatBlockedCell(G, who, def[i], { allowTackle: allowTackle && i === def.length - 1, visibleOnly, isKage })) { ok = false; break; }
     }
     if (ok) return [from].concat(def);
   }
@@ -3099,7 +3185,7 @@ function shortestMovePath(G, who, from, to, maxSteps, opt) { useGame(G);
       if (!inB(r, c)) continue;
       const nk = K(r, c);
       if (prev.has(nk)) continue;
-      const blocked = fatBlockedCell(G, who, nk, { visibleOnly });
+      const blocked = fatBlockedCell(G, who, nk, { visibleOnly, isKage });
       if (blocked && !(allowTackle && nk === to)) continue;
       prev.set(nk, k);
       if (nk === to) {
@@ -3116,8 +3202,10 @@ function shortestMovePath(G, who, from, to, maxSteps, opt) { useGame(G);
 function beginSameCellTackle(G) { useGame(G);
   if (!G.tackleOn || G.tackleWait || !movedThisTurn(G)) return false;
   const p = cp(G); if (!p) return false;
+  const kHits = kageOpponentsAt(G, p.pos, G.cur);
+  for (const kj of kHits) vanishKage(G, kj, '体当たり');
   const hits = opponentsAt(G, p.pos, G.cur);
-  if (!hits.length) return false;
+  if (!hits.length) return kHits.length > 0;
   G.tackleQueue = hits.slice(); G.tackleWait = true; G.tackleCell = p.pos;
   G.tackleFrom = ((G.path || []).length >= 2) ? G.path[G.path.length - 2] : p.pos;
   const names = hits.map(i => G.players[i].name).join('・');
@@ -3128,12 +3216,35 @@ function beginSameCellTackle(G) { useGame(G);
 }
 function tacklePending(G) { useGame(G); return !!(G.tackleOn && G.tackleWait && (G.tackleQueue || []).length); }
 function stepTo0(G, k) { useGame(G);
+  if (G.kageTurn) {
+    if (!canMove(G)) return { ok: false, msg: 'もう移動できません' };
+    const p = cp(G);
+    if (!hasKage(G, G.cur)) return { ok: false, msg: '影武者はいません' };
+    if (k < 0 || k >= N * N || man(p.kagePos, k) !== 1) return { ok: false, msg: '縦横の隣のマスにしか進めません' };
+    if (fatBlockedCell(G, G.cur, k, { isKage: true })) return { ok: false, msg: FAT_BLOCK_MSG };
+    const from = p.kagePos; p.kagePos = k; G.moves--; G.path.push(k);
+    fx(G, 'step', { who: G.cur, from, to: k, kage: true });
+    if (typeof trapsOf === 'function' && trapsOf(G, k, 'step').length) {
+      if (typeof triggerKageTraps === 'function') triggerKageTraps(G, k, G.cur, 'step');
+      vanishKage(G, G.cur, '踏む罠');
+      return { ok: true, vanished: true };
+    }
+    const spinOwners = G.players.filter(o => o.i !== G.cur && !o.out && o.pos === k && typeof beigomaActive === 'function' && beigomaActive(G, o.i));
+    if (spinOwners.length) {
+      log(G, `🌀 ${spinOwners[0].name}の人間独楽に弾かれた！`);
+      vanishKage(G, G.cur, '人間独楽');
+      return { ok: true, vanished: true };
+    }
+    return { ok: true };
+  }
   if (!canMove(G)) return { ok: false, msg: spinLocked(G, G.cur) ? SPIN_MOVE_MSG : 'もう移動できません' };
   const p = cp(G);
   if (k < 0 || k >= N * N || man(p.pos, k) !== 1) return { ok: false, msg: '縦横の隣のマスにしか進めません' };
   if (fatBlockedCell(G, G.cur, k, { allowTackle: !!G.tackleOn })) return { ok: false, msg: FAT_BLOCK_MSG };
   const from = p.pos; p.pos = k; G.moves--; G.path.push(k); fx(G, 'step', { who: G.cur, from, to: k }, isStealthed(G, G.cur) ? G.cur : 'all');
   if (G.tackleOn) {
+    const kHits = kageOpponentsAt(G, k, G.cur);
+    for (const kj of kHits) vanishKage(G, kj, '体当たり');
     const hits = opponentsAt(G, k, G.cur);
     if (hits.length) {
       G.tackleQueue = hits.slice(); G.tackleWait = true; G.tackleCell = k;
@@ -3301,35 +3412,36 @@ function pathTo(from, to) { // 縦→横のL字ルート（プレイヤー移動
   return steps;
 }
 function validMoveRoute(G, route) { useGame(G);
-  if (!canMove(G)) return { ok: false, msg: spinLocked(G, G.cur) ? SPIN_MOVE_MSG : 'もう移動できません' };
+  if (!canMove(G)) return { ok: false, msg: (!G.kageTurn && spinLocked(G, G.cur)) ? SPIN_MOVE_MSG : 'もう移動できません' };
   if (!Array.isArray(route) || route.length < 2) return { ok: false, msg: 'ルートを選んでください' };
   if (!route.every(k => Number.isInteger(k) && k >= 0 && k < N * N)) return { ok: false, msg: 'ルートが不正です' };
-  if (route[0] !== cp(G).pos) return { ok: false, msg: 'ルートは今いるマスから始めてください' };
+  const startPos = G.kageTurn ? cp(G).kagePos : cp(G).pos;
+  if (route[0] !== startPos) return { ok: false, msg: 'ルートは今いるマスから始めてください' };
   if (route.length - 1 > G.moves) return { ok: false, msg: '移動力が足りません' };
   for (let i = 1; i < route.length; i++) {
     if (man(route[i - 1], route[i]) !== 1) return { ok: false, msg: '縦横の隣のマスにしか進めません' };
-    if (fatBlockedCell(G, G.cur, route[i], { allowTackle: !!(G.tackleOn && i === route.length - 1) })) return { ok: false, msg: FAT_BLOCK_MSG };
+    if (fatBlockedCell(G, G.cur, route[i], { allowTackle: !G.kageTurn && !!(G.tackleOn && i === route.length - 1), isKage: !!G.kageTurn })) return { ok: false, msg: FAT_BLOCK_MSG };
   }
   return { ok: true };
 }
 function movePath(G, route) { useGame(G);
   const v = validMoveRoute(G, route); if (!v.ok) return v;
-  const me0 = G.cur, tn0 = G.turn, walked = [];
+  const me0 = G.cur, tn0 = G.turn, wasKage = !!G.kageTurn, walked = [];
   let lastFrom = route[0];
   G.inPathMove = true;
   try {
     for (let i = 1; i < route.length; i++) {
-      if (!canMove(G) || G.cur !== me0 || G.turn !== tn0 || G.phase === 'over') break;
-      const from = cp(G).pos;
+      if (!canMove(G) || G.cur !== me0 || G.turn !== tn0 || !!G.kageTurn !== wasKage || G.phase === 'over' || G.forceEnd) break;
+      const from = G.kageTurn ? cp(G).kagePos : cp(G).pos;
       const r = stepTo(G, route[i]);
       if (!r || !r.ok) return walked.length ? { ok: true, walked, stopped: true, msg: r && r.msg } : (r || { ok: false, msg: '移動できませんでした' });
       lastFrom = from;
       walked.push(route[i]);
-      if (G.tackleWait || (r && r.tackle && r.tackle.length) || G.phase === 'over') break;
+      if (G.tackleWait || (r && r.tackle && r.tackle.length) || G.phase === 'over' || G.forceEnd) break;
     }
   } finally { G.inPathMove = false; }
   if (G.tackleWait) resolvePendingTackles(G);
-  if (!G.tackleWait && G.phase !== 'over' && G.cur === me0 && G.turn === tn0 && walked.length)
+  if (!wasKage && !G.tackleWait && G.phase !== 'over' && G.cur === me0 && G.turn === tn0 && walked.length)
     settleBeigoma(G, me0, lastFrom);
   if (G.forceEnd && G.phase !== 'over') finishAction(G);
   return { ok: true, walked };
@@ -3357,6 +3469,7 @@ function validDogRoute(G, route) { useGame(G);
   return { ok: true };
 }
 function placeTrap(G, cardId, cells) { useGame(G);
+  if (G.kageTurn) return { ok: false, msg: '影武者の行動中はカードを使えません' };
   if (G.tackleWait) return { ok: false, msg: '先に体当たりの方向を選んでください' };
   if (G.stealWait) return { ok: false, msg: '先に奪うカードを選んでください' };
   if (G.phase !== 'main') return { ok: false, msg: '今は罠を置けません' };
@@ -3435,7 +3548,7 @@ function turnHasNoAction(G) { useGame(G);
   if (hasLegalCardAction(G)) return false;
   return true;
 }
-const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'posSwap', 'curse', 'exorcise', 'fat', 'stealth', 'bomber', 'double', 'dash', 'beigoma']);
+const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'posSwap', 'curse', 'exorcise', 'fat', 'stealth', 'bomber', 'kagemusha', 'double', 'dash', 'beigoma']);
 
 // Sync registry fields onto CARD_DEFS so a new card can be described in one place.
 const CARD_TARGET = { bomber: 'player', blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', drone: 'cell', dog: 'route', mole: 'route', steal: 'player', posSwap: 'player', curse: 'player' };
@@ -3532,19 +3645,33 @@ function stoneTargets(G, me) { useGame(G);
   }
   return out;
 }
+function stoneTargetTokens(G, me) { useGame(G);
+  const p = G.players[me];
+  if (!p || p.out) return [];
+  const out = [{ target: me, kage: false, pos: p.pos, key: me }];
+  for (const j of visibleOthers(G, me)) {
+    if (cheb(G.players[j].pos, p.pos) <= 1) out.push({ target: j, kage: false, pos: G.players[j].pos, key: j });
+  }
+  for (const q of G.players) {
+    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i) && cheb(q.kagePos, p.pos) <= 1) {
+      out.push({ target: q.i, kage: true, pos: q.kagePos, key: 'k' + q.i });
+    }
+  }
+  return out;
+}
 function parseStoneTarget(G, me, arg) { useGame(G);
-  const opts = stoneTargets(G, me);
-  if (!opts.length) return { ok: false, msg: '同じマスか隣接するマス（9マス）にいる相手か、自分だけに使えます' };
-  let t = arg;
-  if (t && typeof t === 'object' && !Array.isArray(t) && t.target != null) t = t.target;
-  if (t === 'self' || t === 'me') t = me;
-  if (t == null || t === '') {
-    if (opts.length === 1) return { ok: true, target: opts[0] };
+  const toks = stoneTargetTokens(G, me);
+  if (!toks.length) return { ok: false, msg: '同じマスか隣接するマス（9マス）にいる相手か、自分だけに使えます' };
+  if (arg === 'self' || arg === 'me') return { ok: true, target: me, kage: false };
+  if (arg == null || arg === '') {
+    if (toks.length === 1) return { ok: true, target: toks[0].target, kage: toks[0].kage };
     return { ok: false, msg: '自分か、同じマスか隣接するマスにいる相手を選んでください' };
   }
-  t = +t;
-  if (!opts.includes(t)) return { ok: false, msg: '同じマスか隣接するマス（9マス）にいる相手か、自分だけに使えます' };
-  return { ok: true, target: t };
+  const ref = parseTokenRef(arg);
+  if (!ref) return { ok: false, msg: '同じマスか隣接するマス（9マス）にいる相手か、自分だけに使えます' };
+  const hit = toks.find(x => x.target === ref.target && x.kage === ref.kage);
+  if (!hit) return { ok: false, msg: '同じマスか隣接するマス（9マス）にいる相手か、自分だけに使えます' };
+  return { ok: true, target: hit.target, kage: hit.kage };
 }
 // T-112: 体当たりの相手として狙えるか。漬物石の相手は避けるが、自分が漬物石を乗せていて相手が人間独楽中なら勝てる
 function tackleStoneOk(G, i, j) { useGame(G);
@@ -3679,8 +3806,10 @@ function settleBeigomaSameCell(G, me, depth, skip) { useGame(G);
   if (!owner || owner.out || !beigomaActive(G, me)) return false;
   const here = owner.pos;
   const skipSet = skip && skip.length ? new Set(skip) : null;
+  const kHits = (typeof kageOpponentsAt === 'function') ? kageOpponentsAt(G, here, me) : [];
+  for (const kj of kHits) vanishKage(G, kj, '人間独楽');
   const victims = beigomaOccupants(G, me, here).filter(v => !skipSet || !skipSet.has(v.i));
-  if (!victims.length) return false;
+  if (!victims.length) return kHits.length > 0;
   const ids = victims.map(v => v.i);
   consumeBeigoma(G, owner);
   fx(G, 'beigoma', { who: me, target: ids[0], targets: ids.slice(), from: here, to: here, n: BEIGOMA_RANGE, sameCell: true });
@@ -3777,6 +3906,15 @@ function blockFlight(G, who) {
   return true;
 }
 function blowTargets(G, me) { useGame(G); return visibleOthers(G, me); }
+function blowTargetTokens(G, me) { useGame(G);
+  const out = visibleOthers(G, me).map(j => ({ target: j, kage: false, pos: G.players[j].pos, key: j }));
+  for (const q of G.players) {
+    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i)) {
+      out.push({ target: q.i, kage: true, pos: q.kagePos, key: 'k' + q.i });
+    }
+  }
+  return out;
+}
 function typhoonFlyTargets(G, me) { useGame(G); return visibleOthers(G, me).filter(j => !knownStoned(G, j)); }
 
 
@@ -3794,6 +3932,7 @@ function playCard(G, cardId, arg) { useGame(G); const r = playCard0(G, cardId, a
 function playCard0(G, cardId, arg) { useGame(G);
   if (G.tackleWait) return { ok: false, msg: '先に体当たりの方向を選んでください' };
   if (G.stealWait) return { ok: false, msg: '先に奪うカードを選んでください' };
+  if (G.kageTurn) return { ok: false, msg: '影武者の行動中はカードを使えません' };
   if (G.phase !== 'main') return { ok: false, msg: '今はカードを使えません（掘る前に使います）' };
   const me = G.cur, p = cp(G);
   const card = p.hand.find(c => c.id === cardId);
@@ -3812,8 +3951,9 @@ function playCard0(G, cardId, arg) { useGame(G);
   if (t === 'exorcise') { const er = parseExorciseTarget(G, me, arg); if (!er.ok) return er; }
   if (t === 'fat') { const fm = fatBlockMsg(G, me); if (fm) return { ok: false, msg: fm }; }
   if (t === 'stealth') { const sm = stealthBlockMsg(G, me); if (sm) return { ok: false, msg: sm }; }
+  if (t === 'kagemusha') { const km = kageBlockMsg(G, me); if (km) return { ok: false, msg: km }; }
   if (t === 'bomber') { const bm = parseBomberTarget(G, me, arg); if (!bm.ok) return bm; }
-  if (t === 'blow5' || t === 'blow10') { const bt = parseTarget(G, me, arg); if (!bt.ok) return bt; if (isStealthed(G, bt.target)) return { ok: false, msg: 'ステルス中の相手は選べません' }; }
+  if (t === 'blow5' || t === 'blow10') { const bt = parseTarget(G, me, arg); if (!bt.ok) return bt; if (!bt.kage && isStealthed(G, bt.target)) return { ok: false, msg: 'ステルス中の相手は選べません' }; }
   if (t === 'bisect' && arg !== 'ud' && arg !== 'lr') return { ok: false, msg: '上下か左右を選んでください' };
   if (G.used >= MAX_USE) return { ok: false, msg: LIMIT_MSG };
   if (G.stunned && STUN_BLOCK_CARDS.has(t)) return { ok: false, msg: 'このターンはもう移動も掘りもできません' };
@@ -3831,7 +3971,8 @@ function playCard0(G, cardId, arg) { useGame(G);
     const cr = triggerCurseIfMatched(G, me, card, extras);
     if (cr) return cr;
   }
-  const stoneOnOther = isStoneType(t) && parseStoneTarget(G, me, arg).target !== me;
+  const stPre = isStoneType(t) ? parseStoneTarget(G, me, arg) : null;
+  const stoneOnOther = !!(stPre && stPre.ok && (stPre.target !== me || stPre.kage));
   const pub = PUBLIC_CARDS.has(t) || stoneOnOther;
   if (pub) fx(G, 'card', { who: me, type: t }); else { fx(G, 'card', { who: me, type: t }, me); hiddenUse(G, me); }
   const play = def && def.play;
@@ -4069,21 +4210,39 @@ function posSwapTargets(G, me) {
   const myPos = G.players[me] && G.players[me].pos;
   return visibleOthers(G, me).filter(j => G.players[j].pos !== myPos && !posSwapFatConflict(G, me, j));
 }
+function posSwapTargetTokens(G, me) {
+  useGame(G);
+  const myPos = G.players[me] && G.players[me].pos;
+  const out = posSwapTargets(G, me).map(j => ({ target: j, kage: false, pos: G.players[j].pos, key: j }));
+  for (const q of G.players) {
+    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i) && q.kagePos !== myPos) {
+      out.push({ target: q.i, kage: true, pos: q.kagePos, key: 'k' + q.i });
+    }
+  }
+  return out;
+}
 function parsePosSwapTarget(G, me, arg) {
   useGame(G);
-  let t = arg;
-  if (t && typeof t === 'object' && !Array.isArray(t) && t.target != null) t = t.target;
-  const ok = posSwapTargets(G, me);
-  if (!ok.length) return { ok: false, msg: '入れ替えられる相手がいません（同じマス・肥満化の衝突）' };
-  if (typeof t !== 'number') {
-    if (ok.length === 1) t = ok[0];
-    else return { ok: false, msg: '相手を選んでください' };
+  const toks = posSwapTargetTokens(G, me);
+  if (!toks.length) return { ok: false, msg: '入れ替えられる相手がいません（同じマス・肥満化の衝突）' };
+  if (arg == null || arg === '') {
+    if (toks.length === 1) return { ok: true, target: toks[0].target, kage: toks[0].kage };
+    return { ok: false, msg: '相手を選んでください' };
   }
+  const ref = parseTokenRef(arg);
+  if (!ref) return { ok: false, msg: '相手を選んでください' };
+  const t = ref.target, kage = ref.kage;
   if (!Number.isInteger(t) || t < 0 || t >= G.players.length || t === me) return { ok: false, msg: '相手を選んでください' };
   if (G.players[t].out) return { ok: false, msg: '脱落した相手は選べません' };
+  if (kage) {
+    if (!(typeof hasKage === 'function' && hasKage(G, t))) return { ok: false, msg: 'その影武者はすでにいません' };
+    if (G.players[t].kagePos === G.players[me].pos) return { ok: false, msg: '同じマスにいる相手とは入れ替えられません' };
+    return { ok: true, target: t, kage: true };
+  }
+  if (isStealthed(G, t)) return { ok: false, msg: 'ステルス中の相手は選べません' };
   if (G.players[t].pos === G.players[me].pos) return { ok: false, msg: '同じマスにいる相手とは入れ替えられません' };
   if (posSwapFatConflict(G, me, t)) return { ok: false, msg: '肥満化中のプレイヤーがほかのプレイヤーと同じマスになるため、入れ替えられません' };
-  return { ok: true, target: t };
+  return { ok: true, target: t, kage: false };
 }
 function playPosSwap(G, ctx) {
   const { card, me, p, arg } = ctx;
@@ -4092,6 +4251,14 @@ function playPosSwap(G, ctx) {
   const target = pr.target;
   const o = G.players[target];
   discardPush(G, card, { who: me, reason: 'play' });
+  if (pr.kage) {
+    log(G, `🪢 ${p.name}が${o.name}と位置スワップを試みた！`);
+    vanishKage(G, target, '位置スワップ');
+    G.moves = 0; G.digsLeft = 0; G.phase = 'afterDig';
+    log(G, `位置スワップを使ったので${p.name}のターンは終了`);
+    endTurn(G);
+    return { ok: true, target, kage: true, vanished: true, msg: `💨 ${o.name}の影武者が煙となって消えた！（ターン終了）` };
+  }
   const from = p.pos, to = o.pos;
   if (consumeCounterShield(G, target, me, 'posSwap')) {
     G.moves = 0;
@@ -4383,14 +4550,20 @@ function playDigKit(G, ctx) { return playKitMode(G, ctx, 'dig'); }
 function playBlow(G, ctx) {
   const { card, me, p, arg, t } = ctx;
       const pt = parseTarget(G, me, arg); if (!pt.ok) { p.hand.push(card); G.used--; return pt; }
-      if (isStealthed(G, pt.target)) { p.hand.push(card); G.used--; return { ok: false, msg: 'ステルス中の相手は選べません' }; }
+      if (!pt.kage && isStealthed(G, pt.target)) { p.hand.push(card); G.used--; return { ok: false, msg: 'ステルス中の相手は選べません' }; }
       const pd = parseDir(arg); if (!pd.ok) { p.hand.push(card); G.used--; return pd; }
       const o = G.players[pt.target];
       const n = +t.slice(4);
-      const cells = flyCells(o.pos, pd.dir, n);
+      const startK = pt.kage ? o.kagePos : o.pos;
+      const cells = flyCells(startK, pd.dir, n);
       if (!cells.length) { p.hand.push(card); G.used--; return { ok: false, msg: 'その方向は盤の端なので飛ばせません' }; }
       discardPush(G, card, { who: me, reason: 'play' });
       log(G, `🌪️ ${p.name}が${o.name}に吹き飛ばし(${n}マス・${DIR_LABEL[pd.dir]})を使った！`);
+      if (pt.kage) {
+        fx(G, 'blow', { who: me, target: pt.target, kage: true, n, dir: pd.dir });
+        vanishKage(G, pt.target, '吹き飛ばし');
+        return { ok: true, target: pt.target, kage: true, vanished: true, dir: pd.dir, msg: `💨 ${o.name}の影武者が煙となって消えた！` };
+      }
       const cb = resolveCounterBounce(G, me, pt.target, t);
       const vt = cb.finalTarget, vo = G.players[vt];
       const rdir = cb.bounced > 0 ? pickReflectDir(G, vo.pos, pd.dir, n, cb.bounced % 2 === 1) : pd.dir;
@@ -4471,6 +4644,11 @@ function playTyphoon(G, ctx) {
         const o = G.players[f.target];
         if (o && o.pos === f.to) settleBeigoma(G, f.target, f.from, { depth: 1 });
       }
+      for (const q of G.players) {
+        if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i)) {
+          vanishKage(G, q.i, '台風');
+        }
+      }
       for (const ct of counterTargets) {
         if (G.phase === 'over') break;
         const vo = G.players[ct.target];
@@ -4516,6 +4694,12 @@ function playStone(G, ctx) {
   if (!st.ok) { p.hand.push(card); G.used--; return st; }
   const tgt = st.target, o = G.players[tgt];
   if (!o || o.out) { p.hand.push(card); G.used--; return { ok: false, msg: 'その相手には使えません' }; }
+  if (st.kage) {
+    discardPush(G, card, { who: me, reason: 'play' });
+    log(G, `🪨 ${p.name}が${o.name}に漬物石を使った！`);
+    vanishKage(G, tgt, '漬物石');
+    return { ok: true, target: tgt, kage: true, vanished: true, msg: `💨 ${o.name}の影武者が煙となって消えた！` };
+  }
   if (tgt === me) {
     const nBefore = stoneLayers(G, me), pubBefore = stonePublicLayers(G, me);
     o.stoneOn = true; o.stoneUntil = -1; o.stoneLayers = nBefore + 1;
@@ -4903,20 +5087,33 @@ if (!CARD_DEFS.exorcise) throw new Error('missing CARD_DEFS.exorcise'); CARD_DEF
 // T-160: 爆撃機 — 盤のどこにいる相手でも狙えるが、ステルス中の相手は対象外
 const BOMBER_NONE_MSG = '爆撃できる相手がいません（ステルス中の相手は選べません）';
 function bomberTargets(G, me) { useGame(G); return visibleOthers(G, me); }
+function bomberTargetTokens(G, me) { useGame(G);
+  const out = visibleOthers(G, me).map(j => ({ target: j, kage: false, pos: G.players[j].pos, key: j }));
+  for (const q of G.players) {
+    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i)) {
+      out.push({ target: q.i, kage: true, pos: q.kagePos, key: 'k' + q.i });
+    }
+  }
+  return out;
+}
 function parseBomberTarget(G, me, arg) { useGame(G);
-  const opts = bomberTargets(G, me);
-  if (!opts.length) return { ok: false, msg: BOMBER_NONE_MSG };
-  let t = arg;
-  if (t && typeof t === 'object' && !Array.isArray(t) && t.target != null) t = t.target;
-  if (t == null || t === '') {
-    if (opts.length === 1) return { ok: true, target: opts[0] };
+  const toks = bomberTargetTokens(G, me);
+  if (!toks.length) return { ok: false, msg: BOMBER_NONE_MSG };
+  if (arg == null || arg === '') {
+    if (toks.length === 1) return { ok: true, target: toks[0].target, kage: toks[0].kage };
     return { ok: false, msg: '爆撃する相手を選んでください' };
   }
-  if (typeof t === 'string' && /^\d+$/.test(t)) t = +t;
+  const ref = parseTokenRef(arg);
+  if (!ref) return { ok: false, msg: '爆撃する相手を選んでください' };
+  const t = ref.target, kage = ref.kage;
   if (!Number.isInteger(t) || t < 0 || t >= G.players.length || t === me) return { ok: false, msg: '爆撃する相手を選んでください' };
   if (G.players[t] && G.players[t].out) return { ok: false, msg: '脱落した相手は選べません' };
+  if (kage) {
+    if (!(typeof hasKage === 'function' && hasKage(G, t))) return { ok: false, msg: 'その影武者はすでにいません' };
+    return { ok: true, target: t, kage: true };
+  }
   if (isStealthed(G, t)) return { ok: false, msg: 'ステルス中の相手は選べません（ステルス状態では選択されないので食らいません）' };
-  return { ok: true, target: t };
+  return { ok: true, target: t, kage: false };
 }
 function playBomber(G, ctx) {
   const { card, me, p, arg } = ctx;
@@ -4925,6 +5122,13 @@ function playBomber(G, ctx) {
   const o = G.players[bt.target];
   discardPush(G, card, { who: me, reason: 'play' });
   log(G, `✈️💣 ${p.name}が${o.name}に爆撃機を使った！`);
+  if (bt.kage) {
+    const kk = o.kagePos;
+    fx(G, 'bomber', { who: me, from: me, target: bt.target, kage: true, k: kk, origTarget: bt.target, countered: false });
+    pubEvent(G, { type: 'bomber', who: me, target: bt.target, kage: true, countered: false });
+    vanishKage(G, bt.target, '爆撃機');
+    return { ok: true, target: bt.target, kage: true, vanished: true, msg: `💨 ${o.name}の影武者が煙となって消えた！` };
+  }
   const cb = resolveCounterBounce(G, me, bt.target, 'bomber');
   const vt = cb.finalTarget, vo = G.players[vt];
   vo.skip = (vo.skip || 0) + 1;
@@ -4938,6 +5142,18 @@ function playBomber(G, ctx) {
   return { ok: true, target: bt.target, msg: `✈️💣 ${o.name}を爆撃！${o.name}は次のターン1回休み` };
 }
 if (!CARD_DEFS.bomber) throw new Error('missing CARD_DEFS.bomber'); CARD_DEFS.bomber.play = playBomber;
+function playKagemusha(G, ctx) {
+  const { card, me, p } = ctx;
+  const km = kageBlockMsg(G, me);
+  if (km) { p.hand.push(card); G.used--; return { ok: false, msg: km }; }
+  discardPush(G, card, { who: me, reason: 'play' });
+  p.kagePos = p.pos;
+  log(G, `🥷 ${p.name}が影武者を使った！分身が現れた`);
+  fx(G, 'kagemusha', { who: me, k: p.pos });
+  pubEvent(G, { type: 'kagemusha', who: me, k: p.pos });
+  return { ok: true, k: p.pos, msg: '🥷 影武者が出現！このターンは本体が行動したあと、続けて影武者を操作できます' };
+}
+if (!CARD_DEFS.kagemusha) throw new Error('missing CARD_DEFS.kagemusha'); CARD_DEFS.kagemusha.play = playKagemusha;
 function stealthBlockMsg(G, i) { useGame(G);
   const p = G && G.players && G.players[i];
   if (!p || p.out) return 'ステルスは使えません';
@@ -5050,7 +5266,8 @@ function logDigLine(G, prefix, result, vis) {
 }
 function doDig(G, k, who, byDog, opt) { useGame(G);
   const byMole = !!(opt && opt.byMole);
-  const wolfOwnDig = !byDog && !byMole && !(opt && opt.nine); // T-123: 狼少年は自分の掘り（ふつう・連続・こっそり）だけで発動
+  const byKage = !!(opt && opt.byKage);
+  const wolfOwnDig = !byDog && !byMole && !byKage && !(opt && opt.nine); // T-123: 狼少年は自分の掘り（ふつう・連続・こっそり）だけで発動
   const sneakOn = !!G.sneakOn;
   if (G.sneakOn) G.sneakOn = false;
   const finisherLabel = (typeof digFinisherLabel === 'function') ? digFinisherLabel(G, byDog, opt, sneakOn) : '通常掘り';
@@ -5059,7 +5276,7 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
   else revealCellDigs(G, k);
   const sneakVis = sneakOn ? who : 'all';
   pubEvent(G, { type: 'dig', k, who, byDog: !!byDog, byMole, nine: !!(opt && opt.nine), vis: sneakVis });
-  if (!(opt && opt.silent)) fx(G, 'dig', { who, k, byDog: !!byDog, byMole, nine: !!(opt && opt.nine) }, sneakVis);
+  if (!(opt && opt.silent)) fx(G, 'dig', { who, k, byDog: !!byDog, byMole, nine: !!(opt && opt.nine), kage: byKage }, sneakVis);
   const p = G.players[who];
   const prefix = (opt && opt.logPrefix) || '';
   if (G.hideMode) {
@@ -5180,9 +5397,30 @@ function bombStop(G, t, kind) { useGame(G);
   G.moves = 0; G.digsLeft = 0; G.stunned = true; G.forceEnd = kind;
 }
 // 1つの操作が終わったときに、地雷でターン終了が決まっていれば終える
+function triggerKageTraps(G, k, ownerIdx, mode, info) { useGame(G);
+  const all = G.traps[k]; if (!all || !all.length) return false;
+  const list = all.filter(t => trigOf(t.card.type) === mode); if (!list.length) return false;
+  const rest = all.filter(t => trigOf(t.card.type) !== mode);
+  if (rest.length) G.traps[k] = rest; else delete G.traps[k];
+  refreshMetalKnow(G, [k]);
+  if (mode === 'dig') pubEvent(G, { type: 'digTrap', k });
+  for (const tr of list) {
+    consumeCopy(G, tr, { who: ownerIdx, reason: 'trigger' });
+    const typ = effectType(tr.card.type);
+    if (info && Array.isArray(info.names)) info.names.push(CARD_DEFS[typ].name);
+    if (mode !== 'dig') {
+      log(G, `⚠️ ${cellName(k)}の罠「${CARD_DEFS[typ].name}」を${G.players[ownerIdx].name}が踏んだ！${tr.owner === ownerIdx ? '（自分の罠）' : ''}`);
+    }
+    fx(G, 'trapTrigger', { k, type: typ, who: ownerIdx, mode, kage: true });
+  }
+  return true;
+}
 function finishAction(G) { useGame(G);
   if (!G.forceEnd || G.phase === 'over') { G.forceEnd = null; return; }
   const kind = G.forceEnd; G.forceEnd = null;
+  if (kind === 'kageVanish') {
+    G.phase = 'afterDig'; endTurn(G); return;
+  }
   fx(G, 'bombEnd', { who: G.cur, trap: kind, skip: G.players[G.cur].skip || 0 });
   log(G, `${kind === 'mine' ? '💣 爆弾' : '🧨 地雷'}！${G.players[G.cur].name}のこのターンは終了＋次のターン${Math.max(1, G.players[G.cur].skip || 0)}回休み`);
   G.phase = 'afterDig'; endTurn(G);
@@ -5220,6 +5458,30 @@ function dig(G, k) { useGame(G);
   if (G.stealWait) return { ok: false, msg: '先に奪うカードを選んでください' };
   if (!(G.phase === 'main' || G.phase === 'afterDig') || G.digsLeft <= 0) return { ok: false, msg: '今は掘れません' };
   const p = cp(G);
+  if (G.kageTurn) {
+    if (k == null) k = p.kagePos;
+    if (!canDigAt(G, k)) return { ok: false, msg: '今いるマスしか掘れません' };
+    G.digsLeft--;
+    G.dugThisTurn = true;
+    const k0 = k;
+    const prefix = `⛏️ ${p.name}が${cellName(k0)}を掘った`;
+    if (trapsOf(G, k0, 'dig').length) {
+      fx(G, 'dig', { who: G.cur, k: k0, byDog: false, kage: true });
+      const trapInfo = { names: [] };
+      triggerKageTraps(G, k0, G.cur, 'dig', trapInfo);
+      G.digsLeft = 0; fx(G, 'digFail', { who: G.cur, k: k0, kage: true });
+      const trapBit = (trapInfo.names && trapInfo.names.length) ? `罠「${trapInfo.names.join('・')}」を掘り当てた（掘りは無効）` : '罠を掘り当てた（掘りは無効）';
+      logDigLine(G, prefix, trapBit);
+      vanishKage(G, G.cur, '掘る罠');
+      G.forceEnd = null;
+      G.phase = 'afterDig'; endTurn(G); return { ok: true };
+    }
+    doDig(G, k0, G.cur, false, { logPrefix: prefix, byKage: true });
+    if (G.phase === 'over') return { ok: true };
+    G.phase = 'afterDig';
+    if (G.digsLeft <= 0) endTurn(G);
+    return { ok: true };
+  }
   if (k == null) k = p.pos;
   if (!canDigAt(G, k)) return { ok: false, msg: '今いるマスしか掘れません' };
   if (typeof breakStealth === 'function') breakStealth(G, G.cur, 'dig');
@@ -6295,7 +6557,7 @@ function cpuSmartPickCurse(G, i, T, revealed, tDigs) { useGame(G);
   const oppValue = {
     double: 92, typhoon: 86, blow10: 84, blow5: 80, tackle: 78, posSwap: 76,
     sneak: 75, wing: 74, dash: 72, dog: 72, mole: 72, beigoma: 70,
-    stone: 68, fat: 66, stealth: 70, steal: 66, counterShield: 72, nine: 64, radar: revealed ? 25 : 62, drone: revealed ? 25 : 62,
+    stone: 68, fat: 66, stealth: 70, kagemusha: 85, steal: 66, counterShield: 72, nine: 64, radar: revealed ? 25 : 62, drone: revealed ? 25 : 62,
     bomb: 56, mine: 56, spring: 52, jack: 52, curse: 55
   };
   // ×2の罠は×1と同じ系統として評価（呪いは×1／×2を区別しない）
@@ -6339,13 +6601,72 @@ function cpuSmartPickCurse(G, i, T, revealed, tDigs) { useGame(G);
   return { curseCard, target: bestT, sacCard: bestC, sacCards };
 }
 
+async function cpuKageSubTurn(G, i, wait) { useGame(G);
+  wait = wait || (async () => { });
+  const myTurn = G.turn;
+  const kAlive = () => G.phase !== 'over' && G.cur === i && G.turn === myTurn && G.kageTurn && hasKage(G, i);
+  if (!kAlive() || G.phase !== 'main') return;
+  const me = G.players[i];
+  const ai = G.ai[i] || (G.ai[i] = aiInit(G, i));
+  aiEnsure(ai, G);
+  if (G.hideMode) aiUpdateHide(G, i); else aiUpdate(G, i);
+  const startK = me.kagePos;
+  const own = G.hideMode ? me.treasure : -1;
+  const raceK = G.hideMode ? hideSharedRaceCell(G) : -1;
+  const racing = G.hideMode && raceK >= 0;
+  const wv = G.hideMode ? { revealed: false, k: -1, digs: 0 } : cpuWolfView(G, i);
+  const danger = k => (ai.risk[k] || 0) + (ownTrapOf(G, i, k, 'step') ? 3 : 0);
+  const ddanger = k => (ai.drisk[k] || 0) + (ownTrapOf(G, i, k, 'dig') ? 3 : 0);
+  const reach = reachableCells(G, i, G.moves, { from: startK, isKage: true, visibleOnly: true });
+  reach.set(startK, 0);
+  let target = -1;
+  if (!G.hideMode && wv.revealed && wv.k >= 0) {
+    target = wv.k;
+  } else if (G.hideMode && racing && raceK >= 0) {
+    target = raceK;
+  } else {
+    const cands = [];
+    for (let k = 0; k < N * N; k++) {
+      if (G.hideMode && k === own && !racing) continue;
+      const isFin = G.hideMode && ai.finish && ai.finish[k] && (ai.finish[k].n || 0) < 3;
+      if (isFin || ai.cand[k]) cands.push(k);
+    }
+    let bestScore = -1e9;
+    for (const k of cands) {
+      const d = reach.has(k) ? reach.get(k) : man(startK, k);
+      const isFin = G.hideMode && ai.finish && ai.finish[k] && (ai.finish[k].n || 0) < 3;
+      const sc = (isFin ? 50 : 0) + (reach.has(k) ? 20 : 0) - d * 3 - danger(k) * 8 - ddanger(k) * 10 - (visibleDigs(G, k, i) > 0 && !isFin ? 15 : 0);
+      if (sc > bestScore) { bestScore = sc; target = k; }
+    }
+  }
+  if (target >= 0 && target !== startK && canMove(G)) {
+    const path = shortestMovePath(G, i, startK, target, N * N, { isKage: true, visibleOnly: true });
+    for (let s = 1; s < path.length && kAlive() && canMove(G); s++) {
+      const nk = path[s];
+      if (ownTrapOf(G, i, nk, 'step')) break;
+      const r = stepTo(G, nk);
+      if (!r || !r.ok) break;
+      await wait();
+    }
+  }
+  if (!kAlive()) return;
+  const curK = me.kagePos;
+  const canDigHere = canDigAt(G, curK) && (!G.hideMode || curK !== own || racing);
+  if (canDigHere && !ownTrapOf(G, i, curK, 'dig')) {
+    dig(G, curK);
+    await wait();
+  }
+  if (kAlive()) endTurn(G);
+}
+
 async function cpuTurn(G, i, wait) {
+  if (G.kageTurn && G.cur === i) return cpuKageSubTurn(G, i, wait);
   if (G.hideMode) return cpuTurnHide(G, i, wait);
   if (G.ai[i] && G.ai[i].legacy) return cpuTurnV46(G, i, wait);
 
   wait = wait || (async () => { });
   const myTurn = G.turn;
-  const alive = () => G.phase !== 'over' && G.phase !== 'discard' && G.cur === i && G.turn === myTurn;
+  const alive = () => G.phase !== 'over' && G.phase !== 'discard' && G.cur === i && G.turn === myTurn && !G.kageTurn;
   if (!alive() || G.phase !== 'main') return;
   const ai = G.ai[i], me = G.players[i], opp = threatPlayer(G, i);
   aiEnsure(ai, G);
@@ -6511,6 +6832,9 @@ async function cpuTurn(G, i, wait) {
     use('fat'); aiUpdate(G, i); await wait(); if (!alive()) return;
   }
   // T-159: ステルス — 公開宝へ向かう途中や相手に接近されているとき、すぐ掘らないなら使って妨害を避ける
+  if (has('kagemusha') && left() >= 1 && typeof canUseKage === 'function' && canUseKage(G, i)) {
+    use('kagemusha'); aiUpdate(G, i); await wait(); if (!alive()) return;
+  }
   if (has('stealth') && left() >= 1 && typeof canUseStealth === 'function' && canUseStealth(G, i)) {
     const headingToT = revealed && tgt0 >= 0 && man(me.pos, tgt0) > G.moves && man(me.pos, tgt0) <= 10;
     const approachedSt = visibleOthers(G, i).some(j => man(me.pos, G.players[j].pos) <= 4) && !(revealed && tgt0 >= 0 && man(me.pos, tgt0) <= G.moves);
@@ -6949,6 +7273,7 @@ async function cpuTurn(G, i, wait) {
   ai.noDig = dugNow ? 0 : (ai.noDig || 0) + 1;
   ai.stall = (me.pos === startPos && visibleDigs(G, me.pos, i) === startDigs) ? (ai.stall || 0) + 1 : 0;
   if (alive()) endTurn(G);
+  if (G.phase !== 'over' && G.cur === i && G.turn === myTurn && G.kageTurn) await cpuKageSubTurn(G, i, wait);
 }
 
 /* ---- src/engine/07b-stats.js ---- */
@@ -6973,6 +7298,7 @@ const ACT_LABELS = {
   fat: '肥満化',
   stealth: 'ステルス',
   bomber: '爆撃機',
+  kagemusha: '影武者',
   counterShield: 'カウンターシールド',
   stepShield: '踏みシールド',
   stepShield1: '踏みシールド',
@@ -7173,7 +7499,7 @@ function aggregateMatchStats(records) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, counterShieldLayers, stepShielded, digShielded, counterShielded, knownShielded, knownStepShielded, knownDigShielded, knownCounterShielded, consumeCounterShield, resolveCounterBounce, pickReflectDir, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseGroupKey, curseMatches, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, isStealthed, posVisibleTo, breakStealth, stealthBlockMsg, canUseStealth, blowTargets, bomberTargets, parseBomberTarget, visibleOthers, isFat, fatBlockedCell, FAT_BLOCK_MSG, fatBlockMsg, canUseFat, reachableCells, shortestMovePath, exorciseSelfNeeded, exorciseAdjFatTargets, exorciseTargets, exorciseNeeded, parseExorciseTarget, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER, actLabelForCard, recordRecentAct, digFinisherLabel, extractSetupMoves, buildMatchRecord, filterMatchStats, aggregateMatchStats, matchDurationMs };
+  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, counterShieldLayers, stepShielded, digShielded, counterShielded, knownShielded, knownStepShielded, knownDigShielded, knownCounterShielded, consumeCounterShield, resolveCounterBounce, pickReflectDir, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseGroupKey, curseMatches, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, isStealthed, posVisibleTo, breakStealth, stealthBlockMsg, canUseStealth, blowTargets, bomberTargets, parseBomberTarget, hasKage, kageBlockMsg, canUseKage, vanishKage, kageOpponentsAt, parseTokenRef, blowTargetTokens, bomberTargetTokens, posSwapTargetTokens, stoneTargetTokens, visibleOthers, isFat, fatBlockedCell, FAT_BLOCK_MSG, fatBlockMsg, canUseFat, reachableCells, shortestMovePath, exorciseSelfNeeded, exorciseAdjFatTargets, exorciseTargets, exorciseNeeded, parseExorciseTarget, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER, actLabelForCard, recordRecentAct, digFinisherLabel, extractSetupMoves, buildMatchRecord, filterMatchStats, aggregateMatchStats, matchDurationMs };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -7186,7 +7512,7 @@ if (typeof module !== 'undefined') {
 /* ui: shared state, escaping, names, icons */
 // ===== UI =====
 let fxPlaying = false, fxShownTurn = null, fxShownOver = false, fxShownBaseTurn = null; // T-108: 演出再生中に表示している手番
-let G = null, shownPlayer = -1, busy = false, ui = { sel: null, mode: null, picks: [] }, revealBoard = false, fxIdx = 0, dispPos = [0, 0], dogEl = null, playN = 2, playBoardN = 10, playHideMode = false, winFxDone = false;
+let G = null, shownPlayer = -1, busy = false, ui = { sel: null, mode: null, picks: [] }, revealBoard = false, fxIdx = 0, dispPos = [0, 0], dispKagePos = [-1, -1], dogEl = null, playN = 2, playBoardN = 10, playHideMode = false, winFxDone = false;
 try { const _bn = localStorage.getItem('tdBoardN'); if (_bn === '6' || _bn === '8' || _bn === '10') playBoardN = +_bn; } catch (e) {}
 try { playHideMode = localStorage.getItem('tdHideMode') === '1'; } catch (e) {}
 let playName = 'User1';
@@ -8072,6 +8398,28 @@ function bomberSVG() {
     + '<path d="M33 31 L36 28 L35 32 L38 31 L34 36 L35 32.5 L32 34 Z" fill="#f97316" opacity=".9"/>'
     + '</svg>';
 }
+function kagemushaSVG() {
+  return `<svg class="kagemushasvg" viewBox="0 0 64 56" aria-hidden="true">
+    <g opacity="0.46" transform="translate(-10,-3)">
+      <circle cx="34" cy="17" r="9" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+      <path d="M22 44 C22 31 27 27 34 27 C41 27 46 31 46 44 Z" fill="#64748b" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="25" y="13" width="18" height="4.5" rx="2" fill="#e2e8f0"/>
+    </g>
+    <g transform="translate(8,2)">
+      <circle cx="34" cy="17" r="9.5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <path d="M21 45 C21 31 27 27 34 27 C41 27 47 31 47 45 Z" fill="#334155" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="25" y="12.5" width="18" height="5" rx="2" fill="#ef4444"/>
+      <path d="M43 14.5 L51 11 L49 16 Z" fill="#dc2626"/>
+      <circle cx="31" cy="19" r="1.4" fill="#fde047"/>
+      <circle cx="37" cy="19" r="1.4" fill="#fde047"/>
+    </g>
+    <g opacity="0.85">
+      <circle cx="14" cy="44" r="5" fill="#cbd5e1"/>
+      <circle cx="20" cy="46" r="4" fill="#e2e8f0"/>
+      <circle cx="53" cy="45" r="4.5" fill="#cbd5e1"/>
+    </g>
+  </svg>`;
+}
 function stealthSVG() {
   return '<svg class="stealthsvg" viewBox="0 0 40 40" aria-hidden="true">'
     + '<defs><linearGradient id="stCloak" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>'
@@ -8128,6 +8476,7 @@ function cardIcon(type) {
   if (type === 'fat') return typeof fatSVG === 'function' ? fatSVG() : '';
   if (type === 'stealth') return typeof stealthSVG === 'function' ? stealthSVG() : '';
   if (type === 'bomber') return typeof bomberSVG === 'function' ? bomberSVG() : '';
+  if (type === 'kagemusha') return typeof kagemushaSVG === 'function' ? kagemushaSVG() : '';
   const d = CARD_DEFS[type];
   return (d && d.icon) ? d.icon : '';
 }
@@ -8446,7 +8795,9 @@ function avatarHeadFor(i) {
 /* ---- src/ui/02-board-chars.js ---- */
 /* ui: character tokens on the board */
 function buildChars() {
-  $('fx').innerHTML = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${typeof charSVGFor === 'function' ? charSVGFor(i) : charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div><div class="ch-stepsh">${typeof greaveSVG==='function'?greaveSVG():''}<span class="ch-shmul"></span></div><div class="ch-digsh">${typeof digShieldSVG==='function'?digShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-cntsh">${typeof counterShieldSVG==='function'?counterShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-stone">${typeof stoneSVG==='function'?stoneSVG():''}<span class="ch-stmul"></span></div><div class="ch-wing">${typeof wingSVG==='function'?wingSVG():''}</div><div class="ch-beigoma">${typeof beigomaSVG==='function'?beigomaSVG():''}</div><div class="ch-curse">${typeof curseSVG==='function'?curseSVG():''}<span class="ch-cumul"></span></div><div class="ch-skip" hidden></div></div>`).join('');
+  const realHtml = G.players.map((p, i) => `<div class="char ${charKind(i)}" id="char${i}"><div class="ch-arrow">▼</div><div class="ch-body">${typeof charSVGFor === 'function' ? charSVGFor(i) : charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div><div class="ch-stepsh">${typeof greaveSVG==='function'?greaveSVG():''}<span class="ch-shmul"></span></div><div class="ch-digsh">${typeof digShieldSVG==='function'?digShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-cntsh">${typeof counterShieldSVG==='function'?counterShieldSVG():''}<span class="ch-shmul"></span></div><div class="ch-stone">${typeof stoneSVG==='function'?stoneSVG():''}<span class="ch-stmul"></span></div><div class="ch-wing">${typeof wingSVG==='function'?wingSVG():''}</div><div class="ch-beigoma">${typeof beigomaSVG==='function'?beigomaSVG():''}</div><div class="ch-curse">${typeof curseSVG==='function'?curseSVG():''}<span class="ch-cumul"></span></div><div class="ch-skip" hidden></div></div>`).join('');
+  const kageHtml = G.players.map((p, i) => `<div class="char ${charKind(i)} kage-token" id="kage${i}" style="display:none"><div class="ch-arrow">▼</div><div class="ch-body">${typeof charSVGFor === 'function' ? charSVGFor(i) : charSVG(charKind(i), p.cpu)}</div><div class="ch-name">${esc(p.name)}</div></div>`).join('');
+  $('fx').innerHTML = realHtml + kageHtml;
   dogEl = null;
   if (typeof fitCharNames === 'function') fitCharNames();
 }
@@ -8498,7 +8849,17 @@ function updateQBadges() {
 function syncChars() {
   if (!G) return;
   while (walkTimers.length < G.players.length) walkTimers.push(0);
+  while (dispKagePos.length < G.players.length) dispKagePos.push(-1);
   const curVv = (typeof viewer === 'function') ? viewer() : G.cur;
+  const visibleTokensAt = (cellK) => {
+    const arr = [];
+    for (let j = 0; j < G.players.length; j++) {
+      const jHid = !!(G.players[j].stealth && !G.players[j].out && G.phase !== 'over' && j !== curVv);
+      if (!jHid && dispPos[j] != null && dispPos[j] >= 0 && dispPos[j] === cellK) arr.push('r' + j);
+      if (!G.players[j].out && dispKagePos[j] != null && dispKagePos[j] >= 0 && dispKagePos[j] === cellK) arr.push('k' + j);
+    }
+    return arr;
+  };
   for (let i = 0; i < G.players.length; i++) {
     const el = $('char' + i); if (!el) continue;
     const isSt = !!(G.players[i].stealth && !G.players[i].out && G.phase !== 'over');
@@ -8508,22 +8869,18 @@ function syncChars() {
     if (hiddenFromMe || dispPos[i] == null || dispPos[i] < 0) { el.style.display = 'none'; continue; }
     el.style.display = '';
     placeEl(el, dispPos[i]);
-    const on = [];
-    for (let j = 0; j < G.players.length; j++) {
-      const jHid = !!(G.players[j].stealth && !G.players[j].out && G.phase !== 'over' && j !== curVv);
-      if (!jHid && dispPos[j] != null && dispPos[j] >= 0 && dispPos[j] === dispPos[i]) on.push(j);
-    }
+    const on = visibleTokensAt(dispPos[i]);
     const r = cellRect(dispPos[i]);
     const tShow = typeof shownTreasure === 'function' ? shownTreasure() : { revealed: !!(G && (G.revealed || G.phase === 'over')), k: (G && (G.revealed || G.phase === 'over')) ? G.treasure : -1 };
     const onTreasure = !!(tShow && tShow.revealed && tShow.k != null && tShow.k >= 0 && dispPos[i] === tShow.k);
     if (on.length > 1) {
       const spread = on.length >= 4 ? 0.22 : 0.28;
-      const off = (on.indexOf(i) - (on.length - 1) / 2) * spread;
+      const off = (on.indexOf('r' + i) - (on.length - 1) / 2) * spread;
       el.style.left = (r.x + off * r.w) + 'px';
     }
     if (onTreasure) el.classList.add('on-treasure');
     else el.classList.remove('on-treasure');
-    el.classList.toggle('active', G.phase !== 'setup' && G.phase !== 'hide' && G.phase !== 'over' && G.cur === i && !G.players[i].out);
+    el.classList.toggle('active', G.phase !== 'setup' && G.phase !== 'hide' && G.phase !== 'over' && G.cur === i && !G.kageTurn && !G.players[i].out);
     el.classList.toggle('out', !!G.players[i].out);
     { // T-153: 1回休みのプレイヤーの頭上に「1回休み」を表示（公開情報）
       const skN = G.players[i].skip | 0;
@@ -8570,7 +8927,27 @@ function syncChars() {
       if (cm) { cm.textContent = cuN >= 2 ? ('×' + cuN) : ''; cm.hidden = cuN < 2; }
     }
     el.classList.toggle('fat', !!(G.players[i].fat && !G.players[i].out && G.phase !== 'over'));
-
+  }
+  const tShowK = typeof shownTreasure === 'function' ? shownTreasure() : { revealed: !!(G && (G.revealed || G.phase === 'over')), k: (G && (G.revealed || G.phase === 'over')) ? G.treasure : -1 };
+  for (let i = 0; i < G.players.length; i++) {
+    const kel = $('kage' + i); if (!kel) continue;
+    const kp = dispKagePos[i];
+    const alive = !G.players[i].out && kp != null && kp >= 0;
+    if (!alive) { kel.style.display = 'none'; kel.classList.remove('kage-own', 'active', 'on-treasure'); continue; }
+    kel.style.display = '';
+    placeEl(kel, kp);
+    const on = visibleTokensAt(kp);
+    const r = cellRect(kp);
+    if (on.length > 1) {
+      const spread = on.length >= 4 ? 0.22 : 0.28;
+      const off = (on.indexOf('k' + i) - (on.length - 1) / 2) * spread;
+      kel.style.left = (r.x + off * r.w) + 'px';
+    }
+    const onTreasure = !!(tShowK && tShowK.revealed && tShowK.k != null && tShowK.k >= 0 && kp === tShowK.k);
+    kel.classList.toggle('on-treasure', onTreasure);
+    // T-161: 本人（または決着後）にだけ少し薄く表示。ほかのプレイヤーからは本体と完全に同じ見た目（opacity:1・バッジなし）
+    kel.classList.toggle('kage-own', i === curVv || G.phase === 'over');
+    kel.classList.toggle('active', G.phase !== 'setup' && G.phase !== 'hide' && G.phase !== 'over' && G.cur === i && !!G.kageTurn);
   }
   updateQBadges();
 }
@@ -8601,6 +8978,16 @@ async function moveChar(i, to, dur, cls = 'walking') {
   el.style.setProperty('--mv', dur / 1000 + 's');
   if (cls) { el.classList.add(cls); clearTimeout(walkTimers[i]); walkTimers[i] = setTimeout(() => el.classList.remove(cls), dur + 120); }
   dispPos[i] = to; placeEl(el, to);
+  await sleep(dur);
+}
+async function moveKage(i, to, dur, cls = 'walking') {
+  const el = $('kage' + i); if (!el) return;
+  const from = dispKagePos[i];
+  if (from != null && from >= 0 && C(to) !== C(from)) el.classList.toggle('face-left', C(to) < C(from));
+  el.style.setProperty('--mv', dur / 1000 + 's');
+  if (cls) { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), dur + 120); }
+  dispKagePos[i] = to;
+  syncChars();
   await sleep(dur);
 }
 
@@ -9044,7 +9431,7 @@ async function playFxQueue(v) {
     try { await runFx(e); } catch (err) { console.error(err); }
     if (fxShownTurn != null) fxShownBaseTurn = fxShownTurn;
   }
-  if (G) { dispPos = G.players.map(p => p.pos); fxShownTurn = G.turn; fxShownBaseTurn = G.turn; syncChars(); }
+  if (G) { dispPos = G.players.map(p => p.pos); dispKagePos = G.players.map(p => (Number.isInteger(p.kagePos) && p.kagePos >= 0) ? p.kagePos : -1); fxShownTurn = G.turn; fxShownBaseTurn = G.turn; syncChars(); }
   // 勝利用に moleDone/dogDone が省略されても、ルート予告とスプライトを残さない
   if (typeof clearRoutePreview === 'function') clearRoutePreview(true);
   else if (ui) ui.dogTrail = null;
@@ -9067,7 +9454,7 @@ async function runFx(e) {
       } else await sleep(T(110));
       break;
     }
-    case 'step': if (charHiddenFromViewer(e.who)) break; await moveChar(e.who, e.to, T(260)); break;
+    case 'step': if (e.kage) { await moveKage(e.who, e.to, T(260)); break; } if (charHiddenFromViewer(e.who)) break; await moveChar(e.who, e.to, T(260)); break;
     case 'push': {
       const c = charCenter(e.who); pop(c.x, c.y, 'ドンッ！', 'red'); shake(false);
       const el = $('char' + e.who); el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), T(500));
@@ -9342,7 +9729,7 @@ async function runFx(e) {
       const src = (e.from != null && G.players[e.from]) ? e.from : e.who;
       const a = charCenter(src);
       const tgtIdx = e.origTarget != null ? e.origTarget : e.target;
-      const b = charCenter(tgtIdx);
+      const b = (e.kage && e.k != null && e.k >= 0) ? (() => { const rr = cellRect(e.k); return { x: rr.cx, y: rr.y + rr.h * .1, r: rr }; })() : charCenter(tgtIdx);
       const nodes = [];
       const mk = (cls, html, x, y, st) => { const d = spawn(layer, cls, html, x, y, st || {}); nodes.push(d); return d; };
       const drone = mk('bomberfly', typeof bomberSVG === 'function' ? bomberSVG() : '✈️', a.x, a.y - a.r.h * 1.2, { width: Math.max(40, a.r.w * 1.7) + 'px' });
@@ -9529,9 +9916,9 @@ async function runFx(e) {
         dogEl.classList.remove('dogdig'); markDug(e.k); dirt(e.k, 12, 1.1);
         await sleep(T(200)); break;
       }
-      const el = $('char' + e.who); el.classList.add('digging');
+      const el = $(e.kage ? ('kage' + e.who) : ('char' + e.who)); if (el) el.classList.add('digging');
       for (let i = 0; i < 3; i++) { await sleep(T(230)); dirt(e.k, 9); if (i === 2) shake(false); await sleep(T(110)); }
-      el.classList.remove('digging'); markDug(e.k); dirt(e.k, 14, 1.2);
+      if (el) el.classList.remove('digging'); markDug(e.k); dirt(e.k, 14, 1.2);
       const r = cellRect(e.k); pop(r.cx, r.y, 'ザクッ！', 'brown'); await sleep(T(250)); break;
     }
     case 'nineDig': {
@@ -9913,6 +10300,42 @@ async function runFx(e) {
         if (bd) bd.classList.remove('reshuffle');
         if (typeof renderInfo === 'function') renderInfo(V());
       }
+      break;
+    }
+    case 'kagemusha': {
+      // T-161: 影武者出現。煙玉ポフッ演出＋SE
+      const k = (e.k != null && e.k >= 0) ? e.k : dispPos[e.who];
+      const rr = (k != null && k >= 0) ? cellRect(k) : charCenter(e.who).r;
+      const cx = rr.cx, cy = rr.cy;
+      const nm = (G.players[e.who] && G.players[e.who].name) || '';
+      dispKagePos[e.who] = k;
+      syncChars();
+      pop(cx, cy - 12, `🥷 ${nm}の影武者が出現！`, 'purple');
+      flash('#94a3b844', 320);
+      beep(240, .12, 'triangle', .09, 520);
+      setTimeout(() => beep(480, .16, 'sine', .07, 180), T(80));
+      ring(cx, cy, rr.w * 2.0, '#cbd5e1', 480);
+      burst(cx, cy, 14, ['#cbd5e1', '#e2e8f0', '#94a3b8', '#f8fafc'], { spread: rr.w * 1.6, up: rr.h * 1.1, size: 8, dur: 580 });
+      burst(cx, cy - rr.h * .1, 6, [], { emoji: ['💨', '☁️', '🥷'], spread: rr.w * 1.3, up: rr.h * .9, esize: 16, dur: 580 });
+      await bigText('🥷 影武者！', 'purple', 760);
+      break;
+    }
+    case 'kageVanish': {
+      // T-161: 影武者消滅。煙となって消える演出＋SE
+      const k = (e.k != null && e.k >= 0) ? e.k : dispKagePos[e.who];
+      const rr = (k != null && k >= 0) ? cellRect(k) : charCenter(e.who).r;
+      const cx = rr.cx, cy = rr.cy;
+      const nm = (G.players[e.who] && G.players[e.who].name) || '';
+      dispKagePos[e.who] = -1;
+      syncChars();
+      pop(cx, cy - 12, `💨 ${nm}の影武者が消えた！`, 'purple');
+      flash('#cbd5e144', 280);
+      beep(420, .14, 'triangle', .08, 120);
+      setTimeout(() => beep(160, .18, 'sine', .06, 90), T(80));
+      ring(cx, cy, rr.w * 2.1, '#e2e8f0', 460);
+      burst(cx, cy, 16, ['#e2e8f0', '#cbd5e1', '#94a3b8', '#ffffff'], { spread: rr.w * 1.7, up: rr.h * 1.2, size: 8, dur: 560 });
+      burst(cx, cy - rr.h * .1, 6, [], { emoji: ['💨', '☁️'], spread: rr.w * 1.4, up: rr.h * 1.0, esize: 16, dur: 560 });
+      await sleep(T(420));
       break;
     }
     case 'stealth': {
@@ -10564,6 +10987,7 @@ function start(mode) {
   shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [], hideRaceSeen: false }; revealBoard = false; fxIdx = 0; winFxDone = false;
   fxShownTurn = null; fxShownBaseTurn = null; fxShownOver = false; // T-130: 前の試合の表示手番を持ち越さない
   dispPos = G.players.map(p => p.pos);
+  dispKagePos = G.players.map(p => (Number.isInteger(p.kagePos) && p.kagePos >= 0) ? p.kagePos : -1);
   $('toasts').innerHTML = '';
   hideOverlay(); render(); buildChars(); syncChars();
   if (typeof ensureHistoryGuard === 'function') ensureHistoryGuard(true);
@@ -11169,8 +11593,9 @@ function renderBoard(v) {
   const showAll = G.phase === 'over';
   const tShow = typeof shownTreasure === 'function' ? shownTreasure() : { revealed: !!(G.revealed || showAll), n: G.treasureDigs || 0, k: (G.revealed || showAll) ? G.treasure : -1 };
   const dv = dogView(v);
+  const actorK = (G.kageTurn && typeof hasKage === 'function' && hasKage(G, G.cur)) ? p.kagePos : p.pos;
   const reachSet = (mine && G.phase === 'main' && !ui.mode && canMove(G) && typeof reachableCells === 'function')
-    ? reachableCells(G, G.cur, G.moves, { allowTackle: !!G.tackleOn, visibleOnly: true })
+    ? reachableCells(G, G.cur, G.moves, { allowTackle: !G.kageTurn && !!G.tackleOn, visibleOnly: true, from: actorK, isKage: !!G.kageTurn })
     : null;
   for (let r = 0; r < N; r++) {
     h += `<div class="lbl">${r + 1}</div>`;
@@ -11179,7 +11604,7 @@ function renderBoard(v) {
       const d = typeof displayedDig === 'function' ? displayedDig(k) : (G.digs[k] || 0);
       if (d) cls.push('dug');
       if (pathSet.has(k)) cls.push('path');
-      if (mine && G.phase === 'main' && !ui.mode && canMove(G) && k !== p.pos && (reachSet ? reachSet.has(k) : man(p.pos, k) <= G.moves)) cls.push('reach');
+      if (mine && G.phase === 'main' && !ui.mode && canMove(G) && k !== actorK && (reachSet ? reachSet.has(k) : man(actorK, k) <= G.moves)) cls.push('reach');
       if (mine && ui.mode === 'wing' && G.phase === 'main' && k !== p.pos && typeof wingRange === 'function' && man(p.pos, k) <= wingRange(G) && !(typeof fatBlockedCell === 'function' && fatBlockedCell(G, G.cur, k, { visibleOnly: true }))) cls.push('target', 'wingdest');
       if (mine && ui.mode === 'drone' && G.phase === 'main') { cls.push('target', 'dronedest'); if (ui.picks.includes(k)) cls.push('picked'); }
       const placeCard = (ui.mode === 'place' || ui.mode === 'setup') && ui.sel != null && (v >= 0 ? G.players[v].hand.find(c => c.id === ui.sel) : null);
@@ -11569,6 +11994,7 @@ function renderActions(v) {
     if (mine) h += `<button class="primary" onclick="doSetupDone()">準備完了 ▶</button>`;
   } else if (mine) {
     const pending = !!(G && G.tackleWait);
+    if (G.kageTurn) h += `<div class="discsum on" style="margin-bottom:4px">🥷 影武者の行動中（移動・掘りのみ）</div>`;
     h += `<button class="primary digbtn" ${G.digsLeft > 0 && !pending ? '' : 'disabled'} onclick="onDigBtn()">⛏️ ここを掘る${G.digsLeft > 1 ? `（残り${G.digsLeft}回）` : ''}</button>`;
     h += `<button ${pending ? 'disabled' : ''} onclick="onEndBtn()">${G.phase === 'afterDig' ? 'ターン終了' : '掘らずにターン終了'}</button>`;
   }
@@ -11583,7 +12009,7 @@ function renderActions(v) {
   if (ui.mode === 'blowdir') {
     h += blowPadHtml();
     h += `<button class="primary" ${ui.blowDir ? '' : 'disabled'} onclick="confirmBlow()">${typeof blowTornadoIco === 'function' ? blowTornadoIco(typeof selectedCard === 'function' && selectedCard() && selectedCard().type) : (typeof tornadoSVG === 'function' ? tornadoSVG() : '🌪️')} この方向へ飛ばす</button>`;
-    if (targetOthers(v).length > 1) h += `<button class="cancel" onclick="repickBlowTarget()">⬅ 相手を選び直す</button>`;
+    if ((typeof blowTargetTokens === 'function' ? blowTargetTokens(G, v).length : targetOthers(v).length) > 1) h += `<button class="cancel" onclick="repickBlowTarget()">⬅ 相手を選び直す</button>`;
     h += `<button class="cancel" onclick="cancelMode()">✖ キャンセル</button>`;
     h += `<div class="hint">👉 上下左右の矢印で方向を選び、盤の光るマスがルートと着地です。端にいる方向は選べません。決定前ならキャンセルでき、カードの切り替えもできます。</div>`;
     a.innerHTML = h; return;
@@ -11688,24 +12114,42 @@ function renderDetail() {
         + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
     else if (c.type === 'bomber') {
-      const bts = typeof bomberTargets === 'function' ? bomberTargets(G, v) : targetOthers(v);
-      if (bts.length > 1) btn = bts.map(i => `<button class="primary" onclick="pickTarget(${i})">${esc(G.players[i].name)}を爆撃</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
-      else if (bts.length === 1) btn = `<span class="hintb">👉 ${esc(G.players[bts[0]].name)}を爆撃して、次のターン1回休みにします</span><button class="primary" onclick="useCard(${c.id}, ${bts[0]})">使う！</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+      const toks = (typeof bomberTargetTokens === 'function' ? bomberTargetTokens(G, v) : targetOthers(v).map(i => ({ target: i, kage: false, pos: G.players[i].pos, key: i }))).slice().sort((a, b) => (a.target - b.target) || (a.pos - b.pos));
+      const cnt = id => toks.filter(x => x.target === id).length;
+      const lbl = x => cnt(x.target) >= 2 ? `${esc(G.players[x.target].name)} (${cellName(x.pos)})` : esc(G.players[x.target].name);
+      const argJs = x => typeof x.key === 'string' ? `'${x.key}'` : String(x.key);
+      if (toks.length > 1) btn = toks.map(x => `<button class="primary" onclick="pickTarget(${argJs(x)})">${lbl(x)}を爆撃</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+      else if (toks.length === 1) btn = `<span class="hintb">👉 ${lbl(toks[0])}を爆撃して、次のターン1回休みにします</span><button class="primary" onclick="useCard(${c.id}, ${argJs(toks[0])})">使う！</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
       else btn = `<span class="small">爆撃できる相手がいません（ステルス中の相手は選べません）</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
     else if (c.type === 'posSwap') {
-      const pts = typeof posSwapTargets === 'function' ? posSwapTargets(G, v) : targetOthers(v);
-      if (pts.length > 1) btn = pts.map(i => `<button class="primary" onclick="pickTarget(${i})">${esc(G.players[i].name)}と入れ替え</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
-      else if (pts.length === 1) btn = `<span class="hintb">👉 ${esc(G.players[pts[0]].name)}と位置を入れ替えます（入れ替え後、掘れずにターン終了）</span><button class="primary" onclick="useCard(${c.id}, ${pts[0]})">使う！</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+      const toks = (typeof posSwapTargetTokens === 'function' ? posSwapTargetTokens(G, v) : targetOthers(v).map(i => ({ target: i, kage: false, pos: G.players[i].pos, key: i }))).slice().sort((a, b) => (a.target - b.target) || (a.pos - b.pos));
+      const cnt = id => toks.filter(x => x.target === id).length;
+      const lbl = x => cnt(x.target) >= 2 ? `${esc(G.players[x.target].name)} (${cellName(x.pos)})` : esc(G.players[x.target].name);
+      const argJs = x => typeof x.key === 'string' ? `'${x.key}'` : String(x.key);
+      if (toks.length > 1) btn = toks.map(x => `<button class="primary" onclick="pickTarget(${argJs(x)})">${lbl(x)}と入れ替え</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+      else if (toks.length === 1) btn = `<span class="hintb">👉 ${lbl(toks[0])}と位置を入れ替えます（入れ替え後、掘れずにターン終了）</span><button class="primary" onclick="useCard(${c.id}, ${argJs(toks[0])})">使う！</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
       else btn = `<span class="small">同じマスにいる相手とは入れ替えられません</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
     else if (c.type === 'bisect') btn = `<button class="primary" onclick="useCard(${c.id},'ud')">上下で判定</button><button class="primary" onclick="useCard(${c.id},'lr')">左右で判定</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+    else if ((c.type === 'blow5' || c.type === 'blow10') && ui.mode !== 'blowdir') {
+      const toks = (typeof blowTargetTokens === 'function' ? blowTargetTokens(G, v) : targetOthers(v).map(i => ({ target: i, kage: false, pos: G.players[i].pos, key: i }))).slice().sort((a, b) => (a.target - b.target) || (a.pos - b.pos));
+      const cnt = id => toks.filter(x => x.target === id).length;
+      const lbl = x => cnt(x.target) >= 2 ? `${esc(G.players[x.target].name)} (${cellName(x.pos)})` : esc(G.players[x.target].name);
+      const argJs = x => typeof x.key === 'string' ? `'${x.key}'` : String(x.key);
+      if (toks.length > 1) btn = toks.map(x => `<button class="primary" onclick="pickTarget(${argJs(x)})">${lbl(x)}を選ぶ</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+      else if (toks.length === 1) btn = `<button class="primary" onclick="beginBlowDir(${argJs(toks[0])})">方向を選んで使う</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+      else btn = `<span class="small">吹き飛ばせる相手がいません</span><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+    }
     else if (needsTargetCard(c) && targetOthers(v).length > 1 && ui.mode !== 'blowdir') {
       btn = targetOthers(v).map(i => `<button class="primary" onclick="pickTarget(${i})">${esc(G.players[i].name)}を選ぶ</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
-    else if (c.type === 'blow5' || c.type === 'blow10') btn = `<button class="primary" onclick="beginBlowDir()">方向を選んで使う</button><button class="cancel" onclick="cancelMode()">キャンセル</button>`;
-    else if ((typeof isStoneType === 'function' ? isStoneType(c.type) : (c.type === 'stone' || c.type === 'stone1' || c.type === 'stone2')) && typeof stoneTargets === 'function' && stoneTargets(G, v).length > 1) {
-      btn = stoneTargets(G, v).map(i => `<button class="primary" onclick="useCard(${c.id}, ${i})">${i === v ? '自分に使う' : esc(G.players[i].name) + 'に使う'}</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
+    else if ((typeof isStoneType === 'function' ? isStoneType(c.type) : (c.type === 'stone' || c.type === 'stone1' || c.type === 'stone2')) && typeof stoneTargetTokens === 'function' && stoneTargetTokens(G, v).length > 1) {
+      const toks = stoneTargetTokens(G, v).slice().sort((a, b) => (a.target === v ? -1 : b.target === v ? 1 : (a.target - b.target) || (a.pos - b.pos)));
+      const cnt = id => toks.filter(x => x.target === id && id !== v).length;
+      const lbl = x => x.target === v ? '自分に使う' : ((cnt(x.target) >= 2 ? `${esc(G.players[x.target].name)} (${cellName(x.pos)})` : esc(G.players[x.target].name)) + 'に使う');
+      const argJs = x => typeof x.key === 'string' ? `'${x.key}'` : String(x.key);
+      btn = toks.map(x => `<button class="primary" onclick="useCard(${c.id}, ${argJs(x)})">${lbl(x)}</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
     }
     else if (c.type === 'exorcise' && typeof exorciseAdjFatTargets === 'function' && exorciseAdjFatTargets(G, v).length > 0 && typeof exorciseTargets === 'function') {
       btn = exorciseTargets(G, v).map(i => `<button class="primary" onclick="useCard(${c.id}, ${i})">${i === v ? '自分に使う' : esc(G.players[i].name) + 'の肥満化を除霊'}</button>`).join('') + `<button class="cancel" onclick="cancelMode()">キャンセル</button>`;
@@ -12056,9 +12500,9 @@ function beginSelect(c) {
       const tgts = typeof curseTargets === 'function' ? curseTargets(G, viewer()) : targetOthers(viewer());
       ui.curseTarget = tgts.length === 1 ? tgts[0] : null;
     }
-    else if (G.phase === 'main' && c.type === 'bomber' && typeof bomberTargets === 'function' && bomberTargets(G, viewer()).length > 1) ui.mode = 'target';
-    else if (G.phase === 'main' && c.type === 'posSwap' && typeof posSwapTargets === 'function' && posSwapTargets(G, viewer()).length > 1) ui.mode = 'target';
-    else if (G.phase === 'main' && (c.type === 'blow5' || c.type === 'blow10') && typeof blowTargets === 'function') { if (blowTargets(G, viewer()).length > 1) ui.mode = 'target'; else if (blowTargets(G, viewer()).length === 1) beginBlowDir(blowTargets(G, viewer())[0]); }
+    else if (G.phase === 'main' && c.type === 'bomber' && typeof bomberTargetTokens === 'function' && bomberTargetTokens(G, viewer()).length > 1) ui.mode = 'target';
+    else if (G.phase === 'main' && c.type === 'posSwap' && typeof posSwapTargetTokens === 'function' && posSwapTargetTokens(G, viewer()).length > 1) ui.mode = 'target';
+    else if (G.phase === 'main' && (c.type === 'blow5' || c.type === 'blow10') && typeof blowTargetTokens === 'function') { const bt = blowTargetTokens(G, viewer()); if (bt.length > 1) ui.mode = 'target'; else if (bt.length === 1) beginBlowDir(bt[0].key); }
     else if (G.phase === 'main' && needsTargetCard(c) && targetOthers(viewer()).length > 1) ui.mode = 'target';
     else if (G.phase === 'main' && mode === 'blow') beginBlowDir();
   }
@@ -12160,22 +12604,35 @@ async function confirmDog() {
   const r = await act(() => call('playCard', id, route));
   if (r && !r.ok) toast(r.msg, 'bad');
 }
+function curActorPos() {
+  if (!G) return -1;
+  const p = G.players[G.cur];
+  if (!p) return -1;
+  return (G.kageTurn && typeof hasKage === 'function' && hasKage(G, G.cur)) ? p.kagePos : p.pos;
+}
+function tokenTargetInfo(key) {
+  if (!G || key == null) return null;
+  const ref = typeof parseTokenRef === 'function' ? parseTokenRef(key) : { target: +key, kage: false };
+  if (!ref || !G.players[ref.target]) return null;
+  const p = G.players[ref.target];
+  return { target: ref.target, kage: ref.kage, pos: ref.kage ? p.kagePos : p.pos, name: p.name };
+}
 function beginMoveRoute(k) {
   if (!G || busy || !myTurn() || !canMove(G)) return false;
-  const p = G.players[G.cur];
-  if (!Number.isInteger(k) || k < 0 || k >= N * N || k === p.pos || man(p.pos, k) > G.moves) return false;
+  const fromK = curActorPos();
+  if (!Number.isInteger(k) || k < 0 || k >= N * N || k === fromK || man(fromK, k) > G.moves) return false;
   ui.sel = null;
-  if (man(p.pos, k) === 1) { confirmWalk([p.pos, k]); return true; }
+  if (man(fromK, k) === 1) { confirmWalk([fromK, k]); return true; }
   ui.mode = 'move';
   ui.moveTarget = k;
-  ui.picks = defaultMovePath(p.pos, k);
+  ui.picks = defaultMovePath(fromK, k);
   ui.dogSegs = []; ui.dogHover = null; ui.dogDrag = null;
   beep(700, .05, 'triangle', .06); render();
   return true;
 }
 function resetMoveRoute() {
   if (ui.mode !== 'move' || ui.moveTarget == null || !G) return;
-  ui.picks = defaultMovePath(G.players[G.cur].pos, ui.moveTarget);
+  ui.picks = defaultMovePath(curActorPos(), ui.moveTarget);
   ui.dogSegs = []; ui.dogHover = null; ui.dogDrag = null;
   beep(520, .05, 'triangle', .06); render();
 }
@@ -12287,12 +12744,12 @@ function blowRange() {
 }
 function blowPreview() {
   if (!G || (ui.mode !== 'blowdir' && ui.mode !== 'tackledir') || ui.blowTarget == null) return { path: [], land: null, start: null };
-  const t = G.players[ui.blowTarget]; if (!t) return { path: [], land: null, start: null };
+  const t = tokenTargetInfo(ui.blowTarget); if (!t || t.pos < 0) return { path: [], land: null, start: null };
   const cells = ui.blowDir && typeof flyCells === 'function' ? flyCells(t.pos, ui.blowDir, blowRange()) : [];
   return { path: cells, land: cells.length ? cells[cells.length - 1] : null, start: t.pos };
 }
 function blowPadHtml() {
-  const t = G && ui.blowTarget != null ? G.players[ui.blowTarget] : null;
+  const t = G && ui.blowTarget != null ? tokenTargetInfo(ui.blowTarget) : null;
   const n = blowRange();
   const who = t ? esc(t.name) : '相手';
   const dirs = [
@@ -12317,8 +12774,8 @@ function blowPadHtml() {
   return `<div class="blowpad" id="blowpad"><div class="bp-who">${sub}</div><div class="bp-grid"><span></span>${up}<span></span>${left}<span class="bp-mid"></span>${right}<span></span>${down}<span></span></div></div>`;
 }
 function beginBlowDir(target) {
-  const others = typeof blowTargets === 'function' ? blowTargets(G, viewer()) : targetOthers(viewer());
-  ui.blowTarget = target != null ? target : (others.length === 1 ? others[0] : ui.blowTarget);
+  const toks = typeof blowTargetTokens === 'function' ? blowTargetTokens(G, viewer()) : targetOthers(viewer()).map(i => ({ key: i }));
+  ui.blowTarget = target != null ? target : (toks.length === 1 ? toks[0].key : ui.blowTarget);
   if (ui.blowTarget == null) { ui.mode = 'target'; return; }
   ui.mode = 'blowdir';
   ui.blowDir = null;
@@ -12326,8 +12783,8 @@ function beginBlowDir(target) {
 }
 function chooseBlowDir(dir) {
   if (!G || !myTurn() || busy || (ui.mode !== 'blowdir' && ui.mode !== 'tackledir') || ui.blowTarget == null) return;
-  const t = G.players[ui.blowTarget];
-  const cells = t && typeof flyCells === 'function' ? flyCells(t.pos, dir, blowRange()) : [];
+  const t = tokenTargetInfo(ui.blowTarget);
+  const cells = t && t.pos >= 0 && typeof flyCells === 'function' ? flyCells(t.pos, dir, blowRange()) : [];
   if (!cells.length) return;
   ui.blowDir = dir;
   beep(700, .05, 'triangle', .06);
@@ -12340,7 +12797,8 @@ function repickBlowTarget() {
 }
 async function confirmBlow() {
   if (!G || ui.mode !== 'blowdir' || !myTurn() || busy || ui.sel == null || !ui.blowDir || ui.blowTarget == null) return;
-  const cells = flyCells(G.players[ui.blowTarget].pos, ui.blowDir, blowRange());
+  const t = tokenTargetInfo(ui.blowTarget);
+  const cells = t && t.pos >= 0 ? flyCells(t.pos, ui.blowDir, blowRange()) : [];
   if (!cells.length) { toast('その方向は盤の端なので飛ばせません', 'bad'); return; }
   const id = ui.sel, arg = { target: ui.blowTarget, dir: ui.blowDir };
   ui.sel = null; ui.mode = null; ui.blowDir = null; ui.blowTarget = null; clearPendingSelect();
@@ -12377,9 +12835,10 @@ async function confirmTackle() {
 }
 function pickTarget(i) {
   if (!G || !myTurn() || busy || ui.mode !== 'target' || ui.sel == null) return;
-  if (G.players[i] && G.players[i].out) return;
+  const ti = tokenTargetInfo(i);
+  if (!ti || (G.players[ti.target] && G.players[ti.target].out)) return;
   const c = selectedCard();
-  if (c && (c.type === 'blow5' || c.type === 'blow10' || c.type === 'posSwap' || c.type === 'bomber') && G.players[i] && G.players[i].stealth) { toast('🚫 ステルス中の相手は選べません', 'bad'); return; }
+  if (!ti.kage && c && (c.type === 'blow5' || c.type === 'blow10' || c.type === 'posSwap' || c.type === 'bomber') && G.players[ti.target] && G.players[ti.target].stealth) { toast('🚫 ステルス中の相手は選べません', 'bad'); return; }
   if (c && (c.type === 'blow5' || c.type === 'blow10')) {
     beginBlowDir(i);
     render();
@@ -12402,7 +12861,7 @@ function doSetupDone() {
     while (G.phase === 'setup' && G.players[G.setupPlayer] && G.players[G.setupPlayer].cpu) cpuSetup(G, G.setupPlayer);
   });
 }
-async function onDigBtn() { ui.sel = null; ui.mode = null; const r = await act(() => call('dig', G.players[G.cur].pos)); if (r && !r.ok) toast(r.msg, 'bad'); }
+async function onDigBtn() { ui.sel = null; ui.mode = null; const r = await act(() => call('dig', curActorPos())); if (r && !r.ok) toast(r.msg, 'bad'); }
 function onEndBtn() {
   ui.sel = null; ui.mode = null;
   // T-126: 狼少年を使ったターンに掘らずに終わろうとしたら確認する
@@ -12462,12 +12921,12 @@ async function onCell(k) {
     if (ui.moveTarget == null) { beginMoveRoute(k); return; }
     clickDogCorner(k); return;
   }
-  const p = G.players[G.cur];
+  const fromK = curActorPos();
   if (ui.mode === 'tackledir' || (G && G.tackleWait)) return;
-  if (G.phase !== 'main' || !canMove(G) || k === p.pos) return;
+  if (G.phase !== 'main' || !canMove(G) || k === fromK) return;
   if (typeof reachableCells === 'function') {
-    if (!reachableCells(G, G.cur, G.moves, { allowTackle: !!G.tackleOn }).has(k)) return;
-  } else if (man(p.pos, k) > G.moves) return;
+    if (!reachableCells(G, G.cur, G.moves, { allowTackle: !G.kageTurn && !!G.tackleOn, from: fromK, isKage: !!G.kageTurn }).has(k)) return;
+  } else if (man(fromK, k) > G.moves) return;
   beginMoveRoute(k);
 }
 async function afterAction() {
@@ -12699,6 +13158,7 @@ document.addEventListener('DOMContentLoaded', () => {
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪って自分の手札にする。相手が誰も手札を持っていないときは使えない。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。',
     posSwap: '相手を1人選び、自分と相手の位置を入れ替える。同じマスにいる相手とは入れ替えられない。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。公開。',
     exorcise: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、縦横の隣のマスにいる肥満化した相手1人の肥満化を解除する。対象がないときは使えない。公開。外した石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。',
+    kagemusha: '【手札の枠5】今いるマスに自分の影武者（分身）を1体出す（すでにいるときは使えない）。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード不可）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人には少し薄く見え、相手からは本体とまったく同じに見える（行動順で観察すると見分けられる）。相手からの攻撃や👣踏む罠・⛏️掘る罠を受けると煙となって消える。山札に2枚。',
     bomber: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を爆撃機（ドローン）で爆撃する。爆撃された相手は次のターン1回休み。ステルス中の相手は選べず、食らわない。カウンターシールドで跳ね返されると、使った自分が次のターン1回休み。公開。使ったあとも移動や掘りを続けられる。山札に2枚。',
     stealth: '【手札の枠2】自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・台風・漬物石・爆撃機の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たりと人間独楽はそのまま当たる。掘るか、体当たり・人間独楽で吹き飛ばされると解除される。',
     fat: '【手札の枠2】自分の体を肥満化させる（永続・公開）。肥満化しているあいだ、ほかのプレイヤーは自分のいるマスへ入れず、自分もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。同じマスにほかのプレイヤーがいるときや、すでに肥満化しているときは使えない。使ったあとも移動や掘りを続けられる。自分か縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。',
@@ -12830,6 +13290,7 @@ function resumeLocalGame() {
   fxIdx = (G.fx && G.fx.length) || 0; winFxDone = false;
   fxShownTurn = null; fxShownBaseTurn = null; fxShownOver = false; // T-130
   dispPos = G.players.map(p => p.pos);
+  dispKagePos = G.players.map(p => (Number.isInteger(p.kagePos) && p.kagePos >= 0) ? p.kagePos : -1);
   const t = $('toasts'); if (t) t.innerHTML = '';
   hideOverlay();
   render(); buildChars(); syncChars();
@@ -13854,6 +14315,7 @@ function viewFor(i) {
     if (!over) delete o.recentActs;
     o.fat = !!p.fat;
     o.stealth = !!p.stealth;
+    o.kagePos = (Number.isInteger(p.kagePos) && p.kagePos >= 0) ? p.kagePos : -1;
     if (j !== i && !over && p.stealth) o.pos = -1;
     o.curses = Array.isArray(p.curses) ? p.curses.map(cu => (over || cu.from === i) ? { cardId: cu.cardId, from: cu.from } : { from: cu.from }) : [];
     return o;
@@ -14109,7 +14571,7 @@ function resetBoardUI() {
   shownPlayer = -1; busy = false; ui = { sel: null, mode: null, picks: [] }; revealBoard = false;
   if (typeof fxPlaying === 'undefined' || !fxPlaying) { fxShownTurn = null; fxShownBaseTurn = null; fxShownOver = false; } // T-130
   if (typeof clearRoutePreview === 'function') clearRoutePreview(true);
-  dispPos = G.players.map(p => p.pos); $('toasts').innerHTML = '';
+  dispPos = G.players.map(p => p.pos); dispKagePos = G.players.map(p => (Number.isInteger(p.kagePos) && p.kagePos >= 0) ? p.kagePos : -1); $('toasts').innerHTML = '';
   hideOverlay(); render(); buildChars(); syncChars();
 }
 
