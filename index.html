@@ -1272,7 +1272,7 @@ const CARD_DEFS = {
 
   steal:   { name: '強奪', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選ぶと、その人の手札がすべて見える。その中から好きなカードを1枚奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人にだけ見える。山札に2枚。' },
   posSwap: { name: '位置スワップ', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。使ったことは公開される。' },
-  curse:   { name: '呪い', cat: 'special', slot: 0, icon: '', desc: '【手札の枠0】手札のほかのカード1枚と相手1人を選び、2枚とも使って相手に呪いをかける。呪われたことは全員にわかるが、どのカードかはかけた人だけにわかる。呪われた相手がそのカードを使うと、効果は不発になり、次のターン1回休み（呪いは解除）。使ったことは公開される。' },
+  curse:   { name: '呪い', cat: 'special', slot: 0, icon: '', desc: '【手札の枠0】手札のほかのカード1枚と相手1人を選び、2枚とも使って相手に呪いをかける。呪われたことは全員にわかるが、どのカードかはかけた人だけにわかる。呪われた相手がそのカードを使うと、効果は不発になり、次のターン1回休み（呪いは解除）。×1／×2や吹き飛ばしのマス数違いは区別せず発動する。使ったことは公開される。' },
   swap:    { name: 'カード全取っ替え', cat: 'special', slot: 1, icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
 };
@@ -3551,7 +3551,7 @@ function playCard0(G, cardId, arg) { useGame(G);
   if (G.stunned && STUN_BLOCK_CARDS.has(t)) return { ok: false, msg: 'このターンはもう移動も掘りもできません' };
   if (t === 'sneak' && !canDigAt(G, p.pos)) return { ok: false, msg: '今いるマスを掘れないときは、こっそり掘りは使えません' };
   p.hand.splice(p.hand.indexOf(card), 1); G.used++;
-  if (Array.isArray(p.curses) && p.curses.some(cu => cu && cu.cardId === t)) {
+  if (Array.isArray(p.curses) && p.curses.some(cu => cu && curseMatches(cu.cardId, t))) {
     const extras = [];
     if (t === 'curse' && curseParsed && curseParsed.sacCard) {
       const si = p.hand.indexOf(curseParsed.sacCard);
@@ -3842,6 +3842,27 @@ function playPosSwap(G, ctx) {
 }
 
 // ---- 呪い（手札の枠0）：もう1枚の手札と一緒に相手へ呪いをかける。相手がそのカードを使うと不発＆1回休み ----
+// 呪いは同系統のカード（×1／×2、吹き飛ばしの5マス／10マス、旧セーブ互換の別名）を区別しない
+const CURSE_FAMILY = {
+  bomb: 'bomb', bomb2: 'bomb',
+  spring: 'spring', spring2: 'spring',
+  pit: 'pit', pit2: 'pit',
+  mine: 'mine', mine2: 'mine',
+  jack: 'jack', jack2: 'jack',
+  blow5: 'blow', blow10: 'blow',
+  stone: 'stone', stone1: 'stone', stone2: 'stone',
+  stepShield: 'stepShield', stepShield1: 'stepShield', stepShield2: 'stepShield',
+  digShield: 'digShield', digShield1: 'digShield', digShield2: 'digShield'
+};
+function curseGroupKey(key) { return (key && CURSE_FAMILY[key]) || key; }
+function curseMatches(cursedKey, usedKey) { return cursedKey === usedKey || curseGroupKey(cursedKey) === curseGroupKey(usedKey); }
+function curseFamilyNote(key) {
+  const k = curseGroupKey(key);
+  if (!Object.prototype.hasOwnProperty.call(CURSE_FAMILY, key)) return '';
+  if (k === 'stone' || k === 'stepShield' || k === 'digShield') return '';
+  if (k === 'blow') return '（5マス／10マスどちらでも発動）';
+  return '（×1／×2どちらでも発動）';
+}
 function curseCount(G, i) {
   const p = G && G.players && G.players[i];
   return (p && Array.isArray(p.curses)) ? p.curses.length : 0;
@@ -3884,7 +3905,7 @@ function triggerCurseIfMatched(G, me, card, extraCards) {
   useGame(G);
   const p = G && G.players && G.players[me];
   if (!p || !Array.isArray(p.curses) || !p.curses.length || !card) return null;
-  const ci = p.curses.findIndex(cu => cu && cu.cardId === card.type);
+  const ci = p.curses.findIndex(cu => cu && curseMatches(cu.cardId, card.type));
   if (ci < 0) return null;
   const cu = p.curses.splice(ci, 1)[0];
   discardPush(G, card, { who: me, reason: 'play' });
@@ -3925,16 +3946,16 @@ function playCurse(G, ctx) {
   if (cb.bounced > 0) {
     const know = fa === me ? [me] : [me, fa];
     log(G, `🔮 ${fp.name}のカウンターで${tp.name}に呪いが跳ね返った！（どのカードかは秘密）`);
-    log(G, `🔮 （跳ね返った呪い：${tp.name}に「${sacName}」）`, know);
+    log(G, `🔮 （跳ね返った呪い：${tp.name}に「${sacName}」${curseFamilyNote(sacCard.type)}）`, know);
     fx(G, 'curseCast', { who: fa, target: vt, countered: true });
     pubEvent(G, { type: 'curseCast', who: fa, target: vt });
-    return { ok: true, target: vt, cardId: sacCard.type, countered: true, msg: `🛡️⚡ カウンターで${tp.name}に「${sacName}」の呪いが跳ね返った！` };
+    return { ok: true, target: vt, cardId: sacCard.type, countered: true, msg: `🛡️⚡ カウンターで${tp.name}に「${sacName}」の呪いが跳ね返った！${curseFamilyNote(sacCard.type)}` };
   }
   log(G, `🔮 ${p.name}が${tp.name}に呪いをかけた！（どのカードかは秘密）`);
-  log(G, `🔮 （かけた呪い：${tp.name}に「${sacName}」）`, me);
+  log(G, `🔮 （かけた呪い：${tp.name}に「${sacName}」${curseFamilyNote(sacCard.type)}）`, me);
   fx(G, 'curseCast', { who: me, target });
   pubEvent(G, { type: 'curseCast', who: me, target });
-  return { ok: true, target, cardId: sacCard.type, msg: `🔮 ${tp.name}に「${sacName}」の呪いをかけた！` };
+  return { ok: true, target, cardId: sacCard.type, msg: `🔮 ${tp.name}に「${sacName}」の呪いをかけた！${curseFamilyNote(sacCard.type)}` };
 }
 // CPU用：公開情報と自分の手札だけで呪いの対象と捧げるカードを選ぶ（他人がかけた呪いの中身は絶対に見ない）
 function cpuPickCurse(G, i) {
@@ -3964,6 +3985,8 @@ function cpuPickCurse(G, i) {
     stone: 68, steal: 66, counterShield: 72, nine: 64, radar: revealed ? 25 : 62, drone: revealed ? 25 : 62,
     bomb: 56, mine: 56, spring: 52, jack: 52, curse: 55
   };
+  // ×2の罠は×1と同じ系統として評価（呪いは×1／×2を区別しない）
+  for (const [x2, x1] of Object.entries(X2_EFFECT)) if (oppValue[x2] == null && oppValue[x1] != null) oppValue[x2] = oppValue[x1];
   let bestC = null, bestCs = -1e9;
   for (const c of cands) {
     // 自分が今すぐ宝で勝てる連続掘り・ワンワン・モグラは捧げない
@@ -5733,7 +5756,7 @@ function cpuSmartPickCurse(G, i, T, revealed, tDigs) { useGame(G);
     if (sc > bestTs) { bestTs = sc; bestT = j; }
   }
   const counts = {};
-  for (const c of p.hand) counts[c.type] = (counts[c.type] || 0) + 1;
+  for (const c of p.hand) { const k = curseGroupKey(c.type); counts[k] = (counts[k] || 0) + 1; }
   const lethalSet = new Set(['double', 'sneak', 'dog', 'mole', 'dash', 'wing', 'posSwap', 'beigoma', 'digShield']);
   const oppValue = {
     double: 92, typhoon: 86, blow10: 84, blow5: 80, tackle: 78, posSwap: 76,
@@ -5741,9 +5764,11 @@ function cpuSmartPickCurse(G, i, T, revealed, tDigs) { useGame(G);
     stone: 68, steal: 66, counterShield: 72, nine: 64, radar: revealed ? 25 : 62, drone: revealed ? 25 : 62,
     bomb: 56, mine: 56, spring: 52, jack: 52, curse: 55
   };
+  // ×2の罠は×1と同じ系統として評価（呪いは×1／×2を区別しない）
+  for (const [x2, x1] of Object.entries(X2_EFFECT)) if (oppValue[x2] == null && oppValue[x1] != null) oppValue[x2] = oppValue[x1];
   let bestC = null, bestCs = -1e9;
   for (const c of cands) {
-    const dup = (counts[c.type] || 0) >= 2;
+    const dup = (counts[curseGroupKey(c.type)] || 0) >= 2;
     // 自分が公開宝で勝ちに使う札は重複がない限り絶対に捧げない
     if (revealed && tDigs >= 1 && lethalSet.has(c.type) && !dup) continue;
     const ov = oppValue[c.type] != null ? oppValue[c.type] : 40;
@@ -6542,7 +6567,7 @@ function aggregateMatchStats(records) {
 /* ---- src/engine/08-exports.js ---- */
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
-  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, counterShieldLayers, stepShielded, digShielded, counterShielded, knownShielded, knownStepShielded, knownDigShielded, knownCounterShielded, consumeCounterShield, resolveCounterBounce, pickReflectDir, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER, actLabelForCard, recordRecentAct, digFinisherLabel, extractSetupMoves, buildMatchRecord, filterMatchStats, aggregateMatchStats, matchDurationMs };
+  const _ex = { wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, counterShieldLayers, stepShielded, digShielded, counterShielded, knownShielded, knownStepShielded, knownDigShielded, knownCounterShielded, consumeCounterShield, resolveCounterBounce, pickReflectDir, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseGroupKey, curseMatches, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER, actLabelForCard, recordRecentAct, digFinisherLabel, extractSetupMoves, buildMatchRecord, filterMatchStats, aggregateMatchStats, matchDurationMs };
   Object.defineProperty(_ex, 'N', { get: () => N, set: v => setBoardN(v), enumerable: true });
   module.exports = _ex;
 }
@@ -11494,7 +11519,7 @@ document.addEventListener('DOMContentLoaded', () => {
     swap: '手札を捨て、山札から5枚引き直す。公開。',
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。',
     posSwap: '相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。公開。',
-    curse: '【手札の枠0】手札のほかのカード1枚と相手1人を選び、2枚とも使って呪いをかける。呪われたことは全員に見えるが、どのカードかはかけた人だけにわかる。相手がそのカードを使うと不発＆次のターン1回休み（呪い解除）。公開。'
+    curse: '【手札の枠0】手札のほかのカード1枚と相手1人を選び、2枚とも使って呪いをかける。呪われたことは全員に見えるが、どのカードかはかけた人だけにわかる。相手がそのカードを使うと不発＆次のターン1回休み（呪い解除）。×1／×2や吹き飛ばしのマス数違いは区別せず発動する。公開。'
   };
 
   const CAT_LABEL = { trap: '罠', search: '探知', action: '行動', defense: '防御', attack: '攻撃', special: '特殊' };
