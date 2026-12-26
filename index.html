@@ -503,6 +503,7 @@ a:hover,a:focus-visible{color:#fff8d6}
 @keyframes molepop{from{transform:translateY(28%) scale(.9)}to{transform:translateY(-12%) scale(1.05)}}
 @keyframes paw{from{transform:rotate(-60deg)}to{transform:rotate(40deg)}}
 @keyframes nod{from{transform:rotate(8deg)}to{transform:rotate(18deg) translateY(6%)}}
+.exorcise-talisman{position:absolute;pointer-events:none;z-index:40;line-height:0;filter:drop-shadow(0 0 8px #fde047)}.exorcise-talisman svg{width:100%;height:100%}
 .pt{position:absolute;border-radius:40%;pointer-events:none;z-index:50;line-height:1}
 .pop{position:absolute;font-weight:900;white-space:nowrap;z-index:55;color:#fff;font-size:clamp(13px,2.8vw,21px);text-shadow:0 2px 0 #000,0 0 6px #000,0 0 10px #000;pointer-events:none;line-height:1}
 .pop.red{color:#fca5a5}.pop.gold{color:#fde047}.pop.cyan{color:#67e8f9}.pop.green{color:#86efac}.pop.purple{color:#d8b4fe}.pop.brown{color:#fcd9a8}.pop.pink{color:#f9a8d4}.pop.silver{color:#e5e7eb}.pop.gray{color:#cbd5e1}
@@ -1178,7 +1179,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 <p class="trapnote">※スプリングはターンを強制終了しません。<br>飛ばされた後も、着地したマスで掘れます。<br>まだカードを使っていなければカードも使えます（歩いての移動は不可）。<br>×2は違うマス2か所、または同じマスに2つ仕掛けます。<br>👣踏む罠は自分のマスには置けません。<br>⛏️掘る罠は置けます。<br>スプリングとびっくり箱はランダムに5マス飛ばします。<br>吹き飛ばしなどで飛ばされているときは、道中の👣踏む罠にはかからず、着地したマスの👣踏む罠だけが発動します。</p>
 
 <h3 id="help-cards">カード一覧</h3>
-<p>山札は全<span id="deckTotal">76</span>枚。</p>
+<p>山札は全<span id="deckTotal">80</span>枚。</p>
 <ul id="cardList"></ul>
 
 <h3>👀 見える情報</h3>
@@ -1293,11 +1294,12 @@ const CARD_DEFS = {
 
   steal:   { name: '強奪', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選ぶと、その人の手札がすべて見える。その中から好きなカードを1枚奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人にだけ見える。山札に4枚。' },
   posSwap: { name: '位置スワップ', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。使ったことは公開される。' },
+  exorcise: { name: '除霊', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分に乗っている漬物石をすべて（自分で乗せた非公開の石も、相手に乗せられた公開の石も）外し、自分にかかっている呪いもすべて解除する。漬物石が外れれば、すぐにふつうどおり動ける。自分に漬物石も呪いもないときは使えない。使ったことは公開されるが、外した石の数や、どのカードの呪いだったかは公開されない。使ったあとも移動や掘りを続けられる。' },
   curse:   { name: '呪い', cat: 'special', slot: 0, icon: '', desc: '【手札の枠0】手札のほかのカードを何枚でも（1枚以上）と相手1人を選び、呪いと一緒に使って相手に呪いをかける。呪われたことは全員にわかるが、どのカードかはかけた人だけにわかる。呪われた相手が選ばれたカードのどれかを使うと、効果は不発になり、次のターン1回休み（その呪いは解除）。×1／×2や吹き飛ばしのマス数違いは区別せず発動する。使ったことは公開される。' },
   swap:    { name: 'カード全取っ替え', cat: 'special', slot: 1, icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
 
 };
-const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, counterShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, wolf: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 4, steal: 4, posSwap: 2, curse: 4 };
+const DECK_COUNTS = { bomb: 2, spring: 2, mine: 2, jack: 2, bomb2: 1, spring2: 1, mine2: 1, jack2: 1, radar: 4, drone: 2, bisect: 2, double: 2, dash: 2, wing: 2, metal: 2, stepKit: 2, digKit: 2, stepShield: 2, digShield: 2, counterShield: 2, stone: 4, dog: 2, mole: 2, sneak: 2, wolf: 2, beigoma: 2, blow5: 2, blow10: 1, nine: 4, tackle: 2, typhoon: 1, swap: 4, steal: 4, posSwap: 2, curse: 4, exorcise: 4 };
 const HAND_LIMIT = 5; // 手札の枠の上限（5枠）。カードごとに CARD_DEFS[type].slot 枠を使い（未指定は1）、合計が超えたぶんは選んで捨て札へ
 const HAND_SLOTS = HAND_LIMIT;
 const START_HAND = 3; // 旧：最初に配る枚数。現行は dealStartHands が HAND_SLOTS ちょうどまで配る
@@ -2596,6 +2598,12 @@ async function cpuTurnHide(G, i, wait) { useGame(G);
   await wait();
   if (!alive()) return;
 
+  // T-154: 除霊（呪い、または相手に乗せられた公開の漬物石があるとき）
+  if (has('exorcise') && left() >= 1 && G.phase === 'main' && (curseCount(G, i) > 0 || stonePublicLayers(G, i) > 0)) {
+    const r = use('exorcise');
+    if (r && r.ok) { await wait(); if (!alive()) return; }
+  }
+
   const ownPublic = own >= 0 && !!me.foundPublic && (me.treasureDigs || 0) < 3;
   const ownThreatened = own >= 0 && (ownPublic || living.some(j => man(G.players[j].pos, own) <= (ownPublic ? 5 : 3)));
   const approached = living.some(j => man(me.pos, G.players[j].pos) <= 4);
@@ -2837,7 +2845,7 @@ function beginTurn(G) { useGame(G);
   G.dugThisTurn = false;
   log(G, `―― ${p.name}のターン ――` + (c ? '' : '（山札なし）'));
   if (c) log(G, `🃏 引いたカード：${CARD_DEFS[c.type].name}`, G.cur);
-  G.moves = BASE_MOVES; G.path = [p.pos]; if (typeof applyStoneMoveCap === 'function') applyStoneMoveCap(G); G.digsLeft = 1; G.doubleDig = false; G.placedTrap = false; G.turnPlaced = 0; G.turnHidden = 0; G.used = 0; G.hiddenAt = []; G.forceEnd = null; G.stunned = false; G.phase = 'main'; G.tackleOn = false; G.tackleWait = false; G.tackleQueue = []; G.tackleCell = null; G.sneakOn = false;
+  G.moves = BASE_MOVES; G.path = [p.pos]; if (typeof applyStoneMoveCap === 'function') applyStoneMoveCap(G); G.digsLeft = 1; G.doubleDig = false; G.placedTrap = false; G.turnPlaced = 0; G.turnHidden = 0; G.used = 0; G.hiddenAt = []; G.forceEnd = null; G.stunned = false; G.moveHalted = false; G.phase = 'main'; G.tackleOn = false; G.tackleWait = false; G.tackleQueue = []; G.tackleCell = null; G.sneakOn = false;
   beginDiscardIfNeeded(G, G.cur);
 }
 function endTurn(G) { useGame(G);
@@ -2926,7 +2934,7 @@ function stepTo0(G, k) { useGame(G);
       return { ok: true, tackle: hits.slice() };
     }
   }
-  if (enterCell(G, G.cur, k, 0)) G.moves = 0; // 罠で止まった
+  if (enterCell(G, G.cur, k, 0)) { G.moves = 0; G.moveHalted = true; } // 罠で止まった
   if (!G.inPathMove && !G.tackleWait && p.pos === k) settleBeigoma(G, G.cur, from);
   return { ok: true };
 }
@@ -2969,7 +2977,7 @@ function tackleDir(G, dir) { useGame(G);
     if (forcedMove(G, vt, TACKLE_RANGE, 'blow', 0, DIR4, rdir)) addKnockSkip(G, vt);
     G.tackleQueue.shift();
     if (vt === me && p.pos !== G.tackleCell) {
-      G.tackleWait = false; G.tackleQueue = []; G.tackleCell = null; G.moves = 0;
+      G.tackleWait = false; G.tackleQueue = []; G.tackleCell = null; G.moves = 0; G.moveHalted = true;
       finishAction(G);
       return { ok: true, more: false, target: vt, dir: rdir, countered: true, msg: `🛡️⚡ カウンターで${vo.name}が${DIR_LABEL[rdir]}へ吹き飛ばされた！` };
     }
@@ -2977,7 +2985,7 @@ function tackleDir(G, dir) { useGame(G);
     G.tackleWait = false; G.tackleQueue = [];
     const k = G.tackleCell; G.tackleCell = null;
     if (k != null && G.phase !== 'over' && p.pos === k) {
-      if (enterCell(G, me, k, 0)) G.moves = 0;
+      if (enterCell(G, me, k, 0)) { G.moves = 0; G.moveHalted = true; }
       if (p.pos === k) settleBeigoma(G, me, G.tackleFrom);
     }
     finishAction(G);
@@ -3011,7 +3019,7 @@ function tackleDir(G, dir) { useGame(G);
   G.tackleWait = false; G.tackleQueue = [];
   const k = G.tackleCell; G.tackleCell = null;
   if (k != null && G.phase !== 'over' && p.pos === k) {
-    if (enterCell(G, me, k, 0)) G.moves = 0;
+    if (enterCell(G, me, k, 0)) { G.moves = 0; G.moveHalted = true; }
     if (p.pos === k) settleBeigoma(G, me, G.tackleFrom);
   }
   finishAction(G);
@@ -3179,6 +3187,7 @@ function hasLegalCardAction(G) { useGame(G);
     if (c.type === 'posSwap' && !posSwapTargets(G, G.cur).length) continue;
     if (c.type === 'curse' && (!curseTargets(G, G.cur).length || !curseSacrificeCards(G, G.cur, c.id).length)) continue;
     if (isStoneType(c.type) && typeof stoneTargets === 'function' && !stoneTargets(G, G.cur).length) continue;
+    if (c.type === 'exorcise' && !exorciseNeeded(G, G.cur)) continue;
     return true;
   }
   return false;
@@ -3196,7 +3205,7 @@ function turnHasNoAction(G) { useGame(G);
   if (hasLegalCardAction(G)) return false;
   return true;
 }
-const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'posSwap', 'curse', 'double', 'dash', 'beigoma']);
+const PUBLIC_CARDS = new Set(['dog', 'mole', 'blow5', 'blow10', 'nine', 'tackle', 'typhoon', 'swap', 'wing', 'drone', 'steal', 'posSwap', 'curse', 'exorcise', 'double', 'dash', 'beigoma']);
 
 // Sync registry fields onto CARD_DEFS so a new card can be described in one place.
 const CARD_TARGET = { blow5: 'player', blow10: 'player', bisect: 'axis', wing: 'cell', drone: 'cell', dog: 'route', mole: 'route', steal: 'player', posSwap: 'player', curse: 'player' };
@@ -3567,6 +3576,7 @@ function playCard0(G, cardId, arg) { useGame(G);
   let curseParsed = null;
   if (t === 'curse') { curseParsed = parseCurseArg(G, me, card.id, arg); if (!curseParsed.ok) return curseParsed; }
   if (isStoneType(t)) { const st = parseStoneTarget(G, me, arg); if (!st.ok) return st; }
+  if (t === 'exorcise' && !exorciseNeeded(G, me)) return { ok: false, msg: EXORCISE_NONE_MSG };
   if (t === 'bisect' && arg !== 'ud' && arg !== 'lr') return { ok: false, msg: '上下か左右を選んでください' };
   if (G.used >= MAX_USE) return { ok: false, msg: LIMIT_MSG };
   if (G.stunned && STUN_BLOCK_CARDS.has(t)) return { ok: false, msg: 'このターンはもう移動も掘りもできません' };
@@ -4508,7 +4518,40 @@ if (!CARD_DEFS.tackle) throw new Error('missing CARD_DEFS.tackle'); CARD_DEFS.ta
 if (!CARD_DEFS.swap) throw new Error('missing CARD_DEFS.swap'); CARD_DEFS.swap.play = playSwap;
 if (!CARD_DEFS.steal) throw new Error('missing CARD_DEFS.steal'); CARD_DEFS.steal.play = playSteal;
 if (!CARD_DEFS.posSwap) throw new Error('missing CARD_DEFS.posSwap'); CARD_DEFS.posSwap.play = playPosSwap;
+
+// ---- T-154: 除霊（手札の枠2・公開）：自分の漬物石と呪いをすべて取り除く。ターンは終わらない ----
+function exorciseNeeded(G, i) { useGame(G);
+  const p = G && G.players && G.players[i];
+  if (!p) return false;
+  return stoneLayers(G, i) > 0 || curseCount(G, i) > 0;
+}
+const EXORCISE_NONE_MSG = '自分に漬物石も呪いもないので、除霊は使えません';
+function playExorcise(G, ctx) {
+  const { card, me, p } = ctx;
+  if (!exorciseNeeded(G, me)) { p.hand.push(card); G.used--; return { ok: false, msg: EXORCISE_NONE_MSG }; }
+  discardPush(G, card, { who: me, reason: 'play' });
+  const hadStone = stoneLayers(G, me) > 0;
+  const hadCurse = curseCount(G, me) > 0;
+  // 漬物石：個数・公開分・フラグをすべてリセット。自分で乗せた石のカードは heldHidden に残す（公開の捨て札に出すと非公開の石が漏れる）。
+  // 相手に乗せられた石のカードは使われた時点で公開の捨て札にある
+  p.stoneLayers = 0; p.stonePub = 0; p.stoneOn = false; p.stoneRevealed = false;
+  p.stoneUntil = -1; p.stoneRevealedUntil = -1;
+  // 呪い：すべて解除。捧げられたカードは heldHidden に残し、山札が切れたときの切り直しで山札へ戻る（捨て札に出すと呪われたカードが漏れる）
+  p.curses = [];
+  // 漬物石で移動が1マスに制限されていたら、このターンの残り移動を戻す（スプリングなどで歩みが止まっているとき・スタン中は戻さない）
+  if (hadStone && G.cur === me && G.phase === 'main' && !G.stunned && !G.moveHalted) {
+    // 1ターン1枚なので、除霊を使うターンにダッシュは使えない（ダッシュ済みなら残りはそれ以上ある）
+    const budget = BASE_MOVES - walkedThisTurn(G);
+    if (budget > (G.moves || 0)) G.moves = budget;
+  }
+  const what = hadStone && hadCurse ? '漬物石と呪い' : (hadStone ? '漬物石' : '呪い');
+  log(G, `✨ ${p.name}が除霊を使った！自分にかかっていたものをすべて祓った`);
+  fx(G, 'exorcise', { who: me });
+  pubEvent(G, { type: 'exorcise', who: me });
+  return { ok: true, stones: hadStone, curses: hadCurse, msg: `✨ 除霊！自分の${what}をすべて祓いました` };
+}
 if (!CARD_DEFS.curse) throw new Error('missing CARD_DEFS.curse'); CARD_DEFS.curse.play = playCurse;
+if (!CARD_DEFS.exorcise) throw new Error('missing CARD_DEFS.exorcise'); CARD_DEFS.exorcise.play = playExorcise;
 if (!CARD_DEFS.metal) throw new Error('missing CARD_DEFS.metal'); CARD_DEFS.metal.play = playMetal;
 if (!CARD_DEFS.stepKit) throw new Error('missing CARD_DEFS.stepKit'); CARD_DEFS.stepKit.play = playStepKit;
 if (!CARD_DEFS.digKit) throw new Error('missing CARD_DEFS.digKit'); CARD_DEFS.digKit.play = playDigKit;
@@ -4739,7 +4782,7 @@ function applyTrap(G, type, t, depth = 0) { useGame(G);
     return true;
   } else if (type === 'spring') {
     // 自分の番なら歩いての移動だけ残数0。掘りも未使用カードも使える（スタンしない）。びっくり箱は従来どおり掘り無効＋スタン
-    if (t === G.cur && (G.phase === 'main' || G.phase === 'afterDig')) { G.moves = 0; }
+    if (t === G.cur && (G.phase === 'main' || G.phase === 'afterDig')) { G.moves = 0; G.moveHalted = true; }
     forcedMove(G, t, 5, 'spring', depth, DIR8);
     return true;
   } else if (type === 'pit') {
@@ -5906,6 +5949,12 @@ async function cpuTurn(G, i, wait) {
   const ddanger = k => ai.drisk[k] + (ownTrapOf(G, i, k, 'dig') ? 3 : 0); // 掘ったら危ない度
   await wait();
 
+  // T-154: 除霊。自分の呪い、または相手に乗せられた（公開の）漬物石があるとき、移動の前に使う（自分の情報と公開情報だけを見る）
+  if (has('exorcise') && rawLeft() >= 1 && G.phase === 'main' && (curseCount(G, i) > 0 || stonePublicLayers(G, i) > 0)) {
+    const r = use('exorcise');
+    if (r && r.ok) { aiUpdate(G, i); await wait(); if (!alive()) return; }
+  }
+
   // ワンワン／モグラ共通実行ヘルパ
   const usePet = async (k) => {
     const canDog = has('dog') && rawLeft() >= 1 && !G.stunned;
@@ -6445,6 +6494,7 @@ const ACT_LABELS = {
   stone1: '漬物石',
   stone2: '漬物石',
   curse: '呪い',
+  exorcise: '除霊',
   counterShield: 'カウンターシールド',
   stepShield: '踏みシールド',
   stepShield1: '踏みシールド',
@@ -7474,6 +7524,23 @@ function posSwapSVG() {
     + '<path d="M18 30.8 L13.4 26.4 L19.4 25.4 Z" fill="#fb923c" stroke="#c2410c" stroke-width=".8" stroke-linejoin="round"/>'
     + '</svg>';
 }
+function exorciseSVG() {
+  return '<svg class="exorcisesvg" viewBox="0 0 36 36" aria-hidden="true">'
+    + '<defs><radialGradient id="exoGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/><stop offset="100%" stop-color="#fde68a" stop-opacity="0"/></radialGradient></defs>'
+    + '<circle cx="18" cy="18" r="17" fill="url(#exoGlow)"/>'
+    // お札（祓いの御札）
+    + '<path d="M11 3.5 H25 Q26.5 3.5 26.5 5 V32 Q26.5 33.5 25 33.5 H11 Q9.5 33.5 9.5 32 V5 Q9.5 3.5 11 3.5 Z" fill="#fffbeb" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>'
+    + '<path d="M12 6 H24 V31 H12 Z" fill="none" stroke="#f59e0b" stroke-width=".8"/>'
+    + '<circle cx="18" cy="8.6" r="1.9" fill="#dc2626"/>'
+    + '<path d="M18 11.5 V27" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<path d="M14 15 H22 M13.5 19.5 H22.5 M14.5 24 H21.5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>'
+    + '<path d="M15.5 13 L20.5 17.5 M20.5 13 L15.5 17.5" stroke="#b91c1c" stroke-width="1.1" stroke-linecap="round"/>'
+    // きらめき
+    + '<path d="M5 9 L6 12 L9 13 L6 14 L5 17 L4 14 L1 13 L4 12 Z" fill="#fde047" stroke="#f59e0b" stroke-width=".5"/>'
+    + '<path d="M31 20 L31.8 22.4 L34.2 23.2 L31.8 24 L31 26.4 L30.2 24 L27.8 23.2 L30.2 22.4 Z" fill="#fef08a" stroke="#f59e0b" stroke-width=".5"/>'
+    + '<path d="M30 5 L30.6 6.8 L32.4 7.4 L30.6 8 L30 9.8 L29.4 8 L27.6 7.4 L29.4 6.8 Z" fill="#fff" stroke="#facc15" stroke-width=".5"/>'
+    + '</svg>';
+}
 function curseSVG() {
   return '<svg class="cursesvg" viewBox="0 0 36 32" aria-hidden="true">'
     + '<defs><radialGradient id="curGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.9"/><stop offset="100%" stop-color="#581c87" stop-opacity="0"/></radialGradient></defs>'
@@ -7528,6 +7595,7 @@ function cardIcon(type) {
   if (type === 'steal') return typeof stealSVG === 'function' ? stealSVG(true) : '';
   if (type === 'posSwap') return typeof posSwapSVG === 'function' ? posSwapSVG() : '';
   if (type === 'curse') return typeof curseSVG === 'function' ? curseSVG() : '';
+  if (type === 'exorcise') return typeof exorciseSVG === 'function' ? exorciseSVG() : '';
   const d = CARD_DEFS[type];
   return (d && d.icon) ? d.icon : '';
 }
@@ -9181,6 +9249,30 @@ async function runFx(e) {
       }
       break;
     }
+    case 'exorcise': {
+      // T-154: 除霊。お札が舞い上がり、金色の光の輪と浄化の鈴の音で祓う（外したものの中身・数は出さない）
+      const c = charCenter(e.who), rr = c.r;
+      const nm = (G.players[e.who] && G.players[e.who].name) || '';
+      pop(c.x, c.y - 12, `✨ ${nm}が除霊！`, 'gold');
+      flash('#fef9c366', 420);
+      beep(1046, .18, 'sine', .09, 1568); setTimeout(() => beep(1318, .22, 'sine', .08, 1976), T(120)); setTimeout(() => beep(2093, .35, 'triangle', .06, 2637), T(260));
+      const talisman = spawn(fxLayer(), 'exorcise-talisman', typeof exorciseSVG === 'function' ? exorciseSVG() : '✨', c.x, c.y - rr.h * .2, { width: Math.max(28, rr.w * 1.1) + 'px', height: Math.max(28, rr.w * 1.1) + 'px', zIndex: 40 });
+      try {
+        await anim(talisman, [
+          { transform: 'translate(-50%,-50%) scale(.3) rotate(-20deg)', opacity: 0 },
+          { transform: 'translate(-50%,-90%) scale(1.15) rotate(8deg)', opacity: 1, offset: .45 },
+          { transform: 'translate(-50%,-150%) scale(.9) rotate(-4deg)', opacity: 0 }
+        ], 900, { easing: 'ease-out' });
+      } finally { if (talisman && talisman.parentNode) talisman.remove(); }
+      ring(c.x, c.y, rr.w * 2.2, '#fde047', 620);
+      ring(c.x, c.y, rr.w * 3.2, '#fffbeb', 760);
+      ring(c.x, c.y, rr.w * 1.4, '#facc15', 480);
+      burst(c.x, c.y, 18, ['#fde047', '#fef9c3', '#ffffff', '#facc15'], { spread: rr.w * 2.2, up: rr.h * 1.4, size: 6, dur: 800 });
+      burst(c.x, c.y - rr.h * .3, 8, [], { emoji: ['✨', '🌟'], spread: rr.w * 1.8, up: rr.h * 1.2, esize: 16, dur: 800 });
+      syncChars();
+      await bigText('✨ 除霊！', 'gold', 900);
+      break;
+    }
     case 'curseCast': {
       const a = charCenter(e.who), b = charCenter(e.target);
       const caster = (G.players[e.who] && G.players[e.who].name) || '';
@@ -10316,6 +10408,12 @@ function cardBlock(c) {
     const who = typeof viewer === 'function' ? viewer() : G.cur;
     if (typeof curseTargets === 'function' && !curseTargets(G, who).length) return '呪いをかける相手がいません';
     if (typeof curseSacrificeCards === 'function' && !curseSacrificeCards(G, who, c.id).length) return '呪いに使うほかの手札がありません';
+  }
+  if (c.type === 'exorcise') {
+    const who = typeof viewer === 'function' ? viewer() : G.cur;
+    const hasStone = typeof stoneLayers === 'function' ? stoneLayers(G, who) > 0 : !!(G.players[who] && G.players[who].stoneOn);
+    const hasCurse = typeof curseCount === 'function' ? curseCount(G, who) > 0 : !!(G.players[who] && (G.players[who].curses || []).length);
+    if (!hasStone && !hasCurse) return '自分に漬物石も呪いもないので、除霊は使えません';
   }
   if (c.type === 'wing' && typeof spinLocked === 'function' && spinLocked(G, G.cur)) return SPIN_MOVE_MSG; // T-122
   if (G.stunned && (typeof STUN_BLOCK_CARDS !== 'undefined' ? STUN_BLOCK_CARDS.has(c.type) : (c.type === 'dash' || c.type === 'wing' || c.type === 'double' || c.type === 'dog' || c.type === 'mole' || c.type === 'nine' || c.type === 'tackle'))) return 'このターンはもう移動も掘りもできません';
@@ -11685,6 +11783,7 @@ document.addEventListener('DOMContentLoaded', () => {
     swap: '手札を捨て、山札から5枚引き直す。公開。',
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪って自分の手札にする。相手が誰も手札を持っていないときは使えない。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。',
     posSwap: '相手を1人選び、自分と相手の位置を入れ替える。同じマスにいる相手とは入れ替えられない。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。公開。',
+    exorcise: '【手札の枠2】自分の漬物石をすべて（自分で乗せた非公開の石も、相手に乗せられた公開の石も）外し、自分の呪いもすべて解除する。漬物石が外れれば、すぐにふつうどおり動ける。自分に漬物石も呪いもないときは使えない。公開。外した石の数や、どのカードの呪いだったかは公開されない。使ったあとも移動や掘りを続けられる。',
     curse: '【手札の枠0】手札のほかのカードを何枚でも（1枚以上）と相手1人を選び、呪いと一緒に使って呪いをかける。呪われたことは全員に見えるが、どのカードかはかけた人だけにわかる。相手が選ばれたカードのどれかを使うと不発＆次のターン1回休み（その呪いは解除）。×1／×2や吹き飛ばしのマス数違いは区別せず発動する。公開。'
   };
 
