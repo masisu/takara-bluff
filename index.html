@@ -112,15 +112,15 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .card{width:76px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:10px;border:2px solid #fff3;padding:4px}
 .card .ci{font-size:26px;display:flex;align-items:center;justify-content:center;height:36px;line-height:1}.card .cn{font-size:12px;line-height:1.2;text-align:center}
 .card .ci svg.molesvg{width:44px;height:32px;display:block;overflow:visible}
-.ci .mole-mound,.bc-icon .mole-mound,.flycard .mole-mound,#cardList .mole-mound,#discards .mole-mound,.detail b .mole-mound,#tip .mole-mound,.js-mole-icon .mole-mound,#guide .mole-mound,#confirmBtn .mole-mound,#prompt .mole-mound{display:none}
+.ci .mole-mound,.bc-icon .mole-mound,.flycard .mole-mound,#cardList .mole-mound,#discardView .mole-mound,.detail b .mole-mound,#tip .mole-mound,.js-mole-icon .mole-mound,#guide .mole-mound,#confirmBtn .mole-mound,#prompt .mole-mound{display:none}
 .bc-icon svg.molesvg{width:clamp(64px,18vw,96px);height:auto;display:block;margin:4px auto;overflow:visible}
 .flycard svg.molesvg{width:32px;height:24px;display:block;overflow:visible}
-#cardList svg.molesvg,#discards svg.molesvg,.detail b svg.molesvg,#tip b svg.molesvg,.js-mole-icon svg.molesvg{width:1.45em;height:1.05em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#cardList svg.molesvg,#discardView svg.molesvg,.detail b svg.molesvg,#tip b svg.molesvg,.js-mole-icon svg.molesvg{width:1.45em;height:1.05em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #guide svg.molesvg,#confirmBtn svg.molesvg,button svg.molesvg,#prompt svg.molesvg{width:1.4em;height:1.05em;display:inline-block;vertical-align:-0.2em;overflow:visible}
 .card .ci svg.greavesvg,.card .ci svg.digshsvg,.card .ci svg.cntshsvg{width:30px;height:36px;display:block;overflow:visible}
 .bc-icon svg.greavesvg,.bc-icon svg.digshsvg,.bc-icon svg.cntshsvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
 .flycard svg.greavesvg,.flycard svg.digshsvg,.flycard svg.cntshsvg{width:26px;height:32px;display:block;overflow:visible}
-#cardList svg.greavesvg,#cardList svg.digshsvg,#cardList svg.cntshsvg,#discards svg.greavesvg,#discards svg.digshsvg,#discards svg.cntshsvg,.detail b svg.greavesvg,.detail b svg.digshsvg,.detail b svg.cntshsvg,#tip b svg.greavesvg,#tip b svg.digshsvg,#tip b svg.cntshsvg,.js-greave-icon svg.greavesvg,.js-digsh-icon svg.digshsvg,.js-cntsh-icon svg.cntshsvg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
+#cardList svg.greavesvg,#cardList svg.digshsvg,#cardList svg.cntshsvg,#discardView svg.greavesvg,#discardView svg.digshsvg,#discardView svg.cntshsvg,.detail b svg.greavesvg,.detail b svg.digshsvg,.detail b svg.cntshsvg,#tip b svg.greavesvg,#tip b svg.digshsvg,#tip b svg.cntshsvg,.js-greave-icon svg.greavesvg,.js-digsh-icon svg.digshsvg,.js-cntsh-icon svg.cntshsvg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
 #guide svg.greavesvg,#guide svg.digshsvg,#guide svg.cntshsvg,#confirmBtn svg.greavesvg,#confirmBtn svg.digshsvg,#confirmBtn svg.cntshsvg,button svg.greavesvg,button svg.digshsvg,button svg.cntshsvg,#prompt svg.greavesvg,#prompt svg.digshsvg,#prompt svg.cntshsvg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.25em;overflow:visible}
 .badge svg.greavesvg,.badge svg.digshsvg,.badge svg.cntshsvg,#log svg.greavesvg,#log svg.digshsvg,#log svg.cntshsvg,.pop svg.greavesvg,.pop svg.digshsvg,.pop svg.cntshsvg{width:1.1em;height:1.3em;display:inline-block;vertical-align:-0.28em;margin-right:1px;overflow:visible}
 .char .ch-stepsh,.char .ch-digsh,.char .ch-cntsh{display:none;position:absolute;z-index:4;pointer-events:none;filter:drop-shadow(0 1px 2px #0009)}
@@ -178,9 +178,9 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
   -webkit-filter:grayscale(1) contrast(1.05) sepia(1) hue-rotate(155deg) saturate(5) brightness(1.15);
   transform:translateZ(0);
 }
-#cardList .tornadoico,#discards .tornadoico,.detail b .tornadoico,#tip b .tornadoico,.js-tornado-icon .tornadoico,
+#cardList .tornadoico,#discardView .tornadoico,.detail b .tornadoico,#tip b .tornadoico,.js-tornado-icon .tornadoico,
 #guide .tornadoico,#confirmBtn .tornadoico,#prompt .tornadoico,.badge .tornadoico,#log .tornadoico,.pop .tornadoico,.toast .tornadoico{font-size:1.15em}
-#cardList svg.beigomasvg,#discards svg.beigomasvg,.detail b svg.beigomasvg,#tip b svg.beigomasvg,.js-beigoma-icon svg.beigomasvg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
+#cardList svg.beigomasvg,#discardView svg.beigomasvg,.detail b svg.beigomasvg,#tip b svg.beigomasvg,.js-beigoma-icon svg.beigomasvg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
 .badge svg.beigomasvg,#log svg.beigomasvg,.pop svg.beigomasvg,.toast svg.beigomasvg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
 .card .ci svg.tacklesvg{width:38px;height:32px;display:block;overflow:visible}
 .card .ci .x2ico{position:absolute;right:1px;bottom:1px;font-size:11px;font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 1px 1px #000;line-height:1;pointer-events:none}
@@ -190,17 +190,17 @@ h3{margin:4px 0 6px;font-size:14px;color:var(--muted)}
 .flycard svg.stepkitsvg,.flycard svg.digkitsvg,.flycard svg.tornadosvg,.flycard svg.springsvg,.flycard svg.bombsvg,.flycard svg.jacksvg,.flycard svg.beigomasvg,
 .flycard svg.stonesvg,.flycard svg.wingsvg,.flycard svg.typhoonsvg,.flycard svg.tacklesvg,.flycard svg.dronesvg,.flycard svg.posswapsvg,.flycard svg.cursesvg,.flycard svg.fatsvg{width:28px;height:auto;display:block;overflow:visible}
 #cardList svg.stepkitsvg,#cardList svg.digkitsvg,#cardList svg.tornadosvg,#cardList svg.springsvg,#cardList svg.jacksvg,#cardList svg.beigomasvg,#cardList svg.tacklesvg,
-#discards svg.stepkitsvg,#discards svg.digkitsvg,#discards svg.tornadosvg,#discards svg.springsvg,#discards svg.jacksvg,#discards svg.beigomasvg,#discards svg.tacklesvg,
+#discardView svg.stepkitsvg,#discardView svg.digkitsvg,#discardView svg.tornadosvg,#discardView svg.springsvg,#discardView svg.jacksvg,#discardView svg.beigomasvg,#discardView svg.tacklesvg,
 .detail b svg.stepkitsvg,.detail b svg.digkitsvg,.detail b svg.tornadosvg,.detail b svg.springsvg,.detail b svg.jacksvg,.detail b svg.beigomasvg,.detail b svg.tacklesvg,
 #tip b svg.stepkitsvg,#tip b svg.digkitsvg,#tip b svg.tornadosvg,#tip b svg.springsvg,#tip b svg.jacksvg,#tip b svg.beigomasvg,#tip b svg.tacklesvg,
 .js-stepkit-icon svg,.js-digkit-icon svg,.js-tornado-icon svg,.js-spring-icon svg,.js-jack-icon svg,.js-beigoma-icon svg,.js-tackle-icon svg{width:1.15em;height:1.35em;display:inline-block;vertical-align:-0.28em;overflow:visible}
-#cardList svg.bombsvg,#discards svg.bombsvg,.detail b svg.bombsvg,#tip b svg.bombsvg,.js-bomb-icon svg{width:1.25em;height:.85em;display:inline-block;vertical-align:-0.16em;overflow:visible}
-#cardList svg.stonesvg,#discards svg.stonesvg,.detail b svg.stonesvg,#tip b svg.stonesvg,.js-stone-icon svg{width:1.45em;height:.8em;display:inline-block;vertical-align:-0.12em;overflow:visible}
-#cardList svg.wingsvg,#discards svg.wingsvg,.detail b svg.wingsvg,#tip b svg.wingsvg,.js-wing-icon svg{width:1.35em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
-#cardList svg.dronesvg,#discards svg.dronesvg,.detail b svg.dronesvg,#tip b svg.dronesvg,.js-drone-icon svg.dronesvg,.js-steal-icon svg.dronesvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
-#cardList svg.posswapsvg,#discards svg.posswapsvg,.detail b svg.posswapsvg,#tip b svg.posswapsvg,.js-posswap-icon svg.posswapsvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
-#cardList svg.cursesvg,#discards svg.cursesvg,.detail b svg.cursesvg,#tip b svg.cursesvg,.js-curse-icon svg.cursesvg,.curse-opt svg.cursesvg,.badge.cur svg.cursesvg,.log svg.cursesvg,.pp-le svg.cursesvg,#guide svg.cursesvg,.toast svg.cursesvg,.dbtns svg.cursesvg,#cardList svg.fatsvg,#discards svg.fatsvg,.detail b svg.fatsvg,#tip b svg.fatsvg,.js-fat-icon svg.fatsvg,.log svg.fatsvg,.pp-le svg.fatsvg,#guide svg.fatsvg,.toast svg.fatsvg,.dbtns svg.fatsvg,#cardList svg.stealthsvg,#discards svg.stealthsvg,.detail b svg.stealthsvg,#tip b svg.stealthsvg,.js-stealth-icon svg.stealthsvg,.log svg.stealthsvg,.pp-le svg.stealthsvg,#guide svg.stealthsvg,.toast svg.stealthsvg,.dbtns svg.stealthsvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
-#cardList svg.typhoonsvg,#discards svg.typhoonsvg,.detail b svg.typhoonsvg,#tip b svg.typhoonsvg,.js-typhoon-icon svg{width:1.5em;height:1.2em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#cardList svg.bombsvg,#discardView svg.bombsvg,.detail b svg.bombsvg,#tip b svg.bombsvg,.js-bomb-icon svg{width:1.25em;height:.85em;display:inline-block;vertical-align:-0.16em;overflow:visible}
+#cardList svg.stonesvg,#discardView svg.stonesvg,.detail b svg.stonesvg,#tip b svg.stonesvg,.js-stone-icon svg{width:1.45em;height:.8em;display:inline-block;vertical-align:-0.12em;overflow:visible}
+#cardList svg.wingsvg,#discardView svg.wingsvg,.detail b svg.wingsvg,#tip b svg.wingsvg,.js-wing-icon svg{width:1.35em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#cardList svg.dronesvg,#discardView svg.dronesvg,.detail b svg.dronesvg,#tip b svg.dronesvg,.js-drone-icon svg.dronesvg,.js-steal-icon svg.dronesvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#cardList svg.posswapsvg,#discardView svg.posswapsvg,.detail b svg.posswapsvg,#tip b svg.posswapsvg,.js-posswap-icon svg.posswapsvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#cardList svg.cursesvg,#discardView svg.cursesvg,.detail b svg.cursesvg,#tip b svg.cursesvg,.js-curse-icon svg.cursesvg,.curse-opt svg.cursesvg,.badge.cur svg.cursesvg,.log svg.cursesvg,.pp-le svg.cursesvg,#guide svg.cursesvg,.toast svg.cursesvg,.dbtns svg.cursesvg,#cardList svg.fatsvg,#discardView svg.fatsvg,.detail b svg.fatsvg,#tip b svg.fatsvg,.js-fat-icon svg.fatsvg,.log svg.fatsvg,.pp-le svg.fatsvg,#guide svg.fatsvg,.toast svg.fatsvg,.dbtns svg.fatsvg,#cardList svg.stealthsvg,#discardView svg.stealthsvg,.detail b svg.stealthsvg,#tip b svg.stealthsvg,.js-stealth-icon svg.stealthsvg,.log svg.stealthsvg,.pp-le svg.stealthsvg,#guide svg.stealthsvg,.toast svg.stealthsvg,.dbtns svg.stealthsvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#cardList svg.typhoonsvg,#discardView svg.typhoonsvg,.detail b svg.typhoonsvg,#tip b svg.typhoonsvg,.js-typhoon-icon svg{width:1.5em;height:1.2em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 #guide svg.stepkitsvg,#guide svg.digkitsvg,#guide svg.tornadosvg,#guide svg.springsvg,#guide svg.bombsvg,#guide svg.jacksvg,#guide svg.beigomasvg,#guide svg.tacklesvg,#guide svg.stonesvg,#guide svg.wingsvg,#guide svg.typhoonsvg,
 #confirmBtn svg,#prompt svg,button svg.tacklesvg,button svg.tornadosvg,button svg.typhoonsvg{width:1.15em;height:1.3em;display:inline-block;vertical-align:-0.25em;overflow:visible}
 .badge svg,.le svg,#log svg,.pop svg,.toast svg{width:1.1em;height:1.25em;display:inline-block;vertical-align:-0.28em;margin-right:1px;overflow:visible}
@@ -640,10 +640,10 @@ table.trapsheet td{background:#1a2230;color:#e2e8f0}
 .bombblast{position:absolute;z-index:73;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff7d6 0%,#fde047 22%,#f97316 48%,#dc2626 70%,#7f1d1d00 100%)}
 .card .ci svg.kagemushasvg{width:38px;height:34px;display:block;overflow:visible}
 .bc-icon svg.kagemushasvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
-#cardList svg.kagemushasvg,#discards svg.kagemushasvg,.detail b svg.kagemushasvg,#tip b svg.kagemushasvg,.log svg.kagemushasvg{width:1.45em;height:1.25em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#cardList svg.kagemushasvg,#discardView svg.kagemushasvg,.detail b svg.kagemushasvg,#tip b svg.kagemushasvg,.log svg.kagemushasvg{width:1.45em;height:1.25em;display:inline-block;vertical-align:-0.22em;overflow:visible}
 .card .ci svg.bombersvg{width:38px;height:34px;display:block;overflow:visible}
 .bc-icon svg.bombersvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
-#cardList svg.bombersvg,#discards svg.bombersvg,.detail b svg.bombersvg,#tip b svg.bombersvg,.log svg.bombersvg,.toast svg.bombersvg,.dbtns svg.bombersvg,.pop svg.bombersvg{width:1.3em;height:1.15em;vertical-align:-0.2em}
+#cardList svg.bombersvg,#discardView svg.bombersvg,.detail b svg.bombersvg,#tip b svg.bombersvg,.log svg.bombersvg,.toast svg.bombersvg,.dbtns svg.bombersvg,.pop svg.bombersvg{width:1.3em;height:1.15em;vertical-align:-0.2em}
 .dronefly{position:absolute;z-index:70;pointer-events:none;filter:drop-shadow(0 2px 3px #0008)}
 .dronenoticewrap{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:90;width:min(340px,92vw);pointer-events:auto}
 .dronenoticewrap.hidden{display:none!important}
@@ -1039,6 +1039,14 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 @keyframes dsDrop{0%{transform:translate(0,-40px) scale(.8);opacity:0}60%{opacity:1}100%{transform:translate(0,0) scale(1);opacity:1}}
 .deckshuffle .ds-title{font-size:clamp(20px,6vw,30px);font-weight:900;color:#fde047;text-shadow:0 3px 0 #000;white-space:nowrap}
 .deckshuffle .ds-sub{font-size:clamp(13px,3.8vw,17px);font-weight:700;color:#fff;white-space:nowrap}
+
+/* T-168: ステルス・除霊のアイコン。SVGに幅指定がなく、手札など幅指定のない場所では 0×0 になって見えなかった。除霊はルール一覧・詳細・説明でも大きさが決まっていなかった */
+.card .ci svg.stealthsvg,.card .ci svg.exorcisesvg{width:36px;height:32px;display:block;overflow:visible}
+.bc-icon svg.stealthsvg,.bc-icon svg.exorcisesvg{width:clamp(52px,14vw,84px);height:auto;display:block;margin:4px auto;overflow:visible}
+.flycard svg.stealthsvg,.flycard svg.exorcisesvg{width:28px;height:auto;display:block;overflow:visible}
+#cardList svg.exorcisesvg,#discardView svg.exorcisesvg,.detail b svg.exorcisesvg,#tip b svg.exorcisesvg,.log svg.exorcisesvg,.toast svg.exorcisesvg,.dbtns svg.exorcisesvg,.pop svg.exorcisesvg,#guide svg.exorcisesvg,.badge svg.exorcisesvg{width:1.25em;height:1.25em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+#discardView svg.stealthsvg{width:1.25em;height:1.15em;display:inline-block;vertical-align:-0.22em;overflow:visible}
+@media (max-width:700px){.card .ci svg.stealthsvg,.card .ci svg.exorcisesvg{width:32px;height:28px}}
 </style><style id="clashcss">
 .clashov{position:fixed;inset:0;z-index:95;background:radial-gradient(circle at 50% 45%,#3b2a6ee6,#0b0f18f5 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;opacity:0;transition:opacity .18s}
 .clashov.in{opacity:1}
@@ -1357,7 +1365,7 @@ const CARD_DEFS = {
   jack2:   { name: 'びっくり箱×2', cat: 'trap', trig: 'dig', icon: '', desc: '⛏️掘る罠。違うマス2か所、または同じマスに2つ、びっくり箱を仕掛ける。相手がいるマスにも仕掛けられる。両方なくなると、発動でも解除キットでも捨て札へ。同じマスの2つは同時に発動する。掘りが無効になる。' },
   blow5:   { name: '吹き飛ばし(5マス)', cat: 'attack', slot: 2, icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ5マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
   blow10:  { name: '吹き飛ばし(10マス)', cat: 'attack', slot: 2, icon: '🌪️', desc: '盤のどこにいる相手1人を、上下左右へ10マス飛ばす。自分は動かない。道中の👣踏む罠は発動せず、着地したマスの👣踏む罠だけが発動する。使ったことと方向は公開される。' },
-  tackle:  { name: '体当たり', cat: 'attack', slot: 3, icon: '', desc: '【手札の枠3】移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ5マス飛ばす。着地したマスの👣踏む罠だけが発動する。吹き飛ばされた相手は次のターン1回休み。人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。人間独楽が勝つと体当たりは効かず、体当たりした側が人間独楽に弾き飛ばされる。対決すると両者の漬物石の数は公開される。使ったことと飛んだ方向は公開される。' },
+  tackle:  { name: '体当たり', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】移動で入ったマスの相手を、上下左右のランダムな一方向へ5マス飛ばす。方向は選べない。このターンすでに1マス以上移動していれば、使ったときに今いるマスの相手も、歩いてきた方向へ5マス飛ばす。着地したマスの👣踏む罠だけが発動する。吹き飛ばされた相手は次のターン1回休み。人間独楽と体当たりがぶつかったら、漬物石の多い方が勝つ（同数なら体当たりの勝ち）。お互い少ない方の数だけ石が外れる。人間独楽が勝つと体当たりは効かず、体当たりした側が人間独楽に弾き飛ばされる。対決すると両者の漬物石の数は公開される。使ったことと飛んだ方向は公開される。' },
   dog:     { name: 'ここ掘れワンワン', cat: 'special', slot: 1, icon: '🐶', desc: '【手札の枠1】掘らせるマスを選び、そこまでの道をなぞるか曲がり角をクリックして決めると、ワンちゃんが歩いて行ってそのマスを1回掘る。公開。自分のマスでも盤のどこでも選べる。道中（出発マスを除く）や終点に👣踏む罠（地雷・スプリング）があると足を取られて失敗する。終点の⛏️掘る罠（爆弾・びっくり箱）でも失敗する。人間独楽が発動中の相手のマスに入ると弾き飛ばされて失敗する。失敗すると、かかった罠は消えてカードは捨て札になる。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。成功するとターン終了。' },
   mole:    { name: 'モグラ', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】掘らせるマスを選び、そこまでの道をなぞって決めると、モグラが地中を掘り進んでそのマスを1回掘る。公開。自分のマスでも盤のどこでも選べる。道中（出発マスを除く）や終点の⛏️掘る罠（爆弾・びっくり箱）に引っかかると失敗する。👣踏む罠（地雷・スプリング）には引っかからず、罠はそのまま残る。人間独楽では弾き飛ばされない。失敗すると、かかった罠は消えてカードは捨て札になる。自分は休みにも飛ばされもせず、そのまま移動や掘りを続けられる。成功するとターン終了。' },
   sneak:  { name: 'こっそり掘り', cat: 'action', slot: 2, icon: '🤫', desc: '【手札の枠2】今いるマスを掘る。掘ったこと、掘り進めたことは相手には分からない。何らかのアイテムを使ったことだけは分かる。2/3から3/3の勝ちは全員に公開。あとからふつうに掘ると本当の回数が公開される。' },
@@ -1369,7 +1377,7 @@ const CARD_DEFS = {
   steal:   { name: '強奪', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選ぶと、その人の手札がすべて見える。その中から好きなカードを1枚奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人にだけ見える。山札に4枚。' },
   posSwap: { name: '位置スワップ', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。使ったことは公開される。' },
   exorcise: { name: '除霊', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、同じマスか縦横の隣のマスにいるステルスでない相手1人を選び、その相手の肥満化と漬物石（非公開・公開とも）を解除する（相手の呪いは解除しない）。相手に外すものがなければ「除霊するものはなかった」と全員に表示される。自分に外すものがなく、近くに相手もいないときは使えない。使ったことは公開されるが、自分の石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。' },
-  kagemusha: { name: '影武者', cat: 'special', slot: 5, icon: '', desc: '【手札の枠5】今いるマスに自分の影武者（分身）を1体出す（すでに影武者がいるときは使えない）。使ったあとも自分のターンは続く。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード使用不可）。影武者は本体と同じマスには止まれない（通り抜けるのは可。本体と同じマスにいて、どこにも出られないときだけそのまま終われる）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人からは影武者が少し薄く見えるが、ほかのプレイヤーからは本体と影武者がまったく同じに見える（行動順をよく観察すると見分けられる）。影武者は相手からの攻撃（吹き飛ばし・台風・体当たり・人間独楽・漬物石・爆撃機・位置スワップ）を受けるか、👣踏む罠・⛏️掘る罠にかかると煙となって消える。山札に2枚。' },
+  kagemusha: { name: '影武者', cat: 'special', slot: 4, icon: '', desc: '【手札の枠4】今いるマスに自分の影武者（分身）を1体出す（すでに影武者がいるときは使えない）。使ったあとも自分のターンは続く。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード使用不可）。影武者は本体と同じマスには止まれない（通り抜けるのは可。本体と同じマスにいて、どこにも出られないときだけそのまま終われる）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人からは影武者が少し薄く見えるが、ほかのプレイヤーからは本体と影武者がまったく同じに見える（行動順をよく観察すると見分けられる）。影武者は相手からの攻撃（吹き飛ばし・台風・体当たり・人間独楽・漬物石・爆撃機・位置スワップ）を受けるか、👣踏む罠・⛏️掘る罠にかかると煙となって消える。山札に2枚。' },
   bomber:  { name: '爆撃機', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を選んで爆撃機（ドローン）で爆撃する。爆撃された相手と、その相手と同じマスにいるプレイヤーも次のターン1回休み（同じマスの影武者は煙となって消える）。ステルス中の相手は選べず、爆撃も食らわない。相手のカウンターシールドで跳ね返されると、使った自分が次のターン1回休み。使ったことと対象は公開される。使ったあとも移動や掘りを続けられる。山札に2枚。' },
   stealth: { name: 'ステルス', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】使うと自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・漬物石・爆撃機の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たり・人間独楽・台風はそのまま当たる。掘る（通常掘り・連続掘り・9マス掘り・こっそり掘り等）か、体当たり・人間独楽・台風で吹き飛ばされるとステルスが解除されて姿が現れる。踏む罠・掘る罠に引っかかったときも解除される（踏みシールド・掘りシールドで耐えたときは解除されない）。山札に2枚。' },
   fat:     { name: '肥満化', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分の体を肥満化させる（公開・永続）。肥満化しているあいだ、ほかのプレイヤーは自分のマスへ入れず、自分もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。同じマスにほかのプレイヤーがいるときや、すでに肥満化しているときは使えない。使ったあとも移動や掘りを続けられる。自分か、同じマスか縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。' },
@@ -2975,7 +2983,7 @@ function beginTurn(G) { useGame(G);
   log(G, `―― ${p.name}のターン ――` + (c ? '' : '（山札なし）'));
   if (c) log(G, `🃏 引いたカード：${CARD_DEFS[c.type].name}`, G.cur);
   G.kageTurn = false;
-  G.moves = BASE_MOVES; G.path = [p.pos]; if (typeof applyStoneMoveCap === 'function') applyStoneMoveCap(G); G.digsLeft = 1; G.doubleDig = false; G.placedTrap = false; G.turnPlaced = 0; G.turnHidden = 0; G.used = 0; G.hiddenAt = []; G.forceEnd = null; G.stunned = false; G.moveHalted = false; G.phase = 'main'; G.tackleOn = false; G.tackleWait = false; G.tackleQueue = []; G.tackleCell = null; G.sneakOn = false;
+  G.moves = BASE_MOVES; G.path = [p.pos]; if (typeof applyStoneMoveCap === 'function') applyStoneMoveCap(G); G.digsLeft = 1; G.doubleDig = false; G.placedTrap = false; G.turnPlaced = 0; G.turnHidden = 0; G.used = 0; G.hiddenAt = []; G.forceEnd = null; G.stunned = false; G.moveHalted = false; G.skipEnded = false; G.phase = 'main'; G.tackleOn = false; G.tackleWait = false; G.tackleQueue = []; G.tackleCell = null; G.sneakOn = false;
   beginDiscardIfNeeded(G, G.cur);
 }
 function hasKage(G, i) { const p = G && G.players && G.players[i]; return !!(p && !p.out && Number.isInteger(p.kagePos) && p.kagePos >= 0); }
@@ -3042,7 +3050,9 @@ function endTurn(G) { useGame(G);
   // T-126: 狼少年は使ったターンのあいだだけ有効。ターンが終われば（掘らずに終了・罠・飛ばされ・休みなど）不発になって消える
   if (actor && actor.wolfArmed && typeof wolfFizzle === 'function') wolfFizzle(G, G.cur, 'このターンは掘らなかった');
   else if (actor) actor.wolfArmed = false;
-  if (actor && !actor.out && hasKage(G, G.cur)) {
+  const skipEndedNow = !!G.skipEnded;
+  G.skipEnded = false;
+  if (actor && !actor.out && hasKage(G, G.cur) && !skipEndedNow) {
     G.kageTurn = true;
     G.dugThisTurn = false;
     G.moves = BASE_MOVES;
@@ -3385,6 +3395,7 @@ function addKnockSkip(G, who) { useGame(G);
   if (!p || p.out) return;
   p.skip = (p.skip || 0) + 1;
   log(G, `💤 ${p.name}は吹き飛ばされて、次のターン${p.skip}回休み`);
+  if (typeof haltTurnOnSkip === 'function') haltTurnOnSkip(G, who);
 }
 // 戻り値：実際に1マス以上飛ばしたか（漬物石で止まった／盤の端で動けないときは false）
 function forcedMove(G, who, n, style, depth, dirs, chosen, noStone, unstealthReason) { useGame(G);
@@ -3499,6 +3510,7 @@ function placeTrap(G, cardId, cells) { useGame(G);
   if (G.tackleWait) return { ok: false, msg: '先に体当たりの方向を選んでください' };
   if (G.stealWait) return { ok: false, msg: '先に奪うカードを選んでください' };
   if (G.phase !== 'main') return { ok: false, msg: '今は罠を置けません' };
+  if (G.skipEnded) return { ok: false, msg: '1回休みになったため、このターンはもう行動できません' };
   const p = cp(G);
   const idx = p.hand.findIndex(c => c.id === cardId);
   if (idx < 0 || !isTrap(p.hand[idx])) return { ok: false, msg: '罠カードではありません' };
@@ -3534,14 +3546,14 @@ function usesLeft(G) { useGame(G); return G.phase === 'main' ? MAX_USE - (G.used
 const STUN_BLOCK_CARDS = new Set(['dash', 'wing', 'double', 'dog', 'mole', 'nine', 'tackle', 'posSwap']);
 function canPlaceTrapNow(G, card) { useGame(G);
   if (!card || !isTrap(card)) return false;
-  if (G.phase !== 'main' || G.tackleWait || G.stealWait || (G.used || 0) >= MAX_USE) return false;
+  if (G.phase !== 'main' || G.tackleWait || G.stealWait || G.skipEnded || (G.used || 0) >= MAX_USE) return false;
   const need = trapCopies(card.type);
   let n = 0;
   for (let k = 0; k < N * N; k++) if (canPlaceAt(G, G.cur, card.type, k) && ++n >= need) return true;
   return false;
 }
 function hasLegalCardAction(G) { useGame(G);
-  if (G.phase !== 'main' || G.tackleWait || G.stealWait || (G.used || 0) >= MAX_USE) return false;
+  if (G.phase !== 'main' || G.tackleWait || G.stealWait || G.skipEnded || (G.used || 0) >= MAX_USE) return false;
   const p = cp(G); if (!p) return false;
   for (const c of p.hand) {
     if (isTrap(c)) { if (canPlaceTrapNow(G, c)) return true; continue; }
@@ -3982,6 +3994,7 @@ function playCard0(G, cardId, arg) { useGame(G);
   if (t === 'blow5' || t === 'blow10') { const bt = parseTarget(G, me, arg); if (!bt.ok) return bt; if (!bt.kage && isStealthed(G, bt.target)) return { ok: false, msg: 'ステルス中の相手は選べません' }; }
   if (t === 'bisect' && arg !== 'ud' && arg !== 'lr') return { ok: false, msg: '上下か左右を選んでください' };
   if (G.used >= MAX_USE) return { ok: false, msg: LIMIT_MSG };
+  if (G.skipEnded) return { ok: false, msg: '1回休みになったため、このターンはもう行動できません' };
   if (G.stunned && STUN_BLOCK_CARDS.has(t)) return { ok: false, msg: 'このターンはもう移動も掘りもできません' };
   if (t === 'sneak' && !canDigAt(G, p.pos)) return { ok: false, msg: '今いるマスを掘れないときは、こっそり掘りは使えません' };
   p.hand.splice(p.hand.indexOf(card), 1); G.used++;
@@ -4415,6 +4428,7 @@ function triggerCurseIfMatched(G, me, card, extraCards) {
     }
   }
   p.skip = (p.skip || 0) + 1;
+  if (typeof haltTurnOnSkip === 'function') haltTurnOnSkip(G, me);
   const cardName = (CARD_DEFS[card.type] && CARD_DEFS[card.type].name) || card.type;
   log(G, `💀 呪い発動！${p.name}の「${cardName}」は不発になり、次のターン1回休み！`);
   fx(G, 'curseTrigger', { who: me, from: cu.from, cardId: card.type, cardName });
@@ -5191,9 +5205,11 @@ function playBomber(G, ctx) {
       if (q.i !== me && counterShielded(G, q.i)) {
         consumeCounterShield(G, q.i, me, 'bomber');
         p.skip = (p.skip || 0) + 1;
+        if (typeof haltTurnOnSkip === 'function') haltTurnOnSkip(G, me);
         reflected.push(q.i);
       } else {
         q.skip = (q.skip || 0) + 1;
+        if (typeof haltTurnOnSkip === 'function') haltTurnOnSkip(G, q.i);
         hit.push(q.i);
       }
     }
@@ -5225,6 +5241,7 @@ function playBomber(G, ctx) {
   if (cb.bounced > 0) {
     // 対象のカウンターシールドで、爆発する前に使用者へ跳ね返る → 対象のマスの巻き込みは起きない
     vo.skip = (vo.skip || 0) + 1;
+    if (typeof haltTurnOnSkip === 'function') haltTurnOnSkip(G, vt);
     fx(G, 'bomber', { who: cb.finalAttacker, from: me, target: vt, origTarget: bt.target, countered: true });
     pubEvent(G, { type: 'bomber', who: cb.finalAttacker, target: vt, countered: true });
     log(G, `💥 ${G.players[cb.finalAttacker].name}のカウンターで爆撃が${vo.name}に跳ね返った！${vo.name}は次のターン${vo.skip > 1 ? vo.skip + '回' : '1回'}休み`);
@@ -5496,7 +5513,12 @@ function triggerTraps(G, k, victim, depth = 0, mode = 'step', info) { useGame(G)
 // 自分のターン中に地雷・爆弾を食らったら、このターンはその場で終了（移動・掘り・カード不可）＋次のターン休み
 function bombStop(G, t, kind) { useGame(G);
   if (t !== G.cur || !(G.phase === 'main' || G.phase === 'afterDig')) return;
-  G.moves = 0; G.digsLeft = 0; G.stunned = true; G.forceEnd = kind;
+  G.moves = 0; G.digsLeft = 0; G.stunned = true; G.moveHalted = true; G.skipEnded = true; G.forceEnd = kind;
+}
+// T-172: 自分のターン中に爆撃機・呪い・吹き飛ばし等で1回休みを食らったときは、そのまま掘れずに即ターン終了する
+function haltTurnOnSkip(G, who) { useGame(G);
+  if (who !== G.cur || G.kageTurn || !(G.phase === 'main' || G.phase === 'afterDig')) return;
+  G.moves = 0; G.digsLeft = 0; G.stunned = true; G.moveHalted = true; G.skipEnded = true;
 }
 // 1つの操作が終わったときに、地雷でターン終了が決まっていれば終える
 function triggerKageTraps(G, k, ownerIdx, mode, info) { useGame(G);
@@ -5520,7 +5542,7 @@ function triggerKageTraps(G, k, ownerIdx, mode, info) { useGame(G);
 function finishAction(G) { useGame(G);
   if (!G.forceEnd || G.phase === 'over') { G.forceEnd = null; return; }
   const kind = G.forceEnd; G.forceEnd = null;
-  if (kind === 'kageVanish') {
+  if (kind === 'kageVanish' || kind === 'skip') {
     G.phase = 'afterDig'; endTurn(G); return;
   }
   fx(G, 'bombEnd', { who: G.cur, trap: kind, skip: G.players[G.cur].skip || 0 });
@@ -5679,6 +5701,9 @@ function wolfFakeDugSkip(G, who) { useGame(G);
   const p = G.players[who];
   if (!p || p.out) return;
   p.skip = (p.skip || 0) + 1;
+  if (who === G.cur && !G.kageTurn && (G.phase === 'main' || G.phase === 'afterDig')) {
+    G.moves = 0; G.digsLeft = 0; G.stunned = true; G.moveHalted = true; G.skipEnded = true;
+  }
   log(G, `💤 ${p.name}はがっかりしてメンタルがやられたので休養が必要。1回休み。（次のターン${p.skip}回休み）`);
 }
 // 掘りが成功したあと（罠なし）。待ちぶせ中なら解決する
@@ -11689,13 +11714,14 @@ function ensureMovePickerValid() {
   const p = G.players[G.cur];
   if (!p || (typeof myTurn === 'function' && !myTurn()) || G.phase !== 'main' || (typeof canMove === 'function' && !canMove(G))) { abandonMovePicker(); return; }
   if (ui.moveTarget == null) return;
-  if (ui.moveTarget === p.pos || man(p.pos, ui.moveTarget) > G.moves) { abandonMovePicker(); return; }
-  if (!ui.picks.length || ui.picks[0] !== p.pos) {
-    ui.picks = defaultMovePath(p.pos, ui.moveTarget);
+  const from = curActorPos();
+  if (from < 0 || ui.moveTarget === from || man(from, ui.moveTarget) > G.moves || (G.kageTurn && ui.moveTarget === p.pos)) { abandonMovePicker(); return; }
+  if (!ui.picks.length || ui.picks[0] !== from) {
+    ui.picks = defaultMovePath(from, ui.moveTarget);
     ui.dogSegs = [];
   }
   if (ui.picks.length - 1 > G.moves) {
-    const def = defaultMovePath(p.pos, ui.moveTarget);
+    const def = defaultMovePath(from, ui.moveTarget);
     if (def.length - 1 <= G.moves) { ui.picks = def; ui.dogSegs = []; }
     else abandonMovePicker();
   }
@@ -12462,7 +12488,7 @@ function dogReached() { return !!(petMode() && ui.dogStep === 2 && ui.dogTarget 
 function moveReached() { return !!(ui.mode === 'move' && ui.moveTarget != null && ui.picks.length && ui.picks[ui.picks.length - 1] === ui.moveTarget); }
 function defaultMovePath(from, to) {
   if (G && typeof shortestMovePath === 'function') {
-    const p = shortestMovePath(G, G.cur, from, to, G.moves, { allowTackle: !!G.tackleOn, visibleOnly: true });
+    const p = shortestMovePath(G, G.cur, from, to, G.moves, { allowTackle: !G.kageTurn && !!G.tackleOn, visibleOnly: true, isKage: !!G.kageTurn });
     if (p && p.length > 1) return p;
   }
   return [from].concat(typeof pathTo === 'function' ? pathTo(from, to) : []);
@@ -12478,7 +12504,7 @@ function moveOtherCorner(from, to) {
 }
 function trySwitchMoveL(k) {
   if (ui.mode !== 'move' || !G || ui.moveTarget == null) return false;
-  const from = G.players[G.cur].pos, to = ui.moveTarget;
+  const from = curActorPos(), to = ui.moveTarget;
   const def = defaultMovePath(from, to), alt = altMovePath(from, to);
   if (def.join() === alt.join()) return false;
   const altC = lCorner(from, to), defC = K(R(to), C(from));
@@ -12512,7 +12538,7 @@ function dogView(v) {
     preview = orthoFill(end, ui.dogHover);
     corner = lCorner(end, ui.dogHover);
   } else if (drafting && ui.mode === 'move' && !ui.dogDrag && ui.moveTarget != null) {
-    corner = moveOtherCorner(G.players[G.cur].pos, ui.moveTarget);
+    corner = moveOtherCorner(curActorPos(), ui.moveTarget);
   }
   const kind = ui.mode === 'move' ? 'move'
     : (ui.mode === 'mole' || (ui.dogTrail && ui.dogTrail.kind === 'mole')) ? 'mole'
@@ -12550,7 +12576,7 @@ function dogMark(dv, k) {
   return `<span class="pickmark dogpm">${txt}</span>`;
 }
 function extendDogCells(k) {
-  if (!ui.picks.length) ui.picks = [G.players[G.cur].pos];
+  if (!ui.picks.length) ui.picks = [curActorPos()];
   const last = ui.picks[ui.picks.length - 1];
   if (k === last) return false;
   const add = orthoFill(last, k);
@@ -12570,7 +12596,7 @@ function clickDogCorner(k) {
   if (ui.mode === 'move' && moveReached() && k === ui.moveTarget) { confirmMove(); return; }
   if (petMode() && dogReached() && k === ui.dogTarget) { confirmDog(); return; }
   if (ui.mode === 'move' && tryRetargetMove(k)) return;
-  if (!ui.picks.length) ui.picks = [G.players[G.cur].pos];
+  if (!ui.picks.length) ui.picks = [curActorPos()];
   const last = ui.picks[ui.picks.length - 1];
   if (k === last) return;
   const startLen = ui.picks.length;
@@ -12580,7 +12606,7 @@ function clickDogCorner(k) {
 }
 function tryRetargetMove(k) {
   if (ui.mode !== 'move' || !G || ui.moveTarget == null || ui.dogDrag) return false;
-  const from = G.players[G.cur].pos;
+  const from = curActorPos();
   if (!Number.isInteger(k) || k === from || k === ui.moveTarget) return false;
   if (ui.picks && ui.picks.includes(k)) return false;
   if (man(from, k) > G.moves) return false;
@@ -12625,7 +12651,7 @@ async function maybeAutoEndStuckTurn() {
   render();
   try {
     const actor = G.players[G.cur];
-    const msg = '手が残っていないのでターン終了';
+    const msg = G.skipEnded ? '1回休みになったためターン終了' : '手が残っていないのでターン終了';
     toast(msg, 'warn');
     if (typeof log === 'function' && actor) log(G, `${actor.name}は${msg}`);
     render();
@@ -13262,14 +13288,14 @@ document.addEventListener('DOMContentLoaded', () => {
     ui.dogHover = null;
     if (ui.mode === 'move' && trySwitchMoveL(k)) { refreshDogDraft(); return; }
     if (ui.mode === 'move' && tryRetargetMove(k)) return;
-    const last0 = ui.picks.length ? ui.picks[ui.picks.length - 1] : (G && G.players[G.cur].pos);
+    const last0 = ui.picks.length ? ui.picks[ui.picks.length - 1] : (G && curActorPos());
     // 終点タップでマーク要素を作り直すと、モバイルで pointerup が落ちて終点タップの確定が効かなくなる
     if (k === last0) {
       ui.dogDrag = { pointerId: e.pointerId, startLen: ui.picks.length || 1 };
       return;
     }
     ui.dogDrag = { pointerId: e.pointerId, startLen: ui.picks.length || 1 };
-    if (!ui.picks.length) ui.picks = [G.players[G.cur].pos];
+    if (!ui.picks.length) ui.picks = [curActorPos()];
     if (k !== ui.picks[ui.picks.length - 1]) extendDogCells(k);
     refreshDogDraft();
   };
@@ -13356,7 +13382,7 @@ document.addEventListener('DOMContentLoaded', () => {
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪って自分の手札にする。相手が誰も手札を持っていないときは使えない。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。',
     posSwap: '相手を1人選び、自分と相手の位置を入れ替える。同じマスにいる相手とは入れ替えられない。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。公開。',
     exorcise: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、同じマスか縦横の隣のマスにいるステルスでない相手1人を選び、その相手の肥満化と漬物石（非公開・公開とも）を解除する（相手の呪いは解除しない）。相手に外すものがなければ「除霊するものはなかった」と全員に表示される。自分に外すものがなく、近くに相手もいないときは使えない。公開。外した石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。',
-    kagemusha: '【手札の枠5】今いるマスに自分の影武者（分身）を1体出す（すでにいるときは使えない）。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード不可）。影武者は本体と同じマスには止まれない（通り抜けるのは可）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人には少し薄く見え、相手からは本体とまったく同じに見える（行動順で観察すると見分けられる）。相手からの攻撃や👣踏む罠・⛏️掘る罠を受けると煙となって消える。山札に2枚。',
+    kagemusha: '【手札の枠4】今いるマスに自分の影武者（分身）を1体出す（すでにいるときは使えない）。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード不可）。影武者は本体と同じマスには止まれない（通り抜けるのは可）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人には少し薄く見え、相手からは本体とまったく同じに見える（行動順で観察すると見分けられる）。相手からの攻撃や👣踏む罠・⛏️掘る罠を受けると煙となって消える。山札に2枚。',
     bomber: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を爆撃機（ドローン）で爆撃する。爆撃された相手と、その相手と同じマスにいるプレイヤーも次のターン1回休み（同じマスの影武者は煙となって消える。対象がカウンターシールドで跳ね返したときは巻き込みなし）。ステルス中の相手は選べず、食らわない。カウンターシールドで跳ね返されると、使った自分が次のターン1回休み。公開。使ったあとも移動や掘りを続けられる。山札に2枚。',
     stealth: '【手札の枠2】自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・漬物石・爆撃機の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たり・人間独楽・台風はそのまま当たる。掘るか、体当たり・人間独楽・台風で吹き飛ばされると解除される。踏む罠・掘る罠に引っかかったときも解除される（踏みシールド・掘りシールドで耐えたときは解除されない）。',
     fat: '【手札の枠2】自分の体を肥満化させる（永続・公開）。肥満化しているあいだ、ほかのプレイヤーは自分のいるマスへ入れず、自分もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。同じマスにほかのプレイヤーがいるときや、すでに肥満化しているときは使えない。使ったあとも移動や掘りを続けられる。自分か縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。',
