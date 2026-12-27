@@ -4450,13 +4450,13 @@ function playCurse(G, ctx) {
     const know = fa === me ? [me] : [me, fa];
     log(G, `🔮 ${fp.name}のカウンターで${tp.name}に呪いが跳ね返った！（どのカードかは秘密）`);
     log(G, `🔮 （跳ね返った呪い：${tp.name}に${namesTxt}）`, know);
-    fx(G, 'curseCast', { who: fa, target: vt, countered: true });
+    fx(G, 'curseCast', { who: fa, target: vt, countered: true, n: sacCards.length }); // T-164: 演出後に呪いマークを出すため、増える呪いの数（公開情報）
     pubEvent(G, { type: 'curseCast', who: fa, target: vt });
     return { ok: true, target: vt, cardId: sacCard.type, cardIds, countered: true, msg: `🛡️⚡ カウンターで${tp.name}に${namesTxt}の呪いが跳ね返った！` };
   }
   log(G, `🔮 ${p.name}が${tp.name}に呪いをかけた！（どのカードかは秘密）`);
   log(G, `🔮 （かけた呪い：${tp.name}に${namesTxt}）`, me);
-  fx(G, 'curseCast', { who: me, target });
+  fx(G, 'curseCast', { who: me, target, n: sacCards.length }); // T-164
   pubEvent(G, { type: 'curseCast', who: me, target });
   return { ok: true, target, cardId: sacCard.type, cardIds, msg: `🔮 ${tp.name}に${namesTxt}の呪いをかけた！` };
 }
@@ -7646,7 +7646,8 @@ if (typeof module !== 'undefined') {
 /* ---- src/ui/01-core.js ---- */
 /* ui: shared state, escaping, names, icons */
 // ===== UI =====
-let fxPlaying = false, fxShownTurn = null, fxShownOver = false, fxShownBaseTurn = null; // T-108: 演出再生中に表示している手番
+let fxPlaying = false, fxShownTurn = null, fxShownOver = false, fxShownBaseTurn = null;
+let fxCursePlaying = null; // T-164: 再生中の呪いをかけた演出（終わるまでその分の呪いマークを出さない） // T-108: 演出再生中に表示している手番
 let G = null, shownPlayer = -1, busy = false, ui = { sel: null, mode: null, picks: [] }, revealBoard = false, fxIdx = 0, dispPos = [0, 0], dispKagePos = [-1, -1], dogEl = null, playN = 2, playBoardN = 10, playHideMode = false, winFxDone = false;
 try { const _bn = localStorage.getItem('tdBoardN'); if (_bn === '6' || _bn === '8' || _bn === '10') playBoardN = +_bn; } catch (e) {}
 try { playHideMode = localStorage.getItem('tdHideMode') === '1'; } catch (e) {}
@@ -9064,7 +9065,7 @@ function syncChars() {
     el.classList.toggle('spinning', (typeof beigomaSpinShown === 'function' ? beigomaSpinShown(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn && G.phase !== 'over'))); // T-97: 発動中はずっと回る
     el.classList.toggle('beigoma', (typeof beigomaSpinShown === 'function' ? beigomaSpinShown(G, i) : ((G.players[i].beigomaUntil || -1) >= G.turn && G.phase !== 'over'))); // T-97: 発動中は全員に見える
     {
-      const cuN = (typeof curseCount === 'function') ? curseCount(G, i) : (Array.isArray(G.players[i].curses) ? G.players[i].curses.length : 0);
+      const cuN = (typeof shownCurseCount === 'function') ? shownCurseCount(i) : (typeof curseCount === 'function') ? curseCount(G, i) : (Array.isArray(G.players[i].curses) ? G.players[i].curses.length : 0);
       el.classList.toggle('cursed', cuN > 0 && G.phase !== 'over');
       const cm = el.querySelector('.ch-curse .ch-cumul');
       if (cm) { cm.textContent = cuN >= 2 ? ('×' + cuN) : ''; cm.hidden = cuN < 2; }
@@ -9561,6 +9562,23 @@ async function curseTriggerFx(e) {
   }
 }
 
+// T-164: 呪いマークの表示数。エンジンは呪いをかけた時点で curses を増やしているが、
+// 呪いをかけた演出（curseCast）が終わるまでは、その演出で増えた分を差し引いて見せる（元からある呪いは出したまま）。
+// 未再生の呪い発動（curseTrigger）で外れた分は、その演出が済むまで戻して見せる。
+function curseCastAmount(e) { const n = e && e.n; return (Number.isInteger(n) && n > 0) ? n : 1; }
+function shownCurseCount(i) {
+  const raw = (typeof curseCount === 'function') ? curseCount(G, i) : ((G && G.players[i] && Array.isArray(G.players[i].curses)) ? G.players[i].curses.length : 0);
+  if (!G || revealBoard || typeof fxIdx !== 'number' || !Array.isArray(G.fx)) return raw;
+  let d = 0;
+  const see = (e) => {
+    if (!e) return;
+    if (e.kind === 'curseCast' && e.target === i) d -= curseCastAmount(e);
+    else if (e.kind === 'curseTrigger' && e.who === i) d += 1;
+  };
+  for (let k = fxIdx; k < G.fx.length; k++) see(G.fx[k]);
+  if (typeof fxCursePlaying !== 'undefined' && fxCursePlaying) see(fxCursePlaying);
+  return Math.max(0, raw + d);
+}
 async function playFx() {
   const v = fxViewer();
   fxPlaying = true; fxShownTurn = fxShownBaseTurn; fxShownOver = false; // T-108: 前回の表示の手番から始める
@@ -10608,6 +10626,8 @@ async function runFx(e) {
       break;
     }
     case 'curseCast': {
+      fxCursePlaying = e; // T-164: 演出が終わるまで、この呪いで増えた分のマークを出さない
+      try {
       const a = charCenter(e.who), b = charCenter(e.target);
       const caster = (G.players[e.who] && G.players[e.who].name) || '';
       const victim = (G.players[e.target] && G.players[e.target].name) || '';
@@ -10662,6 +10682,11 @@ async function runFx(e) {
         await sleep(T(260));
       } finally {
         if (svg.parentNode) svg.remove();
+      }
+      } finally {
+        fxCursePlaying = null; // T-164: 演出後に呪いマークを付ける
+        syncChars();
+        if (typeof renderInfo === 'function') renderInfo(V());
       }
       break;
     }
@@ -11932,7 +11957,7 @@ function renderInfo(v) {
     const bgl = typeof buffLabel === 'function' ? buffLabel(G, p.beigomaUntil) : '次の自分の番の前まで';
     const bgm = bgOn ? `<span class="badge bgm">${decorateIcons('🌀人間独楽')}中（${bgl}）</span>` : '';
     const sk = p.skip > 0 ? `<span class="badge sk">💥次ターン${p.skip}回休み</span>` : '';
-    const cuN = (typeof curseCount === 'function') ? curseCount(G, i) : (Array.isArray(p.curses) ? p.curses.length : 0);
+    const cuN = (typeof shownCurseCount === 'function') ? shownCurseCount(i) : (typeof curseCount === 'function') ? curseCount(G, i) : (Array.isArray(p.curses) ? p.curses.length : 0);
     const cur = cuN > 0 ? `<span class="badge cur">${decorateIcons('🔮')}呪い中${cuN >= 2 ? '×' + cuN : ''}</span>` : '';
     const fatb = (p.fat && !p.out) ? '<span class="badge fat">🍔肥満化</span>' : '';
     const stb = (p.stealth && !p.out) ? '<span class="badge stealth">🥷ステルス</span>' : '';
