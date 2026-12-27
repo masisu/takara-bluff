@@ -3061,7 +3061,7 @@ function endTurn(G) { useGame(G);
     G.tackleQueue = [];
     G.tackleCell = null;
     G.sneakOn = false;
-    log(G, `🥷 影武者の行動（移動${BASE_MOVES}マス・掘り1回）`, G.cur);
+    log(G, `🥷 影武者の行動`, G.cur);
     return;
   }
   G.cur = nextIndex(G, G.cur); beginTurn(G);
@@ -4091,7 +4091,7 @@ function playSneak(G, ctx) {
       holdHiddenPlay(G, card, { who: me, reason: 'play' });
       G.sneakOn = true;
       fx(G, 'sneak', { who: me }, me);
-      log(G, `🤫 ${p.name}がこっそり掘りを使った。今いるマスを掘ります（掘ったことも結果も相手には見えません）`, me);
+      log(G, `🤫 ${p.name}がこっそり掘りを使った`, me);
       const r = dig(G, k);
       return { ok: true, dug: !!(r && r.ok), msg: '今いるマスをこっそり掘った' };
 }
@@ -4105,8 +4105,8 @@ function playWing(G, ctx) {
       const stW = isStealthed(G, me);
       if (stW) {
         log(G, `🪽 ${p.name}が翼を使った`);
-        log(G, `🪽 ${cellName(from)}→${cellName(land)}へ飛んだ（最大${wr.range}マス）`, me);
-      } else log(G, `🪽 ${p.name}が翼を使った（${cellName(from)}→${cellName(land)}、最大${wr.range}マス）`);
+        log(G, `🪽 ${cellName(from)}→${cellName(land)}へ飛んだ`, me);
+      } else log(G, `🪽 ${p.name}が翼を使った（${cellName(from)}→${cellName(land)}）`);
       fx(G, 'wing', { who: me, from, to: land, range: wr.range }, stW ? me : 'all');
       p.pos = land; G.moves = 0; G.path.push(land);
       fx(G, 'fly', { who: me, from, to: land, style: 'wing', first: true, path: [] }, stW ? me : 'all');
@@ -4120,7 +4120,7 @@ function playTackle(G, ctx) {
   const { card, me, p, arg, t } = ctx;
       discardPush(G, card, { who: me, reason: 'play' }); G.tackleOn = true; G.tackleWait = false; G.tackleQueue = []; G.tackleCell = null;
       fx(G, 'tackle', { who: me });
-      log(G, `🤜 ${p.name}が体当たりを使った！このターン、入ったマスにいる相手を5マス吹き飛ばせる。すでに1マス以上移動していれば、今いるマスの相手も歩いてきた方向へ飛ばす`);
+      log(G, `🤜 ${p.name}が体当たりを使った！`);
       const same = beginSameCellTackle(G);
       return { ok: true, sameCell: !!same, msg: same ? '体当たり発動。今いるマスの相手を吹き飛ばしました' : '体当たり発動。このターン、入ったマスの相手を吹き飛ばせます' };
 }
@@ -4701,7 +4701,7 @@ function playShieldMode(G, ctx, mode) {
     const n = counterShieldLayers(G, me) + 1;
     p.counterShieldLayers = n; p.counterShieldOn = true;
     fx(G, 'shield', { who: me, mode: 'counter', n }, me);
-    log(G, `🛡️⚡ ${p.name}がカウンターシールドを使った！相手の攻撃${n}回分を跳ね返すまで有効（相手には見えない）`, me);
+    log(G, `🛡️⚡ ${p.name}がカウンターシールドを使った！`, me);
     return { ok: true, msg: `相手の攻撃${n}回分を跳ね返すカウンターシールドを張りました（跳ね返すまで有効。相手には見えません）`, n };
   }
   const n = (mode === 'dig' ? digShieldLayers(G, me) : stepShieldLayers(G, me)) + 1;
@@ -4711,7 +4711,7 @@ function playShieldMode(G, ctx, mode) {
   const icon = mode === 'dig' ? '⛏️🛡️' : '👣🛡️';
   const kindTrap = mode === 'dig' ? '掘る罠' : '踏む罠';
   fx(G, 'shield', { who: me, mode, n }, me);
-  log(G, `${icon} ${p.name}が${name}を使った！${kindTrap}${n}回分を防ぐまで有効（相手には見えない）`, me);
+  log(G, `${icon} ${p.name}が${name}を使った！`, me);
   return { ok: true, msg: `${kindTrap}${n}回分のシールドを張りました（防ぐまで有効。相手には見えません）`, n };
 }
 function playStepShield(G, ctx) { return playShieldMode(G, ctx, 'step'); }
@@ -4741,7 +4741,7 @@ function playStone(G, ctx) {
     o.stonePub = pubBefore; // 自分に使った石は非公開
     if (typeof applyStoneMoveCap === 'function') applyStoneMoveCap(G);
     fx(G, 'stone', { who: me }, me);
-    log(G, `🪨 ${p.name}が漬物石を使った！飛ばされるまで有効。そのあいだ移動は1マスまで`, me);
+    log(G, `🪨 ${p.name}が漬物石を使った！`, me);
     return { ok: true, target: me, msg: '飛ばされるまで有効です。そのあいだ移動は1マスまで（ダッシュを使っても1マス。相手には見えません）' };
   }
   discardPush(G, card, { who: me, reason: 'play' });
@@ -4755,11 +4755,11 @@ function playStone(G, ctx) {
   if (vt === me && typeof applyStoneMoveCap === 'function') applyStoneMoveCap(G);
   fx(G, 'stone', { who: vt, by: fa, onOther: true, countered: cb.bounced > 0 });
   if (cb.bounced > 0) {
-    log(G, `🪨 ${fp.name}のカウンターで${ro.name}に漬物石が跳ね返った！${ro.name}は1回飛ばされなくなり、そのあいだ移動は1マスまで`);
+    log(G, `🪨 ${fp.name}のカウンターで${ro.name}に漬物石が跳ね返った！`);
     return { ok: true, target: vt, countered: true, msg: `🛡️⚡ カウンターで${ro.name}に漬物石が跳ね返った！` };
   }
-  log(G, `🪨 ${p.name}が${ro.name}に漬物石を使った！${ro.name}は1回飛ばされなくなり、そのあいだ移動は1マスまで`);
-  log(G, `🪨 ${p.name}から漬物石を受けた。1回飛ばされなくなり、移動は1マスまで`, vt);
+  log(G, `🪨 ${p.name}が${ro.name}に漬物石を使った！`);
+  log(G, `🪨 ${p.name}から漬物石を受けた`, vt);
   return { ok: true, target: vt, msg: `${ro.name}に漬物石を使いました。1回飛ばされなくなり、移動は1マスまで（公開）` };
 }
 function playWolf(G, ctx) {
@@ -4768,7 +4768,7 @@ function playWolf(G, ctx) {
       holdHiddenPlay(G, card, { who: me, reason: 'play' });
       p.wolfArmed = true;
       fx(G, 'wolf', { who: me }, me);
-      log(G, `🐺 ${p.name}が狼少年を使った。同じターンで掘ると、偽の宝発見情報を流せる。次の自分の掘りが成功したとき、宝のないマスなら偽の「宝発見」になる`, me);
+      log(G, `🐺 ${p.name}が狼少年を使った`, me);
       return { ok: true, msg: '🐺 狼少年！同じターンで掘ると、偽の宝発見情報を流せる。次の自分の掘りで、宝のないマスなら偽の宝発見になります' };
 }
 function playStone1(G, ctx) { return playStone(G, ctx); }
@@ -4783,7 +4783,7 @@ function playBeigoma(G, ctx) {
         return { ok: true, msg: '同じマスにいた相手を弾き飛ばしました' };
       }
       fx(G, 'beigomaArm', { who: me });
-      log(G, `🌀 ${p.name}が人間独楽を使った！次の自分の番の前までに、自分のマスに止まった相手をやってきた方向へ5マス弾き飛ばす。同じマスに既にいる相手も弾き飛ばす`);
+      log(G, `🌀 ${p.name}が人間独楽を使った！`);
       return { ok: true, msg: '次の自分の番の前まで、自分のマスに止まった相手を弾き飛ばします。同じマスに既にいる相手も弾き飛ばします（公開）' };
 }
 
@@ -5138,7 +5138,7 @@ function playFat(G, ctx) {
   if (fm) { p.hand.push(card); G.used--; return { ok: false, msg: fm }; }
   discardPush(G, card, { who: me, reason: 'play' });
   p.fat = true;
-  log(G, `🍔 ${p.name}が肥満化を使った！体が大きくなって、ほかのプレイヤーと同じマスに入れなくなった！`);
+  log(G, `🍔 ${p.name}が肥満化を使った！`);
   fx(G, 'fat', { who: me });
   pubEvent(G, { type: 'fat', who: me });
   return { ok: true, msg: '🍔 肥満化！体が大きくなり、ほかのプレイヤーは自分のマスに入れなくなりました' };
@@ -5267,7 +5267,7 @@ function playStealth(G, ctx) {
   discardPush(G, card, { who: me, reason: 'play' });
   const from = p.pos;
   p.stealth = true;
-  log(G, `🥷 ${p.name}がステルスを使った！ほかのプレイヤーから位置が見えなくなった`);
+  log(G, `🥷 ${p.name}がステルスを使った！`);
   fx(G, 'stealth', { who: me, k: from });
   pubEvent(G, { type: 'stealth', who: me });
   return { ok: true, msg: '🥷 ステルス！ほかのプレイヤーから位置が見えなくなりました（掘るか体当たり・人間独楽で吹き飛ばされるまで継続）' };
