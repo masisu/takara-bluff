@@ -1371,7 +1371,7 @@ const CARD_DEFS = {
   exorcise: { name: '除霊', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、縦横の隣のマスにいる肥満化した相手1人の肥満化を解除する。対象がないときは使えない。使ったことは公開されるが、自分の石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。' },
   kagemusha: { name: '影武者', cat: 'special', slot: 5, icon: '', desc: '【手札の枠5】今いるマスに自分の影武者（分身）を1体出す（すでに影武者がいるときは使えない）。使ったあとも自分のターンは続く。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード使用不可）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人からは影武者が少し薄く見えるが、ほかのプレイヤーからは本体と影武者がまったく同じに見える（行動順をよく観察すると見分けられる）。影武者は相手からの攻撃（吹き飛ばし・台風・体当たり・人間独楽・漬物石・爆撃機・位置スワップ）を受けるか、👣踏む罠・⛏️掘る罠にかかると煙となって消える。山札に2枚。' },
   bomber:  { name: '爆撃機', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を選んで爆撃機（ドローン）で爆撃する。爆撃された相手と、その相手と同じマスにいるプレイヤーも次のターン1回休み（同じマスの影武者は煙となって消える）。ステルス中の相手は選べず、爆撃も食らわない。相手のカウンターシールドで跳ね返されると、使った自分が次のターン1回休み。使ったことと対象は公開される。使ったあとも移動や掘りを続けられる。山札に2枚。' },
-  stealth: { name: 'ステルス', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】使うと自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・台風・漬物石・爆撃機の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たりと人間独楽はそのまま当たる。掘る（通常掘り・連続掘り・9マス掘り・こっそり掘り等）か、体当たり・人間独楽で吹き飛ばされるとステルスが解除されて姿が現れる。山札に2枚。' },
+  stealth: { name: 'ステルス', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】使うと自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・漬物石・爆撃機の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たり・人間独楽・台風はそのまま当たる。掘る（通常掘り・連続掘り・9マス掘り・こっそり掘り等）か、体当たり・人間独楽・台風で吹き飛ばされるとステルスが解除されて姿が現れる。踏む罠・掘る罠に引っかかったときも解除される（踏みシールド・掘りシールドで耐えたときは解除されない）。山札に2枚。' },
   fat:     { name: '肥満化', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分の体を肥満化させる（公開・永続）。肥満化しているあいだ、ほかのプレイヤーは自分のマスへ入れず、自分もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。同じマスにほかのプレイヤーがいるときや、すでに肥満化しているときは使えない。使ったあとも移動や掘りを続けられる。自分か縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。' },
   curse:   { name: '呪い', cat: 'special', slot: 0, icon: '', desc: '【手札の枠0】手札のほかのカードを何枚でも（1枚以上）と相手1人を選び、呪いと一緒に使って相手に呪いをかける。呪われたことは全員にわかるが、どのカードかはかけた人だけにわかる。呪われた相手が選ばれたカードのどれかを使うと、効果は不発になり、次のターン1回休み（その呪いは解除）。×1／×2や吹き飛ばしのマス数違いは区別せず発動する。使ったことは公開される。' },
   swap:    { name: 'カード全取っ替え', cat: 'special', slot: 1, icon: '🔄', desc: '残っている手札をすべて捨て、山札から5枚引き直す。使ったことは公開される。' },
@@ -1737,7 +1737,8 @@ function pickTyphoonDir(G, from, n) { useGame(G);
 }
 function typhoonResolveList(G, me, arg) { useGame(G);
   // arg の dirs は無視する（旧クライアント互換のため受け取るだけ）。方向は常に G.rng。
-  const others = visibleOthers(G, me);
+  // T-159 追補: 台風はステルス中の相手にも当たる（当たって実際に飛ばされるとステルス解除）
+  const others = livingOthers(G, me);
   const order = shuffleTyphoonOrder(G, others);
   const list = order.map(t => ({ target: t, dir: pickTyphoonDir(G, G.players[t].pos, TYPHOON_RANGE) }));
   return { ok: true, list, order };
@@ -3092,7 +3093,7 @@ function breakStealth(G, who, reason) {
   const p = G && G.players && G.players[who];
   if (!p || !p.stealth) return false;
   p.stealth = false;
-  const why = reason === 'dig' ? '掘って' : (reason === 'tackle' ? '体当たりで吹き飛ばされて' : (reason === 'beigoma' ? '人間独楽に弾き飛ばされて' : ''));
+  const why = reason === 'dig' ? '掘って' : (reason === 'tackle' ? '体当たりで吹き飛ばされて' : (reason === 'beigoma' ? '人間独楽に弾き飛ばされて' : (reason === 'typhoon' ? '台風で吹き飛ばされて' : (reason === 'trap' ? '罠に引っかかって' : ''))));
   log(G, `🥷💨 ${p.name}のステルスが${why ? why + '解除された！' : '解除された！'}（${cellName(p.pos)}に姿が現れた）`);
   fx(G, 'stealthEnd', { who, k: p.pos, reason: reason || '' });
   pubEvent(G, { type: 'stealthEnd', who, k: p.pos, reason: reason || '' });
@@ -3915,7 +3916,7 @@ function blowTargetTokens(G, me) { useGame(G);
   }
   return out;
 }
-function typhoonFlyTargets(G, me) { useGame(G); return visibleOthers(G, me).filter(j => !knownStoned(G, j)); }
+function typhoonFlyTargets(G, me) { useGame(G); return livingOthers(G, me).filter(j => !knownStoned(G, j)); }
 
 
 // 9マス掘り：シールドなら全マス成功。⛏️掘る罠があるマスだけ掘り無効（ほかのマスは先に掘ってから罠を解決）
@@ -4034,10 +4035,11 @@ function playBisect(G, ctx) {
 
 function playDouble(G, ctx) {
   const { card, me, p, arg, t } = ctx;
-      if (typeof breakStealth === 'function') breakStealth(G, me, 'dig');
+      // T-159 追補: 連続掘りのステルス解除は dig() 側で行う（掘る罠を掘りシールドで耐えたときは解除しない）
       discardPush(G, card, { who: me, reason: 'play' }); G.moves = 0; G.digsLeft = 2; G.doubleDig = false;
       fx(G, 'double', { who: me });
-      log(G, `⛏️ ${p.name}が連続掘りを使った（${cellName(p.pos)}を2回掘る）`);
+      if (typeof isStealthed === 'function' && isStealthed(G, me)) log(G, `⛏️ ${p.name}が連続掘りを使った（2回掘る）`);
+      else log(G, `⛏️ ${p.name}が連続掘りを使った（${cellName(p.pos)}を2回掘る）`);
       const k = p.pos, turn0 = G.turn;
       G._doubleDigging = true;
       try {
@@ -4622,20 +4624,27 @@ function playTyphoon(G, ctx) {
         f.to = f.path.length ? f.path[f.path.length - 1] : f.from;
         settled.set(f.target, f.to);
       }
+      for (const f of flights) {
+        if (f.blocked || !f.path.length || f.to === f.from) continue;
+        G.players[f.target].pos = f.to;
+      }
+      // T-159 追補: 台風で実際に飛ばされたステルス中の相手はステルス解除（漬物石などで飛ばなかったときは解除しない）
+      for (const f of flights) {
+        if (f.blocked || !f.path.length || f.to === f.from) continue;
+        if (typeof breakStealth === 'function' && G.players[f.target].stealth) breakStealth(G, f.target, 'typhoon');
+      }
       const parts = flights.filter(f => f.to !== f.from).map(f => `${f.name}は${DIR_LABEL[f.dir]}の${cellName(f.to)}へ`);
       const summary = parts.length ? `${parts.join('、')}10マス飛ばされた。` : (counterTargets.length ? 'カウンターで跳ね返された！' : '誰も飛ばなかった。');
       log(G, `🌪️ ${p.name}が台風を使った！${summary}`);
       if (flights.length) {
+        // 飛ばずにステルスのままの相手（漬物石などで止まった）の座標・方向は演出データに入れない
+        const stillHidden = f => !!(G.players[f.target] && G.players[f.target].stealth);
         fx(G, 'typhoon', {
           who: me, n: TYPHOON_RANGE,
-          dirs: flights.map(f => ({ target: f.target, dir: f.dir })),
+          dirs: flights.filter(f => !stillHidden(f)).map(f => ({ target: f.target, dir: f.dir })),
           order: (td.order || []).slice(),
-          flights: flights.map(f => ({ target: f.target, dir: f.dir, from: f.from, to: f.to, path: f.path.slice(), blocked: !!f.blocked }))
+          flights: flights.map(f => stillHidden(f) ? { target: f.target, blocked: !!f.blocked, hidden: true } : ({ target: f.target, dir: f.dir, from: f.from, to: f.to, path: f.path.slice(), blocked: !!f.blocked }))
         });
-      }
-      for (const f of flights) {
-        if (f.blocked || !f.path.length || f.to === f.from) continue;
-        G.players[f.target].pos = f.to;
       }
       for (const f of flights) {
         if (G.phase === 'over') break;
@@ -4655,7 +4664,7 @@ function playTyphoon(G, ctx) {
         if (!vo || vo.out) continue;
         const rdir = pickReflectDir(G, vo.pos, ct.dir, TYPHOON_RANGE, false);
         fx(G, 'blow', { who: ct.attacker, target: ct.target, n: TYPHOON_RANGE, dir: rdir, countered: true });
-        forcedMove(G, ct.target, TYPHOON_RANGE, 'blow', 1, DIR4, rdir);
+        forcedMove(G, ct.target, TYPHOON_RANGE, 'blow', 1, DIR4, rdir, false, 'typhoon');
       }
       return { ok: true, dirs: td.list, flights, countered: counterTargets.length > 0, order: (td.order || []).slice(), msg: `🌪️ ${summary}` };
 }
@@ -4893,13 +4902,16 @@ function playMole(G, ctx) {
 
 function playNine(G, ctx) {
   const { card, me, p, arg, t } = ctx;
-      if (typeof breakStealth === 'function') breakStealth(G, me, 'dig');
+      // T-159 追補: 範囲に掘る罠があり掘りシールドを持つステルス中は、罠の解決後に解除するか決める
+      const nineTrapShield0 = !!p.stealth && digShielded(G, me) && around(p.pos).some(k => trapsOf(G, k, 'dig').length);
+      if (!nineTrapShield0 && typeof breakStealth === 'function') breakStealth(G, me, 'dig');
       discardPush(G, card, { who: me, reason: 'play' }); G.moves = 0; G.digsLeft = 0;
       const startPos = p.pos;
       const cells = around(p.pos);
       const cancelled = planNineCancelled(G, me, cells);
-      fx(G, 'nineDig', { who: me, k: p.pos, cells: cells.slice(), cancelled: [...cancelled] });
-      log(G, `⛏️9 ${p.name}が9マス掘りを使った（${cellName(p.pos)}の周り${cells.length}マス）`);
+      fx(G, 'nineDig', { who: me, k: p.pos, cells: cells.slice(), cancelled: [...cancelled] }, (typeof isStealthed === 'function' && isStealthed(G, me)) ? me : 'all');
+      if (typeof isStealthed === 'function' && isStealthed(G, me)) log(G, `⛏️9 ${p.name}が9マス掘りを使った`);
+      else log(G, `⛏️9 ${p.name}が9マス掘りを使った（${cellName(p.pos)}の周り${cells.length}マス）`);
       // 罠のないマスを先に掘り、宝の進行を確定してから罠効果（飛ばし・休み）を解決する
       // お宝隠しでは9マス分を「同時」とみなし、残っていたお宝がまとめて見つかったら引き分けにする
       const sneakBatch = !!G.sneakOn;
@@ -4911,13 +4923,18 @@ function playNine(G, ctx) {
       if (G.hideMode) { G.hideSneak = false; endHideBatch(G); }
       G.digging = true;
       let ateDigTrap = false;
+      const nineTrapInfo = { names: [] };
       for (const k of cells) {
         if (trapsOf(G, k, 'dig').length) {
-          if (cancelled.has(k)) fx(G, 'digFail', { who: me, k, nine: true });
-          if (triggerTraps(G, k, me, 0, 'dig')) ateDigTrap = true;
+          if (cancelled.has(k)) fx(G, 'digFail', { who: me, k, nine: true }, (typeof isStealthed === 'function' && isStealthed(G, me)) ? me : 'all');
+          if (triggerTraps(G, k, me, 0, 'dig', nineTrapInfo)) ateDigTrap = true;
         }
       }
       G.digging = false;
+      if (nineTrapShield0 && p.stealth && G.phase !== 'over' && typeof breakStealth === 'function') {
+        // 掘る罠をシールドで耐えたならステルスのまま。食らったときは triggerTraps 内で解除済み
+        if (!(nineTrapInfo.shieldBlocked && !ateDigTrap)) breakStealth(G, me, ateDigTrap ? 'trap' : 'dig');
+      }
       const failN = cancelled.size, dugN = cells.length - failN;
       if (failN && G.phase !== 'over') {
         log(G, failN === cells.length
@@ -5312,7 +5329,8 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
   G.digs[k] = (G.digs[k] || 0) + 1;
   if (sneakOn) noteSneakCellDig(G, k, who);
   else revealCellDigs(G, k);
-  const sneakVis = sneakOn ? who : 'all';
+  const stDigHide = typeof isStealthed === 'function' && isStealthed(G, who) && G.phase !== 'over';
+  const sneakVis = (sneakOn || stDigHide) ? who : 'all';
   pubEvent(G, { type: 'dig', k, who, byDog: !!byDog, byMole, nine: !!(opt && opt.nine), vis: sneakVis });
   if (!(opt && opt.silent)) fx(G, 'dig', { who, k, byDog: !!byDog, byMole, nine: !!(opt && opt.nine), kage: byKage }, sneakVis);
   const p = G.players[who];
@@ -5341,13 +5359,13 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
       G.sneakDigsWho = -1;
       revealCellDigs(G, k);
       if (!wasPublic) {
-        fx(G, 'treasure', { k, n, late: true });
-        logDigLine(G, prefix, `宝が見つかった！（${n}/3）`);
+        fx(G, 'treasure', { k, n, late: true }, stDigHide ? who : 'all');
+        logDigLine(G, prefix, `宝が見つかった！（${n}/3）`, stDigHide ? who : 'all');
       } else {
-        fx(G, 'treasureDig', { k, n });
-        logDigLine(G, prefix, `宝を掘り進めた（${n}/3）`);
+        fx(G, 'treasureDig', { k, n }, stDigHide ? who : 'all');
+        logDigLine(G, prefix, `宝を掘り進めた（${n}/3）`, stDigHide ? who : 'all');
       }
-      G.winner = who; G.winFinisher = finisherLabel; G.phase = 'over'; fx(G, 'win', { who, k }); log(G, `🏆 ${p.name}が宝を手に入れた！`);
+      G.winner = who; G.winFinisher = finisherLabel; G.phase = 'over'; fx(G, 'win', { who, k }); log(G, `🏆 ${p.name}が宝を手に入れた！`, stDigHide ? who : 'all');
       if (wolfOwnDig) wolfAfterDig(G, k, who, sneakOn, prefix, true);
       return;
     }
@@ -5372,25 +5390,25 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
       G.publicDigs = n;
       G.sneakDigsWho = -1;
       if (n === 1) {
-        fx(G, 'treasure', { k, n: 1 });
-        logDigLine(G, prefix, '宝が見つかった！（1/3）');
+        fx(G, 'treasure', { k, n: 1 }, stDigHide ? who : 'all');
+        logDigLine(G, prefix, '宝が見つかった！（1/3）', stDigHide ? who : 'all');
       } else {
-        if (n < 3) fx(G, 'treasureDig', { k, n });
-        fx(G, 'treasure', { k, n, late: true });
-        logDigLine(G, prefix, `宝が見つかった！（${n}/3）`);
+        if (n < 3) fx(G, 'treasureDig', { k, n }, stDigHide ? who : 'all');
+        fx(G, 'treasure', { k, n, late: true }, stDigHide ? who : 'all');
+        logDigLine(G, prefix, `宝が見つかった！（${n}/3）`, stDigHide ? who : 'all');
       }
     } else {
       G.publicDigs = n;
       G.sneakDigsWho = -1;
-      if (n < 3) fx(G, 'treasureDig', { k, n });
-      logDigLine(G, prefix, `宝を掘り進めた（${n}/3）`);
+      if (n < 3) fx(G, 'treasureDig', { k, n }, stDigHide ? who : 'all');
+      logDigLine(G, prefix, `宝を掘り進めた（${n}/3）`, stDigHide ? who : 'all');
     }
     (G.realDiggers = G.realDiggers || []); if (!G.realDiggers.includes(who)) G.realDiggers.push(who);
     if (wolfOwnDig) wolfAfterDig(G, k, who, sneakOn, prefix, true);
   } else {
     const pw = G.players[who];
     const wolfFakeComing = wolfOwnDig && pw && pw.wolfArmed && !wolfFakeAt(G, k); // T-123: 「宝はなかった」を出さず、見つかった演出にする
-    if (!wolfFakeComing) logDigLine(G, prefix, '宝はなかった', sneakOn ? who : 'all');
+    if (!wolfFakeComing) logDigLine(G, prefix, '宝はなかった', (sneakOn || stDigHide) ? who : 'all');
     else if (sneakOn) logDigLine(G, prefix, '宝はなかった', who);
     if (wolfOwnDig) wolfAfterDig(G, k, who, sneakOn, prefix, false);
   }
@@ -5401,9 +5419,9 @@ function triggerTraps(G, k, victim, depth = 0, mode = 'step', info) { useGame(G)
   const rest = all.filter(t => trigOf(t.card.type) !== mode);
   if (rest.length) G.traps[k] = rest; else delete G.traps[k];
   refreshMetalKnow(G, [k]);
-  if (mode === 'dig') pubEvent(G, { type: 'digTrap', k });
+  if (mode === 'dig') pubEvent(G, { type: 'digTrap', k, vis: (typeof isStealthed === 'function' && isStealthed(G, victim)) ? victim : 'all' });
   const x2n = list.filter(tr => isX2Type(tr.card.type)).length;
-  const stVic = mode !== 'dig' && typeof isStealthed === 'function' && isStealthed(G, victim);
+  const stVic = typeof isStealthed === 'function' && isStealthed(G, victim);
   if (x2n >= 2) {
     if (stVic) { log(G, `⚠️ ×2の罠が${x2n}つ発動！`); log(G, `⚠️ ${cellName(k)}で×2の罠が${x2n}つ！`, victim); fx(G, 'x2stack', { k, n: x2n, who: victim, mode }, victim); }
     else { log(G, `⚠️ ${cellName(k)}で×2の罠が${x2n}つ！`); fx(G, 'x2stack', { k, n: x2n, who: victim, mode }); }
@@ -5420,9 +5438,11 @@ function triggerTraps(G, k, victim, depth = 0, mode = 'step', info) { useGame(G)
         log(G, `⚠️ ${cellName(k)}の罠「${CARD_DEFS[typ].name}」を踏んだ！`, victim);
       } else log(G, `⚠️ ${cellName(k)}の罠「${CARD_DEFS[typ].name}」を${G.players[victim].name}が踏んだ！${tr.owner === victim ? '（自分の罠）' : ''}`);
     }
-    fx(G, 'trapTrigger', { k, type: typ, who: victim, mode }, stVic ? victim : 'all');
+    fx(G, 'trapTrigger', { k, type: typ, who: victim, mode }, (typeof isStealthed === 'function' && isStealthed(G, victim)) ? victim : 'all');
     let target = victim;
-    if (blockShield(G, target, mode)) continue;
+    if (blockShield(G, target, mode)) { if (info) info.shieldBlocked = true; continue; }
+    // T-159 追補: ステルス中に踏む罠・掘る罠に引っかかったら（シールドで耐えなかったら）ステルス解除
+    if (target === victim && typeof breakStealth === 'function' && G.players[victim].stealth) breakStealth(G, victim, 'trap');
     const applied = applyTrap(G, typ, target, depth);
     if (applied && target === victim && typeof recordTrapHit === 'function') recordTrapHit(G, tr, victim); // T-146
     if (target === victim && applied) stop = true;
@@ -5522,20 +5542,28 @@ function dig(G, k) { useGame(G);
   }
   if (k == null) k = p.pos;
   if (!canDigAt(G, k)) return { ok: false, msg: '今いるマスしか掘れません' };
-  if (typeof breakStealth === 'function') breakStealth(G, G.cur, 'dig');
+  // T-159 追補: 掘る罠があり掘りシールドで耐えられそうなときは、ここでは解除せず罠の解決後に決める
+  const hadDigTrap0 = trapsOf(G, k, 'dig').length > 0;
+  const deferStealth0 = hadDigTrap0 && !!p.stealth && digShielded(G, G.cur);
+  if (!deferStealth0 && typeof breakStealth === 'function') breakStealth(G, G.cur, 'dig');
   G.digsLeft--;
   G.dugThisTurn = true;
   const sneakNow = !!G.sneakOn;
   const k0 = k;
   const prefix = `⛏️ ${p.name}が${cellName(k0)}を掘った`;
-  if (trapsOf(G, k0, 'dig').length) fx(G, 'dig', { who: G.cur, k: k0, byDog: false }); // 掘る動作 → 罠が作動
+  if (trapsOf(G, k0, 'dig').length) fx(G, 'dig', { who: G.cur, k: k0, byDog: false }, isStealthed(G, G.cur) ? G.cur : 'all'); // 掘る動作 → 罠が作動
   const trapInfo = { names: [] };
   G.digging = true; const hit = triggerTraps(G, k0, G.cur, 0, 'dig', trapInfo); G.digging = false;
+  if (deferStealth0 && p.stealth && typeof breakStealth === 'function') {
+    // 掘る罠をシールドで耐えた（どれも食らわなかった）ならステルスのまま。それ以外は掘ったので解除
+    if (!(trapInfo.shieldBlocked && !hit)) breakStealth(G, G.cur, hit ? 'trap' : 'dig');
+  }
+  const hideDigLog0 = !!p.stealth && G.phase !== 'over';
   if (hit || G.forceEnd) { // 掘る罠を食らった（または連鎖で自分が地雷を食らった）：この掘りは無効、このターンはもう掘れない（連続掘りの残りも消える）
     wolfFizzle(G, G.cur, '⛏️掘る罠'); // T-123
-    G.digsLeft = 0; fx(G, 'digFail', { who: G.cur, k: k0 });
+    G.digsLeft = 0; fx(G, 'digFail', { who: G.cur, k: k0 }, hideDigLog0 ? G.cur : 'all');
     const trapBit = (trapInfo.names && trapInfo.names.length) ? `罠「${trapInfo.names.join('・')}」を掘り当てた（掘りは無効）` : '罠を掘り当てた（掘りは無効）';
-    logDigLine(G, prefix, trapBit);
+    logDigLine(G, prefix, trapBit, hideDigLog0 ? G.cur : 'all');
     if (G.phase === 'over') { G.forceEnd = null; return { ok: true }; }
     if (G.forceEnd) { finishAction(G); return { ok: true }; }
     G.phase = 'afterDig'; endTurn(G); return { ok: true };
@@ -13212,7 +13240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     exorcise: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、縦横の隣のマスにいる肥満化した相手1人の肥満化を解除する。対象がないときは使えない。公開。外した石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。',
     kagemusha: '【手札の枠5】今いるマスに自分の影武者（分身）を1体出す（すでにいるときは使えない）。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード不可）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人には少し薄く見え、相手からは本体とまったく同じに見える（行動順で観察すると見分けられる）。相手からの攻撃や👣踏む罠・⛏️掘る罠を受けると煙となって消える。山札に2枚。',
     bomber: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を爆撃機（ドローン）で爆撃する。爆撃された相手と、その相手と同じマスにいるプレイヤーも次のターン1回休み（同じマスの影武者は煙となって消える。対象がカウンターシールドで跳ね返したときは巻き込みなし）。ステルス中の相手は選べず、食らわない。カウンターシールドで跳ね返されると、使った自分が次のターン1回休み。公開。使ったあとも移動や掘りを続けられる。山札に2枚。',
-    stealth: '【手札の枠2】自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・台風・漬物石・爆撃機の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たりと人間独楽はそのまま当たる。掘るか、体当たり・人間独楽で吹き飛ばされると解除される。',
+    stealth: '【手札の枠2】自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・漬物石・爆撃機の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たり・人間独楽・台風はそのまま当たる。掘るか、体当たり・人間独楽・台風で吹き飛ばされると解除される。踏む罠・掘る罠に引っかかったときも解除される（踏みシールド・掘りシールドで耐えたときは解除されない）。',
     fat: '【手札の枠2】自分の体を肥満化させる（永続・公開）。肥満化しているあいだ、ほかのプレイヤーは自分のいるマスへ入れず、自分もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。同じマスにほかのプレイヤーがいるときや、すでに肥満化しているときは使えない。使ったあとも移動や掘りを続けられる。自分か縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。',
     curse: '【手札の枠0】手札のほかのカードを何枚でも（1枚以上）と相手1人を選び、呪いと一緒に使って呪いをかける。呪われたことは全員に見えるが、どのカードかはかけた人だけにわかる。相手が選ばれたカードのどれかを使うと不発＆次のターン1回休み（その呪いは解除）。×1／×2や吹き飛ばしのマス数違いは区別せず発動する。公開。'
   };
