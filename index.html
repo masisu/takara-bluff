@@ -2270,7 +2270,7 @@ function moveToDiscard(G, i, ids) { useGame(G);
   for (const c of cards) p.hand.splice(p.hand.indexOf(c), 1);
   for (const c of cards) discardPush(G, c, { who: i, reason: 'hand' });
   const names = cards.map(c => CARD_DEFS[c.type].name).join('、');
-  log(G, `🗑️ ${p.name}がカードを${cards.length}枚捨てた`); // 強制でも任意でも同じ文。枠のことは書かない（カード名は捨て札一覧で公開）
+  log(G, `🗑️ ${p.name}が「${names}」を捨てた`); // T-165: 捨てたカード名も公開ログに出す（捨て札一覧と同じく公開）。強制でも任意でも同じ文。枠のことは書かない
   fx(G, 'discard', { who: i, n: cards.length, types: cards.map(c => c.type) });
   return { ok: true, cards };
 }
