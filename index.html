@@ -14894,12 +14894,40 @@ function bgmJingle(win) {
   if (win) for (let i = 0; i < 6; i++) vNoise(tf + i * 0.06, 0.08, 0.03);
   BGM.jingleUntil = AC.currentTime + 3.2; BGM.cur = 'title'; BGM.step = 0; BGM.next = AC.currentTime + 3.3;
 }
+// T-167: 急かす曲にするか（0=ふつう / 1=tense / 2=tense2）。盤面に見えている宝の進み具合に合わせる。
+// 狼少年の偽の発見も、本物と同じ見た目で盤面に出ているあいだは本物と同じ曲にする（作った本人の画面でも同じ）。
+// 演出前（まだ盤面に出ていない発見）は数えず、偽が3/3で明かされて消えたら、本物が出ていなければふつうの曲に戻す。
+// お宝隠しでは本物の発見でも曲は変わらないので、偽でも変えない（変わると偽だと分かってしまう）。
+function bgmTreasureLevel() {
+  if (!G) return 0;
+  if (G.hideMode) return 0;
+  const viewer = typeof V === 'function' ? V() : 0;
+  const shown = typeof shownTreasure === 'function' ? shownTreasure() : null;
+  if (G.revealed) {
+    // 公開された本物（オンラインでは、ほかの人から見た偽の発見も本物と同じ形で届く）
+    if (shown && !revealBoard && !shown.revealed) return 0; // 発見の演出前
+    const n = (shown && shown.revealed && !revealBoard) ? shown.n : (G.treasureDigs || 0);
+    return n >= 2 ? 2 : 1;
+  }
+  // こっそり見つけた本物（本人だけ）は従来どおり曲を変えない
+  if (!shown || !shown.revealed || !shown.fake || revealBoard) return 0;
+  // 盤面に出ている偽の発見。こっそり作った（まだ公開されていない）偽は数えない
+  const fakes = typeof wolfShownFakes === 'function' ? wolfShownFakes(G, viewer) : [];
+  const g = (G.wolfFakes || []).find(f => f && !f.exposed && f.k === shown.k);
+  if (!g || g.secret) return 0;
+  if (!fakes.some(f => f && !f.exposed && f.k === shown.k)) return 0;
+  // こっそり掘りで進めた分は公開されていないので、公開されている回数で曲を決める
+  let n = shown.n;
+  if (g.sneakWho >= 0 && g.publicDigs != null) n = Math.min(n, g.publicDigs || 0);
+  if (n <= 0) return 0;
+  return n >= 2 ? 2 : 1;
+}
 // 画面の状態から曲を選ぶ（render から呼ぶ）
 function bgmUpdate() {
   if (!BGM.started) return;
   let want = 'title';
   if (BGM.menu || !G) { bgmPlay('title'); return; }
-  if (G && G.phase !== 'setup' && G.phase !== 'over') want = G.revealed ? (G.treasureDigs >= 2 ? 'tense2' : 'tense') : 'main';
+  if (G && G.phase !== 'setup' && G.phase !== 'over') { const lv = bgmTreasureLevel(); want = lv >= 2 ? 'tense2' : lv >= 1 ? 'tense' : 'main'; }
   else if (G && G.phase === 'setup') want = 'main';
   if (G && G.phase === 'over') {
     const key = G.turn + ':' + G.winner + ':' + G.treasure;
