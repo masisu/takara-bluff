@@ -1221,7 +1221,7 @@ button.big.net{background:linear-gradient(90deg,#0e7490,#2563eb);color:#fff}
 
 <h3 id="help-turn">1ターンの流れ</h3>
 <ol>
-<li>カードを1枚引く。<br><b>手札の枠は5</b>で、カードごとに枠を使います。<br><span id="slotSummary" class="slotsum"></span><br>自分の番が来たら、まず捨てるカードを選べます。何枚でも捨てられ、捨てなくてもOKです。<br>枠の合計が5を超えているときは、5以内になるまで必ず捨てます。<br><b>🌀 人間独楽</b>を使って回転しているあいだ（次の自分の番の前まで）は、自分からは移動できません（歩く・翼）。ほかの人に飛ばされたり弾き飛ばされたりするのは止められません。<br>連続掘り（枠5）を持っているとほかにカードを持てないので、手札が1枚でもブラフになります。<br>捨てたカードの名前は全員に見えます。枠の合計は自分にしか見えません。</li>
+<li>カードを1枚引く。<br><b>手札の枠は5</b>で、カードごとに枠を使います。<br><span id="slotSummary" class="slotsum"></span><br>枠の合計が5を超えているときだけ、5以内になるまで捨てるカードを選びます（5以内ならそのまま行動できます）。<br><b>🌀 人間独楽</b>を使って回転しているあいだ（次の自分の番の前まで）は、自分からは移動できません（歩く・翼）。ほかの人に飛ばされたり弾き飛ばされたりするのは止められません。<br>連続掘り（枠5）を持っているとほかにカードを持てないので、手札が1枚でもブラフになります。<br>捨てたカードの名前は全員に見えます。枠の合計は自分にしか見えません。</li>
 <li>縦横に最大3マス移動できます。<br>隣のマスはすぐ1歩。<br>2マス以上先は縦→横のL字が出ます。<br>行き先をもう一度タップで移動。<br>道はなぞるか曲がり角タップで変えられます。<br>ダッシュを使うと、そのターンの移動は合計8マスまでになります。体当たりで移動するときも同じです。</li>
 <li>掘る前なら、カードを<b>1ターンに1枚</b>まで使えます（使用 0/1）。<br>スプリング×2／地雷×2を2マスに仕掛けても1枚です。</li>
 <li>最後は掘る（しなくてもOK）。<br>通常は今いるマスを1回掘ります。<br><b>連続掘り</b>を使うと、今いるマスを2回掘ってターン終了。<br><b>9マス掘り</b>も使ったらターン終了です。<br>ログはターンごとにまとまり、新しいターンが上です。<br>同じターンの中は起きた順です。<br>掘りは「掘った → 宝はなかった」のように1行にまとまります。<br>掘らずに終えると「〇〇は掘らなかった」と残ります。</li>
@@ -2288,25 +2288,22 @@ function cpuDiscardToLimit(G, i) { useGame(G);
   const r = moveToDiscard(G, i, ids);
   return r.ok ? ids.length : 0;
 }
-// T-121: CPU も番の始めに捨てる。枠オーバーなら必ず枠内まで。そうでなければ、ほとんど役に立たないカードだけ捨てることがある（自分の手札と公開情報だけを使う）
+// T-175: CPU も枠オーバーのときだけ番の始めに枠内まで捨てる（枠以内ならスキップ）
 function cpuTurnStartDiscard(G, i) { useGame(G);
-  if (overHand(G, i)) { cpuDiscardToLimit(G, i); return; }
-  const p = G.players[i];
-  if (p.hand.length < 3) return; // 1〜2枚のときは枚数で読まれやすいので、わざわざ減らさない
-  const ids = p.hand.filter(c => cardKeepScore(G, i, c.type) <= 14).map(c => c.id);
-  if (ids.length && ids.length < p.hand.length) moveToDiscard(G, i, ids);
+  if (overHand(G, i)) cpuDiscardToLimit(G, i);
 }
 function beginDiscardIfNeeded(G, i) { useGame(G);
   if (G.phase === 'over') return false;
+  // T-175: 枠以内（合計5枠以下）なら捨てフェーズを自動でスキップする
+  if (!overHand(G, i)) return false;
   const p = G.players[i];
   if (p.cpu) { cpuTurnStartDiscard(G, i); return false; }
-  // T-121: 人間は毎ターンの始めに捨て札を選ぶ（手札がなければ省略）
   if (!p.hand.length) return false;
   if (G.phase !== 'discard') {
     G.discardReturn = G.phase;
     G.discardWho = i;
     G.phase = 'discard';
-    fx(G, 'needDiscard', { who: i }); // 枠オーバーかどうかは公開しない
+    fx(G, 'needDiscard', { who: i });
   }
   return true;
 }
