@@ -14213,6 +14213,15 @@ const PEER_PREFIX = 'takarabluff-v1-';
 const PEER_JS_VER = '1.5.4';
 const PEER_JS_SRI = 'sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR';
 const NET_MAX_MSG = 64 * 1024;
+const PEER_OPTS = {
+  config: {
+    iceServers: [
+      { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302", "stun:stun2.l.google.com:19302", "stun:stun.cloudflare.com:3478"] },
+      { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" }
+    ],
+    sdpSemantics: "unified-plan"
+  }
+};
 const NET_MAX_ARGS = 16;
 const HOST_MSG = new Set(['hello', 'name', 'avatar', 'act', 'ping']);
 const GUEST_MSG = new Set(['full', 'welcome', 'lobby', 'res', 'state', 'ping']);
@@ -14239,14 +14248,10 @@ function safeNetData(d) {
     const s = JSON.stringify(d);
     if (!s || s.length > NET_MAX_MSG) return null;
     const out = JSON.parse(s, (k, v) => (k === '__proto__' || k === 'constructor' || k === 'prototype') ? undefined : v);
-    // playCard のマス指定（ドローンお宝探知は3マス、ほかは1マス）は整数の盤インデックスだけ通す
-    if (out && (out.t === 'act' || out.name === 'playCard') && Array.isArray(out.args) && out.args.length >= 2) {
+    if (out && out.t === 'act' && out.name === 'playCard' && Array.isArray(out.args) && out.args.length >= 2) {
       const a = out.args[1];
-      const okCell = k => Number.isInteger(k) && k >= 0 && k <= 99;
-      if (typeof a === 'number') { if (!okCell(a)) return null; }
-      else if (Array.isArray(a) && a.length && a.every(x => typeof x === 'number')) {
-        if (a.length !== 3 || !a.every(okCell) || new Set(a).size !== a.length) return null;
-      }
+      if (typeof a === 'number' && (!Number.isInteger(a) || a < 0)) return null;
+      if (Array.isArray(a) && a.some(x => typeof x === 'number' && (!Number.isInteger(x) || x < 0))) return null;
     }
     return out;
   } catch (e) { return null; }
@@ -14303,8 +14308,8 @@ function setNet(st, text) {
   el.className = 'net-' + st; el.textContent = text; el.style.display = text ? '' : 'none';
 }
 function netClose() {
-  NET.closing = true; clearInterval(NET.timer); clearTimeout(NET.retry);
-  for (const s of (NET.seats || [])) { try { s.conn && s.conn.close(); } catch (e) { } }
+  NET.closing = true; clearInterval(NET.timer); clearTimeout(NET.retry); clearTimeout(NET.connTimer);
+  for (const s of (NET.seats || [])) { clearTimeout(s.dcTimer); try { s.conn && s.conn.close(); } catch (e) { } }
   try { NET.conn && NET.conn.close(); } catch (e) { }
   try { NET.peer && NET.peer.destroy(); } catch (e) { }
   Object.assign(NET, { role: null, peer: null, conn: null, seats: [], started: false, code: '', pend: {}, fxSent: 0, retries: 0, lastLobby: null }); setNet('', '');
@@ -14361,7 +14366,7 @@ async function netHost() {
   NET.hideMode = !!(typeof playHideMode !== 'undefined' && playHideMode);
   NET.started = false; NET.seats = [];
   for (let i = 1; i < NET.n; i++) NET.seats.push({ seat: i, token: '', conn: null, lastSeen: 0, name: onlineNames(NET.n)[i], avatar: 'classic' });
-  const peer = NET.peer = new Peer(PEER_PREFIX + NET.code);
+  const peer = NET.peer = new Peer(PEER_PREFIX + NET.code, PEER_OPTS);
   peer.on('open', () => { setNet('wait', '🟡 相手を待っています（部屋 ' + NET.code + '・' + NET.n + '人）'); showHostLobby(); if (typeof ensureHistoryGuard === 'function') ensureHistoryGuard(true); });
   peer.on('connection', conn => hostAccept(conn));
   peer.on('disconnected', () => { if (!NET.closing && NET.peer === peer) { setNet('bad', '🟠 サーバーと再接続中…'); setTimeout(() => { try { peer.reconnect(); } catch (e) { } }, 1500); } });
@@ -14445,6 +14450,7 @@ function hostAccept(conn) {
       hostHandle(d, seat);
     }
   });
+  conn.on('error', () => hostConnClosed(conn));
   conn.on('close', () => hostConnClosed(conn));
 }
 function hostHello(conn, d) {
@@ -14464,6 +14470,7 @@ function hostHello(conn, d) {
   if (seat.conn && seat.conn !== conn && seat.conn.open && Date.now() - seat.lastSeen < 8000 && seat.token && seat.token !== token) {
     conn.send({ t: 'full' }); setTimeout(() => conn.close(), 300); return;
   }
+  clearTimeout(seat.dcTimer); seat.dcTimer = null;
   if (seat.conn && seat.conn !== conn) try { seat.conn.close(); } catch (e) { }
   seat.conn = conn; seat.token = (token && token.length >= 8) ? token : (seat.token || genToken());
   seat.lastSeen = Date.now();
@@ -14500,12 +14507,22 @@ function hostConnClosed(conn) {
   const p = G && G.players[seat.seat];
   if (!p || p.cpu) { setNet('bad', '🔴 席' + (seat.seat + 1) + 'との接続が切れました'); return; }
   const old = p.name;
-  setPlayerCpu(G, seat.seat, true);
-  // 名前は残す（席の色と🤖でCPUだと分かる）。CPU3などに変えると誰が落ちたか分かりにくい
-  toast('🔴 ' + old + 'が切断したので、CPUが代わりに続けます', 'warn');
-  setNet('ok', '🟢 オンライン対戦中（切断した席はCPU）');
-  netSync(true);
-  afterAction();
+  setNet('bad', '🟠 ' + old + 'との接続が切れました（再接続を待っています…）');
+  toast('🟠 ' + old + 'との接続が切れました。再接続を待っています…', 'warn');
+  clearTimeout(seat.dcTimer);
+  seat.dcTimer = setTimeout(() => {
+    seat.dcTimer = null;
+    if (NET.closing || NET.role !== 'host' || !NET.started) return;
+    if (seat.conn && seat.conn.open) return;
+    const curP = G && G.players[seat.seat];
+    if (!curP || curP.cpu) return;
+    setPlayerCpu(G, seat.seat, true);
+    // 名前は残す（席の色と🤖でCPUだと分かる）。CPU3などに変えると誰が落ちたか分かりにくい
+    toast('🔴 ' + old + 'が切断したので、CPUが代わりに続けます', 'warn');
+    setNet('ok', '🟢 オンライン対戦中（切断した席はCPU）');
+    netSync(true);
+    afterAction();
+  }, 12000);
 }
 function hostSetSeatAvatar(seat, raw) {
   if (!seat || NET.started) return;
@@ -14717,24 +14734,57 @@ async function netJoin(code) {
     NET.token = (prev && prev.length >= 16) ? prev : genToken();
     sessionStorage.setItem('tdTok', NET.token);
   } catch (e) { NET.token = genToken(); }
-  const peer = NET.peer = new Peer();
+  const peer = NET.peer = new Peer(PEER_OPTS);
   peer.on('open', () => guestConnect());
-  peer.on('disconnected', () => { if (!NET.closing && NET.peer === peer) setTimeout(() => { try { peer.reconnect(); } catch (e) { } }, 1500); });
+  peer.on('disconnected', () => { if (!NET.closing && NET.peer === peer) setTimeout(() => { try { if (!peer.destroyed && peer.disconnected) peer.reconnect(); } catch (e) { } }, 1500); });
   peer.on('error', e => {
     if (NET.peer !== peer) return;
+    clearTimeout(NET.connTimer);
     if (e.type === 'peer-unavailable') {
       if (G && G.mode === 'online') { setNet('bad', '🔴 部屋に再接続できません…再試行中'); guestRetry(); }
-      else showOnline('部屋 ' + code + ' が見つかりません（コードを確認するか、部屋を作った人が待機中か確認してください）');
-    } else if (!G || G.mode !== 'online') showOnline('接続エラー：' + (e.type || e.message));
+      else if ((NET.retries || 0) < 2) { guestRetry(); }
+      else { netClose(); showOnline('部屋 ' + code + ' が見つかりません（コードを確認するか、部屋を作った人が待機中か確認してください）'); }
+    } else if (!G || G.mode !== 'online') { netClose(); showOnline('接続エラー：' + (e.type || e.message)); }
     else { setNet('bad', '🔴 通信エラー（' + e.type + '）…再試行中'); guestRetry(); }
   });
 }
 function guestConnect() {
   if (!NET.peer || NET.role !== 'guest') return;
+  clearTimeout(NET.connTimer);
   const conn = NET.peer.connect(PEER_PREFIX + NET.code, { reliable: true, serialization: 'json' });
-  conn.on('open', () => { NET.conn = conn; NET.lastSeen = Date.now(); conn.send({ t: 'hello', token: NET.token, name: hostPlayerName(), avatar: playAvatar }); setNet('ok', '🟢 オンライン対戦中（部屋 ' + NET.code + '）'); startHeartbeat(); });
+  let opened = false;
+  NET.connTimer = setTimeout(() => {
+    if (!opened && !NET.closing && NET.role === 'guest') {
+      try { conn.close(); } catch (e) {}
+      if (G && G.mode === 'online') setNet('bad', '🔴 接続に時間がかかっています…再試行中');
+      guestRetry();
+    }
+  }, 10000);
+  conn.on('open', () => {
+    opened = true;
+    clearTimeout(NET.connTimer);
+    NET.retries = 0;
+    NET.conn = conn; NET.lastSeen = Date.now();
+    conn.send({ t: 'hello', token: NET.token, name: hostPlayerName(), avatar: playAvatar });
+    setNet('ok', '🟢 オンライン対戦中（部屋 ' + NET.code + '）');
+    startHeartbeat();
+  });
   conn.on('data', raw => { if (conn !== NET.conn) return; const d = safeNetData(raw); if (!d) return; NET.lastSeen = Date.now(); guestData(d); });
-  conn.on('close', () => { if (conn === NET.conn && !NET.closing && NET.role === 'guest') { setNet('bad', '🔴 接続が切れました…再接続中'); toast('🔴 接続が切れました。再接続しています…', 'warn'); guestRetry(); } });
+  conn.on('error', () => {
+    clearTimeout(NET.connTimer);
+    if (!NET.closing && NET.role === 'guest' && (!opened || conn === NET.conn)) {
+      setNet('bad', '🔴 通信エラー…再接続中');
+      guestRetry();
+    }
+  });
+  conn.on('close', () => {
+    clearTimeout(NET.connTimer);
+    if (conn === NET.conn && !NET.closing && NET.role === 'guest') {
+      setNet('bad', '🔴 接続が切れました…再接続中');
+      toast('🔴 接続が切れました。再接続しています…', 'warn');
+      guestRetry();
+    }
+  });
 }
 function guestRetry() {
   clearTimeout(NET.retry);
@@ -14885,6 +14935,22 @@ function resetBoardUI() {
   if (typeof clearRoutePreview === 'function') clearRoutePreview(true);
   dispPos = G.players.map(p => p.pos); dispKagePos = G.players.map(p => (Number.isInteger(p.kagePos) && p.kagePos >= 0) ? p.kagePos : -1); $('toasts').innerHTML = '';
   hideOverlay(); render(); buildChars(); syncChars();
+}
+
+// モバイルで部屋コードを共有するため別アプリへ切り替えて戻ったとき、切れたシグナリング/接続を即座に復旧する
+if (typeof document !== 'undefined' && document.addEventListener) {
+  const netResume = () => {
+    if (NET.closing || !NET.role) return;
+    if (NET.peer && !NET.peer.destroyed && NET.peer.disconnected) {
+      try { NET.peer.reconnect(); } catch (e) {}
+    }
+    if (NET.role === 'guest' && (!NET.conn || !NET.conn.open)) {
+      clearTimeout(NET.retry);
+      if (NET.peer && !NET.peer.destroyed && !NET.peer.disconnected) guestConnect();
+    }
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) netResume(); });
+  if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('online', netResume);
 }
 
 // ===== BGM（WebAudio で毎回その場で作る。外部ファイルなし） =====
