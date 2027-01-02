@@ -1377,7 +1377,7 @@ const CARD_DEFS = {
   steal:   { name: '強奪', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選ぶと、その人の手札がすべて見える。その中から好きなカードを1枚奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人にだけ見える。山札に4枚。' },
   posSwap: { name: '位置スワップ', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。使ったことは公開される。' },
   exorcise: { name: '除霊', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、同じマスか縦横の隣のマスにいるステルスでない相手1人を選び、その相手の肥満化と漬物石（非公開・公開とも）を解除する（相手の呪いは解除しない）。相手に外すものがなければ「除霊するものはなかった」と全員に表示される。自分に外すものがなく、近くに相手もいないときは使えない。使ったことは公開されるが、自分の石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。' },
-  kagemusha: { name: '影武者', cat: 'special', slot: 4, icon: '', desc: '【手札の枠4】今いるマスに自分の影武者（分身）を1体出す（すでに影武者がいるときは使えない）。使ったあとも自分のターンは続く。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード使用不可）。影武者は本体と同じマスには止まれない（通り抜けるのは可。本体と同じマスにいて、どこにも出られないときだけそのまま終われる）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人からは影武者が少し薄く見えるが、ほかのプレイヤーからは本体と影武者がまったく同じに見える（行動順をよく観察すると見分けられる）。影武者は相手からの攻撃（吹き飛ばし・台風・体当たり・人間独楽・漬物石・爆撃機・位置スワップ）を受けるか、👣踏む罠・⛏️掘る罠にかかると煙となって消える。山札に2枚。' },
+  kagemusha: { name: '影武者', cat: 'special', slot: 4, icon: '', desc: '【手札の枠4】今いるマスに自分の影武者（分身）を1体出す（すでに影武者がいるときは使えない）。使ったあとも自分のターンは続く。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード1枚。カードの効果は影武者の位置から出る。体当たり・人間独楽・ステルス・狼少年・影武者は使えない）。影武者は本体と同じマスには止まれない（通り抜けるのは可。本体と同じマスにいて、どこにも出られないときだけそのまま終われる）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人からは影武者が少し薄く見えるが、ほかのプレイヤーからは本体と影武者がまったく同じに見える（行動順をよく観察すると見分けられる）。影武者は相手からの攻撃（吹き飛ばし・台風・体当たり・人間独楽・漬物石・爆撃機・位置スワップ）を受けるか、👣踏む罠・⛏️掘る罠にかかると煙となって消える。山札に2枚。' },
   bomber:  { name: '爆撃機', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を選んで爆撃機（ドローン）で爆撃する。爆撃された相手と、その相手と同じマスにいるプレイヤーも次のターン1回休み（同じマスの影武者は煙となって消える）。ステルス中の相手は選べず、爆撃も食らわない。相手のカウンターシールドで跳ね返されると、使った自分が次のターン1回休み。使ったことと対象は公開される。使ったあとも移動や掘りを続けられる。山札に2枚。' },
   stealth: { name: 'ステルス', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】使うと自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・漬物石・爆撃機・肥満化の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たり・人間独楽・台風はそのまま当たる。掘る（通常掘り・連続掘り・9マス掘り・こっそり掘り等）か、体当たり・人間独楽・台風で吹き飛ばされるとステルスが解除されて姿が現れる。踏む罠・掘る罠に引っかかったときも解除される（踏みシールド・掘りシールドで耐えたときは解除されない）。山札に2枚。' },
   fat:     { name: '肥満化', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分、または隣接するマス（周囲8マス・同じマスは不可）にいる相手1人を肥満化させる（公開・永続）。肥満化しているあいだ、ほかのプレイヤーはそのマスへ入れず、本人もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。すでに肥満化している相手や、同じマスに別のプレイヤーがいる相手（および自分と同じマスに相手がいる場合の自分）には使えない。ステルス中の相手は選べず、相手のカウンターシールドで跳ね返されることがある。使ったあとも移動や掘りを続けられる。本人か、同じマスか縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。' },
@@ -3058,7 +3058,7 @@ function endTurn(G) { useGame(G);
     G.doubleDig = false;
     G.placedTrap = false;
     G.turnPlaced = 0;
-    G.used = MAX_USE;
+    G.used = 0; // T-177: 影武者も1枚カードを使える
     G.forceEnd = null;
     G.stunned = false;
     G.moveHalted = false;
@@ -3075,7 +3075,7 @@ function endTurn(G) { useGame(G);
 }
 // T-122: 人間独楽で回転中（次の自分の番の前まで）は、自分からは移動できない
 const SPIN_MOVE_MSG = '人間独楽で回転中は移動できません';
-function spinLocked(G, i) { useGame(G); return typeof beigomaActive === 'function' && i != null && beigomaActive(G, i); }
+function spinLocked(G, i) { useGame(G); if (G && G.kageTurn && i === G.cur) return false; /* T-177: 影武者は本体の人間独楽に縛られない */ return typeof beigomaActive === 'function' && i != null && beigomaActive(G, i); }
 function canMove(G) { useGame(G); if (G.kageTurn) return G.phase === 'main' && G.moves > 0 && !G.stunned && !G.tackleWait && !G.stealWait && hasKage(G, G.cur); return G.phase === 'main' && G.moves > 0 && !G.stunned && !G.tackleWait && !G.stealWait && !spinLocked(G, G.cur); }
 function walkedThisTurn(G) { useGame(G); return Math.max(0, ((G.path && G.path.length) || 1) - 1); }
 function stoneMoveLeft(G) { useGame(G); return Math.max(0, 1 - walkedThisTurn(G)); }
@@ -3382,6 +3382,10 @@ function tackleDir(G, dir) { useGame(G);
 }
 // マスに入った（通過・着地含む）ときに罠が発動。止まるべきなら true
 function enterCell(G, who, k, depth) { useGame(G);
+  if (G._kSwap && who === G._kSwap.o) { // T-177: 影武者がカードで動いた先の罠
+    if (typeof trapsOf === 'function' && trapsOf(G, k, 'step').length) { G.players[who].kagePos = k; if (typeof triggerKageTraps === 'function') triggerKageTraps(G, k, who, 'step'); vanishKage(G, who, '踏む罠'); return true; }
+    return false;
+  }
   pubEvent(G, { type: 'enter', who, k, vis: isStealthed(G, who) ? who : 'all' });
   if (typeof wolfStepTrap === 'function') wolfStepTrap(G, who, k); // T-123: 待ちぶせ中に踏む罠 → 不発
   return triggerTraps(G, k, who, depth);
@@ -3503,7 +3507,6 @@ function validDogRoute(G, route) { useGame(G);
   return { ok: true };
 }
 function placeTrap(G, cardId, cells) { useGame(G);
-  if (G.kageTurn) return { ok: false, msg: '影武者の行動中はカードを使えません' };
   if (G.tackleWait) return { ok: false, msg: '先に体当たりの方向を選んでください' };
   if (G.stealWait) return { ok: false, msg: '先に奪うカードを選んでください' };
   if (G.phase !== 'main') return { ok: false, msg: '今は罠を置けません' };
@@ -3540,6 +3543,30 @@ function usesLeft(G) { useGame(G); return G.phase === 'main' ? MAX_USE - (G.used
 
 /* ---- src/engine/05-cards.js ---- */
 /* engine: card play registry and playCard dispatcher */
+// T-177: 影武者の行動中もカードを使える（1枚まで）。カードの効果は影武者の位置から出る。
+// 影武者のターン中は一時的に本体の位置を影武者の位置に差し替えて判定・実行し、終わったら戻す（影武者が動いたらその位置へ）
+const KAGE_BAN_CARDS = new Set(['kagemusha', 'tackle', 'beigoma', 'stealth', 'wolf']);
+const KAGE_BAN_MSG = 'このカードは影武者では使えません';
+function kageSwapIn(G) {
+  if (!G || !G.kageTurn || G._kSwap || !G.players) return null;
+  const o = G.cur, p = G.players[o];
+  if (!p || !hasKage(G, o)) return null;
+  const s = { o, real: p.pos, fx0: (G.fx || []).length };
+  G._kSwap = s; p.pos = p.kagePos;
+  return s;
+}
+function kageSwapOut(G, s) {
+  if (!s) return;
+  const p = G.players[s.o];
+  const at = p.pos; p.pos = s.real;
+  // 演出は影武者のコマで再生する（UI の playFxQueue が kc を見てコマを入れ替える）
+  const fxl = G.fx || [];
+  for (let i = s.fx0; i < fxl.length; i++) { const e = fxl[i]; if (e && e.who === s.o && e.kind !== 'log' && e.kind !== 'kageVanish' && !e.kage) e.kc = true; }
+  if (Number.isInteger(p.kagePos) && p.kagePos >= 0) p.kagePos = at;
+  delete G._kSwap;
+}
+function withKageActor(G, fn) { const s = kageSwapIn(G); try { return fn(); } finally { kageSwapOut(G, s); } }
+function kageWrap(fn) { return function (G, ...a) { const s = kageSwapIn(G); try { return fn.call(this, G, ...a); } finally { kageSwapOut(G, s); } }; }
 const STUN_BLOCK_CARDS = new Set(['dash', 'wing', 'double', 'dog', 'mole', 'nine', 'tackle', 'posSwap']);
 function canPlaceTrapNow(G, card) { useGame(G);
   if (!card || !isTrap(card)) return false;
@@ -3555,6 +3582,7 @@ function hasLegalCardAction(G) { useGame(G);
   for (const c of p.hand) {
     if (isTrap(c)) { if (canPlaceTrapNow(G, c)) return true; continue; }
     if (G.stunned && STUN_BLOCK_CARDS.has(c.type)) continue;
+    if (G.kageTurn && KAGE_BAN_CARDS.has(c.type)) continue;
     // こっそり掘りは、今いるマスをすぐに掘る。掘れないなら使えない
     if (c.type === 'sneak' && !canDigAt(G, p.pos)) continue;
     if (c.type === 'steal' && !stealTargets(G, G.cur).length) continue;
@@ -3967,13 +3995,13 @@ function playCard(G, cardId, arg) { useGame(G); const r = playCard0(G, cardId, a
 function playCard0(G, cardId, arg) { useGame(G);
   if (G.tackleWait) return { ok: false, msg: '先に体当たりの方向を選んでください' };
   if (G.stealWait) return { ok: false, msg: '先に奪うカードを選んでください' };
-  if (G.kageTurn) return { ok: false, msg: '影武者の行動中はカードを使えません' };
   if (G.phase !== 'main') return { ok: false, msg: '今はカードを使えません（掘る前に使います）' };
   const me = G.cur, p = cp(G);
   const card = p.hand.find(c => c.id === cardId);
   if (!card) return { ok: false, msg: 'そのカードは手札にありません' };
   const t = card.type, def = CARD_DEFS[t];
   if (def.cat === 'trap') return { ok: false, msg: '罠カードはマスに置いて使います' };
+  if (G.kageTurn && KAGE_BAN_CARDS.has(t)) return { ok: false, msg: KAGE_BAN_MSG };
   if (t === 'dog' || t === 'mole') { const vr = validDogRoute(G, arg); if (!vr.ok) return vr; }
   if (t === 'wing') { const wr = parseWingDest(G, arg); if (!wr.ok) return wr; }
   if (t === 'wing' && spinLocked(G, me)) return { ok: false, msg: SPIN_MOVE_MSG }; // T-122
@@ -5556,6 +5584,11 @@ function doDig(G, k, who, byDog, opt) { useGame(G);
   }
 }
 function triggerTraps(G, k, victim, depth = 0, mode = 'step', info) { useGame(G);
+  if (G._kSwap && victim === G._kSwap.o) { // T-177: カードを使った影武者が罠にかかった → 影武者が消える
+    if (!trapsOf(G, k, mode).length) return false;
+    G.players[victim].kagePos = k; triggerKageTraps(G, k, victim, mode, info); vanishKage(G, victim, mode === 'dig' ? '掘る罠' : '踏む罠');
+    return true;
+  }
   const all = G.traps[k]; if (!all || !all.length) return false;
   const list = all.filter(t => trigOf(t.card.type) === mode); if (!list.length) return false;
   const rest = all.filter(t => trigOf(t.card.type) !== mode);
@@ -7738,6 +7771,48 @@ function aggregateMatchStats(records) {
 }
 
 /* ---- src/engine/08-exports.js ---- */
+/* T-177: 影武者のターン中は、カードの判定・実行を影武者の位置で行う */
+playCard0 = kageWrap(playCard0);
+placeTrap = kageWrap(placeTrap);
+canPlaceTrapNow = kageWrap(canPlaceTrapNow);
+hasLegalCardAction = kageWrap(hasLegalCardAction);
+turnHasNoAction = kageWrap(turnHasNoAction);
+stealTargets = kageWrap(stealTargets);
+parseStealTarget = kageWrap(parseStealTarget);
+posSwapTargets = kageWrap(posSwapTargets);
+parsePosSwapTarget = kageWrap(parsePosSwapTarget);
+posSwapTargetTokens = kageWrap(posSwapTargetTokens);
+curseTargets = kageWrap(curseTargets);
+parseCurseArg = kageWrap(parseCurseArg);
+stoneTargets = kageWrap(stoneTargets);
+parseStoneTarget = kageWrap(parseStoneTarget);
+stoneTargetTokens = kageWrap(stoneTargetTokens);
+exorciseSelfNeeded = kageWrap(exorciseSelfNeeded);
+exorciseNearOpponents = kageWrap(exorciseNearOpponents);
+exorciseAdjFatTargets = kageWrap(exorciseAdjFatTargets);
+exorciseTargets = kageWrap(exorciseTargets);
+exorciseNeeded = kageWrap(exorciseNeeded);
+parseExorciseTarget = kageWrap(parseExorciseTarget);
+canUseFat = kageWrap(canUseFat);
+fatTargets = kageWrap(fatTargets);
+fatTargetTokens = kageWrap(fatTargetTokens);
+fatSelfOk = kageWrap(fatSelfOk);
+parseFatTarget = kageWrap(parseFatTarget);
+fatBlockMsg = kageWrap(fatBlockMsg);
+blowTargets = kageWrap(blowTargets);
+blowTargetTokens = kageWrap(blowTargetTokens);
+bomberTargets = kageWrap(bomberTargets);
+bomberTargetTokens = kageWrap(bomberTargetTokens);
+parseBomberTarget = kageWrap(parseBomberTarget);
+canPlaceAt = kageWrap(canPlaceAt);
+placeDenyMsg = kageWrap(placeDenyMsg);
+placeCells = kageWrap(placeCells);
+parseWingDest = kageWrap(parseWingDest);
+wingRange = kageWrap(wingRange);
+validDogRoute = kageWrap(validDogRoute);
+parseDroneDest = kageWrap(parseDroneDest);
+legalTyphoonDirs = kageWrap(legalTyphoonDirs);
+parseTarget = kageWrap(parseTarget);
 /* engine: Node test exports */
 if (typeof module !== 'undefined') {
   const _ex = { kageMustLeaveOwner, kageOnOwnerCell, wolfDisplayFakes, cpuWolfView, wolfKnowsFake, spinLocked, SPIN_MOVE_MSG, AVATARS, DEFAULT_AVATAR, normalizeAvatar, pickAvatars, trigOf, trapsOf, isDigTrap, effectType, trapCopies, isX2Type, x2TrapCount, placeCellList, MAX_USE, usesLeft, CARD_DEFS, DECK_COUNTS, HAND_LIMIT, BASE_MOVES, DASH_BONUS, TACKLE_RANGE, TYPHOON_RANGE, MAX_DOG_ROUTE, discardPush, DISCARD_REASONS, newGame, dealStartHands, aiInit, aiUpdate, cpuSetup, cpuTurn, cpuTurnV46, cpuFinishThreat, cpuPushOk, cpuHolds, cpuPushLimit, START_HAND, SWAP_DRAW, DRONE_SCAN, PUBLIC_CARDS, wingRange, parseWingDest, wingStepToward, totalCards, publicDiscardCount, placedCardCount, mulberry32, setupPlace, setupDone, stepTo, movePath, validMoveRoute, placeTrap, playCard, dig, endTurn, canMove, canDigAt, visitCells, cellName, K, around, cheb, validDogRoute, aiDogRoute, aiMoleRoute, petRouteStepRisk, petRouteDigRisk, knownRevealed, knownTreasureDigs, knownTreasure, visibleDigs, revealCellDigs, noteSneakCellDig, hideKnownTreasureDigs, beigomaActive, knownBeigoma, maybeBeigomaCell, settleBeigoma, revealHeldBeigoma, BEIGOMA_RANGE, pathTo, orthoFill, lCorner, R, C, man, addTrap, addTrapGroup, collectCopy, forcedMove, discardCards, beginDiscardIfNeeded, cpuDiscardToLimit, cpuTurnStartDiscard, beginDiscardIfNeeded, cpuDiscardSet, discardNeed, discardPickOk, overHand, cardSlot, handSlots, HAND_SLOTS, placeCells, canPlaceAt, placeDenyMsg, occupiedByOther, playerCount, othersOf, livingOthers, nextIndex, visOk, startCells, clampPlayers, parseTarget, threatPlayer, setPlayerCpu, defaultNames, sanitizePlayerName, nameWidth, nameCharWidth, nextCpuName, NAME_WIDTH_MAX, flyCells, parseDir, parseTyphoonDirs, shuffleTyphoonOrder, typhoonResolveList, typhoonFlyTargets, pickTyphoonDir, legalTyphoonDirs, dirFromDelta, movedThisTurn, lastMoveDir, pickBlowDir, buffUntil, buffActive, buffLabel, shielded, stepShieldLayers, digShieldLayers, counterShieldLayers, stepShielded, digShielded, counterShielded, knownShielded, knownStepShielded, knownDigShielded, knownCounterShielded, consumeCounterShield, resolveCounterBounce, pickReflectDir, isStoneType, STONE_TYPES, stoned, knownStoned, tackleStoneOk, stoneLayers, stonePublicLayers, shownStoneLayers, removeStoneLayer, applyStoneMoveCap, stoneMoveLeft, walkedThisTurn, cpuShouldPlayStone, cpuStoneTarget, stoneTargets, parseStoneTarget, normalizeStone, holdHiddenPlay, revealHeldTypes, revealHeldStone, revealHeldShield, revealHeldBeigoma, blockShield, blockFlight, dirDelta, DIR_KEYS, DIR_LABEL, tackleDir, stealPick, stealTargets, parseStealTarget, posSwapTargets, parsePosSwapTarget, curseGroupKey, curseMatches, curseCount, curseTargets, curseSacrificeCards, parseCurseArg, triggerCurseIfMatched, isStealthed, posVisibleTo, breakStealth, stealthBlockMsg, canUseStealth, blowTargets, bomberTargets, cpuBomberTarget, parseBomberTarget, hasKage, kageBlockMsg, canUseKage, vanishKage, kageOpponentsAt, parseTokenRef, blowTargetTokens, bomberTargetTokens, posSwapTargetTokens, stoneTargetTokens, visibleOthers, isFat, fatBlockedCell, FAT_BLOCK_MSG, fatSelfOk, fatTargetTokens, fatTargets, parseFatTarget, fatBlockMsg, canUseFat, reachableCells, shortestMovePath, exorciseSelfNeeded, exorciseNearOpponents, exorciseAdjFatTargets, exorciseTargets, exorciseNeeded, parseExorciseTarget, cpuPickCurse, cpuStealPick, cpuStealTarget, cpuStealScore, resolvePendingTackles, tacklePending, opponentsAt, beginSameCellTackle, setBoardN, clampBoardN, boardNOf, useGame, DEFAULT_N, TYPHOON_RANGE, isHideMode, hideTreasure, cpuHideTreasure, hideAlive, hideLivingOthers, visibleHideTreasures, hideSharedRaceCell, maybeAnnounceHideRace, HIDE_RACE_MSG, checkHideWin, aiUpdateHide, cpuTurnHide, finishHideToSetup, hideRadarHit, hideBisectSide, droneMaps, parseDroneDest, droneTreasureHit, cpuPickDroneCells, cpuApplyDrone, hideOppTreasureCells, doDig, applyHideDig, turnHasNoAction, hasLegalCardAction, canPlaceTrapNow, STUN_BLOCK_CARDS, ACTIONS, authorizeAction, registerCard, cardTarget, cardUiMode, syncCardRegistry, serializeGame, restoreGame, migrateV1Game, GAME_SAVE_VER, actLabelForCard, recordRecentAct, digFinisherLabel, extractSetupMoves, buildMatchRecord, filterMatchStats, aggregateMatchStats, matchDurationMs };
@@ -9691,11 +9766,21 @@ async function playFx() {
   if (typeof syncChars === 'function') syncChars(); // T-130: 再生を始める前に、終わった人間独楽の回転をすぐ止める
   try { await playFxQueue(v); } finally { fxPlaying = false; fxShownTurn = null; fxShownOver = false; }
 }
+// T-177: 影武者がカードを使った演出は、本体のコマと影武者のコマを一時的に入れ替えて再生する
+function swapKageView(i) {
+  const a = $('char' + i), b = $('kage' + i);
+  if (!a || !b || dispKagePos[i] == null || dispKagePos[i] < 0) return false;
+  a.id = 'kage' + i; b.id = 'char' + i;
+  for (const c of ['kage-own', 'active', 'skipping', 'skip-top', 'stealth-own', 'stealth-hidden', 'on-treasure', 'out']) { const x = a.classList.contains(c), y = b.classList.contains(c); a.classList.toggle(c, y); b.classList.toggle(c, x); }
+  const t = dispPos[i]; dispPos[i] = dispKagePos[i]; dispKagePos[i] = t;
+  return true;
+}
 async function playFxQueue(v) {
   while (G && fxIdx < G.fx.length) {
     const e = G.fx[fxIdx++];
     if (!visSee(e.vis, v)) continue;
-    try { await runFx(e); } catch (err) { console.error(err); }
+    const kc = e.kc && swapKageView(e.who);
+    try { await runFx(e); } catch (err) { console.error(err); } finally { if (kc) swapKageView(e.who); }
     if (fxShownTurn != null) fxShownBaseTurn = fxShownTurn;
   }
   if (G) { dispPos = G.players.map(p => p.pos); dispKagePos = G.players.map(p => (Number.isInteger(p.kagePos) && p.kagePos >= 0) ? p.kagePos : -1); fxShownTurn = G.turn; fxShownBaseTurn = G.turn; syncChars(); }
@@ -11907,7 +11992,7 @@ function renderBoard(v) {
       if (d) cls.push('dug');
       if (pathSet.has(k)) cls.push('path');
       if (mine && G.phase === 'main' && !ui.mode && canMove(G) && k !== actorK && (reachSet ? reachSet.has(k) : man(actorK, k) <= G.moves)) cls.push('reach');
-      if (mine && ui.mode === 'wing' && G.phase === 'main' && k !== p.pos && typeof wingRange === 'function' && man(p.pos, k) <= wingRange(G) && !(typeof fatBlockedCell === 'function' && fatBlockedCell(G, G.cur, k, { visibleOnly: true }))) cls.push('target', 'wingdest');
+      if (mine && ui.mode === 'wing' && G.phase === 'main' && k !== actorK && typeof wingRange === 'function' && man(actorK, k) <= wingRange(G) && !(typeof fatBlockedCell === 'function' && fatBlockedCell(G, G.cur, k, { visibleOnly: true }))) cls.push('target', 'wingdest');
       if (mine && ui.mode === 'drone' && G.phase === 'main') { cls.push('target', 'dronedest'); if (ui.picks.includes(k)) cls.push('picked'); }
       const placeCard = (ui.mode === 'place' || ui.mode === 'setup') && ui.sel != null && (v >= 0 ? G.players[v].hand.find(c => c.id === ui.sel) : null);
       if (mine && ui.mode === 'place' && G.phase === 'main' && placeCard && canPlaceAt(G, G.cur, placeCard.type, k)) cls.push('target');
@@ -12001,10 +12086,12 @@ function renderBoard(v) {
   b.innerHTML = h;
 }
 // 1ターン1枚制限：使えない理由（使えるなら ''）
-function cardBlock(c) {
+function cardBlock(c) { return (G && G.kageTurn && typeof withKageActor === 'function') ? withKageActor(G, () => cardBlock0(c)) : cardBlock0(c); }
+function cardBlock0(c) {
   if (!G || G.phase !== 'main' || !myTurn()) return '';
   if (G.tackleWait) return '先に体当たりの方向を選んでください';
   if (G.stealWait) return '先に奪うカードを選んでください';
+  if (G.kageTurn && typeof KAGE_BAN_CARDS !== 'undefined' && KAGE_BAN_CARDS.has(c.type)) return KAGE_BAN_MSG;
   if (c.type === 'steal' && typeof stealTargets === 'function' && !stealTargets(G, typeof viewer === 'function' ? viewer() : G.cur).length) return '手札を持っている相手がいないので、強奪は使えません';
   if ((c.type === 'blow5' || c.type === 'blow10') && typeof blowTargets === 'function' && !blowTargets(G, typeof viewer === 'function' ? viewer() : G.cur).length) return '吹き飛ばせる相手がいません（ステルス中の相手は選べません）';
   if (c.type === 'bomber' && typeof bomberTargets === 'function' && !bomberTargets(G, typeof viewer === 'function' ? viewer() : G.cur).length) return '爆撃できる相手がいません（ステルス中の相手は選べません）';
@@ -12296,7 +12383,7 @@ function renderActions(v) {
     if (mine) h += `<button class="primary" onclick="doSetupDone()">準備完了 ▶</button>`;
   } else if (mine) {
     const pending = !!(G && G.tackleWait);
-    if (G.kageTurn) h += `<div class="discsum on" style="margin-bottom:4px">🥷 影武者の行動中（移動・掘りのみ）</div>`;
+    if (G.kageTurn) h += `<div class="discsum on" style="margin-bottom:4px">🥷 影武者の行動中（移動・掘り・カード1枚。カードは影武者の位置から）</div>`;
     if (G.kageTurn && typeof kageMustLeaveOwner === 'function' && kageMustLeaveOwner(G)) h += `<div class="hint">🥷 影武者は本体と同じマスには止まれません。本体のいないマスへ移動してください。</div>`;
     h += `<button class="primary digbtn" ${G.digsLeft > 0 && !pending ? '' : 'disabled'} onclick="onDigBtn()">⛏️ ここを掘る${G.digsLeft > 1 ? `（残り${G.digsLeft}回）` : ''}</button>`;
     h += `<button ${pending ? 'disabled' : ''} onclick="onEndBtn()">${G.phase === 'afterDig' ? 'ターン終了' : '掘らずにターン終了'}</button>`;
@@ -12887,12 +12974,12 @@ function pickDogTarget(k) {
   if (!G || !petMode() || !myTurn() || busy) return;
   if (!Number.isInteger(k) || k < 0 || k >= N * N) return;
   ui.dogTarget = k; ui.dogStep = 2;
-  ui.picks = [G.players[G.cur].pos]; ui.dogSegs = []; ui.dogHover = null; ui.dogDrag = null;
+  ui.picks = [curActorPos()]; ui.dogSegs = []; ui.dogHover = null; ui.dogDrag = null;
   beep(700, .05, 'triangle', .06); render();
 }
 function resetDogRoute() {
   if (!petMode() || ui.dogStep !== 2 || !G) return;
-  ui.picks = [G.players[G.cur].pos]; ui.dogSegs = []; ui.dogHover = null; ui.dogDrag = null;
+  ui.picks = [curActorPos()]; ui.dogSegs = []; ui.dogHover = null; ui.dogDrag = null;
   beep(520, .05, 'triangle', .06); render();
 }
 function repickDogTarget() {
@@ -12904,7 +12991,7 @@ function undoDog() {
   if ((!petMode() && ui.mode !== 'move') || ui.picks.length <= 1) return;
   if (ui.dogSegs && ui.dogSegs.length) ui.picks.length = ui.dogSegs.pop();
   else ui.picks.length = 1;
-  if (ui.picks.length < 1 && G) ui.picks = [G.players[G.cur].pos];
+  if (ui.picks.length < 1 && G) ui.picks = [curActorPos()];
   ui.dogHover = null; beep(520, .05, 'triangle', .06); render();
 }
 async function confirmDog() {
@@ -13470,7 +13557,7 @@ document.addEventListener('DOMContentLoaded', () => {
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪って自分の手札にする。相手が誰も手札を持っていないときは使えない。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。',
     posSwap: '相手を1人選び、自分と相手の位置を入れ替える。同じマスにいる相手とは入れ替えられない。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。公開。',
     exorcise: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、同じマスか縦横の隣のマスにいるステルスでない相手1人を選び、その相手の肥満化と漬物石（非公開・公開とも）を解除する（相手の呪いは解除しない）。相手に外すものがなければ「除霊するものはなかった」と全員に表示される。自分に外すものがなく、近くに相手もいないときは使えない。公開。外した石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。',
-    kagemusha: '【手札の枠4】今いるマスに自分の影武者（分身）を1体出す（すでにいるときは使えない）。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード不可）。影武者は本体と同じマスには止まれない（通り抜けるのは可）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人には少し薄く見え、相手からは本体とまったく同じに見える（行動順で観察すると見分けられる）。相手からの攻撃や👣踏む罠・⛏️掘る罠を受けると煙となって消える。山札に2枚。',
+    kagemusha: '【手札の枠4】今いるマスに自分の影武者（分身）を1体出す（すでにいるときは使えない）。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード1枚。カードは影武者の位置から効く。体当たり・人間独楽・ステルス・狼少年・影武者は不可）。影武者は本体と同じマスには止まれない（通り抜けるのは可）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人には少し薄く見え、相手からは本体とまったく同じに見える（行動順で観察すると見分けられる）。相手からの攻撃や👣踏む罠・⛏️掘る罠を受けると煙となって消える。山札に2枚。',
     bomber: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を爆撃機（ドローン）で爆撃する。爆撃された相手と、その相手と同じマスにいるプレイヤーも次のターン1回休み（同じマスの影武者は煙となって消える。対象がカウンターシールドで跳ね返したときは巻き込みなし）。ステルス中の相手は選べず、食らわない。カウンターシールドで跳ね返されると、使った自分が次のターン1回休み。公開。使ったあとも移動や掘りを続けられる。山札に2枚。',
     stealth: '【手札の枠2】自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・漬物石・爆撃機・肥満化の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たり・人間独楽・台風はそのまま当たる。掘るか、体当たり・人間独楽・台風で吹き飛ばされると解除される。踏む罠・掘る罠に引っかかったときも解除される（踏みシールド・掘りシールドで耐えたときは解除されない）。',
     fat: '【手札の枠2】自分、または隣接するマス（周囲8マス・同じマスは不可）にいる相手1人を肥満化させる（永続・公開）。肥満化しているあいだ、ほかのプレイヤーはそのマスへ入れず、本人もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。同じマスに別のプレイヤーがいる対象や、すでに肥満化している対象には使えない。ステルス中の相手は選べず、カウンターシールドで跳ね返されることがある。使ったあとも移動や掘りを続けられる。本人か縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。',
