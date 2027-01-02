@@ -1377,7 +1377,7 @@ const CARD_DEFS = {
   steal:   { name: '強奪', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選ぶと、その人の手札がすべて見える。その中から好きなカードを1枚奪う。使ったことは公開。何を奪ったかは奪った人と奪われた人にだけ見える。山札に4枚。' },
   posSwap: { name: '位置スワップ', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】相手を1人選び、自分と相手の位置を入れ替える。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。使ったことは公開される。' },
   exorcise: { name: '除霊', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、同じマスか縦横の隣のマスにいるステルスでない相手1人を選び、その相手の肥満化と漬物石（非公開・公開とも）を解除する（相手の呪いは解除しない）。相手に外すものがなければ「除霊するものはなかった」と全員に表示される。自分に外すものがなく、近くに相手もいないときは使えない。使ったことは公開されるが、自分の石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。' },
-  kagemusha: { name: '影武者', cat: 'special', slot: 4, icon: '', desc: '【手札の枠4】今いるマスに自分の影武者（分身）を1体出す（すでに影武者がいるときは使えない）。使ったあとも自分のターンは続く。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード1枚。カードの効果は影武者の位置から出る。体当たり・人間独楽・ステルス・狼少年・影武者は使えない）。影武者は本体と同じマスには止まれない（通り抜けるのは可。本体と同じマスにいて、どこにも出られないときだけそのまま終われる）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人からは影武者が少し薄く見えるが、ほかのプレイヤーからは本体と影武者がまったく同じに見える（行動順をよく観察すると見分けられる）。影武者は相手からの攻撃（吹き飛ばし・台風・体当たり・人間独楽・漬物石・爆撃機・位置スワップ）を受けるか、👣踏む罠・⛏️掘る罠にかかると煙となって消える。山札に2枚。' },
+  kagemusha: { name: '影武者', cat: 'special', slot: 4, icon: '', desc: '【手札の枠4】今いるマスに自分の影武者（分身）を1体出す（すでに影武者がいるときは使えない）。使ったあとも自分のターンは続く。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード1枚。カードの効果は影武者の位置から出る。影武者カードだけは使えない。ステルスは影武者だけが隠れ、人間独楽は影武者のマスで回る）。影武者は本体と同じマスには止まれない（通り抜けるのは可。本体と同じマスにいて、どこにも出られないときだけそのまま終われる）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人からは影武者が少し薄く見えるが、ほかのプレイヤーからは本体と影武者がまったく同じに見える（行動順をよく観察すると見分けられる）。影武者は相手からの攻撃（吹き飛ばし・台風・体当たり・人間独楽・漬物石・爆撃機・位置スワップ）を受けるか、👣踏む罠・⛏️掘る罠にかかると煙となって消える。山札に2枚。' },
   bomber:  { name: '爆撃機', cat: 'attack', slot: 2, icon: '', desc: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を選んで爆撃機（ドローン）で爆撃する。爆撃された相手と、その相手と同じマスにいるプレイヤーも次のターン1回休み（同じマスの影武者は煙となって消える）。ステルス中の相手は選べず、爆撃も食らわない。相手のカウンターシールドで跳ね返されると、使った自分が次のターン1回休み。使ったことと対象は公開される。使ったあとも移動や掘りを続けられる。山札に2枚。' },
   stealth: { name: 'ステルス', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】使うと自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・漬物石・爆撃機・肥満化の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たり・人間独楽・台風はそのまま当たる。掘る（通常掘り・連続掘り・9マス掘り・こっそり掘り等）か、体当たり・人間独楽・台風で吹き飛ばされるとステルスが解除されて姿が現れる。踏む罠・掘る罠に引っかかったときも解除される（踏みシールド・掘りシールドで耐えたときは解除されない）。山札に2枚。' },
   fat:     { name: '肥満化', cat: 'special', slot: 2, icon: '', desc: '【手札の枠2】自分、または隣接するマス（周囲8マス・同じマスは不可）にいる相手1人を肥満化させる（公開・永続）。肥満化しているあいだ、ほかのプレイヤーはそのマスへ入れず、本人もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。すでに肥満化している相手や、同じマスに別のプレイヤーがいる相手（および自分と同じマスに相手がいる場合の自分）には使えない。ステルス中の相手は選べず、相手のカウンターシールドで跳ね返されることがある。使ったあとも移動や掘りを続けられる。本人か、同じマスか縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。' },
@@ -3011,14 +3011,17 @@ function kageMustLeaveOwner(G) { useGame(G);
 }
 function kageStepVanishesAt(G, k) { useGame(G);
   if (typeof trapsOf === 'function' && trapsOf(G, k, 'step').length) return true;
-  return G.players.some(o => o.i !== G.cur && !o.out && o.pos === k && typeof beigomaActive === 'function' && beigomaActive(G, o.i));
+  return G.players.some(o => o.i !== G.cur && !o.out && ((o.pos === k && typeof beigomaActive === 'function' && beigomaActive(G, o.i)) || (o.kagePos === k && kageSpinActive(G, o.i))));
 }
+// T-178: 影武者のステルス・人間独楽
+function kageVisibleTo(G, q, viewer) { return !!q && (!q.kageStealth || q.i === viewer || G.phase === 'over'); }
+function kageSpinActive(G, i) { const p = G && G.players && G.players[i]; return !!(p && hasKage(G, i) && buffActive(G, p.kageBeigomaUntil)); }
 function kageOpponentsAt(G, k, except) { useGame(G); return G.players.filter(p => p.i !== except && !p.out && Number.isInteger(p.kagePos) && p.kagePos === k).map(p => p.i); }
 function vanishKage(G, ownerIdx, reason) { useGame(G);
   if (!hasKage(G, ownerIdx)) return false;
   const p = G.players[ownerIdx];
   const k = p.kagePos;
-  p.kagePos = -1;
+  p.kagePos = -1; p.kageStealth = false; p.kageBeigomaUntil = -1;
   log(G, `💨 ${p.name}の影武者が煙となって消えた！${reason ? '（' + reason + '）' : ''}`);
   fx(G, 'kageVanish', { who: ownerIdx, k, reason: reason || '' });
   pubEvent(G, { type: 'kageVanish', who: ownerIdx, k, reason: reason || '' });
@@ -3034,6 +3037,8 @@ function endTurn(G) { useGame(G);
   if (G.kageTurn) {
     if (kageMustLeaveOwner(G)) return { ok: false, msg: KAGE_OWNER_STOP_MSG + '。本体のいないマスへ移動してください' };
     if (actor && !G.dugThisTurn && G.phase !== 'skip' && hasKage(G, G.cur)) log(G, `${actor.name}は掘らなかった`);
+    if (actor && actor.wolfArmed && typeof wolfFizzle === 'function') wolfFizzle(G, G.cur, 'このターンは掘らなかった');
+    if (actor) actor.wolfKage = false;
     G.kageTurn = false;
     G.cur = nextIndex(G, G.cur); beginTurn(G);
     return;
@@ -3076,7 +3081,7 @@ function endTurn(G) { useGame(G);
 // T-122: 人間独楽で回転中（次の自分の番の前まで）は、自分からは移動できない
 const SPIN_MOVE_MSG = '人間独楽で回転中は移動できません';
 function spinLocked(G, i) { useGame(G); if (G && G.kageTurn && i === G.cur) return false; /* T-177: 影武者は本体の人間独楽に縛られない */ return typeof beigomaActive === 'function' && i != null && beigomaActive(G, i); }
-function canMove(G) { useGame(G); if (G.kageTurn) return G.phase === 'main' && G.moves > 0 && !G.stunned && !G.tackleWait && !G.stealWait && hasKage(G, G.cur); return G.phase === 'main' && G.moves > 0 && !G.stunned && !G.tackleWait && !G.stealWait && !spinLocked(G, G.cur); }
+function canMove(G) { useGame(G); if (G.kageTurn) return G.phase === 'main' && G.moves > 0 && !G.stunned && !G.tackleWait && !G.stealWait && hasKage(G, G.cur) && !kageSpinActive(G, G.cur); return G.phase === 'main' && G.moves > 0 && !G.stunned && !G.tackleWait && !G.stealWait && !spinLocked(G, G.cur); }
 function walkedThisTurn(G) { useGame(G); return Math.max(0, ((G.path && G.path.length) || 1) - 1); }
 function stoneMoveLeft(G) { useGame(G); return Math.max(0, 1 - walkedThisTurn(G)); }
 function applyStoneMoveCap(G) {
@@ -3116,11 +3121,17 @@ function canDigAt(G, k) { useGame(G);
 }
 function stepTo(G, k) { useGame(G); const r = stepTo0(G, k); if (r && r.ok && G.tackleWait && !G.inPathMove) resolvePendingTackles(G); if (r && r.ok && !G.tackleWait) finishAction(G); return r; }
 function opponentsAt(G, k, except) { useGame(G); return G.players.filter(p => p.i !== except && p.pos === k && !p.out).map(p => p.i); }
-function isStealthed(G, i) { const p = G && G.players && G.players[i]; return !!(p && !p.out && p.stealth); }
+function isStealthed(G, i) { const p = G && G.players && G.players[i]; if (p && G._kSwap && G._kSwap.o === i) return !!(!p.out && p.kageStealth); return !!(p && !p.out && p.stealth); }
 function posVisibleTo(G, target, viewer) { useGame(G); const p = G && G.players && G.players[target]; if (!p) return false; if (G.phase === 'over' || target === viewer) return true; return !p.stealth; }
 function breakStealth(G, who, reason) {
   useGame(G);
   const p = G && G.players && G.players[who];
+  if (p && G._kSwap && G._kSwap.o === who) { // T-178: カードを使った影武者のステルス
+    if (!p.kageStealth) return false;
+    p.kageStealth = false;
+    log(G, `🥷💨 ${p.name}の影武者のステルスが解除された！（${cellName(p.pos)}に姿が現れた）`);
+    return true;
+  }
   if (!p || !p.stealth) return false;
   p.stealth = false;
   const why = reason === 'dig' ? '掘って' : (reason === 'tackle' ? '体当たりで吹き飛ばされて' : (reason === 'beigoma' ? '人間独楽に弾き飛ばされて' : (reason === 'typhoon' ? '台風で吹き飛ばされて' : (reason === 'trap' ? '罠に引っかかって' : ''))));
@@ -3252,20 +3263,34 @@ function stepTo0(G, k) { useGame(G);
     const p = cp(G);
     if (!hasKage(G, G.cur)) return { ok: false, msg: '影武者はいません' };
     if (k < 0 || k >= N * N || man(p.kagePos, k) !== 1) return { ok: false, msg: '縦横の隣のマスにしか進めません' };
-    if (fatBlockedCell(G, G.cur, k, { isKage: true })) return { ok: false, msg: FAT_BLOCK_MSG };
+    if (fatBlockedCell(G, G.cur, k, { isKage: true, allowTackle: !!G.tackleOn })) return { ok: false, msg: FAT_BLOCK_MSG };
     if (k === p.pos && G.moves <= 1 && !kageStepVanishesAt(G, k)) return { ok: false, msg: KAGE_OWNER_STOP_MSG };
     const from = p.kagePos; p.kagePos = k; G.moves--; G.path.push(k);
-    fx(G, 'step', { who: G.cur, from, to: k, kage: true });
+    fx(G, 'step', { who: G.cur, from, to: k, kage: true }, p.kageStealth ? G.cur : 'all');
     if (typeof trapsOf === 'function' && trapsOf(G, k, 'step').length) {
       if (typeof triggerKageTraps === 'function') triggerKageTraps(G, k, G.cur, 'step');
       vanishKage(G, G.cur, '踏む罠');
       return { ok: true, vanished: true };
     }
-    const spinOwners = G.players.filter(o => o.i !== G.cur && !o.out && o.pos === k && typeof beigomaActive === 'function' && beigomaActive(G, o.i));
+    const spinOwners = G.players.filter(o => o.i !== G.cur && !o.out && ((o.pos === k && typeof beigomaActive === 'function' && beigomaActive(G, o.i)) || (o.kagePos === k && kageSpinActive(G, o.i))));
     if (spinOwners.length) {
       log(G, `🌀 ${spinOwners[0].name}の人間独楽に弾かれた！`);
       vanishKage(G, G.cur, '人間独楽');
       return { ok: true, vanished: true };
+    }
+    if (G.tackleOn) { // T-178: 影武者の体当たり
+      const s = kageSwapIn(G);
+      try {
+        for (const kj of kageOpponentsAt(G, k, G.cur)) vanishKage(G, kj, '体当たり');
+        const hits = opponentsAt(G, k, G.cur);
+        if (hits.length) {
+          if (p.kageStealth) { p.kageStealth = false; log(G, `🥷 ${p.name}の影武者のステルスが解けた`); }
+          G.tackleQueue = hits.slice(); G.tackleWait = true; G.tackleCell = k; G.tackleFrom = from;
+          log(G, `🤜 ${p.name}が${cellName(k)}で${hits.map(i => G.players[i].name).join('・')}に体当たり！`);
+          fx(G, 'tackleHit', { who: G.cur, k, targets: hits.slice() });
+          return { ok: true, tackle: hits.slice() };
+        }
+      } finally { kageSwapOut(G, s); }
     }
     return { ok: true };
   }
@@ -3545,7 +3570,7 @@ function usesLeft(G) { useGame(G); return G.phase === 'main' ? MAX_USE - (G.used
 /* engine: card play registry and playCard dispatcher */
 // T-177: 影武者の行動中もカードを使える（1枚まで）。カードの効果は影武者の位置から出る。
 // 影武者のターン中は一時的に本体の位置を影武者の位置に差し替えて判定・実行し、終わったら戻す（影武者が動いたらその位置へ）
-const KAGE_BAN_CARDS = new Set(['kagemusha', 'tackle', 'beigoma', 'stealth', 'wolf']);
+const KAGE_BAN_CARDS = new Set(['kagemusha']);
 const KAGE_BAN_MSG = 'このカードは影武者では使えません';
 function kageSwapIn(G) {
   if (!G || !G.kageTurn || G._kSwap || !G.players) return null;
@@ -3716,7 +3741,7 @@ function stoneTargetTokens(G, me) { useGame(G);
     if (cheb(G.players[j].pos, p.pos) <= 1) out.push({ target: j, kage: false, pos: G.players[j].pos, key: j });
   }
   for (const q of G.players) {
-    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i) && cheb(q.kagePos, p.pos) <= 1) {
+    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i) && kageVisibleTo(G, q, me) && cheb(q.kagePos, p.pos) <= 1) {
       out.push({ target: q.i, kage: true, pos: q.kagePos, key: 'k' + q.i });
     }
   }
@@ -3842,7 +3867,7 @@ function settleBeigoma(G, who, from, opt) { useGame(G);
   const here = p.pos;
   if (here === from) return false;
   const depth = (opt && opt.depth) || 0;
-  const owners = G.players.filter(o => o.i !== who && !o.out && o.pos === here && beigomaActive(G, o.i));
+  const owners = G.players.filter(o => o.i !== who && !o.out && ((o.pos === here && beigomaActive(G, o.i)) || (o.kagePos === here && kageSpinActive(G, o.i))));
   const tried = [];
   let hit = false;
   if (owners.length) {
@@ -3866,7 +3891,8 @@ function settleBeigoma(G, who, from, opt) { useGame(G);
 function settleBeigomaSameCell(G, me, depth, skip) { useGame(G);
   if (G.phase === 'over') return false;
   const owner = G.players[me];
-  if (!owner || owner.out || !beigomaActive(G, me)) return false;
+  const kSpin = !!(G._kSwap && G._kSwap.o === me && kageSpinActive(G, me));
+  if (!owner || owner.out || !(beigomaActive(G, me) || kSpin)) return false;
   const here = owner.pos;
   const skipSet = skip && skip.length ? new Set(skip) : null;
   const kHits = (typeof kageOpponentsAt === 'function') ? kageOpponentsAt(G, here, me) : [];
@@ -3972,7 +3998,7 @@ function blowTargets(G, me) { useGame(G); return visibleOthers(G, me); }
 function blowTargetTokens(G, me) { useGame(G);
   const out = visibleOthers(G, me).map(j => ({ target: j, kage: false, pos: G.players[j].pos, key: j }));
   for (const q of G.players) {
-    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i)) {
+    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i) && kageVisibleTo(G, q, me)) {
       out.push({ target: q.i, kage: true, pos: q.kagePos, key: 'k' + q.i });
     }
   }
@@ -4280,7 +4306,7 @@ function posSwapTargetTokens(G, me) {
   const myPos = G.players[me] && G.players[me].pos;
   const out = posSwapTargets(G, me).map(j => ({ target: j, kage: false, pos: G.players[j].pos, key: j }));
   for (const q of G.players) {
-    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i) && q.kagePos !== myPos) {
+    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i) && kageVisibleTo(G, q, me) && q.kagePos !== myPos) {
       out.push({ target: q.i, kage: true, pos: q.kagePos, key: 'k' + q.i });
     }
   }
@@ -4718,7 +4744,7 @@ function playTyphoon(G, ctx) {
         if (o && o.pos === f.to) settleBeigoma(G, f.target, f.from, { depth: 1 });
       }
       for (const q of G.players) {
-        if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i)) {
+        if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i) && kageVisibleTo(G, q, me)) {
           vanishKage(G, q.i, '台風');
         }
       }
@@ -4805,7 +4831,7 @@ function playWolf(G, ctx) {
   const { card, me, p } = ctx;
       // T-123: こっそり掘り・シールドと同じく、使ったカードは捨て札の一覧に出さず heldHidden に置く（公開枚数だけ+1）。ほかの人には❓だけ
       holdHiddenPlay(G, card, { who: me, reason: 'play' });
-      p.wolfArmed = true;
+      p.wolfArmed = true; p.wolfKage = !!(G._kSwap && G._kSwap.o === me);
       fx(G, 'wolf', { who: me }, me);
       log(G, `🐺 ${p.name}が狼少年を使った`, me);
       return { ok: true, msg: '🐺 狼少年！同じターンで掘ると、偽の宝発見情報を流せる。次の自分の掘りで、宝のないマスなら偽の宝発見になります' };
@@ -4816,6 +4842,14 @@ function playStone2(G, ctx) { return playStone(G, ctx); }
 function playBeigoma(G, ctx) {
   const { card, me, p, arg, t } = ctx;
       discardPush(G, card, { who: me, reason: 'play' }); // T-97: 公開カード
+      if (G._kSwap && G._kSwap.o === me) { // T-178: 影武者の人間独楽（影武者のマスで回る。回っているあいだ影武者は動けない）
+        p.kageBeigomaUntil = Math.max(p.kageBeigomaUntil || -1, buffUntil(G, 1));
+        if (p.kageStealth) { p.kageStealth = false; log(G, `🥷 ${p.name}の影武者のステルスが解けた`); }
+        G.moves = 0;
+        const hit = settleBeigomaSameCell(G, me, 0);
+        if (!hit) { fx(G, 'beigomaArm', { who: me }); log(G, `🌀 ${p.name}の影武者が人間独楽を使った！`); }
+        return { ok: true, msg: hit ? '影武者と同じマスの相手を弾き飛ばしました' : '次の自分の番の前まで、影武者のマスに止まった相手を弾き飛ばします（公開）' };
+      }
       p.beigomaUntil = Math.max(p.beigomaUntil || -1, buffUntil(G, 1));
       p.beigomaRevealedUntil = Math.max(p.beigomaRevealedUntil || -1, p.beigomaUntil);
       if (settleBeigomaSameCell(G, me, 0)) {
@@ -4838,7 +4872,7 @@ function playDog(G, ctx) {
       // T-113: ワンワンは人間独楽が発動中の相手のマスに入ると（道中・終点とも）弾き飛ばされる。モグラは対象外
       let bHit = null;
       for (let i = 1; i < route.length; i++) {
-        const owner = G.players.find(o => o.i !== me && !o.out && o.pos === route[i] && beigomaActive(G, o.i));
+        const owner = G.players.find(o => o.i !== me && !o.out && ((o.pos === route[i] && beigomaActive(G, o.i)) || (o.kagePos === route[i] && kageSpinActive(G, o.i))));
         if (owner) { bHit = { i, owner, same: false }; break; }
         if (stop != null && route[i] === stop) break;
       }
@@ -5182,7 +5216,7 @@ function fatTargetTokens(G, me) { useGame(G);
     out.push({ target: j, kage: false, pos: o.pos, key: j });
   }
   for (const q of G.players) {
-    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i) && cheb(q.kagePos, p.pos) === 1) {
+    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i) && kageVisibleTo(G, q, me) && cheb(q.kagePos, p.pos) === 1) {
       if (opponentsAt(G, q.kagePos, -1).some(x => posVisibleTo(G, x, me))) continue;
       out.push({ target: q.i, kage: true, pos: q.kagePos, key: 'k' + q.i });
     }
@@ -5274,7 +5308,7 @@ function bomberTargets(G, me) { useGame(G); return visibleOthers(G, me); }
 function bomberTargetTokens(G, me) { useGame(G);
   const out = visibleOthers(G, me).map(j => ({ target: j, kage: false, pos: G.players[j].pos, key: j }));
   for (const q of G.players) {
-    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i)) {
+    if (q.i !== me && !q.out && typeof hasKage === 'function' && hasKage(G, q.i) && kageVisibleTo(G, q, me)) {
       out.push({ target: q.i, kage: true, pos: q.kagePos, key: 'k' + q.i });
     }
   }
@@ -5392,10 +5426,11 @@ function playStealth(G, ctx) {
   if (sm) { p.hand.push(card); G.used--; return { ok: false, msg: sm }; }
   discardPush(G, card, { who: me, reason: 'play' });
   const from = p.pos;
-  p.stealth = true;
-  log(G, `🥷 ${p.name}がステルスを使った！`);
-  fx(G, 'stealth', { who: me, k: from });
-  pubEvent(G, { type: 'stealth', who: me });
+  const byKage = !!(G._kSwap && G._kSwap.o === me);
+  if (byKage) p.kageStealth = true; else p.stealth = true;
+  log(G, byKage ? `🥷 ${p.name}の影武者がステルスを使った！` : `🥷 ${p.name}がステルスを使った！`);
+  fx(G, 'stealth', { who: me, k: from, kageSt: byKage });
+  pubEvent(G, { type: 'stealth', who: me, kage: byKage });
   return { ok: true, msg: '🥷 ステルス！ほかのプレイヤーから位置が見えなくなりました（掘るか体当たり・人間独楽で吹き飛ばされるまで継続）' };
 }
 if (!CARD_DEFS.fat) throw new Error('missing CARD_DEFS.fat'); CARD_DEFS.fat.play = playFat;
@@ -5492,7 +5527,7 @@ function logDigLine(G, prefix, result, vis) {
 function doDig(G, k, who, byDog, opt) { useGame(G);
   const byMole = !!(opt && opt.byMole);
   const byKage = !!(opt && opt.byKage);
-  const wolfOwnDig = !byDog && !byMole && !byKage && !(opt && opt.nine); // T-123: 狼少年は自分の掘り（ふつう・連続・こっそり）だけで発動
+  const wolfOwnDig = !byDog && !byMole && !(opt && opt.nine) && (!byKage || !!(G.players[who] && G.players[who].wolfKage)); // T-178: 影武者が使った狼少年は影武者の掘りで発動 // T-123: 狼少年は自分の掘り（ふつう・連続・こっそり）だけで発動
   const sneakOn = !!G.sneakOn;
   if (G.sneakOn) G.sneakOn = false;
   const finisherLabel = (typeof digFinisherLabel === 'function') ? digFinisherLabel(G, byDog, opt, sneakOn) : '通常掘り';
@@ -5702,9 +5737,11 @@ function dig(G, k) { useGame(G);
     if (typeof kageMustLeaveOwner === 'function' && kageMustLeaveOwner(G)) return { ok: false, msg: KAGE_OWNER_STOP_MSG + '。本体のいないマスへ移動してから掘ってください' };
     G.digsLeft--;
     G.dugThisTurn = true;
+    if (p.kageStealth) { p.kageStealth = false; log(G, `🥷 ${p.name}の影武者のステルスが解けた`); fx(G, 'kageUnstealth', { who: G.cur, k }); }
     const k0 = k;
     const prefix = `⛏️ ${p.name}が${cellName(k0)}を掘った`;
     if (trapsOf(G, k0, 'dig').length) {
+      if (typeof wolfFizzle === 'function') wolfFizzle(G, G.cur, '⛏️掘る罠');
       fx(G, 'dig', { who: G.cur, k: k0, byDog: false, kage: true });
       const trapInfo = { names: [] };
       triggerKageTraps(G, k0, G.cur, 'dig', trapInfo);
@@ -7777,6 +7814,7 @@ placeTrap = kageWrap(placeTrap);
 canPlaceTrapNow = kageWrap(canPlaceTrapNow);
 hasLegalCardAction = kageWrap(hasLegalCardAction);
 turnHasNoAction = kageWrap(turnHasNoAction);
+tackleDir = kageWrap(tackleDir);
 stealTargets = kageWrap(stealTargets);
 parseStealTarget = kageWrap(parseStealTarget);
 posSwapTargets = kageWrap(posSwapTargets);
@@ -9258,7 +9296,10 @@ function syncChars() {
     const kel = $('kage' + i); if (!kel) continue;
     const kp = dispKagePos[i];
     const alive = !G.players[i].out && kp != null && kp >= 0;
-    if (!alive) { kel.style.display = 'none'; kel.classList.remove('kage-own', 'active', 'on-treasure'); continue; }
+    const kHidden = !!(G.players[i].kageStealth && i !== curVv && G.phase !== 'over');
+    if (!alive || kHidden) { kel.style.display = 'none'; kel.classList.remove('kage-own', 'active', 'on-treasure'); continue; }
+    kel.classList.toggle('stealth-own', !!(G.players[i].kageStealth && G.phase !== 'over'));
+    { const ks = typeof kageSpinActive === 'function' && kageSpinActive(G, i) && G.phase !== 'over'; kel.classList.toggle('spinning', ks); kel.classList.toggle('beigoma', ks); }
     kel.style.display = '';
     placeEl(kel, kp);
     const on = visibleTokensAt(kp);
@@ -11982,7 +12023,7 @@ function renderBoard(v) {
   const dv = dogView(v);
   const actorK = (G.kageTurn && typeof hasKage === 'function' && hasKage(G, G.cur)) ? p.kagePos : p.pos;
   const reachSet = (mine && G.phase === 'main' && !ui.mode && canMove(G) && typeof reachableCells === 'function')
-    ? reachableCells(G, G.cur, G.moves, { allowTackle: !G.kageTurn && !!G.tackleOn, visibleOnly: true, from: actorK, isKage: !!G.kageTurn })
+    ? reachableCells(G, G.cur, G.moves, { allowTackle: !!G.tackleOn, visibleOnly: true, from: actorK, isKage: !!G.kageTurn })
     : null;
   for (let r = 0; r < N; r++) {
     h += `<div class="lbl">${r + 1}</div>`;
@@ -12663,7 +12704,7 @@ function dogReached() { return !!(petMode() && ui.dogStep === 2 && ui.dogTarget 
 function moveReached() { return !!(ui.mode === 'move' && ui.moveTarget != null && ui.picks.length && ui.picks[ui.picks.length - 1] === ui.moveTarget); }
 function defaultMovePath(from, to) {
   if (G && typeof shortestMovePath === 'function') {
-    const p = shortestMovePath(G, G.cur, from, to, G.moves, { allowTackle: !G.kageTurn && !!G.tackleOn, visibleOnly: true, isKage: !!G.kageTurn });
+    const p = shortestMovePath(G, G.cur, from, to, G.moves, { allowTackle: !!G.tackleOn, visibleOnly: true, isKage: !!G.kageTurn });
     if (p && p.length > 1) return p;
   }
   return [from].concat(typeof pathTo === 'function' ? pathTo(from, to) : []);
@@ -13324,7 +13365,7 @@ async function onCell(k) {
   if (ui.mode === 'tackledir' || (G && G.tackleWait)) return;
   if (G.phase !== 'main' || !canMove(G) || k === fromK) return;
   if (typeof reachableCells === 'function') {
-    if (!reachableCells(G, G.cur, G.moves, { allowTackle: !G.kageTurn && !!G.tackleOn, from: fromK, isKage: !!G.kageTurn }).has(k)) return;
+    if (!reachableCells(G, G.cur, G.moves, { allowTackle: !!G.tackleOn, from: fromK, isKage: !!G.kageTurn }).has(k)) return;
   } else if (man(fromK, k) > G.moves) return;
   beginMoveRoute(k);
 }
@@ -13557,7 +13598,7 @@ document.addEventListener('DOMContentLoaded', () => {
     steal: '相手を1人選ぶと、その人の手札がすべて見える。好きな1枚を奪って自分の手札にする。相手が誰も手札を持っていないときは使えない。使ったことは公開。何を奪ったかは奪った人と奪われた人だけに見える。',
     posSwap: '相手を1人選び、自分と相手の位置を入れ替える。同じマスにいる相手とは入れ替えられない。入れ替えたあと、このターンは掘れずに終了する。漬物石が乗っていても入れ替えられる。着地したマスの👣踏む罠だけが発動する。公開。',
     exorcise: '【手札の枠2】自分の漬物石（非公開・公開とも）・呪い・肥満化をすべて解除する。または、同じマスか縦横の隣のマスにいるステルスでない相手1人を選び、その相手の肥満化と漬物石（非公開・公開とも）を解除する（相手の呪いは解除しない）。相手に外すものがなければ「除霊するものはなかった」と全員に表示される。自分に外すものがなく、近くに相手もいないときは使えない。公開。外した石の数や呪われたカードは公開されない。使ったあとも移動や掘りを続けられる。',
-    kagemusha: '【手札の枠4】今いるマスに自分の影武者（分身）を1体出す（すでにいるときは使えない）。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード1枚。カードは影武者の位置から効く。体当たり・人間独楽・ステルス・狼少年・影武者は不可）。影武者は本体と同じマスには止まれない（通り抜けるのは可）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人には少し薄く見え、相手からは本体とまったく同じに見える（行動順で観察すると見分けられる）。相手からの攻撃や👣踏む罠・⛏️掘る罠を受けると煙となって消える。山札に2枚。',
+    kagemusha: '【手札の枠4】今いるマスに自分の影武者（分身）を1体出す（すでにいるときは使えない）。自分のターンは先に本体が行動し、終わった直後に続けて影武者を操作できる（移動3マス・掘り1回・カード1枚。カードは影武者の位置から効く。影武者カードは不可。ステルスは影武者だけが隠れ、人間独楽は影武者のマスで回る）。影武者は本体と同じマスには止まれない（通り抜けるのは可）。影武者が本物のお宝を3/3まで掘れば自分の勝ち！本人には少し薄く見え、相手からは本体とまったく同じに見える（行動順で観察すると見分けられる）。相手からの攻撃や👣踏む罠・⛏️掘る罠を受けると煙となって消える。山札に2枚。',
     bomber: '【手札の枠2】盤のどのマスにいる相手でも、相手1人を爆撃機（ドローン）で爆撃する。爆撃された相手と、その相手と同じマスにいるプレイヤーも次のターン1回休み（同じマスの影武者は煙となって消える。対象がカウンターシールドで跳ね返したときは巻き込みなし）。ステルス中の相手は選べず、食らわない。カウンターシールドで跳ね返されると、使った自分が次のターン1回休み。公開。使ったあとも移動や掘りを続けられる。山札に2枚。',
     stealth: '【手札の枠2】自分がステルス状態になり、ほかのプレイヤーから自分の位置が見えなくなる（使ったこととステルス中であることは公開）。ターンは終わらない。すでにステルス中のときは使えない。ステルス中はほかのプレイヤーの位置スワップ・呪い・吹き飛ばし・漬物石・爆撃機・肥満化の対象にならず影響も受けない（自分への漬物石は使える）。アイテム使用の通知はふつうに出るが位置はバレない。体当たり・人間独楽・台風はそのまま当たる。掘るか、体当たり・人間独楽・台風で吹き飛ばされると解除される。踏む罠・掘る罠に引っかかったときも解除される（踏みシールド・掘りシールドで耐えたときは解除されない）。',
     fat: '【手札の枠2】自分、または隣接するマス（周囲8マス・同じマスは不可）にいる相手1人を肥満化させる（永続・公開）。肥満化しているあいだ、ほかのプレイヤーはそのマスへ入れず、本人もほかのプレイヤーがいるマスへ入れない（体当たり・吹き飛ばし・台風・人間独楽・位置スワップはふつうに効く）。同じマスに別のプレイヤーがいる対象や、すでに肥満化している対象には使えない。ステルス中の相手は選べず、カウンターシールドで跳ね返されることがある。使ったあとも移動や掘りを続けられる。本人か縦横の隣のマスにいる相手が「除霊」を使うと元に戻る。',
@@ -14727,12 +14768,14 @@ function viewFor(i) {
     }
     delete o.announcedDigs;
     delete o.sneakDigsWho;
-    if (j !== i && !over) delete o.wolfArmed; // T-123
+    if (j !== i && !over) { delete o.wolfArmed; delete o.wolfKage; } // T-123
     if (!over) delete o.recentActs;
     o.fat = !!p.fat;
     o.stealth = !!p.stealth;
     o.kagePos = (Number.isInteger(p.kagePos) && p.kagePos >= 0) ? p.kagePos : -1;
     if (j !== i && !over && p.stealth) o.pos = -1;
+    o.kageStealth = !!p.kageStealth; o.kageBeigomaUntil = p.kageBeigomaUntil == null ? -1 : p.kageBeigomaUntil;
+    if (j !== i && !over && p.kageStealth) o.kagePos = -1; // T-178
     o.curses = Array.isArray(p.curses) ? p.curses.map(cu => (over || cu.from === i) ? { cardId: cu.cardId, from: cu.from } : { from: cu.from }) : [];
     return o;
   });
